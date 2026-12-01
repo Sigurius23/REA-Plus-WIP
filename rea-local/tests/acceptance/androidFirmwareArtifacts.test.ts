@@ -1,9 +1,7 @@
-import { Client } from "@modelcontextprotocol/client";
-import { StdioClientTransport } from "@modelcontextprotocol/client/stdio";
-import { Ajv2020 } from "ajv/dist/2020.js";
+import { connectArtifactMcp as connect } from "../support/firmwareArtifactMcp.js";
 import { createHash } from "node:crypto";
 import { readFile, rm, writeFile } from "node:fs/promises";
-import { join, resolve } from "node:path";
+import { join } from "node:path";
 import { expect, onTestFinished } from "vitest";
 import { cliTest } from "../support/cli/cliFixture.js";
 import { createTestTempDirectory } from "../fixtures/temporaryDirectory.js";
@@ -14,10 +12,6 @@ import {
   artifactInventoryResultSchema,
   artifactExtractionResultSchema,
 } from "../../src/domain/artifactGraph.js";
-import {
-  jsonObjectSchema,
-  type JsonValue,
-} from "../../src/domain/jsonValue.js";
 import {
   buildBootImage,
   buildVendorBootImage,
@@ -30,48 +24,6 @@ import {
   otaExtent,
 } from "../../src/domain/firmware/androidOta.fixture.js";
 const sha = (b: Uint8Array) => createHash("sha256").update(b).digest("hex");
-async function connect() {
-  const transport = new StdioClientTransport({
-    command: process.execPath,
-    args: [resolve("scripts/rea.mjs"), "mcp"],
-    cwd: process.cwd(),
-    env: { PATH: process.env.PATH ?? "", REA_LOG_LEVEL: "silent" },
-    stderr: "pipe",
-  });
-  const client = new Client({ name: "android-firmware-public", version: "1" });
-  onTestFinished(async () => {
-    try {
-      await client.close();
-    } finally {
-      await transport.close();
-    }
-  });
-  await client.connect(transport);
-  const catalog = (await client.listTools()).tools;
-  const call = (name: string, arguments_: Record<string, JsonValue> = {}) =>
-    client.callTool({ name, arguments: arguments_ });
-  const evidence = async (
-    name: string,
-    args: Record<string, JsonValue> = {},
-  ) => {
-    const reply = await call(name, args);
-    if (reply.isError) throw Error(JSON.stringify(parseMcpToolError(reply)));
-    const contract = catalog.find((t) => t.name === name)!;
-    const ajv = new Ajv2020({ strict: false, validateFormats: false });
-    expect(ajv.validateSchema(contract.inputSchema)).toBe(true);
-    expect(
-      ajv.compile(jsonObjectSchema.parse(contract.outputSchema))(
-        reply.structuredContent,
-      ),
-    ).toBe(true);
-    const text = reply.content.find((c) => c.type === "text");
-    expect(text?.type === "text" ? JSON.parse(text.text) : null).toEqual(
-      reply.structuredContent,
-    );
-    return parseEvidence(reply.structuredContent);
-  };
-  return { call, evidence };
-}
 const inventory = (e: ReturnType<typeof parseEvidence>) =>
   artifactInventoryResultSchema.parse(
     artifactInspectionResultSchema.parse(e.normalized_result).substeps[0]!

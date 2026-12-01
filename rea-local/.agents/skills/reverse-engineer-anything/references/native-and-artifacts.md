@@ -443,9 +443,13 @@ bytes changed. CLI `search-bytes` shares these semantics; no target runs.
 
 Open a selected boot/vendor_boot image or Android OTA v2 payload, then use
 `inspect_artifact` for complete format metadata and `extract_artifact` for stored
-ranges. Boot signatures/header ids/AVB and OTA signatures/source/partition hashes
-remain unverified. OTA children are operation blobs and metadata, not rebuilt
-partition images; no decompression, source reads, operation application or
-postinstall execution occurs. Names stay metadata while indexed paths prevent
+ranges. Boot signatures/header ids/AVB and OTA signatures/source hashes remain
+unverified. Stored-only partition hashes remain declarations. By default OTA children are stored operation blobs and metadata. Explicit
+`android_ota_partition_index` adds one complete source-independent REPLACE/ZERO
+logical partition image, with original-index selection, exact write provenance
+and a separate `max_firmware_output_bytes` allocation budget. No implicit
+REPLACE padding, source reads, decompression, postinstall or device execution
+occurs. Signatures/source hashes stay unverified; selected partition SHA is
+compared under the shared strict/explicit continuation policy. Names stay metadata while indexed paths prevent
 manifest names from controlling extraction paths. Use firmware file/element/
 metadata budgets; OTA also supports its operation-data hash-work budget.

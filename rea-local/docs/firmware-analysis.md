@@ -459,9 +459,9 @@ Missing data yields unknown coverage and unavailable checks, not invented zeros.
 OTA extraction writes stored header/manifest/signature/operation blobs. These
 are **not reconstructed partition images**. REPLACE/ZERO application, delta
 source reads, decompression, DISCARD effects and unknown operation semantics are
-not applied. Partition/source hashes and signatures remain unverified; declared
-postinstall paths are never executed. Partition reconstruction remains a separate
-integration task. This profile does not support legacy OTA v1 or historical
+not applied. In stored-only mode, partition/source hashes and signatures remain unverified; declared
+postinstall paths are never executed. Omitting a partition selector preserves this stored-only view; explicit logical
+partition reconstruction is described below. This profile does not support legacy OTA v1 or historical
 pre-version boot-header conventions that reused the version word as a DT size.
 
 `max_firmware_file_bytes` admits one retained carrier (default 134217728).
@@ -482,3 +482,59 @@ Format references: [AOSP boot headers](https://android.googlesource.com/platform
 and [AOSP OTA schema](https://android.googlesource.com/platform/system/update_engine/+/refs/heads/main/update_metadata.proto).
 No boot/device execution, flashing, mounting a partition, or publisher
 acceptance is established by these stored-byte observations.
+
+## Selected OTA partition reconstruction
+
+Select an original partition index to add its logical image alongside the stored
+header/manifest/signature/operation entries:
+
+```sh
+rea inspect-artifact ./payload.bin --android-ota-partition-index 0 --json
+rea extract-artifact ./payload.bin --android-ota-partition-index 0 --max-firmware-output-bytes 134217728 --json
+```
+
+MCP uses the matching `android_ota_partition_index` and
+`max_firmware_output_bytes` inputs. Indices refer to manifest order; duplicate,
+invalid UTF-8 or path-like names remain metadata and never choose filenames.
+The derived child has an indexed `reconstructed/partition-0000.img` path and a
+null carrier `source_location`. Its metadata records ordered operation/extent
+writes, actual carrier offsets, overlaps, logical clipping, SHA-256 and the
+exact declared/observed partition-hash status. The root identifies the selected
+reconstruction; unselected partitions remain raw declarations.
+
+Only complete source-independent REPLACE and ZERO selections are supported.
+Operations and extents apply in their original order, including overwrites.
+Every logical output byte must be covered before allocation. REPLACE bytes must
+actually supply every logical byte they write: missing bytes are refused, never
+implicitly zero-padded. ZERO writes require absent data-offset/length fields;
+even explicit zero values are rejected. Compressed/source-dependent/DISCARD/
+unknown operations, missing sizes, sparse destinations, out-of-range extents,
+missing data and uncovered gaps refuse explicitly. A delta-like header or old
+image info alone does not prevent a source-independent selection. Source fields
+on REPLACE remain declarations; no source image is opened.
+
+Clipping a final block to a declared nonaligned logical size is an offline
+analytical profile. The supplied data must cover all logical bytes, and the
+source cursor still advances through full earlier extents. Skipped supplied
+suffix bytes are counted. This does not establish producer acceptance or physical
+partition behavior: the checked AOSP producer requires block-aligned targets.
+The checked consumer writes exactly the supplied REPLACE data and provides no
+implicit padding, despite an older introductory protobuf comment.
+
+`max_firmware_output_bytes` admits the selected image buffer (default 134217728)
+and is refused without a selector or on another format. Carrier retention uses
+its separate file-byte budget; stream copies and metadata also consume memory.
+Parsing and reconstruction share element, metadata and work admission. Before
+allocation, the decoder admits proof/map expansion, coverage planning, image
+initialization, every write (including repeated overwrites) and final SHA-256.
+Work admission is per decoding pass; inventory and materialization may decode
+separately. A matching partition SHA proves consistency, not authenticity.
+Mismatches fail under strict integrity; explicit `record-and-continue` preserves
+bytes and exact checks as observed-untrusted. Signatures and source hashes remain
+unverified, and no postinstall program or target machine code is executed.
+
+The behavior was checked against AOSP's
+[operation executor](https://android.googlesource.com/platform/system/update_engine/+/refs/heads/main/payload_consumer/install_operation_executor.cc),
+[extent writer](https://android.googlesource.com/platform/system/update_engine/+/refs/heads/main/payload_consumer/extent_writer.cc),
+and [producer configuration](https://android.googlesource.com/platform/system/update_engine/+/refs/heads/main/payload_generator/payload_generation_config.cc).
+The field-test receipt pins their observed blob IDs.

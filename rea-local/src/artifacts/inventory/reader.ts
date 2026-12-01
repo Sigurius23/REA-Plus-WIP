@@ -25,6 +25,7 @@ export const createReader = (
   firmwareCapacity?: FirmwareCapacity,
   integrity: "fail" | "record-and-continue" = "fail",
   espFlashSelection?: EspFlashSelectionInput,
+  androidOtaPartitionIndex?: number,
 ): ArtifactReader | undefined => {
   if (isZipPackageFormat(format))
     return new ZipArtifactReader(path, format, undefined, rootSource);
@@ -42,6 +43,7 @@ export const createReader = (
         firmwareCapacity,
         integrity,
         espFlashSelection,
+        androidOtaPartitionIndex,
       );
     case "uf2":
       return new Uf2ArtifactReader(path, rootSource, firmwareCapacity);

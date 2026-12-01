@@ -17,6 +17,7 @@ export interface ArtifactInventoryOptions {
   readonly firmwareFormat?: "esp-flash-image" | undefined;
   readonly espFlashSelection?: EspFlashSelectionInput | undefined;
   readonly firmwareCapacity?: FirmwareCapacity | undefined;
+  readonly androidOtaPartitionIndex?: number | undefined;
   readonly resourceScope: ArtifactResourceScope;
   readonly signal?: AbortSignal | undefined;
   readonly integrity?: ArtifactIntegrityPolicy | undefined;

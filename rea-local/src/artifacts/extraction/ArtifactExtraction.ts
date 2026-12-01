@@ -50,6 +50,7 @@ export interface ArtifactExtractionInput {
   readonly expectedCarrierSha256?: string | undefined;
   readonly espFlashSelection?: EspFlashSelectionInput | undefined;
   readonly firmwareCapacity?: FirmwareCapacity | undefined;
+  readonly androidOtaPartitionIndex?: number | undefined;
   readonly inputPath: string;
   readonly inputFormat: BinaryTarget["format"];
   readonly outputRoot: string;
@@ -79,6 +80,7 @@ const extractArtifactInScope = async (
     environment: input.environment,
     integrity: { mode: input.integrityPolicy },
     firmwareCapacity: input.firmwareCapacity,
+    androidOtaPartitionIndex: input.androidOtaPartitionIndex,
     expectedCarrierSha256: input.expectedCarrierSha256,
     ...(input.inputFormat !== "esp-flash-image"
       ? {}
@@ -500,6 +502,7 @@ const createReader = async (
     | "inputFormat"
     | "environment"
     | "firmwareCapacity"
+    | "androidOtaPartitionIndex"
     | "integrityPolicy"
     | "espFlashSelection"
   >,
@@ -522,6 +525,7 @@ const createReader = async (
       input.firmwareCapacity,
       input.integrityPolicy,
       input.espFlashSelection,
+      input.androidOtaPartitionIndex,
     );
   if (format === "uf2")
     return new Uf2ArtifactReader(path, undefined, input.firmwareCapacity);

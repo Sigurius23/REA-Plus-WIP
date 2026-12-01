@@ -28,6 +28,7 @@ export const firmwareDecodeFailure = (
   failure: RegionDecodeFailure,
   capacity: {
     readonly maxFileBytes: number;
+    readonly maxOutputBytes?: number;
     readonly maxRuns?: number;
     readonly maxElements?: number;
     readonly maxTreeNodes?: number;
@@ -42,6 +43,9 @@ export const firmwareDecodeFailure = (
   if (failure.kind === "limit") {
     const limits = {
       max_firmware_file_bytes: capacity.maxFileBytes,
+      ...(capacity.maxOutputBytes === undefined
+        ? {}
+        : { max_firmware_output_bytes: capacity.maxOutputBytes }),
       ...(capacity.maxRuns === undefined
         ? {}
         : { max_firmware_runs: capacity.maxRuns }),
@@ -75,9 +79,10 @@ export const firmwareDecodeFailure = (
       limits,
       {
         remediationAction:
-          failure.boundary === "cpu"
-            ? "Increase max_firmware_hash_bytes only if additional hashing work and time are acceptable. Repeating unchanged limits reproduces the refusal."
-            : `Increase the applicable caller input (${Object.keys(limits).join(", ")}) within available memory. Repeating unchanged limits reproduces the refusal.`,
+          failure.remediationAction ??
+          (failure.boundary === "cpu"
+            ? "Increase max_firmware_hash_bytes only if additional hashing/byte-processing work and time are acceptable. Repeating unchanged limits reproduces the refusal."
+            : `Increase the applicable caller input (${Object.keys(limits).join(", ")}) within available memory. Repeating unchanged limits reproduces the refusal.`),
       },
     );
   }

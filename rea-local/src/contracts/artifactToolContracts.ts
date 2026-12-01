@@ -10,16 +10,33 @@ import { appleAssetCatalogInputSchema } from "../domain/apple/appleAssetCatalog.
 import { dylibResolutionInputSchema } from "../domain/apple/dylibResolution.js";
 import { keyedArchiveInputSchema } from "../domain/apple/keyedArchive.js";
 import { firmwareCapacityInputShape } from "../domain/firmware/firmwareCapacity.js";
+/** Optional derived-member selection; omitted keeps the stored-only firmware view. */
+const otaPartitionSelectionShape = {
+  android_ota_partition_index: z
+    .number()
+    .int()
+    .nonnegative()
+    .exactOptional()
+    .describe(
+      "Add the reconstructed image of this original OTA v2 partition index alongside stored entries. Supports complete source-independent REPLACE/ZERO only; unsupported or uncovered inputs refuse. Omission preserves stored-only inspection/extraction. Uses max_firmware_output_bytes and shared element/metadata/work admission.",
+    ),
+};
 /** Exact caller boundary for deterministic artifact inventory. */
 export const artifactInventoryInputSchema = z.strictObject({
   integrity_policy: artifactIntegrityPolicySchema,
   ...firmwareCapacityInputShape,
+  ...otaPartitionSelectionShape,
 });
 
-/** Extraction needs no selector: it materializes every regular child file. */
+export type ArtifactInventoryInput = z.infer<
+  typeof artifactInventoryInputSchema
+>;
+
+/** Materialize regular stored entries and the explicitly selected derived member, if any. */
 export const artifactExtractionInputSchema = z.strictObject({
   integrity_policy: artifactIntegrityPolicySchema,
   ...firmwareCapacityInputShape,
+  ...otaPartitionSelectionShape,
 });
 
 /** Provider input containing the destination chosen by the local adapter. */
@@ -70,12 +87,12 @@ const artifact = <
 export const ARTIFACT_TOOL_CONTRACTS = [
   artifact(
     "inspect_artifact",
-    "Inspect an active archive, application package, Intel HEX, Motorola S-record, UF2, DfuSe, U-Boot uImage/FIT, ESP32-family image/explicit flash dump, Android boot/vendor_boot image or Android OTA payload in one call. Firmware decoding retains sparse address regions, UF2 family/numbering/skipped-block facts DfuSe target/element/CRC facts, uImage CRC/declarations, FIT image/configuration/hash facts or ESP segment/checksum/digest/signature metadata. Explicit ESP flash dumps retain partition/layout/OTA-selection facts under caller-origin and boot-policy assumptions; the running partition remains unknown. Android firmware retains boot components/AVB declarations or OTA manifest/operation/extents/data-hash facts; stored OTA blobs are not partition images. Stored compression and signatures are not executed or authenticated. Gaps remain unwritten; checksums do not establish authenticity or device behavior. Returns the complete content-addressed artifact graph once, as the nested inventory Evidence, with root and integrity observations, integrity contradictions, hypotheses, unexplored branches, limitations, and next probes inline. Read-only DMG mounting is used automatically on supported macOS hosts. Integrity mismatches fail by default; record-and-continue keeps mismatches explicitly untrusted. It does not extract files; use extract_artifact to materialize its regular contents.",
+    "Inspect an active archive, application package, Intel HEX, Motorola S-record, UF2, DfuSe, U-Boot uImage/FIT, ESP32-family image/explicit flash dump, Android boot/vendor_boot image or Android OTA payload in one call. Firmware decoding retains sparse address regions, UF2 family/numbering/skipped-block facts DfuSe target/element/CRC facts, uImage CRC/declarations, FIT image/configuration/hash facts or ESP segment/checksum/digest/signature metadata. Explicit ESP flash dumps retain partition/layout/OTA-selection facts under caller-origin and boot-policy assumptions; the running partition remains unknown. Android firmware retains boot components/AVB declarations or OTA manifest/operation/extents/data-hash facts; stored OTA blobs are not partition images. Optional android_ota_partition_index adds one source-independent REPLACE/ZERO reconstructed image with complete output coverage, exact write provenance and selected partition SHA-256 comparison; max_firmware_output_bytes admits its allocation. Unsupported or uncovered selections refuse. Stored compression and signatures are not executed or authenticated. Gaps remain unwritten; checksums do not establish authenticity or device behavior. Returns the complete content-addressed artifact graph once, as the nested inventory Evidence, with root and integrity observations, integrity contradictions, hypotheses, unexplored branches, limitations, and next probes inline. Read-only DMG mounting is used automatically on supported macOS hosts. Integrity mismatches fail by default; record-and-continue keeps mismatches explicitly untrusted. It does not extract files; use extract_artifact to materialize its regular contents.",
     artifactInventoryInputSchema,
   ),
   artifact(
     "extract_artifact",
-    "Extract all regular files or decoded firmware regions from the active archive, application package, Intel HEX, S-record, UF2, DfuSe, uImage/FIT, ESP32-family carrier/explicit flash dump, Android boot/vendor_boot components or stored Android OTA metadata/operation blobs into a fresh temporary directory chosen by REA+. The result includes its location. Rejects traversal and symlink escapes, never overwrites, and verifies cleanup. Integrity mismatches fail by default; record-and-continue extracts the observed bytes and retains SHA-256 entry contradictions or format-specific carrier CRC/hash facts and observed-untrusted limitations.",
+    "Extract all regular files or decoded firmware regions from the active archive, application package, Intel HEX, S-record, UF2, DfuSe, uImage/FIT, ESP32-family carrier/explicit flash dump, Android boot/vendor_boot components or stored Android OTA metadata/operation blobs into a fresh temporary directory chosen by REA+. The result includes its location. android_ota_partition_index adds the selected complete source-independent REPLACE/ZERO image alongside stored OTA blobs under explicit output-byte admission; source/compressed/unknown operations and uncovered images refuse. Rejects traversal and symlink escapes, never overwrites, and verifies cleanup. Integrity mismatches fail by default; record-and-continue extracts the observed bytes and retains SHA-256 entry contradictions or format-specific carrier CRC/hash facts and observed-untrusted limitations.",
     artifactExtractionInputSchema,
   ),
   artifact(

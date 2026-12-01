@@ -25,6 +25,7 @@ import {
   artifactInventoryInputSchema,
   artifactExtractionExecutionSchema,
   type ArtifactAnalysisOperation,
+  type ArtifactInventoryInput,
 } from "../contracts/artifactToolContracts.js";
 import type { BinaryTarget } from "../domain/binaryTargetTypes.js";
 import {
@@ -196,6 +197,7 @@ class ArtifactClient implements AnalysisClient {
             integrityPolicy: parsed.integrity_policy,
             resourceScope: this.#resourceScope,
             firmwareCapacity: this.firmwareCapacity(parsed, "extract_artifact"),
+            androidOtaPartitionIndex: parsed.android_ota_partition_index,
             espFlashSelection: this.target.espFlashSelection,
             expectedCarrierSha256: this.expectedCarrierSha256(),
           },
@@ -384,9 +386,7 @@ class ArtifactClient implements AnalysisClient {
   }
 
   private inventory(
-    parsed: {
-      readonly integrity_policy: "fail" | "record-and-continue";
-    } & FirmwareCapacityInput,
+    parsed: ArtifactInventoryInput,
     options?: ExecutionOptions,
     operation: "inspect_artifact" | "inventory_artifact" = "inventory_artifact",
   ) {
@@ -396,6 +396,7 @@ class ArtifactClient implements AnalysisClient {
       ...(options?.signal === undefined ? {} : { signal: options.signal }),
       integrity: { mode: parsed.integrity_policy },
       firmwareCapacity: this.firmwareCapacity(parsed, operation),
+      androidOtaPartitionIndex: parsed.android_ota_partition_index,
       expectedCarrierSha256: this.expectedCarrierSha256(),
       ...(this.target.format !== "esp-flash-image"
         ? {}
@@ -424,10 +425,23 @@ class ArtifactClient implements AnalysisClient {
   }
 
   private firmwareCapacity(
-    input: FirmwareCapacityInput,
+    input: FirmwareCapacityInput &
+      Pick<ArtifactInventoryInput, "android_ota_partition_index">,
     operation: "inspect_artifact" | "inventory_artifact" | "extract_artifact",
   ) {
     const format = this.target.format;
+    if (
+      input.android_ota_partition_index !== undefined &&
+      format !== "android-ota-payload"
+    )
+      throw new AnalysisInputError(operation, undefined, [
+        {
+          path: ["android_ota_partition_index"],
+          reason: "invalid_value",
+          message:
+            "Partition reconstruction selection requires an Android OTA payload",
+        },
+      ]);
     const allowed = [
       "intel-hex",
       "srec",
@@ -446,6 +460,9 @@ class ArtifactClient implements AnalysisClient {
     const invalid = supplied.filter(
       ([key]) =>
         !allowed ||
+        (key === "max_firmware_output_bytes" &&
+          (format !== "android-ota-payload" ||
+            input.android_ota_partition_index === undefined)) ||
         (key === "max_firmware_runs" &&
           !["intel-hex", "srec", "uf2"].includes(format)) ||
         (key === "max_firmware_elements" &&
@@ -480,7 +497,7 @@ class ArtifactClient implements AnalysisClient {
           path: [key],
           reason: "invalid_value" as const,
           message:
-            "Firmware bytes require a structured firmware carrier; runs require Intel HEX/S-record/UF2; elements require DfuSe/uImage/FIT/Android firmware; tree budgets require FIT; metadata budgets require FIT, ESP flash or Android firmware; hash-work budgets require FIT, ESP flash or Android OTA",
+            "Firmware output bytes require a selected Android OTA partition; firmware bytes require a structured firmware carrier; runs require Intel HEX/S-record/UF2; elements require DfuSe/uImage/FIT/Android firmware; tree budgets require FIT; metadata budgets require FIT, ESP flash or Android firmware; hash-work budgets require FIT, ESP flash or Android OTA",
         })),
       );
     if (allowed) return resolveFirmwareCapacity(input);

@@ -1,5 +1,5 @@
 import { parseAndroidBootImage } from "../domain/firmware/androidBootImage.js";
-import { parseAndroidOtaImage } from "../domain/firmware/androidOtaImage.js";
+import { decodeSelectedAndroidOtaImage } from "../domain/firmware/androidOtaSelectedImage.js";
 import { parseEspFlashImage } from "../domain/firmware/espFlashImage.js";
 import {
   resolveEspFlashSelection,
@@ -35,6 +35,7 @@ export function createStoredFirmwareReader(
   capacity: FirmwareCapacity = resolveFirmwareCapacity(),
   integrity: ArtifactIntegrityPolicyName = "fail",
   selection: EspFlashSelectionInput = {},
+  androidOtaPartitionIndex?: number,
 ) {
   return new StoredFirmwareArtifactReader(
     path,
@@ -47,7 +48,12 @@ export function createStoredFirmwareReader(
         format === "android-boot-image"
           ? parseAndroidBootImage(bytes, capacity, signal)
           : format === "android-ota-payload"
-            ? parseAndroidOtaImage(bytes, capacity, signal)
+            ? decodeSelectedAndroidOtaImage(
+                bytes,
+                capacity,
+                androidOtaPartitionIndex,
+                signal,
+              )
             : format === "esp-flash-image"
               ? parseEspFlashImage(
                   bytes,
@@ -71,7 +77,14 @@ export function createStoredFirmwareReader(
       if ("regions" in image)
         return ok({
           ...image,
-          limitations: [STORED_FIRMWARE_SCOPE, ...image.limitations, ...trust],
+          limitations: [
+            ...(format === "android-ota-payload" &&
+            androidOtaPartitionIndex !== undefined
+              ? []
+              : [STORED_FIRMWARE_SCOPE]),
+            ...image.limitations,
+            ...trust,
+          ],
         });
       return ok({
         ...image,
@@ -103,5 +116,6 @@ export function createStoredFirmwareReader(
         ],
       });
     },
+    format === "android-ota-payload" && androidOtaPartitionIndex !== undefined,
   );
 }

@@ -1,3 +1,4 @@
+import { artifactInventoryInputSchema } from "../contracts/artifactToolContracts.js";
 import {
   targetFormatHintSchema,
   espFlashSelectionInputSchema,
@@ -205,6 +206,10 @@ const registerExtractionCommand = (
       flashOffset: espFlashSelectionInputSchema.shape.flash_offset,
       partitionTableOffset:
         espFlashSelectionInputSchema.shape.partition_table_offset,
+      androidOtaPartitionIndex:
+        artifactInventoryInputSchema.shape.android_ota_partition_index,
+      maxFirmwareOutputBytes:
+        firmwareCapacityInputShape.max_firmware_output_bytes,
       maxFirmwareFileBytes: firmwareCapacityInputShape.max_firmware_file_bytes,
       maxFirmwareRuns: firmwareCapacityInputShape.max_firmware_runs,
       maxFirmwareElements: firmwareCapacityInputShape.max_firmware_elements,
@@ -227,6 +232,14 @@ const registerExtractionCommand = (
           "extract_artifact",
           {
             integrity_policy: options.integrityPolicy,
+            ...(options.androidOtaPartitionIndex === undefined
+              ? {}
+              : {
+                  android_ota_partition_index: options.androidOtaPartitionIndex,
+                }),
+            ...(options.maxFirmwareOutputBytes === undefined
+              ? {}
+              : { max_firmware_output_bytes: options.maxFirmwareOutputBytes }),
             ...(options.maxFirmwareFileBytes === undefined
               ? {}
               : { max_firmware_file_bytes: options.maxFirmwareFileBytes }),
@@ -302,6 +315,10 @@ const registerInspectionCommand = (
       flashOffset: espFlashSelectionInputSchema.shape.flash_offset,
       partitionTableOffset:
         espFlashSelectionInputSchema.shape.partition_table_offset,
+      androidOtaPartitionIndex:
+        artifactInventoryInputSchema.shape.android_ota_partition_index,
+      maxFirmwareOutputBytes:
+        firmwareCapacityInputShape.max_firmware_output_bytes,
       maxFirmwareFileBytes: firmwareCapacityInputShape.max_firmware_file_bytes,
       maxFirmwareRuns: firmwareCapacityInputShape.max_firmware_runs,
       maxFirmwareElements: firmwareCapacityInputShape.max_firmware_elements,
@@ -324,6 +341,14 @@ const registerInspectionCommand = (
           "inspect_artifact",
           {
             integrity_policy: options.integrityPolicy,
+            ...(options.androidOtaPartitionIndex === undefined
+              ? {}
+              : {
+                  android_ota_partition_index: options.androidOtaPartitionIndex,
+                }),
+            ...(options.maxFirmwareOutputBytes === undefined
+              ? {}
+              : { max_firmware_output_bytes: options.maxFirmwareOutputBytes }),
             ...(options.maxFirmwareFileBytes === undefined
               ? {}
               : { max_firmware_file_bytes: options.maxFirmwareFileBytes }),

@@ -44,6 +44,7 @@ export class StoredFirmwareArtifactReader extends DecodedRegionArtifactReader<St
       bytes: Uint8Array,
       signal?: AbortSignal,
     ) => Result<StoredFirmwareImage, RegionDecodeFailure>,
+    private readonly reconstructsPartition = false,
   ) {
     super(path, admitted);
   }
@@ -57,6 +58,9 @@ export class StoredFirmwareArtifactReader extends DecodedRegionArtifactReader<St
   protected decodeFailure(failure: RegionDecodeFailure): never {
     return firmwareDecodeFailure(failure, {
       maxFileBytes: this.capacity.maxFileBytes,
+      ...(this.reconstructsPartition
+        ? { maxOutputBytes: this.capacity.maxOutputBytes }
+        : {}),
       ...(["esp-image", "esp-flash-image"].includes(this.format)
         ? {}
         : { maxElements: this.capacity.maxElements }),
@@ -96,7 +100,9 @@ export class StoredFirmwareArtifactReader extends DecodedRegionArtifactReader<St
         region.offset,
         region.metadata,
         [
-          STORED_FIRMWARE_SCOPE,
+          region.metadata.kind === "android-ota-partition-image"
+            ? "Caller-selected logical image derived from declared OTA operations; no contiguous carrier-file source range or device execution is asserted."
+            : STORED_FIRMWARE_SCOPE,
           ...(image.integrityFailures.length === 0
             ? []
             : [

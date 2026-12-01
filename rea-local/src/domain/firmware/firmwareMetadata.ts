@@ -1,3 +1,4 @@
+import { androidOtaReconstructedPartitionMetadataSchema } from "./androidOtaReconstructionMetadata.js";
 import {
   androidBootImageMetadataSchema,
   androidBootEntryMetadataSchema,
@@ -36,6 +37,7 @@ export const firmwareFormatMetadataSchema = z.discriminatedUnion("kind", [
   androidBootEntryMetadataSchema,
   androidOtaPayloadMetadataSchema,
   androidOtaRegionMetadataSchema,
+  androidOtaReconstructedPartitionMetadataSchema,
   hexRecordsMetadataSchema,
   hexRecordRegionMetadataSchema,
   uImageMetadataSchema,

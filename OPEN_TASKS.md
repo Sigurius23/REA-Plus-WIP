@@ -4,6 +4,18 @@ Open work on `main` following PR #1 and the field tests.
 
 ## Status
 
+- **Selected OTA partition reconstruction integrated (2026-12-01, item 62 partial):**
+  Explicit original-index selection adds a complete REPLACE/ZERO logical image
+  with ordered write provenance, overlap/clipping facts and partition SHA-256
+  comparison. Default stored Evidence is preserved. Fixed implicit-padding
+  assumptions, shared budget admission, zero-block tail cursors and misleading
+  host-capacity remedies. 385 tests, 150 qualified MCP calls (45 expected refusals),
+  58 CLI calls, ten image oracles, 91 readbacks, 37 historical snapshots and
+  check/docs/discovery/package gates pass. Thirty-one historical firmware Evidence
+  records and Arc's complete reducer Evidence remain unchanged. Devicetree is next;
+  compressed/source-dependent OTA and full Arc remain open. See
+  [qualification](field-tests/upstream-ota-reconstruction-2026-11-26.md).
+
 - **Android boot / stored OTA integrated (2026-11-26, item 62 partial):**
   Boot v0–v4/vendor v3/v4 retain raw headers, components, table/board facts and
   unverified AVB/signature declarations. OTA v2 retains ordered manifest/operation/
@@ -12,8 +24,8 @@ Open work on `main` following PR #1 and the field tests.
   table expansion and literal Unicode BOM loss. 370 tests, 62 qualified MCP calls
   (13 expected refusals), 40 CLI calls, 89 readbacks, 36 historical snapshots and
   check/docs/discovery/package gates pass. Twenty-one historical firmware Evidence
-  records and Arc's complete reducer Evidence remain unchanged. Source-independent
-  OTA partition reconstruction is next, then devicetree; full Arc remains open.
+  records and Arc's complete reducer Evidence remain unchanged. The selected
+  reconstruction follow-up is recorded above; full Arc remains open.
   See [qualification](field-tests/upstream-android-firmware-2026-11-26.md).
 
 - **ESP flash layout / partition / OTA integrated (2026-11-26, item 62 partial):**
@@ -1982,13 +1994,18 @@ numbered defect was reproduced, and full Arc feature recovery remains open.
         21 historical firmware Evidence matches, unchanged Arc and package gates
         qualify this stored-carrier slice. See
         [qualification](field-tests/upstream-android-firmware-2026-11-26.md).
-      - [ ] Port source-independent OTA REPLACE/ZERO partition reconstruction
-        with explicit output-byte admission and source/compressed/delta refusal
-        semantics, then devicetree inspection. Stored OTA blobs are currently
-        not reconstructed images; signatures/source/partition hashes remain
-        unverified. Legacy OTA v1 and historical pre-version boot headers remain
-        outside the supported profile. UF2 file-container reconstruction and
-        MD5/tag interpretation remain unsupported with explicit caveats.
+      - [x] Selected source-independent OTA REPLACE/ZERO reconstruction
+        (2026-12-01): exact original indices, full logical coverage, ordered writes,
+        separate output-byte admission, shared parsing/reconstruction budgets and
+        exact partition-hash policy. No implicit REPLACE padding or source reads.
+        385 tests, public CLI/MCP, ten independent image oracles, unchanged default/
+        historical firmware and Arc Evidence, and package gates qualify this slice.
+        See [qualification](field-tests/upstream-ota-reconstruction-2026-11-26.md).
+      - [ ] Devicetree inspection is next. Compressed/source-dependent OTA,
+        unknown type 14, signatures and source-image verification remain unqualified;
+        selected partition SHA checks establish consistency only. Legacy OTA v1 and
+        historical pre-version boot headers remain outside the profile. UF2
+        file-container reconstruction and MD5/tag interpretation remain unsupported.
         Recursive expansion and raw CPU/board loading are separate scope.
     - [ ] Qualify raw-image/RISC-V, expanded MIPS and PowerPC/DOL lanes
       separately. Upstream raw ARM remains A32; Cortex-M/Thumb is not established.

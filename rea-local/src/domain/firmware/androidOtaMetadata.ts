@@ -1,3 +1,4 @@
+import { androidOtaReconstructionSummarySchema } from "./androidOtaReconstructionMetadata.js";
 import { z } from "zod";
 const uint = z.number().int().nonnegative();
 const uint32 = uint.max(0xffff_ffff);
@@ -57,12 +58,12 @@ const partition = z.strictObject({
   postinstall_path: text.nullable(),
   filesystem_type: text.nullable(),
   old_partition_info: info.nullable(),
-  new_partition_info: info.nullable(),
+  new_partition_info: info.extend({ hash_verified: z.boolean() }).nullable(),
   version: text.nullable(),
   estimate_cow_size: decimal.nullable(),
   merge_operations_hex: z.array(hex),
   operations: z.array(operation),
-  partition_image_reconstructed: z.literal(false),
+  partition_image_reconstructed: z.boolean(),
   reconstruction_requirements: z.strictObject({
     operation_application: z.literal(true),
     source_data: z.boolean(),
@@ -141,7 +142,9 @@ export const androidOtaPayloadMetadataSchema = z.strictObject({
   unknown_fields: z.array(unknown),
   unclaimed_ranges: z.array(z.strictObject({ offset: uint, length: uint })),
   signatures_verified: z.literal(false),
-  partition_images_reconstructed: z.literal(false),
+  partition_images_reconstructed: z.boolean(),
+  reconstructed_partition:
+    androidOtaReconstructionSummarySchema.exactOptional(),
 });
 export type AndroidOtaPayloadMetadata = z.infer<
   typeof androidOtaPayloadMetadataSchema

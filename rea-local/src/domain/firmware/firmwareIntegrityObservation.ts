@@ -36,8 +36,13 @@ export function firmwareIntegrityObservation(
       operation_data_hashes_matching: valid,
       operation_data_hashes_mismatched: invalid,
       operation_data_hashes_unavailable: unavailable,
-      partition_images_reconstructed: false,
-      source_and_partition_hashes_verified: false,
+      partition_images_reconstructed: metadata.partition_images_reconstructed,
+      ...(metadata.reconstructed_partition === undefined
+        ? { source_and_partition_hashes_verified: false }
+        : {
+            source_hashes_verified: false,
+            reconstructed_partition: metadata.reconstructed_partition,
+          }),
       signature_authentication: "unverified",
     };
   }

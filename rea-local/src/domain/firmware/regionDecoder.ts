@@ -5,6 +5,8 @@ import type { Result } from "../result.js";
 export interface RegionDecodeFailure {
   readonly kind: "format" | "limit" | "unsupported";
   readonly message: string;
+  /** A producer-specific remedy when increasing a caller budget cannot resolve the refusal. */
+  readonly remediationAction?: string;
   readonly boundary?: "file-size" | "capacity" | "cpu";
 }
 

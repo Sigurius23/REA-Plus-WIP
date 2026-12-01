@@ -1,4 +1,4 @@
-# Arc / REA+ handoff — updated 2026-11-26
+# Arc / REA+ handoff — updated 2026-12-01
 
 ## Start here
 
@@ -26,6 +26,33 @@ URLs, use accounts/profiles, submit requests to its services, or collect live
 UI/runtime behavior.** Owned source fixtures were compiled/analyzed and, where explicitly stated,
 replayed inside the bounded emulator; they were never launched as host programs. The earlier HeyClicky UI permission does not authorize Arc execution.
 
+## Latest selected OTA reconstruction (completed 2026-12-01)
+
+Read `field-tests/upstream-ota-reconstruction-2026-11-26.md` and its verification,
+frozen source/runtime commitments, independent inputs/output oracles and replies.
+Explicit `android_ota_partition_index` adds one complete REPLACE/ZERO logical image
+alongside stored entries. Original indices, write/source maps, overlaps, clipping,
+output admission and partition-hash comparisons are retained; omission preserves
+all stored-only defaults. No implicit padding, source reads or decompression.
+
+385 tests across 34 files, 150 MCP calls (45 expected refusals), 58 CLI calls,
+16 current whole Evidence pairs, 31 historical matches, six extraction pairs,
+ten image oracles and 91 readbacks pass. Static/docs/discovery (1,000 files),
+package (208 tools / six prompts), 37 historical snapshots and verified empty
+owned lineages qualify the completed runs. Arc's complete 2,518-instruction /
+10,072-byte reducer Evidence is unchanged under the same partial profile.
+
+Public captures are from November 26; source/runtime hashes were unchanged on
+December 1. The interrupted package log was lost during restart; the resume note
+records this and the final package gate passed in a fresh run. Retain all captures.
+Runtime: `rea-local/.cache/upstream-ota-reconstruction-runtime-2026-11-26`; source
+parent `07a22403ed38a5f1efa2b70bfbcae75039fd6344`.
+
+Continue with **devicetree inspection**. Compressed/source-dependent OTA, unknown
+operation 14, signatures/source-image verification, full Arc persistence/features,
+Client unknown revision 3, recursive expansion and raw CPU/board lanes remain open.
+The logical-clipping profile does not establish producer/device acceptance.
+
 ## Latest Android boot / stored OTA integration (2026-11-26)
 
 Read `field-tests/upstream-android-firmware-2026-11-26.md`, its verification,
@@ -46,9 +73,8 @@ snapshots and empty owned lineages qualify the slice. Arc's complete reducer
 Evidence remains unchanged at 2,518 instructions / 10,072 bytes under the same
 partial analysis policy.
 
-Continue with **source-independent OTA REPLACE/ZERO partition reconstruction**:
-admit output bytes before expansion and keep source/compressed/delta requirements
-explicit. Then devicetree inspection. Full Arc persistence/features, Client
+The selected reconstruction follow-up is recorded above. Continue with
+**devicetree inspection**; compressed/source-dependent requirements remain explicit. Full Arc persistence/features, Client
 unknown revision 3, recursive expansion and raw CPU/board loading remain open.
 Runtime: `rea-local/.cache/upstream-android-firmware-runtime-2026-11-26`; source
 parent `d4a54894c46f3fac904e8fed8468633e833f1f59`. No target execution or services.
@@ -71,8 +97,7 @@ docs, discovery (994 files), package (208 tools / six prompts), 35 historical
 snapshots and empty owned process lineages pass. Arc's complete reducer Evidence
 is unchanged: 2,518 instructions / 10,072 bytes under the same partial profile.
 
-The Android stored-carrier follow-up is recorded above. Continue with OTA
-partition reconstruction, then devicetree inspection. Explicit flash
+The Android stored-carrier follow-up is recorded above. The reconstruction follow-up is recorded above; continue with devicetree inspection. Explicit flash
 interpretation is not device execution, cryptographic authentication, decryption
 or proof of a running partition. Full Arc persistence/features, Client unknown
 revision 3, recursive firmware expansion and raw CPU/board loading remain open.
@@ -101,8 +126,7 @@ six prompts). Process lineages verify no owned descendants remain. Arc's whole
 exactly unchanged. No target execution or service/account/profile use occurred.
 
 The ESP flash-dump origin/layout, partition and OTA follow-up is recorded above;
-the Android stored-carrier follow-up is recorded above. Continue with OTA
-partition reconstruction and devicetree. Do not mark the broader ESP/firmware or Arc
+the Android stored-carrier follow-up is recorded above. The reconstruction follow-up is recorded above; continue with devicetree. Do not mark the broader ESP/firmware or Arc
 investigation complete. UF2 file-container/MD5/tag interpretation, raw CPU/board
 loading, full Arc persistence/features and Client unknown revision 3 remain open.
 Runtime: `rea-local/.cache/upstream-uimage-fit-esp-runtime-2026-11-25`; receipts
@@ -131,7 +155,7 @@ Arc's complete reducer Evidence is exactly unchanged, including the 2,518
 instructions / 10,072 bytes and partial-profile caveats. No target execution.
 
 The uImage/FIT/ESP and Android stored-carrier follow-ups are recorded above.
-OTA partition reconstruction, devicetree and separately qualified CPU lanes remain open. UF2 file containers and MD5/tags remain explicit
+Devicetree and separately qualified CPU lanes remain open; the selected OTA follow-up is recorded above. UF2 file containers and MD5/tags remain explicit
 unsupported scope. Full Arc, Client unknown revision 3 and broader durable
 persistence remain open. Runtime is frozen in
 `rea-local/.cache/upstream-uf2-dfuse-runtime-2026-11-25`; receipts pin parent
@@ -164,7 +188,7 @@ No target executable, helper, shipped JavaScript, device/account/profile, UI or
 service was executed or used.
 
 The UF2/DfuSe, uImage/FIT/ESP and explicit flash follow-ups are recorded above.
-OTA partition reconstruction, devicetree and separately qualified raw CPU lanes remain open. Root text-carrier
+Devicetree and separately qualified raw CPU lanes remain open; the selected OTA follow-up is recorded above. Root text-carrier
 support does not add recursive nested decoding or board operation. Full Arc,
 Client unknown revision 3 and durable persistence remain open.
 

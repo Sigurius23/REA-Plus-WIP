@@ -19,12 +19,19 @@ type Operation = Metadata["partitions"][number]["operations"][number];
 type Text = Metadata["partitions"][number]["name"];
 type Unknown = Metadata["unknown_fields"][number];
 type SignatureFacts = Metadata["metadata_signatures"];
+export const ANDROID_OTA_OPERATION_NAMES_LIMITATION =
+  "Operation names follow AOSP update_metadata.proto blob 6d16da40e53720078b2e4f3689dbb296eb325bee; unknown type codes and unknown protobuf fields are retained.";
 const LIMITATIONS = [
   "Only the CrAU v2 manifest, signatures and stored operation blobs are inspected/extracted; operation blobs are not partition images. No delta/replace/zero/discard operation is applied, and no compressed operation is decompressed.",
   "Metadata/payload signatures, source hashes and old/new partition hashes are declarations, not verified authenticity or reconstructed-image checks. No post-install program is executed.",
-  "Operation names follow AOSP update_metadata.proto blob 6d16da40e53720078b2e4f3689dbb296eb325bee; unknown type codes and unknown protobuf fields are retained.",
+  ANDROID_OTA_OPERATION_NAMES_LIMITATION,
 ];
 export interface AndroidOtaImage {
+  readonly costs: {
+    readonly metadataBytes: number;
+    readonly elements: number;
+    readonly hashBytes: number;
+  };
   readonly metadata: Metadata;
   readonly regions: readonly {
     path: string;
@@ -32,6 +39,7 @@ export interface AndroidOtaImage {
     bytes: Uint8Array;
     metadata: RegionMetadata;
   }[];
+  readonly layoutLimitations: readonly string[];
   readonly limitations: readonly string[];
   readonly integrityFailures: readonly string[];
 }
@@ -200,7 +208,7 @@ export function parseAndroidOtaImage(
     });
     const regions: AndroidOtaImage["regions"][number][] = [],
       claimed: { start: number; end: number }[] = [],
-      limitations: string[] = [...LIMITATIONS],
+      limitations: string[] = [],
       integrityFailures: string[] = [];
     const window = (start: bigint, length: bigint) => {
       if (length === 0n)
@@ -412,7 +420,14 @@ export function parseAndroidOtaImage(
         "Carrier ranges outside the header/manifest/signature/operation declarations remain unclaimed; no padding or payload semantics are inferred.",
       );
     }
-    return ok({ metadata: out, regions, limitations, integrityFailures });
+    return ok({
+      metadata: out,
+      regions,
+      layoutLimitations: limitations,
+      limitations: [...LIMITATIONS, ...limitations],
+      integrityFailures,
+      costs: { metadataBytes: usedMetadata, elements, hashBytes: hashWork },
+    });
   } catch (cause) {
     if (cause instanceof Refusal) return err(cause.failure);
     if (cause instanceof OtaWireMalformed)

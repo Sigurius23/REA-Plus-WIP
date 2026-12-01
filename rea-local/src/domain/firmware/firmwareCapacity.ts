@@ -8,6 +8,7 @@ export interface FirmwareCapacity {
   readonly maxTreeDepth: number;
   readonly maxMetadataBytes: number;
   readonly maxHashBytes: number;
+  readonly maxOutputBytes: number;
 }
 
 /** Allocation policy, not a format limit. DfuSe retains the file once; UF2/HEX also merge payload copies. */
@@ -15,6 +16,14 @@ const DEFAULT_FILE_BYTES = 128 * 1024 * 1024;
 /** Bounds retained run metadata and the resulting artifact graph independently of payload bytes. */
 const DEFAULT_RUNS = 65_536;
 export const firmwareCapacityInputShape = {
+  max_firmware_output_bytes: z
+    .number()
+    .int()
+    .positive()
+    .exactOptional()
+    .describe(
+      "Selected Android OTA reconstructed-image byte admission; default 134217728. Requires android_ota_partition_index. Limits the derived image allocation per decoding pass before output bytes are produced; stored carrier bytes use max_firmware_file_bytes. Other formats refuse this knob.",
+    ),
   max_firmware_file_bytes: z
     .number()
     .int()
@@ -77,10 +86,11 @@ export const firmwareCapacityInputShape = {
     .positive()
     .exactOptional()
     .describe(
-      "FIT hash byte-work or ESP-flash conservative scan/image-hash work budget; default 1073741824. Flash charges locator reads, worst-case table MD5 prefixes, merged written/gap scans and three times each newly decoded image range. Android OTA charges supported operation-data SHA-256 work and reuses identical ranges. Declared source/partition hashes remain unverified. Admitted before work; only FIT/ESP-flash/Android OTA.",
+      "FIT hash byte-work or ESP-flash conservative scan/image-hash work budget; default 1073741824. Flash charges locator reads, worst-case table MD5 prefixes, merged written/gap scans and three times each newly decoded image range. Android OTA charges supported operation-data SHA-256 work and reuses identical ranges. Selected reconstruction additionally admits image initialization, writes, coverage planning and final SHA-256 after parsing consumes its share. Source hashes remain unverified. This is a per-decoding-pass budget; inventory/materialization can decode separately. Admitted before work; only FIT/ESP-flash/Android OTA.",
     ),
 };
 export type FirmwareCapacityInput = {
+  readonly max_firmware_output_bytes?: number | undefined;
   readonly max_firmware_file_bytes?: number | undefined;
   readonly max_firmware_runs?: number | undefined;
   readonly max_firmware_elements?: number | undefined;
@@ -93,6 +103,7 @@ export type FirmwareCapacityInput = {
 export const resolveFirmwareCapacity = (
   input: FirmwareCapacityInput = {},
 ): FirmwareCapacity => ({
+  maxOutputBytes: input.max_firmware_output_bytes ?? DEFAULT_FILE_BYTES,
   maxFileBytes: input.max_firmware_file_bytes ?? DEFAULT_FILE_BYTES,
   maxRuns: input.max_firmware_runs ?? DEFAULT_RUNS,
   maxElements: input.max_firmware_elements ?? DEFAULT_RUNS,

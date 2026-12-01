@@ -1,0 +1,1081 @@
+{
+  "output_dir": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/field-tests/upstream-ota-reconstruction-2026-11-26/mcp-carriers",
+  "environment": {
+    "REA_MCP_MAX_RESPONSE_BYTES": "10485760"
+  },
+  "steps": [
+    {
+      "name": "open_binary",
+      "label": "full-open",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-ota-reconstruction-fixtures-m4ysgawp/full.bin"
+      },
+      "expect_success": true
+    },
+    {
+      "name": "inspect_artifact",
+      "label": "full-inspect",
+      "arguments": {
+        "android_ota_partition_index": 0
+      },
+      "expect_success": true
+    },
+    {
+      "name": "extract_artifact",
+      "label": "full-extract",
+      "arguments": {
+        "android_ota_partition_index": 0
+      },
+      "expect_success": true
+    },
+    {
+      "name": "inspect_artifact",
+      "label": "full-stored",
+      "arguments": {},
+      "expect_success": true
+    },
+    {
+      "name": "inspect_artifact",
+      "label": "full-max_firmware_output_bytes",
+      "arguments": {
+        "android_ota_partition_index": 0,
+        "max_firmware_output_bytes": 1
+      },
+      "expect_success": false
+    },
+    {
+      "name": "inspect_artifact",
+      "label": "full-max_firmware_hash_bytes",
+      "arguments": {
+        "android_ota_partition_index": 0,
+        "max_firmware_hash_bytes": 1
+      },
+      "expect_success": false
+    },
+    {
+      "name": "inspect_artifact",
+      "label": "full-max_firmware_metadata_bytes",
+      "arguments": {
+        "android_ota_partition_index": 0,
+        "max_firmware_metadata_bytes": 1
+      },
+      "expect_success": false
+    },
+    {
+      "name": "inspect_artifact",
+      "label": "full-max_firmware_elements",
+      "arguments": {
+        "android_ota_partition_index": 0,
+        "max_firmware_elements": 1
+      },
+      "expect_success": false
+    },
+    {
+      "name": "inspect_artifact",
+      "label": "full-max_firmware_runs",
+      "arguments": {
+        "android_ota_partition_index": 0,
+        "max_firmware_runs": 1
+      },
+      "expect_success": false
+    },
+    {
+      "name": "inspect_artifact",
+      "label": "output-without-selector",
+      "arguments": {
+        "max_firmware_output_bytes": 8
+      },
+      "expect_success": false
+    },
+    {
+      "name": "inspect_artifact",
+      "label": "unknown-partition",
+      "arguments": {
+        "android_ota_partition_index": 99
+      },
+      "expect_success": false
+    },
+    {
+      "name": "close_binary",
+      "label": "full-close",
+      "arguments": {},
+      "expect_success": true
+    },
+    {
+      "name": "open_binary",
+      "label": "second-index-open",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-ota-reconstruction-fixtures-m4ysgawp/second-index.bin"
+      },
+      "expect_success": true
+    },
+    {
+      "name": "inspect_artifact",
+      "label": "second-index-inspect",
+      "arguments": {
+        "android_ota_partition_index": 1
+      },
+      "expect_success": true
+    },
+    {
+      "name": "extract_artifact",
+      "label": "second-index-extract",
+      "arguments": {
+        "android_ota_partition_index": 1
+      },
+      "expect_success": true
+    },
+    {
+      "name": "inspect_artifact",
+      "label": "second-index-stored",
+      "arguments": {},
+      "expect_success": true
+    },
+    {
+      "name": "close_binary",
+      "label": "second-index-close",
+      "arguments": {},
+      "expect_success": true
+    },
+    {
+      "name": "open_binary",
+      "label": "overlap-open",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-ota-reconstruction-fixtures-m4ysgawp/overlap.bin"
+      },
+      "expect_success": true
+    },
+    {
+      "name": "inspect_artifact",
+      "label": "overlap-inspect",
+      "arguments": {
+        "android_ota_partition_index": 0
+      },
+      "expect_success": true
+    },
+    {
+      "name": "extract_artifact",
+      "label": "overlap-extract",
+      "arguments": {
+        "android_ota_partition_index": 0
+      },
+      "expect_success": true
+    },
+    {
+      "name": "inspect_artifact",
+      "label": "overlap-stored",
+      "arguments": {},
+      "expect_success": true
+    },
+    {
+      "name": "close_binary",
+      "label": "overlap-close",
+      "arguments": {},
+      "expect_success": true
+    },
+    {
+      "name": "open_binary",
+      "label": "within-operation-overlap-open",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-ota-reconstruction-fixtures-m4ysgawp/within-operation-overlap.bin"
+      },
+      "expect_success": true
+    },
+    {
+      "name": "inspect_artifact",
+      "label": "within-operation-overlap-inspect",
+      "arguments": {
+        "android_ota_partition_index": 0
+      },
+      "expect_success": true
+    },
+    {
+      "name": "extract_artifact",
+      "label": "within-operation-overlap-extract",
+      "arguments": {
+        "android_ota_partition_index": 0
+      },
+      "expect_success": true
+    },
+    {
+      "name": "inspect_artifact",
+      "label": "within-operation-overlap-stored",
+      "arguments": {},
+      "expect_success": true
+    },
+    {
+      "name": "close_binary",
+      "label": "within-operation-overlap-close",
+      "arguments": {},
+      "expect_success": true
+    },
+    {
+      "name": "open_binary",
+      "label": "clipped-tail-before-next-extent-open",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-ota-reconstruction-fixtures-m4ysgawp/clipped-tail-before-next-extent.bin"
+      },
+      "expect_success": true
+    },
+    {
+      "name": "inspect_artifact",
+      "label": "clipped-tail-before-next-extent-inspect",
+      "arguments": {
+        "android_ota_partition_index": 0
+      },
+      "expect_success": true
+    },
+    {
+      "name": "extract_artifact",
+      "label": "clipped-tail-before-next-extent-extract",
+      "arguments": {
+        "android_ota_partition_index": 0
+      },
+      "expect_success": true
+    },
+    {
+      "name": "inspect_artifact",
+      "label": "clipped-tail-before-next-extent-stored",
+      "arguments": {},
+      "expect_success": true
+    },
+    {
+      "name": "close_binary",
+      "label": "clipped-tail-before-next-extent-close",
+      "arguments": {},
+      "expect_success": true
+    },
+    {
+      "name": "open_binary",
+      "label": "clipped-logical-tail-open",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-ota-reconstruction-fixtures-m4ysgawp/clipped-logical-tail.bin"
+      },
+      "expect_success": true
+    },
+    {
+      "name": "inspect_artifact",
+      "label": "clipped-logical-tail-inspect",
+      "arguments": {
+        "android_ota_partition_index": 0
+      },
+      "expect_success": true
+    },
+    {
+      "name": "extract_artifact",
+      "label": "clipped-logical-tail-extract",
+      "arguments": {
+        "android_ota_partition_index": 0
+      },
+      "expect_success": true
+    },
+    {
+      "name": "inspect_artifact",
+      "label": "clipped-logical-tail-stored",
+      "arguments": {},
+      "expect_success": true
+    },
+    {
+      "name": "close_binary",
+      "label": "clipped-logical-tail-close",
+      "arguments": {},
+      "expect_success": true
+    },
+    {
+      "name": "open_binary",
+      "label": "empty-open",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-ota-reconstruction-fixtures-m4ysgawp/empty.bin"
+      },
+      "expect_success": true
+    },
+    {
+      "name": "inspect_artifact",
+      "label": "empty-inspect",
+      "arguments": {
+        "android_ota_partition_index": 0
+      },
+      "expect_success": true
+    },
+    {
+      "name": "extract_artifact",
+      "label": "empty-extract",
+      "arguments": {
+        "android_ota_partition_index": 0
+      },
+      "expect_success": true
+    },
+    {
+      "name": "inspect_artifact",
+      "label": "empty-stored",
+      "arguments": {},
+      "expect_success": true
+    },
+    {
+      "name": "close_binary",
+      "label": "empty-close",
+      "arguments": {},
+      "expect_success": true
+    },
+    {
+      "name": "open_binary",
+      "label": "bad-partition-hash-open",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-ota-reconstruction-fixtures-m4ysgawp/bad-partition-hash.bin"
+      },
+      "expect_success": true
+    },
+    {
+      "name": "inspect_artifact",
+      "label": "bad-partition-hash-strict-inspect_artifact",
+      "arguments": {
+        "android_ota_partition_index": 0
+      },
+      "expect_success": false
+    },
+    {
+      "name": "extract_artifact",
+      "label": "bad-partition-hash-strict-extract_artifact",
+      "arguments": {
+        "android_ota_partition_index": 0
+      },
+      "expect_success": false
+    },
+    {
+      "name": "inspect_artifact",
+      "label": "bad-partition-hash-inspect",
+      "arguments": {
+        "android_ota_partition_index": 0,
+        "integrity_policy": "record-and-continue"
+      },
+      "expect_success": true
+    },
+    {
+      "name": "extract_artifact",
+      "label": "bad-partition-hash-extract",
+      "arguments": {
+        "android_ota_partition_index": 0,
+        "integrity_policy": "record-and-continue"
+      },
+      "expect_success": true
+    },
+    {
+      "name": "inspect_artifact",
+      "label": "bad-partition-hash-stored",
+      "arguments": {},
+      "expect_success": true
+    },
+    {
+      "name": "close_binary",
+      "label": "bad-partition-hash-close",
+      "arguments": {},
+      "expect_success": true
+    },
+    {
+      "name": "open_binary",
+      "label": "bad-operation-hash-open",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-ota-reconstruction-fixtures-m4ysgawp/bad-operation-hash.bin"
+      },
+      "expect_success": true
+    },
+    {
+      "name": "inspect_artifact",
+      "label": "bad-operation-hash-strict-inspect_artifact",
+      "arguments": {
+        "android_ota_partition_index": 0
+      },
+      "expect_success": false
+    },
+    {
+      "name": "extract_artifact",
+      "label": "bad-operation-hash-strict-extract_artifact",
+      "arguments": {
+        "android_ota_partition_index": 0
+      },
+      "expect_success": false
+    },
+    {
+      "name": "inspect_artifact",
+      "label": "bad-operation-hash-inspect",
+      "arguments": {
+        "android_ota_partition_index": 0,
+        "integrity_policy": "record-and-continue"
+      },
+      "expect_success": true
+    },
+    {
+      "name": "extract_artifact",
+      "label": "bad-operation-hash-extract",
+      "arguments": {
+        "android_ota_partition_index": 0,
+        "integrity_policy": "record-and-continue"
+      },
+      "expect_success": true
+    },
+    {
+      "name": "inspect_artifact",
+      "label": "bad-operation-hash-stored",
+      "arguments": {
+        "integrity_policy": "record-and-continue"
+      },
+      "expect_success": true
+    },
+    {
+      "name": "close_binary",
+      "label": "bad-operation-hash-close",
+      "arguments": {},
+      "expect_success": true
+    },
+    {
+      "name": "open_binary",
+      "label": "unverified-short-partition-hash-open",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-ota-reconstruction-fixtures-m4ysgawp/unverified-short-partition-hash.bin"
+      },
+      "expect_success": true
+    },
+    {
+      "name": "inspect_artifact",
+      "label": "unverified-short-partition-hash-inspect",
+      "arguments": {
+        "android_ota_partition_index": 0
+      },
+      "expect_success": true
+    },
+    {
+      "name": "extract_artifact",
+      "label": "unverified-short-partition-hash-extract",
+      "arguments": {
+        "android_ota_partition_index": 0
+      },
+      "expect_success": true
+    },
+    {
+      "name": "inspect_artifact",
+      "label": "unverified-short-partition-hash-stored",
+      "arguments": {},
+      "expect_success": true
+    },
+    {
+      "name": "close_binary",
+      "label": "unverified-short-partition-hash-close",
+      "arguments": {},
+      "expect_success": true
+    },
+    {
+      "name": "open_binary",
+      "label": "short-replace-open",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-ota-reconstruction-fixtures-m4ysgawp/short-replace.bin"
+      },
+      "expect_success": true
+    },
+    {
+      "name": "inspect_artifact",
+      "label": "short-replace-inspect",
+      "arguments": {
+        "android_ota_partition_index": 0
+      },
+      "expect_success": false
+    },
+    {
+      "name": "extract_artifact",
+      "label": "short-replace-extract",
+      "arguments": {
+        "android_ota_partition_index": 0
+      },
+      "expect_success": false
+    },
+    {
+      "name": "inspect_artifact",
+      "label": "short-replace-stored",
+      "arguments": {},
+      "expect_success": true
+    },
+    {
+      "name": "close_binary",
+      "label": "short-replace-close",
+      "arguments": {},
+      "expect_success": true
+    },
+    {
+      "name": "open_binary",
+      "label": "uncovered-gap-open",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-ota-reconstruction-fixtures-m4ysgawp/uncovered-gap.bin"
+      },
+      "expect_success": true
+    },
+    {
+      "name": "inspect_artifact",
+      "label": "uncovered-gap-inspect",
+      "arguments": {
+        "android_ota_partition_index": 0
+      },
+      "expect_success": false
+    },
+    {
+      "name": "extract_artifact",
+      "label": "uncovered-gap-extract",
+      "arguments": {
+        "android_ota_partition_index": 0
+      },
+      "expect_success": false
+    },
+    {
+      "name": "inspect_artifact",
+      "label": "uncovered-gap-stored",
+      "arguments": {},
+      "expect_success": true
+    },
+    {
+      "name": "close_binary",
+      "label": "uncovered-gap-close",
+      "arguments": {},
+      "expect_success": true
+    },
+    {
+      "name": "open_binary",
+      "label": "missing-size-open",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-ota-reconstruction-fixtures-m4ysgawp/missing-size.bin"
+      },
+      "expect_success": true
+    },
+    {
+      "name": "inspect_artifact",
+      "label": "missing-size-inspect",
+      "arguments": {
+        "android_ota_partition_index": 0
+      },
+      "expect_success": false
+    },
+    {
+      "name": "extract_artifact",
+      "label": "missing-size-extract",
+      "arguments": {
+        "android_ota_partition_index": 0
+      },
+      "expect_success": false
+    },
+    {
+      "name": "inspect_artifact",
+      "label": "missing-size-stored",
+      "arguments": {},
+      "expect_success": true
+    },
+    {
+      "name": "close_binary",
+      "label": "missing-size-close",
+      "arguments": {},
+      "expect_success": true
+    },
+    {
+      "name": "open_binary",
+      "label": "missing-extents-open",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-ota-reconstruction-fixtures-m4ysgawp/missing-extents.bin"
+      },
+      "expect_success": true
+    },
+    {
+      "name": "inspect_artifact",
+      "label": "missing-extents-inspect",
+      "arguments": {
+        "android_ota_partition_index": 0
+      },
+      "expect_success": false
+    },
+    {
+      "name": "extract_artifact",
+      "label": "missing-extents-extract",
+      "arguments": {
+        "android_ota_partition_index": 0
+      },
+      "expect_success": false
+    },
+    {
+      "name": "inspect_artifact",
+      "label": "missing-extents-stored",
+      "arguments": {},
+      "expect_success": true
+    },
+    {
+      "name": "close_binary",
+      "label": "missing-extents-close",
+      "arguments": {},
+      "expect_success": true
+    },
+    {
+      "name": "open_binary",
+      "label": "source-operation-open",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-ota-reconstruction-fixtures-m4ysgawp/source-operation.bin"
+      },
+      "expect_success": true
+    },
+    {
+      "name": "inspect_artifact",
+      "label": "source-operation-inspect",
+      "arguments": {
+        "android_ota_partition_index": 0
+      },
+      "expect_success": false
+    },
+    {
+      "name": "extract_artifact",
+      "label": "source-operation-extract",
+      "arguments": {
+        "android_ota_partition_index": 0
+      },
+      "expect_success": false
+    },
+    {
+      "name": "inspect_artifact",
+      "label": "source-operation-stored",
+      "arguments": {},
+      "expect_success": true
+    },
+    {
+      "name": "close_binary",
+      "label": "source-operation-close",
+      "arguments": {},
+      "expect_success": true
+    },
+    {
+      "name": "open_binary",
+      "label": "compressed-operation-open",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-ota-reconstruction-fixtures-m4ysgawp/compressed-operation.bin"
+      },
+      "expect_success": true
+    },
+    {
+      "name": "inspect_artifact",
+      "label": "compressed-operation-inspect",
+      "arguments": {
+        "android_ota_partition_index": 0
+      },
+      "expect_success": false
+    },
+    {
+      "name": "extract_artifact",
+      "label": "compressed-operation-extract",
+      "arguments": {
+        "android_ota_partition_index": 0
+      },
+      "expect_success": false
+    },
+    {
+      "name": "inspect_artifact",
+      "label": "compressed-operation-stored",
+      "arguments": {},
+      "expect_success": true
+    },
+    {
+      "name": "close_binary",
+      "label": "compressed-operation-close",
+      "arguments": {},
+      "expect_success": true
+    },
+    {
+      "name": "open_binary",
+      "label": "unknown-operation-open",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-ota-reconstruction-fixtures-m4ysgawp/unknown-operation.bin"
+      },
+      "expect_success": true
+    },
+    {
+      "name": "inspect_artifact",
+      "label": "unknown-operation-inspect",
+      "arguments": {
+        "android_ota_partition_index": 0
+      },
+      "expect_success": false
+    },
+    {
+      "name": "extract_artifact",
+      "label": "unknown-operation-extract",
+      "arguments": {
+        "android_ota_partition_index": 0
+      },
+      "expect_success": false
+    },
+    {
+      "name": "inspect_artifact",
+      "label": "unknown-operation-stored",
+      "arguments": {},
+      "expect_success": true
+    },
+    {
+      "name": "close_binary",
+      "label": "unknown-operation-close",
+      "arguments": {},
+      "expect_success": true
+    },
+    {
+      "name": "open_binary",
+      "label": "discard-operation-open",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-ota-reconstruction-fixtures-m4ysgawp/discard-operation.bin"
+      },
+      "expect_success": true
+    },
+    {
+      "name": "inspect_artifact",
+      "label": "discard-operation-inspect",
+      "arguments": {
+        "android_ota_partition_index": 0
+      },
+      "expect_success": false
+    },
+    {
+      "name": "extract_artifact",
+      "label": "discard-operation-extract",
+      "arguments": {
+        "android_ota_partition_index": 0
+      },
+      "expect_success": false
+    },
+    {
+      "name": "inspect_artifact",
+      "label": "discard-operation-stored",
+      "arguments": {},
+      "expect_success": true
+    },
+    {
+      "name": "close_binary",
+      "label": "discard-operation-close",
+      "arguments": {},
+      "expect_success": true
+    },
+    {
+      "name": "open_binary",
+      "label": "truncated-data-open",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-ota-reconstruction-fixtures-m4ysgawp/truncated-data.bin"
+      },
+      "expect_success": true
+    },
+    {
+      "name": "inspect_artifact",
+      "label": "truncated-data-inspect",
+      "arguments": {
+        "android_ota_partition_index": 0
+      },
+      "expect_success": false
+    },
+    {
+      "name": "extract_artifact",
+      "label": "truncated-data-extract",
+      "arguments": {
+        "android_ota_partition_index": 0
+      },
+      "expect_success": false
+    },
+    {
+      "name": "inspect_artifact",
+      "label": "truncated-data-stored",
+      "arguments": {},
+      "expect_success": true
+    },
+    {
+      "name": "close_binary",
+      "label": "truncated-data-close",
+      "arguments": {},
+      "expect_success": true
+    },
+    {
+      "name": "open_binary",
+      "label": "huge-size-open",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-ota-reconstruction-fixtures-m4ysgawp/huge-size.bin"
+      },
+      "expect_success": true
+    },
+    {
+      "name": "inspect_artifact",
+      "label": "huge-size-inspect",
+      "arguments": {
+        "android_ota_partition_index": 0
+      },
+      "expect_success": false
+    },
+    {
+      "name": "extract_artifact",
+      "label": "huge-size-extract",
+      "arguments": {
+        "android_ota_partition_index": 0
+      },
+      "expect_success": false
+    },
+    {
+      "name": "inspect_artifact",
+      "label": "huge-size-stored",
+      "arguments": {},
+      "expect_success": true
+    },
+    {
+      "name": "close_binary",
+      "label": "huge-size-close",
+      "arguments": {},
+      "expect_success": true
+    },
+    {
+      "name": "open_binary",
+      "label": "huge-extent-open",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-ota-reconstruction-fixtures-m4ysgawp/huge-extent.bin"
+      },
+      "expect_success": true
+    },
+    {
+      "name": "inspect_artifact",
+      "label": "huge-extent-inspect",
+      "arguments": {
+        "android_ota_partition_index": 0
+      },
+      "expect_success": false
+    },
+    {
+      "name": "extract_artifact",
+      "label": "huge-extent-extract",
+      "arguments": {
+        "android_ota_partition_index": 0
+      },
+      "expect_success": false
+    },
+    {
+      "name": "inspect_artifact",
+      "label": "huge-extent-stored",
+      "arguments": {},
+      "expect_success": true
+    },
+    {
+      "name": "close_binary",
+      "label": "huge-extent-close",
+      "arguments": {},
+      "expect_success": true
+    },
+    {
+      "name": "open_binary",
+      "label": "sparse-destination-open",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-ota-reconstruction-fixtures-m4ysgawp/sparse-destination.bin"
+      },
+      "expect_success": true
+    },
+    {
+      "name": "inspect_artifact",
+      "label": "sparse-destination-inspect",
+      "arguments": {
+        "android_ota_partition_index": 0
+      },
+      "expect_success": false
+    },
+    {
+      "name": "extract_artifact",
+      "label": "sparse-destination-extract",
+      "arguments": {
+        "android_ota_partition_index": 0
+      },
+      "expect_success": false
+    },
+    {
+      "name": "inspect_artifact",
+      "label": "sparse-destination-stored",
+      "arguments": {},
+      "expect_success": true
+    },
+    {
+      "name": "close_binary",
+      "label": "sparse-destination-close",
+      "arguments": {},
+      "expect_success": true
+    },
+    {
+      "name": "open_binary",
+      "label": "zero-explicit-offset-open",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-ota-reconstruction-fixtures-m4ysgawp/zero-explicit-offset.bin"
+      },
+      "expect_success": true
+    },
+    {
+      "name": "inspect_artifact",
+      "label": "zero-explicit-offset-inspect",
+      "arguments": {
+        "android_ota_partition_index": 0
+      },
+      "expect_success": false
+    },
+    {
+      "name": "extract_artifact",
+      "label": "zero-explicit-offset-extract",
+      "arguments": {
+        "android_ota_partition_index": 0
+      },
+      "expect_success": false
+    },
+    {
+      "name": "inspect_artifact",
+      "label": "zero-explicit-offset-stored",
+      "arguments": {},
+      "expect_success": true
+    },
+    {
+      "name": "close_binary",
+      "label": "zero-explicit-offset-close",
+      "arguments": {},
+      "expect_success": true
+    },
+    {
+      "name": "open_binary",
+      "label": "zero-explicit-length-open",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-ota-reconstruction-fixtures-m4ysgawp/zero-explicit-length.bin"
+      },
+      "expect_success": true
+    },
+    {
+      "name": "inspect_artifact",
+      "label": "zero-explicit-length-inspect",
+      "arguments": {
+        "android_ota_partition_index": 0
+      },
+      "expect_success": false
+    },
+    {
+      "name": "extract_artifact",
+      "label": "zero-explicit-length-extract",
+      "arguments": {
+        "android_ota_partition_index": 0
+      },
+      "expect_success": false
+    },
+    {
+      "name": "inspect_artifact",
+      "label": "zero-explicit-length-stored",
+      "arguments": {},
+      "expect_success": true
+    },
+    {
+      "name": "close_binary",
+      "label": "zero-explicit-length-close",
+      "arguments": {},
+      "expect_success": true
+    },
+    {
+      "name": "open_binary",
+      "label": "excess-operation-data-open",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-ota-reconstruction-fixtures-m4ysgawp/excess-operation-data.bin"
+      },
+      "expect_success": true
+    },
+    {
+      "name": "inspect_artifact",
+      "label": "excess-operation-data-inspect",
+      "arguments": {
+        "android_ota_partition_index": 0
+      },
+      "expect_success": false
+    },
+    {
+      "name": "extract_artifact",
+      "label": "excess-operation-data-extract",
+      "arguments": {
+        "android_ota_partition_index": 0
+      },
+      "expect_success": false
+    },
+    {
+      "name": "inspect_artifact",
+      "label": "excess-operation-data-stored",
+      "arguments": {},
+      "expect_success": true
+    },
+    {
+      "name": "close_binary",
+      "label": "excess-operation-data-close",
+      "arguments": {},
+      "expect_success": true
+    },
+    {
+      "name": "open_binary",
+      "label": "extent-beyond-final-block-open",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-ota-reconstruction-fixtures-m4ysgawp/extent-beyond-final-block.bin"
+      },
+      "expect_success": true
+    },
+    {
+      "name": "inspect_artifact",
+      "label": "extent-beyond-final-block-inspect",
+      "arguments": {
+        "android_ota_partition_index": 0
+      },
+      "expect_success": false
+    },
+    {
+      "name": "extract_artifact",
+      "label": "extent-beyond-final-block-extract",
+      "arguments": {
+        "android_ota_partition_index": 0
+      },
+      "expect_success": false
+    },
+    {
+      "name": "inspect_artifact",
+      "label": "extent-beyond-final-block-stored",
+      "arguments": {},
+      "expect_success": true
+    },
+    {
+      "name": "close_binary",
+      "label": "extent-beyond-final-block-close",
+      "arguments": {},
+      "expect_success": true
+    },
+    {
+      "name": "open_binary",
+      "label": "wrong-format-open",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-android-firmware-fixtures-h7mj356i/boot-v3.bin"
+      },
+      "expect_success": true
+    },
+    {
+      "name": "inspect_artifact",
+      "label": "wrong-format-selector",
+      "arguments": {
+        "android_ota_partition_index": 0
+      },
+      "expect_success": false
+    },
+    {
+      "name": "inspect_artifact",
+      "label": "wrong-format-output",
+      "arguments": {
+        "max_firmware_output_bytes": 8
+      },
+      "expect_success": false
+    },
+    {
+      "name": "close_binary",
+      "label": "wrong-format-close",
+      "arguments": {},
+      "expect_success": true
+    },
+    {
+      "name": "export_evidence_bundle",
+      "label": "bundle",
+      "arguments": {
+        "path": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/field-tests/upstream-ota-reconstruction-2026-11-26/mcp-carriers/final.bundle.json"
+      },
+      "expect_success": true
+    }
+  ]
+}

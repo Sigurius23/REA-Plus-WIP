@@ -87,6 +87,7 @@ export const scanCanonicalArtifactInventoryInScope = async (
       options.firmwareCapacity,
       integrity.mode,
       options.espFlashSelection,
+      options.androidOtaPartitionIndex,
     );
   } catch (cause: unknown) {
     readerCreationFailure = { cause };

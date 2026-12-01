@@ -1,0 +1,113 @@
+{
+  "evidence_id": "ev_39652ef8aa0ec0522ff97f19b821ec93de466987fed5127f1d7098f3b7a92d69",
+  "subject": {
+    "name": "clipped-tail-before-next-extent.bin",
+    "digest": {
+      "sha256": "1b8a58d3abe23b52017e292196118d2311769e26b7bd91c9fe7240c21cf5e263"
+    },
+    "format": "android-ota-payload",
+    "architecture": null,
+    "local_path": "/private/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-ota-reconstruction-fixtures-m4ysgawp/clipped-tail-before-next-extent.bin"
+  },
+  "provider": {
+    "id": "rea-artifact-graph",
+    "name": "REA+ safe artifact graph provider",
+    "version": "1"
+  },
+  "analysis_profile": null,
+  "predicate_type": "rea.analysis",
+  "operation": "extract_artifact",
+  "parameters": {
+    "integrity_policy": "fail",
+    "android_ota_partition_index": 0
+  },
+  "raw_result": null,
+  "normalized_result": {
+    "manifest": {
+      "manifest_id": "agm_99e68a61f5c9abfa456f326a2ac5ba7cd30ebf52940040ed9e92c26de98b18ac",
+      "root_artifact_id": "art_af5d39647b4ea67cba2c7b41bf32fe5e9fd18a23a6153f724338902709415817",
+      "root_sha256": "1b8a58d3abe23b52017e292196118d2311769e26b7bd91c9fe7240c21cf5e263",
+      "root_format": "android-ota-payload",
+      "graph_sha256": "1b1d580a974387c6f0ca26609850c3b4d06032a79dcff51fbbc30174d5a6a9b1",
+      "node_count": 6,
+      "occurrence_count": 6,
+      "edge_count": 5
+    },
+    "extraction_manifest": {
+      "extraction_id": "aex_be85b941a7804b4ffa7abf3568b126e4b7e45cf0c5fce09d2e15996dbb281980",
+      "source_manifest_id": "agm_99e68a61f5c9abfa456f326a2ac5ba7cd30ebf52940040ed9e92c26de98b18ac",
+      "selected_occurrence_ids": [
+        "occ_389aeafaa6f1aec583c12eec80ff1c0eaedbeb8b83ea46df4ee82bd560c96246",
+        "occ_413b17533387d5c0b16da0c34fa34ac61b31124f165951ccef0e9cd1581df348",
+        "occ_97a62458accfa7394de9938e2b5f275db0b7a87c4f110ee8e2025e89333e3667",
+        "occ_c1dcfbd0d7add7670287f280440a726d10352435f08597b1e7818d0a0ed63d91",
+        "occ_c219379195bd2e73ac5930dff7ceae576c62e51c9d1ee5261b91bdd40310977f"
+      ],
+      "files_sha256": "59dd674d9fa14faff0afe3c80da20e97763e79fd3bc3a5b6e6637929c44151d3",
+      "output_root_alias": "$OUTPUT_ROOT"
+    },
+    "output_root": "/tmp/rea-extracted-ade17a18-08f9-421a-b239-7b6686e109d6",
+    "artifacts": [
+      {
+        "artifact_id": "art_d109857e10670933b1ca2897395909e573971ab0556d1b9a48002ff98092f194",
+        "relative_path": "header.bin",
+        "sha256": "78e046160ed5a6e9d824f3870be82fd042df3ae8e974481064be48c9e7cbc72e",
+        "bytes_written": 24,
+        "created": true
+      },
+      {
+        "artifact_id": "art_2b6eb2474abf6b369fd53f7b120880c52b48e53e4ffc5c80d65814818dac595a",
+        "relative_path": "manifest.pb",
+        "sha256": "e522543400e6dcdc98b17ca36b9802177ddca5310a1cca9a4958c4be3b7718cb",
+        "bytes_written": 160,
+        "created": true
+      },
+      {
+        "artifact_id": "art_06fe957dd9e718e515484fe073090638b07ba2e8eddcc914fc8fb62dbd34924e",
+        "relative_path": "metadata-signatures.pb",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes_written": 0,
+        "created": true
+      },
+      {
+        "artifact_id": "art_29ed8336cfbbc29df9727766f5d262be82919e1af8e5b1f91b0d66cf7a9dcc01",
+        "relative_path": "partitions/0000/operation-000000.bin",
+        "sha256": "641fa47c50c54041bb2ece6d7ba0de498b86909e726c10ce5ee67ae4e6bd502f",
+        "bytes_written": 8192,
+        "created": true
+      },
+      {
+        "artifact_id": "art_ffd3439bb454a0709a2a54c6d4968c63e3d81599bf854f40dfc078bd7f3cafe1",
+        "relative_path": "reconstructed/partition-0000.img",
+        "sha256": "d3076d69ad20695bff94d1bfac5312cb02f16b848330c912154c30c7f59faac9",
+        "bytes_written": 4099,
+        "created": true
+      }
+    ],
+    "containment_verified": true,
+    "cleanup": {
+      "attempted": false,
+      "verified": true,
+      "residual_paths": []
+    },
+    "provenance": [],
+    "integrity_contradictions": [],
+    "limitations": [
+      "All regular files in the active artifact were materialized; nested archive contents remain represented by their containing file.",
+      "Stored OTA metadata/operation blobs are retained alongside one caller-selected derived partition image. Only its admitted source-independent REPLACE/ZERO operations were applied; other partitions remain stored declarations.",
+      "Reconstruction is a deterministic offline interpretation, not device execution, boot/update acceptance or publisher authentication. Source hashes and metadata/payload signatures remain unverified; a matching selected partition SHA-256 proves consistency only.",
+      "Operation names follow AOSP update_metadata.proto blob 6d16da40e53720078b2e4f3689dbb296eb325bee; unknown type codes and unknown protobuf fields are retained."
+    ]
+  },
+  "confidence": "observed",
+  "authority": "shipped-artifact",
+  "environment": null,
+  "limitations": [
+    "All regular files in the active artifact were materialized; nested archive contents remain represented by their containing file.",
+    "Stored OTA metadata/operation blobs are retained alongside one caller-selected derived partition image. Only its admitted source-independent REPLACE/ZERO operations were applied; other partitions remain stored declarations.",
+    "Reconstruction is a deterministic offline interpretation, not device execution, boot/update acceptance or publisher authentication. Source hashes and metadata/payload signatures remain unverified; a matching selected partition SHA-256 proves consistency only.",
+    "Operation names follow AOSP update_metadata.proto blob 6d16da40e53720078b2e4f3689dbb296eb325bee; unknown type codes and unknown protobuf fields are retained."
+  ],
+  "locations": [],
+  "evidence_links": []
+}

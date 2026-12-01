@@ -10,7 +10,8 @@ import {
 type Partition = Metadata["partitions"][number];
 type Operation = Partition["operations"][number];
 type Extent = Operation["src_extents"][number];
-type Info = NonNullable<Partition["new_partition_info"]>;
+// Raw manifest decoding never verifies either image; selected reconstruction owns any later new-image check.
+type Info = NonNullable<Partition["old_partition_info"]>;
 type Text = Partition["name"];
 type Unknown = Metadata["unknown_fields"][number];
 type Dynamic = NonNullable<Metadata["dynamic_partition_metadata"]>;
@@ -51,13 +52,16 @@ export function decodeAndroidOtaManifest(
   context: AndroidOtaManifestContext,
 ): void {
   const { element, fields, hex, text, unknown } = context;
-  const info = (b: Uint8Array, old: Info | null): Info => {
-    const out: Info = old ?? {
-      size: null,
-      hash_hex: null,
-      hash_verified: false,
-      unknown_fields: [],
-    };
+  const info = (b: Uint8Array, old: Partition["new_partition_info"]): Info => {
+    const out: Info =
+      old === null
+        ? {
+            size: null,
+            hash_hex: null,
+            hash_verified: false,
+            unknown_fields: [],
+          }
+        : { ...old, hash_verified: false };
     for (const f of fields(b))
       if (f.field === 1 && f.wire === 0) out.size = decimal(f);
       else if (f.field === 2 && f.wire === 2) out.hash_hex = hex(f.bytes);
