@@ -74,7 +74,7 @@ it("returns the summary of complete Evidence retained for later views", async ()
     name: contract.name,
     arguments: input,
   });
-  expect(complete.isError).not.toBe(true);
+  expect(complete.isError, JSON.stringify(complete)).not.toBe(true);
   const completeEvidence = contract.outputSchema.parse(
     complete.structuredContent,
   );

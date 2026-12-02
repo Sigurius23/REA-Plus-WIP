@@ -538,3 +538,47 @@ The behavior was checked against AOSP's
 [extent writer](https://android.googlesource.com/platform/system/update_engine/+/refs/heads/main/payload_consumer/extent_writer.cc),
 and [producer configuration](https://android.googlesource.com/platform/system/update_engine/+/refs/heads/main/payload_generator/payload_generation_config.cc).
 The field-test receipt pins their observed blob IDs.
+
+## Local devicetree inspection
+
+`inspect_devicetree` (CLI `rea inspect-devicetree /absolute/board.dtb --json`)
+reads a stable local FDT v16/v17 without a device, selected target or external
+engine. It reuses the FIT structure validator. Complete Evidence retains every
+property byte as full hex with its original file offset, exact 64-bit reservation
+declarations, carrier bytes beyond `totalsize`, and structural coverage.
+
+String/cell/register interpretations are derived candidates. Register sizing uses
+only the immediate parent's `#address-cells` / `#size-cells`, defaulting to 2/1
+when absent; it does not inherit these declarations from grandparents. Addresses
+remain in the parent bus domain. Standard `phandle` wins over legacy
+`linux,phandle`; duplicate or conflicting identities stay ambiguous. Zero and
+`0xffffffff` are treated as invalid under the disclosed libfdt compatibility
+profile. UTF-8 string candidates preserve BOM and raw bytes; they do not prove a
+binding's declared string type. Bindings, overlays, address translation, device
+presence and actual runtime configuration remain unknown.
+
+Caller policies `max_file_bytes`, `max_nodes`, `max_properties`, `max_depth`,
+`max_reservations` and `max_decoded_bytes` admit work before expansion. The last
+budget includes names, paths, full hex and derived representations. CLI flags
+use dashes, for example `--max-decoded-bytes 67108864`. An unchanged budget
+reproduces a resource refusal. Defaults are policies rather than format maxima.
+
+MCP `detail: "summary"` requires a retained session and refuses missing retention
+before reading. `inspect_analysis_view` accepts the parent's exact retained
+Evidence ID or complete portable inline Evidence. Its `kind: "devicetree"` views
+page `nodes`, `properties` (exact node `path`), `reservations`, `references`,
+`aliases` and `limitations`. `property-bytes` selects exact `path` and `property`
+with byte `offset` / `limit`. `property-values` additionally selects `facet`:
+`strings`, `cells` or `reg`, with value-index paging. Metadata pages omit full
+property bodies; null derivations return unavailable coverage. Summary/page
+contexts carry qualification counts; original warning occurrences remain paged.
+
+CLI summary requires `--detail summary --evidence-output /new/parent.json`,
+which saves the complete portable parent bundle before returning the summary.
+Use `inspect-evidence-bundle` to recover the parent record, then provide that
+record as inline Evidence to `inspect-analysis-view`. No analysis is repeated.
+
+The structural and cell rules follow
+[DTSpec v0.4](https://github.com/devicetree-org/devicetree-specification/tree/v0.4);
+reserved phandle values follow
+[libfdt](https://github.com/dgibson/dtc/blob/main/libfdt/libfdt.h).

@@ -1,3 +1,6 @@
+import { DevicetreeService } from "../application/binaryDiagnostics/DevicetreeService.js";
+import { DevicetreeProvider } from "../firmware/devicetree/DevicetreeProvider.js";
+import { ArtifactResourceScope } from "../artifacts/ArtifactResourceScope.js";
 import { ChromiumResourceSearchService } from "../application/binaryDiagnostics/ChromiumResourceSearchService.js";
 import { ChromiumResourceSearchProvider } from "../native/chromium/ChromiumResourceSearchProvider.js";
 import { RecordedCrashService } from "../application/binaryDiagnostics/RecordedCrashService.js";
@@ -49,3 +52,9 @@ export const createRecordedCrashService = (
 export const createChromiumResourceSearchService =
   (): ChromiumResourceSearchService =>
     new ChromiumResourceSearchService(new ChromiumResourceSearchProvider());
+
+/** Stable local FDT inspection with caller-owned cleanup across invocations. */
+export const createDevicetreeService = (
+  resources?: ArtifactResourceScope,
+): DevicetreeService =>
+  new DevicetreeService(new DevicetreeProvider(resources));

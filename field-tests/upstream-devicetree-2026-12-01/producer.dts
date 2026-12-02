@@ -1,0 +1,30 @@
+/dts-v1/;
+/memreserve/ 0x100000000 0x1000;
+
+/ {
+    model = "Independent dtc producer golden";
+    compatible = "rea,producer-golden";
+    #address-cells = <2>;
+    #size-cells = <1>;
+    aliases {
+        serial0 = &serial;
+    };
+    chosen {
+        stdout-path = "serial0:115200n8";
+    };
+    soc {
+        #address-cells = <1>;
+        #size-cells = <1>;
+        interrupt_parent: interrupt-controller {
+            interrupt-controller;
+            #interrupt-cells = <1>;
+            #address-cells = <0>;
+        };
+        serial: serial@1000 {
+            compatible = "ns16550a";
+            reg = <0x1000 0x100>;
+            interrupt-parent = <&interrupt_parent>;
+            interrupts = <3>;
+        };
+    };
+};

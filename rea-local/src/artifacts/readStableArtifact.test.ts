@@ -9,8 +9,12 @@ import {
 } from "node:fs/promises";
 import { join } from "node:path";
 import { tmpdir } from "node:os";
+import type { BigIntStats } from "node:fs";
+import type { FileHandle } from "node:fs/promises";
+import { Readable } from "node:stream";
 import { expect, it } from "vitest";
 import { readStableArtifact } from "./readStableArtifact.js";
+import { ArtifactResourceScope } from "./ArtifactResourceScope.js";
 
 const checkChange = async (
   stage: "before-open" | "after-read" | "symlink-replacement",
@@ -60,3 +64,95 @@ it("keeps initially missing inputs distinguishable from later changes", async ()
     await rm(root, { recursive: true, force: true });
   }
 });
+
+const scopedFileSystem = (
+  stage: "success" | "admission" | "integrity" | "cancelled" | "permission",
+) => {
+  const contents = Buffer.from("selected evidence");
+  const controller = new AbortController();
+  const initial = {
+    dev: 1n,
+    ino: 2n,
+    size: BigInt(contents.length),
+    mtimeNs: 3n,
+    ctimeNs: 4n,
+    isFile: () => true,
+    isSymbolicLink: () => false,
+  } as BigIntStats;
+  let inspections = 0;
+  let closeAttempts = 0;
+  const file = {
+    fd: 17,
+    async stat() {
+      if (stage === "permission")
+        throw Object.assign(new Error("descriptor access denied"), {
+          code: "EACCES",
+        });
+      return stage === "admission" ? { ...initial, ino: 9n } : initial;
+    },
+    createReadStream() {
+      if (stage === "cancelled") controller.abort();
+      return Readable.from([contents]);
+    },
+    async close() {
+      closeAttempts++;
+      if (closeAttempts === 1) throw new Error("transient close failure");
+      file.fd = -1;
+    },
+  };
+  return {
+    signal: controller.signal,
+    fileSystem: {
+      async lstat() {
+        inspections++;
+        return stage === "integrity" && inspections === 2
+          ? { ...initial, ino: 9n }
+          : initial;
+      },
+      async open() {
+        return file as unknown as FileHandle;
+      },
+    },
+    closeAttempts: () => closeAttempts,
+  };
+};
+
+it.each([
+  ["success", "io"],
+  ["admission", "integrity"],
+  ["integrity", "integrity"],
+  ["cancelled", "cancelled"],
+  ["permission", "io"],
+] as const)(
+  "retains the descriptor and primary %s outcome when scoped cleanup fails",
+  async (stage, reason) => {
+    const fixture = scopedFileSystem(stage);
+    const scope = new ArtifactResourceScope();
+    const path = "/selected-evidence";
+    const reading = scope.run(() =>
+      readStableArtifact(path, 1024, fixture.signal, fixture.fileSystem, scope),
+    );
+    await expect(reading).rejects.toMatchObject({
+      reason,
+      message:
+        stage === "success"
+          ? "transient close failure"
+          : stage === "admission"
+            ? `Artifact changed before open: ${path}`
+            : stage === "integrity"
+              ? `Artifact changed during read: ${path}`
+              : stage === "cancelled"
+                ? "Artifact read cancelled"
+                : "descriptor access denied",
+      cleanup: {
+        reason: "transient close failure",
+        resources: [`stable artifact descriptor for ${path}`],
+      },
+    });
+    expect(fixture.closeAttempts()).toBe(1);
+    await scope.close();
+    expect(fixture.closeAttempts()).toBe(2);
+    await scope.close();
+    expect(fixture.closeAttempts()).toBe(2);
+  },
+);

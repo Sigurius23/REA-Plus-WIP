@@ -1,7 +1,13 @@
+import { ProviderAdapterError } from "../domain/providerAdapterError.js";
+import { ArtifactReaderFailure } from "../artifacts/ArtifactReader.js";
+import { inspectDevicetreeInputSchema } from "../domain/firmware/devicetree.js";
+import { runCliRetainedAnalysis } from "./retainedAnalysis.js";
+import { jsonValueSchema } from "../domain/jsonValue.js";
 import { searchChromiumResourcesInputSchema } from "../domain/native/chromiumResourceSearch.js";
 import { z } from "incur";
 import { resolve } from "node:path";
 import {
+  createDevicetreeService,
   createRecordedCrashService,
   createBinaryLayoutService,
   createPeResourcesService,
@@ -26,6 +32,84 @@ export const registerBinaryDiagnosticsCommands = (
   logger: Logger,
   environment: Readonly<NodeJS.ProcessEnv>,
 ): void => {
+  const treeShape = inspectDevicetreeInputSchema.shape;
+  cli.command(CLI_COMMANDS.inspectDevicetree, {
+    description:
+      "Inspect a stable local FDT, preserving raw properties and qualified interpretations",
+    args: z.object({
+      path: z.string().describe("Local flattened devicetree file"),
+    }),
+    options: z.object({
+      maxFileBytes: treeShape.max_file_bytes,
+      maxNodes: treeShape.max_nodes,
+      maxProperties: treeShape.max_properties,
+      maxDepth: treeShape.max_depth,
+      maxReservations: treeShape.max_reservations,
+      maxDecodedBytes: treeShape.max_decoded_bytes,
+      detail: z.enum(["complete", "summary"]).default("complete"),
+      evidenceOutput: z
+        .string()
+        .min(1)
+        .optional()
+        .describe("New portable Evidence bundle; required for summary"),
+    }),
+    run: ({ args, options }) =>
+      logCliCommand(logger, CLI_COMMANDS.inspectDevicetree, () =>
+        runCliRetainedAnalysis(
+          async (signal) => {
+            const service = createDevicetreeService();
+            const result = await service.inspect(
+              {
+                path: resolve(args.path),
+                max_file_bytes: options.maxFileBytes,
+                max_nodes: options.maxNodes,
+                max_properties: options.maxProperties,
+                max_depth: options.maxDepth,
+                max_reservations: options.maxReservations,
+                max_decoded_bytes: options.maxDecodedBytes,
+              },
+              { signal },
+            );
+            try {
+              await service.close();
+            } catch (cause) {
+              const error = new ProviderAdapterError(
+                "devicetree-reader",
+                "inspect_devicetree",
+                {
+                  cause,
+                  userMessage: "Devicetree file cleanup remains incomplete.",
+                  cleanup:
+                    cause instanceof ArtifactReaderFailure &&
+                    cause.cleanup !== undefined
+                      ? cause.cleanup
+                      : ArtifactReaderFailure.cleanupObservation(
+                          cause,
+                          args.path,
+                        ),
+                  ...(result.ok
+                    ? { partialObservation: result.value }
+                    : {
+                        diagnostics: {
+                          primary_error: projectAnalysisError(result.error),
+                        },
+                      }),
+                },
+              );
+              return jsonValueSchema.parse(projectAnalysisError(error));
+            }
+            return jsonValueSchema.parse(
+              result.ok ? result.value : projectAnalysisError(result.error),
+            );
+          },
+          {
+            operation: "inspect_devicetree",
+            detail: options.detail,
+            evidenceOutput: options.evidenceOutput,
+          },
+        ),
+      ),
+  });
   const search = createChromiumResourceSearchService();
   const shape = searchChromiumResourcesInputSchema.shape;
   cli.command(CLI_COMMANDS.searchChromiumResources, {

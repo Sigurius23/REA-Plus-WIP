@@ -54,6 +54,26 @@ export interface ArtifactInspectorSpec {
   readonly reportLimitations?: boolean;
 }
 
+const nativePermissionCode = (cause: unknown): "EACCES" | "EPERM" | null => {
+  // Cleanup attachment retains the typed primary wrapper. Native permission
+  // identity still belongs to the underlying acquisition failure.
+  let current = cause;
+  const seen = new Set<unknown>();
+  while (
+    current instanceof ArtifactReaderFailure &&
+    current.reason === "io" &&
+    !seen.has(current)
+  ) {
+    seen.add(current);
+    current = current.cause;
+  }
+  return current instanceof Error &&
+    "code" in current &&
+    (current.code === "EACCES" || current.code === "EPERM")
+    ? current.code
+    : null;
+};
+
 /** Map any caught cause into the inspector's typed analysis error. */
 export const artifactInspectorFailure =
   (spec: {
@@ -66,22 +86,28 @@ export const artifactInspectorFailure =
   (cause: unknown): AnalysisError => {
     if (cause instanceof AnalysisCancelledError) return cause;
     const reason = cause instanceof Error ? cause.message : String(cause);
+    const options = {
+      cause,
+      ...(cause instanceof ArtifactReaderFailure && cause.cleanup !== undefined
+        ? { cleanup: cause.cleanup }
+        : {}),
+    };
     if (
       (cause instanceof ArtifactReaderFailure &&
         cause.reason === "cancelled") ||
       (cause instanceof Error && cause.name === "AbortError")
     )
-      return new AnalysisCancelledError(spec.operation, { cause });
+      return new AnalysisCancelledError(spec.operation, options);
     for (const entry of spec.fieldErrors ?? []) {
       if ("field" in entry) {
         if (cause instanceof entry.error)
-          return new AnalysisInputError(spec.operation, { cause }, [
+          return new AnalysisInputError(spec.operation, options, [
             { path: [entry.field], reason: "invalid_value", message: reason },
           ]);
         continue;
       }
       if (cause instanceof entry.error)
-        return new AnalysisInputError(spec.operation, { cause }, [
+        return new AnalysisInputError(spec.operation, options, [
           {
             path: [cause.field],
             reason: "invalid_value",
@@ -90,18 +116,21 @@ export const artifactInspectorFailure =
         ]);
     }
     if (cause instanceof ArtifactReaderFailure && cause.reason === "integrity")
-      return new AnalysisArtifactChangedError(spec.operation, path, reason, {
-        cause,
-      });
-    if (
-      cause instanceof Error &&
-      "code" in cause &&
-      (cause.code === "EACCES" || cause.code === "EPERM")
-    )
-      return new AnalysisAccessDeniedError(spec.operation, path, cause.code, {
-        cause,
-      });
-    return new AnalysisInputError(spec.operation, { cause }, [
+      return new AnalysisArtifactChangedError(
+        spec.operation,
+        path,
+        reason,
+        options,
+      );
+    const systemCode = nativePermissionCode(cause);
+    if (systemCode !== null)
+      return new AnalysisAccessDeniedError(
+        spec.operation,
+        path,
+        systemCode,
+        options,
+      );
+    return new AnalysisInputError(spec.operation, options, [
       {
         path: ["path"],
         reason: "invalid_value",

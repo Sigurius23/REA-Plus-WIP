@@ -511,7 +511,31 @@ export const parseFitImage = (
         bytes.byteLength,
       ),
       budget = new FitMetadataBudget(capacity),
-      tree = parseFdtStructure(buffer, budget);
+      tree = parseFdtStructure(
+        buffer,
+        {
+          maxNodes: capacity.maxTreeNodes,
+          maxProperties: capacity.maxTreeProperties,
+          maxDepth: capacity.maxTreeDepth,
+          maxReservations: capacity.maxTreeProperties,
+          charge: (size) => budget.charge(size),
+          limit: (name, maximum) =>
+            budget.limit(
+              {
+                nodes: "max_firmware_tree_nodes",
+                properties: "max_firmware_tree_properties",
+                depth: "max_firmware_tree_depth",
+                reservations: "max_firmware_tree_properties",
+              }[name],
+              maximum,
+            ),
+        },
+        {
+          malformed: malformedFit,
+          unsupportedVersion: (version) =>
+            malformedFit(`unsupported FDT version ${String(version)}`),
+        },
+      );
     const root = tree.byPath.get("/"),
       imagesNode = tree.byPath.get("/images");
     if (root === undefined || imagesNode === undefined)

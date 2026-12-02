@@ -53,6 +53,10 @@ explicit path or endpoint and do not need it.
   `inspect_android_package`, then focused Android tools when advertised.
   Archive member inventory still uses the archive route above.
 - Managed PE/CLI assembly: `inspect_managed_artifact`.
+- Flattened devicetree (FDT v16/v17): `inspect_devicetree` with an explicit
+  local path. Complete property bytes and qualified interpretations are preserved;
+  use summary and retained devicetree pages for large results. This does not
+  establish binding semantics, applied overlays or actual hardware state.
 - Firmware image: `inspect_firmware_regions` when advertised. Use
   `extract_firmware` when extraction is requested, with a caller-selected new
   absolute output directory. These tools use caller-supplied Binwalk/Unblob on

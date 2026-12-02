@@ -1,0 +1,111 @@
+
+> rea-agents@6.4.0 test:focused
+> node scripts/run-development-tests.mjs focused src/application/ArtifactInspection.test.ts src/artifacts/readStableArtifact.test.ts src/domain/analysisSnapshot.test.ts src/domain/analysisView/devicetreeView.test.ts src/domain/firmware/androidBootImage.test.ts src/domain/firmware/androidOtaImage.test.ts src/domain/firmware/androidOtaReconstruction.test.ts src/domain/firmware/androidOtaSelectedImage.test.ts src/domain/firmware/devicetreeParser.test.ts src/domain/firmware/dfuse.test.ts src/domain/firmware/espFlashImage.test.ts src/domain/firmware/espFlashLayout.test.ts src/domain/firmware/espFlashLocation.test.ts src/domain/firmware/espFlashPlan.test.ts src/domain/firmware/espImage.test.ts src/domain/firmware/espOtaData.test.ts src/domain/firmware/espPartitionTable.test.ts src/domain/firmware/fitImage.test.ts src/domain/firmware/fitRecognition.test.ts src/domain/firmware/hexRecords.test.ts src/domain/firmware/retainedFirmwareDecoder.test.ts src/domain/firmware/uf2.test.ts src/domain/firmware/uimage.test.ts src/domain/targetFormatSelection.test.ts src/firmware/devicetree/DevicetreeProvider.test.ts tests/acceptance/androidFirmwareArtifacts.test.ts tests/acceptance/androidOtaReconstruction.test.ts tests/acceptance/bootFirmwareArtifacts.test.ts tests/acceptance/devicetree.test.ts tests/acceptance/espFlashArtifacts.test.ts tests/acceptance/firmwareCarriers.test.ts tests/acceptance/hexRecordArtifacts.test.ts tests/boundary/filesystem/dosComTarget.test.ts tests/boundary/filesystem/firmwareRegionReaders.test.ts tests/boundary/filesystem/hexRecordArtifactReader.test.ts tests/boundary/mcp/analysisSummaryDetailMcp.test.ts tests/boundary/mcp/artifactMcp.inlineInventory.test.ts tests/boundary/mcp/artifactMcp.test.ts tests/boundary/mcp/devicetreeMcp.test.ts tests/boundary/mcp/toolSchemaValidity.test.ts tests/boundary/providers/native/artifactProvider.directoryInventory.test.ts tests/boundary/providers/native/artifactProvider.extraction.test.ts tests/boundary/providers/native/artifactProvider.extractionFormat.test.ts
+
+Focused tests: src/application/ArtifactInspection.test.ts, src/artifacts/readStableArtifact.test.ts, src/domain/analysisSnapshot.test.ts, src/domain/analysisView/devicetreeView.test.ts, src/domain/firmware/androidBootImage.test.ts, src/domain/firmware/androidOtaImage.test.ts, src/domain/firmware/androidOtaReconstruction.test.ts, src/domain/firmware/androidOtaSelectedImage.test.ts, src/domain/firmware/devicetreeParser.test.ts, src/domain/firmware/dfuse.test.ts, src/domain/firmware/espFlashImage.test.ts, src/domain/firmware/espFlashLayout.test.ts, src/domain/firmware/espFlashLocation.test.ts, src/domain/firmware/espFlashPlan.test.ts, src/domain/firmware/espImage.test.ts, src/domain/firmware/espOtaData.test.ts, src/domain/firmware/espPartitionTable.test.ts, src/domain/firmware/fitImage.test.ts, src/domain/firmware/fitRecognition.test.ts, src/domain/firmware/hexRecords.test.ts, src/domain/firmware/retainedFirmwareDecoder.test.ts, src/domain/firmware/uf2.test.ts, src/domain/firmware/uimage.test.ts, src/domain/targetFormatSelection.test.ts, src/firmware/devicetree/DevicetreeProvider.test.ts, tests/acceptance/androidFirmwareArtifacts.test.ts, tests/acceptance/androidOtaReconstruction.test.ts, tests/acceptance/bootFirmwareArtifacts.test.ts, tests/acceptance/devicetree.test.ts, tests/acceptance/espFlashArtifacts.test.ts, tests/acceptance/firmwareCarriers.test.ts, tests/acceptance/hexRecordArtifacts.test.ts, tests/boundary/filesystem/dosComTarget.test.ts, tests/boundary/filesystem/firmwareRegionReaders.test.ts, tests/boundary/filesystem/hexRecordArtifactReader.test.ts, tests/boundary/mcp/analysisSummaryDetailMcp.test.ts, tests/boundary/mcp/artifactMcp.inlineInventory.test.ts, tests/boundary/mcp/artifactMcp.test.ts, tests/boundary/mcp/devicetreeMcp.test.ts, tests/boundary/mcp/toolSchemaValidity.test.ts, tests/boundary/providers/native/artifactProvider.directoryInventory.test.ts, tests/boundary/providers/native/artifactProvider.extraction.test.ts, tests/boundary/providers/native/artifactProvider.extractionFormat.test.ts
+
+   • turbo 2.11.7
+   • Running artifacts:skills, artifacts:mcp-catalog
+   • Remote caching disabled
+
+metadata:check: cache hit, replaying logs b093b884a1825186
+metadata:check: 
+metadata:check: > rea-agents@6.4.0 metadata:check
+metadata:check: > node scripts/generate-package-metadata.mjs --check
+metadata:check: 
+compile: cache miss, executing 1e0d1dbf18fc61fe
+compile: 
+compile: > rea-agents@6.4.0 compile
+compile: > node scripts/clean-build-output.mjs && tsc -p tsconfig.build.json
+compile: 
+artifacts:skills: cache miss, executing bd98fb65be0b7689
+artifacts:mcp-catalog: cache miss, executing 354d10fab58b8dee
+artifacts:skills: 
+artifacts:skills: > rea-agents@6.4.0 artifacts:skills
+artifacts:skills: > node scripts/generate-skill-metadata.mjs
+artifacts:skills: 
+artifacts:mcp-catalog: 
+artifacts:mcp-catalog: > rea-agents@6.4.0 artifacts:mcp-catalog
+artifacts:mcp-catalog: > node scripts/generate-mcp-tool-catalog.mjs
+artifacts:mcp-catalog: 
+
+ Tasks:    4 successful, 4 total
+Cached:    1 cached, 4 total
+  Time:    7.631s 
+
+
+ RUN  v5.0.3 /Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/rea-local
+
+ ✓ |acceptance| tests/acceptance/devicetree.test.ts (2 tests) 17615ms
+   ✓ preserves complete FDT Evidence across public adapters and pages retained raw bytes without a target 10695ms
+   ✓ reports caller limits truthfully and refuses unavailable summary delivery before opening a file 6919ms
+ ✓ |acceptance| tests/acceptance/bootFirmwareArtifacts.test.ts (2 tests) 20908ms
+   ✓ inspects and extracts uImage/FIT/ESP through compiled CLI and real stdio MCP with exact Evidence parity 14877ms
+   ✓ keeps strict/continued integrity, unknown coverage, resource knobs and malformed/unsupported boundaries truthful 6029ms
+ ✓ |acceptance| tests/acceptance/androidFirmwareArtifacts.test.ts (2 tests) 19997ms
+   ✓ preserves Android boot/vendor ranges, AVB declarations and complete CLI/MCP Evidence 10795ms
+   ✓ keeps OTA operation blobs distinct from partitions and enforces integrity, work and identity 9200ms
+ ✓ |acceptance| tests/acceptance/androidOtaReconstruction.test.ts (2 tests) 17953ms
+   ✓ reconstructs explicitly selected duplicate-name OTA partitions with full Evidence parity and exact image readback 11468ms
+   ✓ retains bad reconstructed partition hashes under explicit continuation and refuses unsupported selections 6484ms
+ ✓ |acceptance| tests/acceptance/espFlashArtifacts.test.ts (2 tests) 15538ms
+   ✓ preserves explicit flash origin, layout/OTA facts, stored extraction and complete CLI/MCP Evidence 9639ms
+   ✓ retains leading partial data, strict/continued integrity, capacity diagnostics and changed-input refusal 5898ms
+ ✓ |acceptance| tests/acceptance/firmwareCarriers.test.ts (7 tests) 13088ms
+   ✓ retains uf2 metadata, advertised schemas, whole CLI/MCP Evidence parity and extracted bytes 6788ms
+   ✓ retains dfuse metadata, advertised schemas, whole CLI/MCP Evidence parity and extracted bytes 5578ms
+   ✓ fails a DfuSe CRC mismatch by default and preserves the exact pair and untrusted status under explicit continuation 350ms
+   ✓ retains partial UF2 coverage for skipped invalid/file-container and unverified tagged blocks 315ms
+ ✓ |adapters| src/artifacts/readStableArtifact.test.ts (9 tests) 13ms
+ ✓ |adapters| src/firmware/devicetree/DevicetreeProvider.test.ts (1 test) 4ms
+ ✓ |boundary| tests/boundary/filesystem/dosComTarget.test.ts (6 tests) 135ms
+ ✓ |boundary| tests/boundary/providers/native/artifactProvider.extraction.test.ts (2 tests) 114ms
+ ✓ |boundary| tests/boundary/providers/native/artifactProvider.extractionFormat.test.ts (1 test) 12ms
+ ✓ |boundary| tests/boundary/providers/native/artifactProvider.directoryInventory.test.ts (1 test) 51ms
+ ✓ |boundary| tests/boundary/filesystem/hexRecordArtifactReader.test.ts (10 tests) 38ms
+ ✓ |boundary| tests/boundary/filesystem/firmwareRegionReaders.test.ts (2 tests) 14ms
+ ✓ |domain| src/domain/firmware/espFlashImage.test.ts (6 tests) 465ms
+   ✓ retains layout/OTA conditional facts and exact stored source intervals 452ms
+ ✓ |domain| src/domain/firmware/devicetreeParser.test.ts (31 tests) 53ms
+ ✓ |domain| src/domain/firmware/fitImage.test.ts (19 tests) 19ms
+ ✓ |domain| src/domain/analysisSnapshot.test.ts (6 tests) 45ms
+ ✓ |domain| src/domain/firmware/dfuse.test.ts (20 tests) 40ms
+ ✓ |domain| src/domain/firmware/androidOtaImage.test.ts (15 tests) 32ms
+ ✓ |domain| src/domain/firmware/espImage.test.ts (70 tests) 27ms
+ ✓ |domain| src/domain/analysisView/devicetreeView.test.ts (8 tests) 16ms
+ ✓ |domain| src/domain/firmware/androidBootImage.test.ts (17 tests) 23ms
+ ✓ |domain| src/domain/firmware/uimage.test.ts (22 tests) 10ms
+ ✓ |domain| src/domain/firmware/espOtaData.test.ts (14 tests) 3ms
+ ✓ |domain| src/domain/firmware/hexRecords.test.ts (44 tests) 9ms
+ ✓ |domain| src/domain/firmware/uf2.test.ts (18 tests) 7ms
+ ✓ |domain| src/domain/firmware/androidOtaReconstruction.test.ts (12 tests) 7ms
+ ✓ |domain| src/domain/firmware/espFlashPlan.test.ts (17 tests) 5ms
+ ✓ |domain| src/domain/firmware/espFlashLocation.test.ts (19 tests) 5ms
+ ✓ |domain| src/domain/firmware/fitRecognition.test.ts (5 tests) 2ms
+ ✓ |domain| src/domain/firmware/espPartitionTable.test.ts (14 tests) 2ms
+ ✓ |domain| src/domain/targetFormatSelection.test.ts (2 tests) 1ms
+ ✓ |domain| src/domain/firmware/androidOtaSelectedImage.test.ts (1 test) 1ms
+ ✓ |domain| src/domain/firmware/espFlashLayout.test.ts (5 tests) 1ms
+ ✓ |domain| src/domain/firmware/retainedFirmwareDecoder.test.ts (2 tests) 0ms
+ ✓ |acceptance| tests/acceptance/hexRecordArtifacts.test.ts (10 tests) 9237ms
+   ✓ inspects and extracts intel-hex sparse regions with full source/metadata and advertised schemas 4755ms
+   ✓ inspects and extracts srec sparse regions with full source/metadata and advertised schemas 4316ms
+ ✓ |mcp-boundary| tests/boundary/mcp/analysisSummaryDetailMcp.test.ts (3 tests) 4192ms
+   ✓ returns the summary of complete Evidence retained for later views 3719ms
+   ✓ refuses summary detail when the server cannot retain the complete Evidence 448ms
+ ✓ |mcp-boundary| tests/boundary/mcp/toolSchemaValidity.test.ts (8 tests) 2133ms
+   ✓ MCP JSON Schema validity (2)
+     ✓ advertises valid input and output schemas for every canonical tool 660ms
+   ✓ MCP root input schemas (1)
+     ✓ advertises object roots while enforcing union requirements at runtime 961ms
+ ✓ |mcp-boundary| tests/boundary/mcp/artifactMcp.inlineInventory.test.ts (2 tests) 566ms
+   ✓ returns all 520 ZIP file occurrences in one inspect_artifact MCP result 538ms
+ ✓ |mcp-boundary| tests/boundary/mcp/devicetreeMcp.test.ts (1 test) 11ms
+ ✓ |services| src/application/ArtifactInspection.test.ts (6 tests) 4ms
+ ✓ |mcp-boundary| tests/boundary/mcp/artifactMcp.test.ts (8 tests) 261ms
+
+ Test Files  43 passed (43)
+      Tests  454 passed (454)
+   Start at  16:02:47
+   Duration  68.74s (tests 91%, import 5%, transform 4%)
+

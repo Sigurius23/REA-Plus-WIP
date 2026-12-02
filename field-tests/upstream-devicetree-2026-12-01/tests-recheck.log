@@ -1,0 +1,87 @@
+
+> rea-agents@6.4.0 test:focused
+> node scripts/run-development-tests.mjs focused tests/acceptance/devicetree.test.ts tests/boundary/mcp/devicetreeMcp.test.ts tests/boundary/mcp/analysisSummaryDetailMcp.test.ts src/firmware/devicetree/DevicetreeProvider.test.ts
+
+Focused tests: tests/acceptance/devicetree.test.ts, tests/boundary/mcp/devicetreeMcp.test.ts, tests/boundary/mcp/analysisSummaryDetailMcp.test.ts, src/firmware/devicetree/DevicetreeProvider.test.ts
+
+   • turbo 2.11.7
+   • Running artifacts:skills
+   • Remote caching disabled
+
+metadata:check: cache hit, replaying logs b093b884a1825186
+metadata:check: 
+metadata:check: > rea-agents@6.4.0 metadata:check
+metadata:check: > node scripts/generate-package-metadata.mjs --check
+metadata:check: 
+compile: cache miss, executing eb3ad3ddca4d6d3c
+compile: 
+compile: > rea-agents@6.4.0 compile
+compile: > node scripts/clean-build-output.mjs && tsc -p tsconfig.build.json
+compile: 
+artifacts:skills: cache miss, executing 052d97797b5856a7
+artifacts:skills: 
+artifacts:skills: > rea-agents@6.4.0 artifacts:skills
+artifacts:skills: > node scripts/generate-skill-metadata.mjs
+artifacts:skills: 
+
+ Tasks:    3 successful, 3 total
+Cached:    1 cached, 3 total
+  Time:    7.694s 
+
+
+ RUN  v5.0.3 /Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/rea-local
+
+ ✓ |adapters| src/firmware/devicetree/DevicetreeProvider.test.ts (1 test) 4ms
+ ❯ |mcp-boundary| tests/boundary/mcp/analysisSummaryDetailMcp.test.ts (3 tests | 2 failed) 9380ms
+   × returns the summary of complete Evidence retained for later views 5205ms
+   × refuses summary detail when the server cannot retain the complete Evidence 4141ms
+   ✓ returns the summary of retained binary layout Evidence 33ms
+ ✓ |mcp-boundary| tests/boundary/mcp/devicetreeMcp.test.ts (1 test) 12ms
+ ✓ |acceptance| tests/acceptance/devicetree.test.ts (2 tests) 17706ms
+   ✓ preserves complete FDT Evidence across public adapters and pages retained raw bytes without a target 10499ms
+   ✓ reports caller limits truthfully and refuses unavailable summary delivery before opening a file 7206ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |mcp-boundary| tests/boundary/mcp/analysisSummaryDetailMcp.test.ts > returns the summary of complete Evidence retained for later views
+AssertionError: {"content":[{"type":"text","text":"{\"error\":{\"code\":\"execution_failure\",\"category\":\"execution_failure\",\"message\":\"Analysis could not complete. Retry once; if it continues, run `rea doctor`.\",\"retryable\":false,\"remediation\":{\"action\":\"Analysis could not complete. Retry once; if it continues, run `rea doctor`.\"},\"details\":{\"provider_id\":\"javascript-static-analysis\",\"operation\":\"analyze_javascript_application\",\"diagnostics\":{\"source_path\":\"util.js\",\"phase\":\"startup\",\"message\":\"macOS process ownership helper compilation failed via xcrun (compiler result: 1): Command failed: /usr/bin/xcrun swiftc /Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/rea-local/bridge/process/ProcessRunTokenReader.swift /Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/rea-local/bridge/process/ProcessRunTokenReaderMain.swift -o /private/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-process-token-4di13a/reader\\n2026-12-01 16:01:40.094 xcodebuild[42496:3421758]  DVTFilePathFSEvents: Failed to start fs event stream.\\n2026-12-01 16:01:40.633 xcodebuild[42496:3421741] [MT] DVTDeveloperPaths: Failed to get length of DARWIN_USER_CACHE_DIR from confstr(3), error = Error Domain=NSPOSIXErrorDomain Code=5 \\\"Input/output error\\\". Using NSCachesDirectory instead.\\n2026-12-01 16:01:41.659 xcodebuild[42510:3421897]  DVTFilePathFSEvents: Failed to start fs event stream.\\n2026-12-01 16:01:42.018 xcodebuild[42510:3421896] [MT] DVTDeveloperPaths: Failed to get length of DARWIN_USER_CACHE_DIR from confstr(3), error = Error Domain=NSPOSIXErrorDomain Code=5 \\\"Input/output error\\\". Using NSCachesDirectory instead.\\n<unknown>:0: error: error opening '/Users/sigur/.cache/clang/ModuleCache/Swift-1IEYM950OGIQC.swiftmodule' for output: /Users/sigur/.cache/clang/ModuleCache: Operation not permitted\\n<unknown>:0: error: unable to load standard library for target 'arm64-apple-macosx26.0'\\n\"},\"captured_output\":{\"stdout\":\"\",\"stderr\":\"\",\"truncated\":false,\"stderr_bytes\":0,\"exit_code\":null,\"signal\":null},\"partial_observation\":{\"kind\":\"retained-evidence\",\"evidence_id\":\"ev_69cf9ba9ae18b5d840ab94fe5dd3a732105ca8b9cb34b8e2e2d95182c08b26d1\"}}}}"}],"isError":true}: expected true not to be true // Object.is equality
+ ❯ tests/boundary/mcp/analysisSummaryDetailMcp.test.ts:77:58
+     75|     arguments: input,
+     76|   });
+     77|   expect(complete.isError, JSON.stringify(complete)).not.toBe(true);
+       |                                                          ^
+     78|   const completeEvidence = contract.outputSchema.parse(
+     79|     complete.structuredContent,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |mcp-boundary| tests/boundary/mcp/analysisSummaryDetailMcp.test.ts > refuses summary detail when the server cannot retain the complete Evidence
+AssertionError: expected { code: 'execution_failure', …(5) } to match object { Object (code, message) }
+(10 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "code": "capability_unavailable",
+-   "message": StringContaining "detail complete",
++   "code": "execution_failure",
++   "message": "Analysis could not complete. Retry once; if it continues, run `rea doctor`.",
+  }
+
+ ❯ tests/boundary/mcp/analysisSummaryDetailMcp.test.ts:129:25
+    127|     }),
+    128|   );
+    129|   expect(failure.error).toMatchObject({
+       |                         ^
+    130|     code: "capability_unavailable",
+    131|     message: expect.stringContaining("detail complete"),
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed | 3 passed (4)
+      Tests  2 failed | 5 passed (7)
+   Start at  16:01:34
+   Duration  18.35s (tests 84%, transform 12%, import 4%)
+

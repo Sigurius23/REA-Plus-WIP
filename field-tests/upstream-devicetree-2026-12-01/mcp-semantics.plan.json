@@ -1,0 +1,1098 @@
+{
+  "output_dir": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/field-tests/upstream-devicetree-2026-12-01/mcp-semantics",
+  "runtime_root": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/rea-local/.cache/upstream-devicetree-runtime-2026-12-01",
+  "oracle_receipt": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/field-tests/upstream-devicetree-2026-12-01/fixture-receipt.json",
+  "oracle_receipt_sha256": "e7633a68093a8e2d54fe44abae899cef90ab59430345e19d42a267214247691b",
+  "target_executed": false,
+  "environment": {
+    "REA_MCP_MAX_RESPONSE_BYTES": "33554432"
+  },
+  "timeout_ms": 60000,
+  "steps": [
+    {
+      "label": "lossless-summary",
+      "name": "inspect_devicetree",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-devicetree-oracles-23pbl6lp/lossless-properties.dtb",
+        "detail": "summary"
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "lossless-properties.dtb",
+        "category": "summary"
+      }
+    },
+    {
+      "label": "retained-lossless-properties",
+      "name": "inspect_analysis_view",
+      "arguments": {
+        "source": {
+          "kind": "retained-evidence",
+          "evidence_id": {
+            "$json_file": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/field-tests/upstream-devicetree-2026-12-01/mcp-semantics/lossless-summary.evidence.json",
+            "select": [
+              "normalized_result",
+              "parent_evidence_id"
+            ]
+          }
+        },
+        "view": {
+          "kind": "devicetree",
+          "collection": "properties",
+          "path": "/",
+          "offset": 1,
+          "limit": 3
+        }
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "view",
+        "parent_label": "lossless-summary",
+        "source_is_summary": true
+      }
+    },
+    {
+      "label": "retained-lossless-bytes-cross-256",
+      "name": "inspect_analysis_view",
+      "arguments": {
+        "source": {
+          "kind": "retained-evidence",
+          "evidence_id": {
+            "$json_file": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/field-tests/upstream-devicetree-2026-12-01/mcp-semantics/lossless-summary.evidence.json",
+            "select": [
+              "normalized_result",
+              "parent_evidence_id"
+            ]
+          }
+        },
+        "view": {
+          "kind": "devicetree",
+          "collection": "property-bytes",
+          "path": "/",
+          "property": "big-opaque",
+          "offset": 250,
+          "limit": 300
+        }
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "view",
+        "parent_label": "lossless-summary",
+        "source_is_summary": true
+      }
+    },
+    {
+      "label": "retained-lossless-bytes-tail",
+      "name": "inspect_analysis_view",
+      "arguments": {
+        "source": {
+          "kind": "retained-evidence",
+          "evidence_id": {
+            "$json_file": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/field-tests/upstream-devicetree-2026-12-01/mcp-semantics/lossless-summary.evidence.json",
+            "select": [
+              "normalized_result",
+              "parent_evidence_id"
+            ]
+          }
+        },
+        "view": {
+          "kind": "devicetree",
+          "collection": "property-bytes",
+          "path": "/",
+          "property": "big-opaque",
+          "offset": 1000,
+          "limit": 100
+        }
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "view",
+        "parent_label": "lossless-summary",
+        "source_is_summary": true
+      }
+    },
+    {
+      "label": "retained-lossless-bytes-past-end",
+      "name": "inspect_analysis_view",
+      "arguments": {
+        "source": {
+          "kind": "retained-evidence",
+          "evidence_id": {
+            "$json_file": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/field-tests/upstream-devicetree-2026-12-01/mcp-semantics/lossless-summary.evidence.json",
+            "select": [
+              "normalized_result",
+              "parent_evidence_id"
+            ]
+          }
+        },
+        "view": {
+          "kind": "devicetree",
+          "collection": "property-bytes",
+          "path": "/",
+          "property": "big-opaque",
+          "offset": 2000,
+          "limit": 100
+        }
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "view",
+        "parent_label": "lossless-summary",
+        "source_is_summary": true
+      }
+    },
+    {
+      "label": "retained-empty-bytes",
+      "name": "inspect_analysis_view",
+      "arguments": {
+        "source": {
+          "kind": "retained-evidence",
+          "evidence_id": {
+            "$json_file": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/field-tests/upstream-devicetree-2026-12-01/mcp-semantics/lossless-summary.evidence.json",
+            "select": [
+              "normalized_result",
+              "parent_evidence_id"
+            ]
+          }
+        },
+        "view": {
+          "kind": "devicetree",
+          "collection": "property-bytes",
+          "path": "/",
+          "property": "empty",
+          "offset": 0,
+          "limit": 10
+        }
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "view",
+        "parent_label": "lossless-summary",
+        "source_is_summary": true
+      }
+    },
+    {
+      "label": "retained-bom-string",
+      "name": "inspect_analysis_view",
+      "arguments": {
+        "source": {
+          "kind": "retained-evidence",
+          "evidence_id": {
+            "$json_file": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/field-tests/upstream-devicetree-2026-12-01/mcp-semantics/lossless-summary.evidence.json",
+            "select": [
+              "normalized_result",
+              "parent_evidence_id"
+            ]
+          }
+        },
+        "view": {
+          "kind": "devicetree",
+          "collection": "property-values",
+          "path": "/",
+          "property": "model",
+          "facet": "strings",
+          "offset": 0,
+          "limit": 1
+        }
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "view",
+        "parent_label": "lossless-summary",
+        "source_is_summary": true
+      }
+    },
+    {
+      "label": "retained-compatible-string-page",
+      "name": "inspect_analysis_view",
+      "arguments": {
+        "source": {
+          "kind": "retained-evidence",
+          "evidence_id": {
+            "$json_file": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/field-tests/upstream-devicetree-2026-12-01/mcp-semantics/lossless-summary.evidence.json",
+            "select": [
+              "normalized_result",
+              "parent_evidence_id"
+            ]
+          }
+        },
+        "view": {
+          "kind": "devicetree",
+          "collection": "property-values",
+          "path": "/",
+          "property": "compatible",
+          "facet": "strings",
+          "offset": 1,
+          "limit": 1
+        }
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "view",
+        "parent_label": "lossless-summary",
+        "source_is_summary": true
+      }
+    },
+    {
+      "label": "retained-unknown-cells",
+      "name": "inspect_analysis_view",
+      "arguments": {
+        "source": {
+          "kind": "retained-evidence",
+          "evidence_id": {
+            "$json_file": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/field-tests/upstream-devicetree-2026-12-01/mcp-semantics/lossless-summary.evidence.json",
+            "select": [
+              "normalized_result",
+              "parent_evidence_id"
+            ]
+          }
+        },
+        "view": {
+          "kind": "devicetree",
+          "collection": "property-values",
+          "path": "/",
+          "property": "arbitrary-u32",
+          "facet": "cells",
+          "offset": 0,
+          "limit": 10
+        }
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "view",
+        "parent_label": "lossless-summary",
+        "source_is_summary": true
+      }
+    },
+    {
+      "label": "retained-limitations",
+      "name": "inspect_analysis_view",
+      "arguments": {
+        "source": {
+          "kind": "retained-evidence",
+          "evidence_id": {
+            "$json_file": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/field-tests/upstream-devicetree-2026-12-01/mcp-semantics/lossless-summary.evidence.json",
+            "select": [
+              "normalized_result",
+              "parent_evidence_id"
+            ]
+          }
+        },
+        "view": {
+          "kind": "devicetree",
+          "collection": "limitations",
+          "offset": 0,
+          "limit": 2
+        }
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "view",
+        "parent_label": "lossless-summary",
+        "source_is_summary": true
+      }
+    },
+    {
+      "label": "retained-missing-property",
+      "name": "inspect_analysis_view",
+      "arguments": {
+        "source": {
+          "kind": "retained-evidence",
+          "evidence_id": {
+            "$json_file": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/field-tests/upstream-devicetree-2026-12-01/mcp-semantics/lossless-summary.evidence.json",
+            "select": [
+              "normalized_result",
+              "parent_evidence_id"
+            ]
+          }
+        },
+        "view": {
+          "kind": "devicetree",
+          "collection": "property-bytes",
+          "path": "/",
+          "property": "absent",
+          "offset": 0,
+          "limit": 1
+        }
+      },
+      "expect_success": false,
+      "oracle": {
+        "category": "view",
+        "parent_label": "lossless-summary",
+        "source_is_summary": true,
+        "error_code": "invalid_request"
+      }
+    },
+    {
+      "label": "retained-missing-node",
+      "name": "inspect_analysis_view",
+      "arguments": {
+        "source": {
+          "kind": "retained-evidence",
+          "evidence_id": {
+            "$json_file": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/field-tests/upstream-devicetree-2026-12-01/mcp-semantics/lossless-summary.evidence.json",
+            "select": [
+              "normalized_result",
+              "parent_evidence_id"
+            ]
+          }
+        },
+        "view": {
+          "kind": "devicetree",
+          "collection": "properties",
+          "path": "/absent",
+          "offset": 0,
+          "limit": 1
+        }
+      },
+      "expect_success": false,
+      "oracle": {
+        "category": "view",
+        "parent_label": "lossless-summary",
+        "source_is_summary": true,
+        "error_code": "invalid_request"
+      }
+    },
+    {
+      "label": "board-v17",
+      "name": "inspect_devicetree",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-devicetree-oracles-23pbl6lp/board-v17.dtb"
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "board-v17.dtb",
+        "category": "fixture"
+      }
+    },
+    {
+      "label": "board-v16",
+      "name": "inspect_devicetree",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-devicetree-oracles-23pbl6lp/board-v16.dtb"
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "board-v16.dtb",
+        "category": "fixture"
+      }
+    },
+    {
+      "label": "reordered-v17",
+      "name": "inspect_devicetree",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-devicetree-oracles-23pbl6lp/reordered-v17.dtb"
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "reordered-v17.dtb",
+        "category": "fixture"
+      }
+    },
+    {
+      "label": "slack-v16",
+      "name": "inspect_devicetree",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-devicetree-oracles-23pbl6lp/slack-v16.dtb"
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "slack-v16.dtb",
+        "category": "fixture"
+      }
+    },
+    {
+      "label": "trailing-artifact",
+      "name": "inspect_devicetree",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-devicetree-oracles-23pbl6lp/trailing-artifact.dtb"
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "trailing-artifact.dtb",
+        "category": "fixture"
+      }
+    },
+    {
+      "label": "noninherited-defaults",
+      "name": "inspect_devicetree",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-devicetree-oracles-23pbl6lp/noninherited-defaults.dtb"
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "noninherited-defaults.dtb",
+        "category": "fixture"
+      }
+    },
+    {
+      "label": "u64-reservations",
+      "name": "inspect_devicetree",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-devicetree-oracles-23pbl6lp/u64-reservations.dtb"
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "u64-reservations.dtb",
+        "category": "fixture"
+      }
+    },
+    {
+      "label": "zero-cells",
+      "name": "inspect_devicetree",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-devicetree-oracles-23pbl6lp/zero-cells.dtb"
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "zero-cells.dtb",
+        "category": "fixture"
+      }
+    },
+    {
+      "label": "five-address-cells",
+      "name": "inspect_devicetree",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-devicetree-oracles-23pbl6lp/five-address-cells.dtb"
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "five-address-cells.dtb",
+        "category": "fixture"
+      }
+    },
+    {
+      "label": "malformed-reg-preserves-raw",
+      "name": "inspect_devicetree",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-devicetree-oracles-23pbl6lp/malformed-reg-preserves-raw.dtb"
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "malformed-reg-preserves-raw.dtb",
+        "category": "fixture"
+      }
+    },
+    {
+      "label": "phandle-identities",
+      "name": "inspect_devicetree",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-devicetree-oracles-23pbl6lp/phandle-identities.dtb"
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "phandle-identities.dtb",
+        "category": "fixture"
+      }
+    },
+    {
+      "label": "lossless-properties",
+      "name": "inspect_devicetree",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-devicetree-oracles-23pbl6lp/lossless-properties.dtb"
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "lossless-properties.dtb",
+        "category": "fixture"
+      }
+    },
+    {
+      "label": "alias-unknowns",
+      "name": "inspect_devicetree",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-devicetree-oracles-23pbl6lp/alias-unknowns.dtb"
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "alias-unknowns.dtb",
+        "category": "fixture"
+      }
+    },
+    {
+      "label": "deep-97",
+      "name": "inspect_devicetree",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-devicetree-oracles-23pbl6lp/deep-97.dtb",
+        "max_depth": 100,
+        "max_nodes": 128
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "deep-97.dtb",
+        "category": "fixture"
+      }
+    },
+    {
+      "label": "many-nodes-8201",
+      "name": "inspect_devicetree",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-devicetree-oracles-23pbl6lp/many-nodes-8201.dtb",
+        "max_nodes": 8300
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "many-nodes-8201.dtb",
+        "category": "fixture"
+      }
+    },
+    {
+      "label": "many-properties-4100",
+      "name": "inspect_devicetree",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-devicetree-oracles-23pbl6lp/many-properties-4100.dtb",
+        "max_properties": 4200
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "many-properties-4100.dtb",
+        "category": "fixture"
+      }
+    },
+    {
+      "label": "many-reservations-257",
+      "name": "inspect_devicetree",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-devicetree-oracles-23pbl6lp/many-reservations-257.dtb",
+        "max_reservations": 300
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "many-reservations-257.dtb",
+        "category": "fixture"
+      }
+    },
+    {
+      "label": "bad-token",
+      "name": "inspect_devicetree",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-devicetree-oracles-23pbl6lp/bad-token.dtb"
+      },
+      "expect_success": false,
+      "oracle": {
+        "fixture": "bad-token.dtb",
+        "category": "fixture",
+        "error_code": "invalid_request"
+      }
+    },
+    {
+      "label": "overlapping-blocks",
+      "name": "inspect_devicetree",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-devicetree-oracles-23pbl6lp/overlapping-blocks.dtb"
+      },
+      "expect_success": false,
+      "oracle": {
+        "fixture": "overlapping-blocks.dtb",
+        "category": "fixture",
+        "error_code": "invalid_request"
+      }
+    },
+    {
+      "label": "duplicate-property",
+      "name": "inspect_devicetree",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-devicetree-oracles-23pbl6lp/duplicate-property.dtb"
+      },
+      "expect_success": false,
+      "oracle": {
+        "fixture": "duplicate-property.dtb",
+        "category": "fixture",
+        "error_code": "invalid_request"
+      }
+    },
+    {
+      "label": "property-overrun",
+      "name": "inspect_devicetree",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-devicetree-oracles-23pbl6lp/property-overrun.dtb"
+      },
+      "expect_success": false,
+      "oracle": {
+        "fixture": "property-overrun.dtb",
+        "category": "fixture",
+        "error_code": "invalid_request"
+      }
+    },
+    {
+      "label": "property-name-offset",
+      "name": "inspect_devicetree",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-devicetree-oracles-23pbl6lp/property-name-offset.dtb"
+      },
+      "expect_success": false,
+      "oracle": {
+        "fixture": "property-name-offset.dtb",
+        "category": "fixture",
+        "error_code": "invalid_request"
+      }
+    },
+    {
+      "label": "totalsize-overrun",
+      "name": "inspect_devicetree",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-devicetree-oracles-23pbl6lp/totalsize-overrun.dtb"
+      },
+      "expect_success": false,
+      "oracle": {
+        "fixture": "totalsize-overrun.dtb",
+        "category": "fixture",
+        "error_code": "invalid_request"
+      }
+    },
+    {
+      "label": "structure-misaligned",
+      "name": "inspect_devicetree",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-devicetree-oracles-23pbl6lp/structure-misaligned.dtb"
+      },
+      "expect_success": false,
+      "oracle": {
+        "fixture": "structure-misaligned.dtb",
+        "category": "fixture",
+        "error_code": "invalid_request"
+      }
+    },
+    {
+      "label": "reservations-misaligned",
+      "name": "inspect_devicetree",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-devicetree-oracles-23pbl6lp/reservations-misaligned.dtb"
+      },
+      "expect_success": false,
+      "oracle": {
+        "fixture": "reservations-misaligned.dtb",
+        "category": "fixture",
+        "error_code": "invalid_request"
+      }
+    },
+    {
+      "label": "missing-fdt-end",
+      "name": "inspect_devicetree",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-devicetree-oracles-23pbl6lp/missing-fdt-end.dtb"
+      },
+      "expect_success": false,
+      "oracle": {
+        "fixture": "missing-fdt-end.dtb",
+        "category": "fixture",
+        "error_code": "invalid_request"
+      }
+    },
+    {
+      "label": "short-structure-size",
+      "name": "inspect_devicetree",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-devicetree-oracles-23pbl6lp/short-structure-size.dtb"
+      },
+      "expect_success": false,
+      "oracle": {
+        "fixture": "short-structure-size.dtb",
+        "category": "fixture",
+        "error_code": "invalid_request"
+      }
+    },
+    {
+      "label": "missing-reservation-terminator",
+      "name": "inspect_devicetree",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-devicetree-oracles-23pbl6lp/missing-reservation-terminator.dtb"
+      },
+      "expect_success": false,
+      "oracle": {
+        "fixture": "missing-reservation-terminator.dtb",
+        "category": "fixture",
+        "error_code": "invalid_request"
+      }
+    },
+    {
+      "label": "incompatible-version",
+      "name": "inspect_devicetree",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-devicetree-oracles-23pbl6lp/incompatible-version.dtb"
+      },
+      "expect_success": false,
+      "oracle": {
+        "fixture": "incompatible-version.dtb",
+        "category": "fixture",
+        "error_code": "invalid_request"
+      }
+    },
+    {
+      "label": "unsupported-v15",
+      "name": "inspect_devicetree",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-devicetree-oracles-23pbl6lp/unsupported-v15.dtb"
+      },
+      "expect_success": false,
+      "oracle": {
+        "fixture": "unsupported-v15.dtb",
+        "category": "fixture",
+        "error_code": "unsupported_target"
+      }
+    },
+    {
+      "label": "property-after-child",
+      "name": "inspect_devicetree",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-devicetree-oracles-23pbl6lp/property-after-child.dtb"
+      },
+      "expect_success": false,
+      "oracle": {
+        "fixture": "property-after-child.dtb",
+        "category": "fixture",
+        "error_code": "invalid_request"
+      }
+    },
+    {
+      "label": "default-depth-refusal",
+      "name": "inspect_devicetree",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-devicetree-oracles-23pbl6lp/deep-97.dtb"
+      },
+      "expect_success": false,
+      "oracle": {
+        "fixture": "deep-97.dtb",
+        "category": "default-budget",
+        "error_code": "resource_constraint",
+        "limit": "max_depth",
+        "maximum": 64
+      }
+    },
+    {
+      "label": "default-nodes-refusal",
+      "name": "inspect_devicetree",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-devicetree-oracles-23pbl6lp/many-nodes-8201.dtb"
+      },
+      "expect_success": false,
+      "oracle": {
+        "fixture": "many-nodes-8201.dtb",
+        "category": "default-budget",
+        "error_code": "resource_constraint",
+        "limit": "max_nodes",
+        "maximum": 8192
+      }
+    },
+    {
+      "label": "budget-max_file_bytes",
+      "name": "inspect_devicetree",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-devicetree-oracles-23pbl6lp/board-v17.dtb",
+        "max_file_bytes": 1
+      },
+      "expect_success": false,
+      "oracle": {
+        "fixture": "board-v17.dtb",
+        "category": "budget",
+        "error_code": "resource_constraint",
+        "limit": "max_file_bytes",
+        "maximum": 1
+      }
+    },
+    {
+      "label": "budget-max_nodes",
+      "name": "inspect_devicetree",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-devicetree-oracles-23pbl6lp/board-v17.dtb",
+        "max_nodes": 1
+      },
+      "expect_success": false,
+      "oracle": {
+        "fixture": "board-v17.dtb",
+        "category": "budget",
+        "error_code": "resource_constraint",
+        "limit": "max_nodes",
+        "maximum": 1
+      }
+    },
+    {
+      "label": "budget-max_properties",
+      "name": "inspect_devicetree",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-devicetree-oracles-23pbl6lp/board-v17.dtb",
+        "max_properties": 1
+      },
+      "expect_success": false,
+      "oracle": {
+        "fixture": "board-v17.dtb",
+        "category": "budget",
+        "error_code": "resource_constraint",
+        "limit": "max_properties",
+        "maximum": 1
+      }
+    },
+    {
+      "label": "budget-max_depth",
+      "name": "inspect_devicetree",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-devicetree-oracles-23pbl6lp/board-v17.dtb",
+        "max_depth": 1
+      },
+      "expect_success": false,
+      "oracle": {
+        "fixture": "board-v17.dtb",
+        "category": "budget",
+        "error_code": "resource_constraint",
+        "limit": "max_depth",
+        "maximum": 1
+      }
+    },
+    {
+      "label": "budget-max_reservations",
+      "name": "inspect_devicetree",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-devicetree-oracles-23pbl6lp/u64-reservations.dtb",
+        "max_reservations": 1
+      },
+      "expect_success": false,
+      "oracle": {
+        "fixture": "u64-reservations.dtb",
+        "category": "budget",
+        "error_code": "resource_constraint",
+        "limit": "max_reservations",
+        "maximum": 1
+      }
+    },
+    {
+      "label": "budget-max_decoded_bytes",
+      "name": "inspect_devicetree",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-devicetree-oracles-23pbl6lp/board-v17.dtb",
+        "max_decoded_bytes": 1
+      },
+      "expect_success": false,
+      "oracle": {
+        "fixture": "board-v17.dtb",
+        "category": "budget",
+        "error_code": "resource_constraint",
+        "limit": "max_decoded_bytes",
+        "maximum": 1
+      }
+    },
+    {
+      "label": "retained-board-nodes",
+      "name": "inspect_analysis_view",
+      "arguments": {
+        "source": {
+          "kind": "retained-evidence",
+          "evidence_id": {
+            "$json_file": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/field-tests/upstream-devicetree-2026-12-01/mcp-semantics/board-v17.evidence.json",
+            "select": [
+              "evidence_id"
+            ]
+          }
+        },
+        "view": {
+          "kind": "devicetree",
+          "collection": "nodes",
+          "offset": 2,
+          "limit": 2
+        }
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "view",
+        "parent_label": "board-v17",
+        "source_is_summary": false
+      }
+    },
+    {
+      "label": "retained-board-exact-node",
+      "name": "inspect_analysis_view",
+      "arguments": {
+        "source": {
+          "kind": "retained-evidence",
+          "evidence_id": {
+            "$json_file": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/field-tests/upstream-devicetree-2026-12-01/mcp-semantics/board-v17.evidence.json",
+            "select": [
+              "evidence_id"
+            ]
+          }
+        },
+        "view": {
+          "kind": "devicetree",
+          "collection": "nodes",
+          "path": "/soc/serial@1000",
+          "offset": 0,
+          "limit": 1
+        }
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "view",
+        "parent_label": "board-v17",
+        "source_is_summary": false
+      }
+    },
+    {
+      "label": "retained-board-properties",
+      "name": "inspect_analysis_view",
+      "arguments": {
+        "source": {
+          "kind": "retained-evidence",
+          "evidence_id": {
+            "$json_file": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/field-tests/upstream-devicetree-2026-12-01/mcp-semantics/board-v17.evidence.json",
+            "select": [
+              "evidence_id"
+            ]
+          }
+        },
+        "view": {
+          "kind": "devicetree",
+          "collection": "properties",
+          "path": "/soc/serial@1000",
+          "offset": 1,
+          "limit": 2
+        }
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "view",
+        "parent_label": "board-v17",
+        "source_is_summary": false
+      }
+    },
+    {
+      "label": "retained-u64-reservation",
+      "name": "inspect_analysis_view",
+      "arguments": {
+        "source": {
+          "kind": "retained-evidence",
+          "evidence_id": {
+            "$json_file": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/field-tests/upstream-devicetree-2026-12-01/mcp-semantics/u64-reservations.evidence.json",
+            "select": [
+              "evidence_id"
+            ]
+          }
+        },
+        "view": {
+          "kind": "devicetree",
+          "collection": "reservations",
+          "offset": 1,
+          "limit": 1
+        }
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "view",
+        "parent_label": "u64-reservations",
+        "source_is_summary": false
+      }
+    },
+    {
+      "label": "retained-ambiguous-references",
+      "name": "inspect_analysis_view",
+      "arguments": {
+        "source": {
+          "kind": "retained-evidence",
+          "evidence_id": {
+            "$json_file": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/field-tests/upstream-devicetree-2026-12-01/mcp-semantics/phandle-identities.evidence.json",
+            "select": [
+              "evidence_id"
+            ]
+          }
+        },
+        "view": {
+          "kind": "devicetree",
+          "collection": "references",
+          "offset": 3,
+          "limit": 4
+        }
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "view",
+        "parent_label": "phandle-identities",
+        "source_is_summary": false
+      }
+    },
+    {
+      "label": "retained-alias-declarations",
+      "name": "inspect_analysis_view",
+      "arguments": {
+        "source": {
+          "kind": "retained-evidence",
+          "evidence_id": {
+            "$json_file": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/field-tests/upstream-devicetree-2026-12-01/mcp-semantics/alias-unknowns.evidence.json",
+            "select": [
+              "evidence_id"
+            ]
+          }
+        },
+        "view": {
+          "kind": "devicetree",
+          "collection": "aliases",
+          "offset": 1,
+          "limit": 3
+        }
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "view",
+        "parent_label": "alias-unknowns",
+        "source_is_summary": false
+      }
+    },
+    {
+      "label": "retained-parent-bus-reg",
+      "name": "inspect_analysis_view",
+      "arguments": {
+        "source": {
+          "kind": "retained-evidence",
+          "evidence_id": {
+            "$json_file": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/field-tests/upstream-devicetree-2026-12-01/mcp-semantics/noninherited-defaults.evidence.json",
+            "select": [
+              "evidence_id"
+            ]
+          }
+        },
+        "view": {
+          "kind": "devicetree",
+          "collection": "property-values",
+          "path": "/bus/device@100001234",
+          "property": "reg",
+          "facet": "reg",
+          "offset": 0,
+          "limit": 1
+        }
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "view",
+        "parent_label": "noninherited-defaults",
+        "source_is_summary": false
+      }
+    },
+    {
+      "label": "retained-zero-width-reg-unknown",
+      "name": "inspect_analysis_view",
+      "arguments": {
+        "source": {
+          "kind": "retained-evidence",
+          "evidence_id": {
+            "$json_file": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/field-tests/upstream-devicetree-2026-12-01/mcp-semantics/zero-cells.evidence.json",
+            "select": [
+              "evidence_id"
+            ]
+          }
+        },
+        "view": {
+          "kind": "devicetree",
+          "collection": "property-values",
+          "path": "/neither/item",
+          "property": "reg",
+          "facet": "reg",
+          "offset": 0,
+          "limit": 1
+        }
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "view",
+        "parent_label": "zero-cells",
+        "source_is_summary": false
+      }
+    }
+  ]
+}

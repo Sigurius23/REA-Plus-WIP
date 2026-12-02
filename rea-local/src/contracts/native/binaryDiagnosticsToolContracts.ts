@@ -1,4 +1,8 @@
 import {
+  inspectDevicetreeInputSchema,
+  devicetreeSchema,
+} from "../../domain/firmware/devicetree.js";
+import {
   searchChromiumResourcesInputSchema,
   chromiumResourceSearchSchema,
 } from "../../domain/native/chromiumResourceSearch.js";
@@ -39,8 +43,26 @@ import {
 export const inspectBinaryLayoutRequestSchema =
   inspectBinaryLayoutInputSchema.extend({ detail: analysisDetailSchema });
 
+export const inspectDevicetreeRequestSchema =
+  inspectDevicetreeInputSchema.extend({ detail: analysisDetailSchema });
+
 /** Offline binary diagnostics are independent of macOS process/UI providers. */
 export const BINARY_DIAGNOSTICS_TOOL_CONTRACTS = [
+  {
+    name: "inspect_devicetree",
+    ...toolContractMetadata("inspect_devicetree"),
+    kind: "native-provider",
+    description:
+      "Inspect a stable local flattened devicetree (FDT v16/v17) without executing firmware or controlling hardware. Preserves complete property bytes, source offsets, reservations, carrier trailing bytes and explicitly derived string/cell/reg candidates. Uses immediate-parent cell sizing and conservative phandle resolution with unresolved/ambiguous states. Caller budgets admit file, structure and decoded representation before expansion. Complete detail returns full Evidence; summary requires retained Evidence and supports inspect_analysis_view devicetree pages, including selected property bytes and values. Binding semantics, overlays, address translation and actual hardware state remain unknown. No active target or external engine is required.",
+    inputSchema: inspectDevicetreeRequestSchema,
+    outputSchema: analysisDetailOutputSchemaOf(devicetreeSchema),
+    examples: [
+      {
+        title: "Inspect a local device description",
+        input: { path: "/artifacts/board.dtb" },
+      },
+    ],
+  },
   {
     name: "inspect_native_table_dispatch",
     ...toolContractMetadata("inspect_native_table_dispatch"),

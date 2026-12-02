@@ -1,4 +1,4 @@
-# Arc / REA+ handoff — updated 2026-12-01
+# Arc / REA+ handoff — updated 2026-12-02
 
 ## Start here
 
@@ -18,13 +18,45 @@ Read `rea-local/AGENTS.md`,
 `rea-local/.agents/skills/reverse-engineer-anything/SKILL.md` (current version 44),
 `OPEN_TASKS.md`, and `field-tests/arc-analysis-dossier-2026-11-08.md`.
 The REA skill explicitly requests independent delegation in step 6; use
-distinct scopes when workers are available. Workers hit usage limits during
-this run. Their written artifacts survive; do not depend on their chat memory.
+distinct scopes when workers are available. The devicetree workers completed
+isolated parser, view, oracle and cleanup tasks; their written artifacts survive.
+Do not depend on worker chat memory.
 
 **Do not launch Arc, its helpers or shipped JavaScript. Do not visit recorded
 URLs, use accounts/profiles, submit requests to its services, or collect live
 UI/runtime behavior.** Owned source fixtures were compiled/analyzed and, where explicitly stated,
 replayed inside the bounded emulator; they were never launched as host programs. The earlier HeyClicky UI permission does not authorize Arc execution.
+
+## Latest devicetree integration (completed 2026-12-02)
+
+Read `field-tests/upstream-devicetree-2026-12-01.md`, its frozen runtime/source
+manifest and raw qualification records. `inspect_devicetree` / CLI
+`inspect-devicetree` inspect local FDT v16/v17 with full raw property bytes,
+reservations and qualified string/cell/reg/reference candidates. Retained
+summary and devicetree pages include selected bytes/values and all original
+limitations. Bindings, applied overlays and actual hardware remain unknown.
+
+454 tests across 43 files, 59 devicetree MCP calls (24 expected refusals), 60
+current CLI calls (35 whole Evidence pairs), 67 exact historical firmware
+Evidence matches, 38 authenticated snapshots and static/docs/discovery checks
+pass. The installed package gate passes with 209 tools and six prompts;
+six recorded owned lineages are verified empty after shutdown.
+Arc's full 2,518-instruction observation is identical. The old checkpoint
+generation was unavailable, so the fresh/published checkpoint source and its
+profile/Evidence digests legitimately differ; do not claim identical whole
+Evidence across those profiles. A first export refused an inherited existing
+historical path, preserved untouched; the qualified repeat used a new path and
+completed export/close with an empty verified owned lineage.
+
+Runtime: `rea-local/.cache/upstream-devicetree-runtime-2026-12-01`;
+source parent `e775520bbae58d5ce0a1073e5bc05d65880a2ecb`. Captures/verification
+span December 1–2; full raw attempt logs remain. No Arc/helper was launched.
+Continue item 62 with the separately qualified raw-image/RISC-V, expanded MIPS
+and PowerPC/DOL lanes, followed by the remaining overlapping tool groups.
+Compressed/source-dependent OTA, unknown type 14, signatures/source verification,
+recursive expansion, full Arc persistence/features and Client unknown revision 3
+remain open. `dtc` was absent; independent Python fixtures qualify this slice,
+not an external producer or physical device.
 
 ## Latest selected OTA reconstruction (completed 2026-12-01)
 
@@ -48,7 +80,7 @@ records this and the final package gate passed in a fresh run. Retain all captur
 Runtime: `rea-local/.cache/upstream-ota-reconstruction-runtime-2026-11-26`; source
 parent `07a22403ed38a5f1efa2b70bfbcae75039fd6344`.
 
-Continue with **devicetree inspection**. Compressed/source-dependent OTA, unknown
+The devicetree follow-up is recorded above. Compressed/source-dependent OTA, unknown
 operation 14, signatures/source-image verification, full Arc persistence/features,
 Client unknown revision 3, recursive expansion and raw CPU/board lanes remain open.
 The logical-clipping profile does not establish producer/device acceptance.

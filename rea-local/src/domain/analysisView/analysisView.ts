@@ -1,3 +1,11 @@
+import { devicetreeSchema } from "../firmware/devicetree.js";
+import {
+  devicetreeViewRequestSchema,
+  devicetreeSummarySchema,
+  devicetreePageContextSchema,
+  devicetreeViewItemsSchema,
+  projectDevicetreeView,
+} from "./devicetreeView.js";
 import {
   nativeObservationViewRequestSchema,
   nativeContextViewRequestSchema,
@@ -191,6 +199,7 @@ const nativeViewSchema = z.strictObject({
 
 /** Caller-selected projection of already completed analysis Evidence. */
 export const analysisViewRequestSchema = z.discriminatedUnion("kind", [
+  devicetreeViewRequestSchema,
   summaryViewSchema,
   facetViewSchema,
   itemViewSchema,
@@ -324,6 +333,7 @@ const viewResultBase = {
   parent_evidence_id: prefixedDigestSchema("ev"),
   parent_operation: z.enum([
     "inspect_binary_layout",
+    "inspect_devicetree",
     "analyze_javascript_application",
     "analyze_function",
     ...NATIVE_INVENTORY_OPERATIONS,
@@ -347,11 +357,19 @@ const viewResultBase = {
 /** Projected facts for one selected view of retained analysis Evidence. */
 export const analysisViewResultSchema = z.discriminatedUnion("kind", [
   z.strictObject({
+    kind: z.literal("devicetree"),
+    view: devicetreeViewRequestSchema,
+    devicetree: devicetreePageContextSchema,
+    items: devicetreeViewItemsSchema,
+    ...viewResultBase,
+  }),
+  z.strictObject({
     kind: z.literal("summary"),
     view: summaryViewSchema,
     procedure_address: z.string().nullable().optional(),
     items: nativeObservationItemsSchema.optional(),
     summary: z.union([
+      devicetreeSummarySchema,
       layoutSummarySchema,
       javascriptSummarySchema,
       nativeFunctionSummarySchema,
@@ -439,6 +457,10 @@ export interface AnalysisViewParent {
 
 /** View payload before the content digest is attached. */
 export type UnsignedAnalysisView =
+  | Omit<
+      Extract<AnalysisViewResult, { readonly kind: "devicetree" }>,
+      "view_digest"
+    >
   | Omit<
       Extract<AnalysisViewResult, { readonly kind: "native-observation" }>,
       "view_digest"
@@ -560,6 +582,22 @@ export const projectAnalysisView = (
   }
   if (parent.operation === "batch_decompile") {
     const projected = projectBatchDecompileView(parent, view);
+    return projected.ok ? ok(sealAnalysisView(projected.value)) : projected;
+  }
+  if (parent.operation === "inspect_devicetree") {
+    const tree = devicetreeSchema.safeParse(parent.normalizedResult);
+    if (!tree.success)
+      return err(
+        analysisViewInputError([
+          {
+            path: ["source"],
+            reason: "invalid_value",
+            message:
+              "Parent Evidence result does not match inspect_devicetree.",
+          },
+        ]),
+      );
+    const projected = projectDevicetreeView(parent, tree.data, view);
     return projected.ok ? ok(sealAnalysisView(projected.value)) : projected;
   }
   if (parent.operation === "inspect_binary_layout") {

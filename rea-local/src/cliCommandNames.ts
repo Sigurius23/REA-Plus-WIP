@@ -69,6 +69,7 @@ export const CLI_COMMANDS = Object.freeze({
   inspectManagedArtifact: "inspect-managed-artifact",
   inspectRecordedCrash: "inspect-recorded-crash",
   inspectBinaryLayout: "inspect-binary-layout",
+  inspectDevicetree: "inspect-devicetree",
   inspectPeResources: "inspect-pe-resources",
   inspectNativeTableDispatch: "inspect-native-table-dispatch",
   searchChromiumResources: "search-chromium-resources",

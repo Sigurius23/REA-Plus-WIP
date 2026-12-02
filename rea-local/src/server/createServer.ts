@@ -1,3 +1,4 @@
+import { registerDevicetreeTool } from "./registerDevicetreeTool.js";
 import { registerChromiumResourceSearchTool } from "./registerChromiumResourceSearchTool.js";
 import type { WasmArtifactService } from "../application/wasm/WasmArtifactService.js";
 import type { JvmArtifactService } from "../application/jvm/JvmArtifactService.js";
@@ -49,6 +50,7 @@ import { registerBinaryDiffTools } from "./registerBinaryDiffTools.js";
 import { registerLibraryIdentificationTools } from "./registerLibraryIdentificationTools.js";
 import { snapshotEnvironment } from "../process/snapshotEnvironment.js";
 import {
+  createDevicetreeService,
   createPeResourcesService,
   createNativeTableDispatchService,
   createChromiumResourcesService,
@@ -503,6 +505,7 @@ const registerConfiguredAnalysisTools = (
     evidenceById,
     recordEvidence,
     withAdmittedAnalysis,
+    artifactResources,
   }: ServerToolContext,
   android: AndroidAnalysisPort,
   wasmArtifact: WasmArtifactService,
@@ -528,6 +531,14 @@ const registerConfiguredAnalysisTools = (
   registerBinaryDiagnosticsTools(
     server,
     options.binaryLayout ?? createBinaryLayoutService(environment),
+    toolLogger,
+    recordEvidence,
+    evidenceById,
+    withAdmittedAnalysis,
+  );
+  registerDevicetreeTool(
+    server,
+    createDevicetreeService(artifactResources),
     toolLogger,
     recordEvidence,
     evidenceById,

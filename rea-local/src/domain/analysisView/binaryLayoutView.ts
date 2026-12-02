@@ -153,6 +153,12 @@ export const projectBinaryLayoutView = (
   view: AnalysisViewRequest,
 ): Result<UnsignedAnalysisView, AnalysisError> => {
   const shared = parentFields(parent, layout);
+  if (view.kind === "devicetree")
+    return err(
+      layoutIncompatible(
+        "Devicetree views require inspect_devicetree Evidence.",
+      ),
+    );
   if (
     view.kind === "native" ||
     view.kind === "native-inventory" ||

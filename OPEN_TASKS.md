@@ -4,6 +4,19 @@ Open work on `main` following PR #1 and the field tests.
 
 ## Status
 
+- **Devicetree inspection integrated (2026-12-02, item 62 partial):**
+  New target-free CLI/MCP FDT v16/v17 inspection reuses the FIT validator,
+  preserves full raw properties/reservations and explicit derived unknowns,
+  and provides retained summary/metadata/bytes/value pages. Caller budgets
+  replace hidden ceilings; scoped stable reads retain failed cleanup ownership.
+  454 tests, 59 devicetree MCP calls (24 expected refusals), 60 CLI calls,
+  67 complete historical firmware Evidence matches and 38 authenticated snapshots
+  pass. Arc's complete reducer observation is identical; its Evidence identity
+  correctly changes with the newly published checkpoint generation. Static,
+  docs, discovery and package checks pass (209 tools / six prompts).
+  Raw CPU/board lanes and broader integration/full Arc remain open. See
+  [qualification](field-tests/upstream-devicetree-2026-12-01.md).
+
 - **Selected OTA partition reconstruction integrated (2026-12-01, item 62 partial):**
   Explicit original-index selection adds a complete REPLACE/ZERO logical image
   with ordered write provenance, overlap/clipping facts and partition SHA-256
@@ -12,7 +25,7 @@ Open work on `main` following PR #1 and the field tests.
   host-capacity remedies. 385 tests, 150 qualified MCP calls (45 expected refusals),
   58 CLI calls, ten image oracles, 91 readbacks, 37 historical snapshots and
   check/docs/discovery/package gates pass. Thirty-one historical firmware Evidence
-  records and Arc's complete reducer Evidence remain unchanged. Devicetree is next;
+  records and Arc's complete reducer Evidence remain unchanged. The devicetree follow-up is recorded above;
   compressed/source-dependent OTA and full Arc remain open. See
   [qualification](field-tests/upstream-ota-reconstruction-2026-11-26.md).
 
@@ -2001,7 +2014,13 @@ numbered defect was reproduced, and full Arc feature recovery remains open.
         385 tests, public CLI/MCP, ten independent image oracles, unchanged default/
         historical firmware and Arc Evidence, and package gates qualify this slice.
         See [qualification](field-tests/upstream-ota-reconstruction-2026-11-26.md).
-      - [ ] Devicetree inspection is next. Compressed/source-dependent OTA,
+      - [x] Devicetree inspection and retained views (2026-12-02): FDT v16/v17,
+        complete source properties/reservations, qualified cell/reg/reference
+        interpretation and paged metadata/bytes/values. 454 tests, 59 public MCP
+        calls, 60 current CLI calls, 67 historical Evidence matches and static
+        Arc observation parity qualify this slice. See
+        [qualification](field-tests/upstream-devicetree-2026-12-01.md).
+      - [ ] Compressed/source-dependent OTA,
         unknown type 14, signatures and source-image verification remain unqualified;
         selected partition SHA checks establish consistency only. Legacy OTA v1 and
         historical pre-version boot headers remain outside the profile. UF2
