@@ -562,3 +562,40 @@ code. REA+ projects that as a disk resource constraint with capacity remediation
 arbitrary remote error text and stale startup logs do not establish exhaustion.
 This includes failures while publishing the first owned checkpoint before the
 first requested read completes.
+
+## Explicit raw CPU images
+
+`open_binary` accepts `format: "raw-binary"` with required `architecture`,
+`load_address` and `entry_point`. File offset zero maps at `load_address`;
+`entry_point` independently selects an instruction inside that complete mapping.
+Both original spellings and canonical addresses, file size, SHA-256 and analysis
+conventions bind Evidence, session reuse and snapshots. Changing either address
+requires a distinct binding; a snapshot for a different map is refused.
+
+The initial Linux/macOS Ghidra profiles are x86 LE32, x86_64 LE64, ARMv7 A32 LE,
+AArch64 LE, 6502 LE and the default m68k BE **68040-superset** language. These
+fixed language/compiler specifications are analysis conventions, not recovered
+producer or board identities. ARM/arm64 entries need four-byte alignment and
+m68k entries two-byte alignment; no Thumb pointer bit is cleared. The load base
+may differ in alignment when the selected instruction entry is aligned.
+
+For example:
+
+```bash
+rea inspect-native-load-image /absolute/firmware.bin --target-format raw-binary --architecture arm --load-address 0x08000000 --entry-point 0x08000010 --provider ghidra --json
+```
+
+The private BinaryLoader import checks the complete original-file mapping before
+seeding the explicit entry, without rebasing the Program image base or executing
+the target. Load-image Evidence independently hashes the captured file using
+bounded streaming reads and compares original/modified file identity, complete
+file-backed mappings, entry coordinates and actual ARM TMode=0. Additional
+language-defined uninitialized memory is preserved as observation; initialized
+bytes without source provenance cause a mismatch. Mismatches retain their
+observations and individual checks.
+
+No reset-vector inference, device memory, boot execution, runtime imports,
+board-specific map, Thumb or alternate-endian interpretation is established.
+Owned checkpoints, existing projects, language overrides, extension mode and
+Windows raw imports remain outside this qualified profile. Other providers
+refuse explicit raw mappings rather than silently selecting a different loader.

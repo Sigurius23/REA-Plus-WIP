@@ -1,5 +1,5 @@
 import type {
-  BinaryArchitecture,
+  HeaderArchitecture,
   DexMetadata,
   MipsElfMetadata,
 } from "./binaryTargetTypes.js";
@@ -23,17 +23,17 @@ export type ExecutableMetadata =
     }
   | {
       readonly format: "mach-o" | "elf" | "dos-mz" | "dos-com";
-      readonly architecture: Exclude<BinaryArchitecture, "mips" | "dalvik">;
+      readonly architecture: Exclude<HeaderArchitecture, "mips" | "dalvik">;
       readonly availableArchitectures: readonly Exclude<
-        BinaryArchitecture,
+        HeaderArchitecture,
         "mips" | "dalvik"
       >[];
     }
   | {
       readonly format: "pe";
-      readonly architecture: Exclude<BinaryArchitecture, "mips" | "dalvik">;
+      readonly architecture: Exclude<HeaderArchitecture, "mips" | "dalvik">;
       readonly availableArchitectures: readonly Exclude<
-        BinaryArchitecture,
+        HeaderArchitecture,
         "mips" | "dalvik"
       >[];
       readonly executableRole:
@@ -131,8 +131,8 @@ const parseFatMachO = (
   const entrySize = is64 ? 32 : 20;
   if (count === 0 || count > 128 || bytes.length < 8 + count * entrySize)
     return err("truncated or invalid FAT architecture table");
-  const architectures: Exclude<BinaryArchitecture, "mips" | "dalvik">[] = [];
-  const sliceEnds = new Map<BinaryArchitecture, bigint>();
+  const architectures: Exclude<HeaderArchitecture, "mips" | "dalvik">[] = [];
+  const sliceEnds = new Map<HeaderArchitecture, bigint>();
   for (let index = 0; index < count; index += 1) {
     const entry = 8 + index * entrySize;
     const architecture = machArchitecture(read(entry));
@@ -269,7 +269,7 @@ export const parsePeRecord = (
 
 const peManagedStatus = (
   optionalHeader: Buffer,
-  architecture: BinaryArchitecture,
+  architecture: HeaderArchitecture,
 ): Result<boolean, string> => {
   if (optionalHeader.length < 2) return err("truncated PE optional header");
   const magic = optionalHeader.readUInt16LE(0);
@@ -298,7 +298,7 @@ const peManagedStatus = (
 
 const machArchitecture = (
   cpu: number,
-): Exclude<BinaryArchitecture, "mips" | "dalvik"> | undefined => {
+): Exclude<HeaderArchitecture, "mips" | "dalvik"> | undefined => {
   switch (cpu) {
     case 7:
       return "x86";
@@ -314,7 +314,7 @@ const machArchitecture = (
 
 const elfArchitecture = (
   machine: number,
-): Exclude<BinaryArchitecture, "dalvik"> | undefined => {
+): Exclude<HeaderArchitecture, "dalvik"> | undefined => {
   switch (machine) {
     case 3:
       return "x86";
@@ -332,7 +332,7 @@ const elfArchitecture = (
 
 const peArchitecture = (
   machine: number,
-): Exclude<BinaryArchitecture, "mips" | "dalvik"> | undefined => {
+): Exclude<HeaderArchitecture, "mips" | "dalvik"> | undefined => {
   switch (machine) {
     case 0x14c:
       return "x86";

@@ -1,0 +1,57 @@
+
+> rea-agents@6.4.0 test:focused
+> node scripts/run-development-tests.mjs focused tests/boundary/mcp/toolSchemaValidity.test.ts tests/boundary/filesystem/rawBinaryTarget.test.ts tests/boundary/filesystem/dosComTarget.test.ts src/domain/targetFormatSelection.test.ts src/domain/rawBinary.test.ts src/ghidra/GhidraRawLoadImage.test.ts src/ghidra/GhidraDosComLoadImage.test.ts src/ghidra/GhidraLoadImageValues.test.ts src/ghidra/GhidraLanguageOverride.test.ts
+
+Focused tests: tests/boundary/mcp/toolSchemaValidity.test.ts, tests/boundary/filesystem/rawBinaryTarget.test.ts, tests/boundary/filesystem/dosComTarget.test.ts, src/domain/targetFormatSelection.test.ts, src/domain/rawBinary.test.ts, src/ghidra/GhidraRawLoadImage.test.ts, src/ghidra/GhidraDosComLoadImage.test.ts, src/ghidra/GhidraLoadImageValues.test.ts, src/ghidra/GhidraLanguageOverride.test.ts
+
+   • turbo 2.11.7
+   • Running artifacts:skills, artifacts:mcp-catalog
+   • Remote caching disabled
+
+metadata:check: cache miss, executing 2426f57e63d92480
+metadata:check: 
+metadata:check: > rea-agents@6.4.0 metadata:check
+metadata:check: > node scripts/generate-package-metadata.mjs --check
+metadata:check: 
+compile: cache miss, executing 5ae8f795ebe3b381
+compile: 
+compile: > rea-agents@6.4.0 compile
+compile: > node scripts/clean-build-output.mjs && tsc -p tsconfig.build.json
+compile: 
+artifacts:mcp-catalog: cache miss, executing 056cb221c46b44b9
+artifacts:skills: cache miss, executing 4a8cfae9970b8a09
+artifacts:skills: 
+artifacts:skills: > rea-agents@6.4.0 artifacts:skills
+artifacts:skills: > node scripts/generate-skill-metadata.mjs
+artifacts:skills: 
+artifacts:mcp-catalog: 
+artifacts:mcp-catalog: > rea-agents@6.4.0 artifacts:mcp-catalog
+artifacts:mcp-catalog: > node scripts/generate-mcp-tool-catalog.mjs
+artifacts:mcp-catalog: 
+
+ Tasks:    4 successful, 4 total
+Cached:    0 cached, 4 total
+  Time:    7.829s 
+
+
+ RUN  v5.0.3 /Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/rea-local
+
+ ✓ |adapters| src/ghidra/GhidraLoadImageValues.test.ts (38 tests) 29ms
+ ✓ |adapters| src/ghidra/GhidraRawLoadImage.test.ts (20 tests) 13ms
+ ✓ |adapters| src/ghidra/GhidraDosComLoadImage.test.ts (13 tests) 16ms
+ ✓ |adapters| src/ghidra/GhidraLanguageOverride.test.ts (18 tests) 35ms
+ ✓ |boundary| tests/boundary/filesystem/rawBinaryTarget.test.ts (2 tests) 14ms
+ ✓ |boundary| tests/boundary/filesystem/dosComTarget.test.ts (6 tests) 133ms
+ ✓ |domain| src/domain/rawBinary.test.ts (24 tests) 7ms
+ ✓ |domain| src/domain/targetFormatSelection.test.ts (2 tests) 7ms
+ ✓ |mcp-boundary| tests/boundary/mcp/toolSchemaValidity.test.ts (8 tests) 2282ms
+   ✓ MCP JSON Schema validity (2)
+     ✓ advertises valid input and output schemas for every canonical tool 700ms
+   ✓ MCP root input schemas (1)
+     ✓ advertises object roots while enforcing union requirements at runtime 1012ms
+
+ Test Files  9 passed (9)
+      Tests  131 passed (131)
+   Start at  10:28:39
+   Duration  5.11s (tests 45%, transform 30%, import 23%, worker 2%)
+

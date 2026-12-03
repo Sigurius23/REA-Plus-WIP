@@ -75,6 +75,8 @@ const SUPPORTED_ARCHITECTURES = new Set([
   "arm64",
   "mips",
   "dalvik",
+  "6502",
+  "m68k",
 ]);
 
 /** Ghidra candidate backed by an isolated ephemeral headless import. */
@@ -184,6 +186,14 @@ export class GhidraProvider implements AnalysisProviderCandidate {
         reason: `Ghidra v1 imports executable targets, not ${target.kind} targets.`,
         diagnostics,
       };
+    if (target.format === "raw-binary" && hostPlatform === "win32")
+      return {
+        status: "unsupported",
+        code: "target_format_unsupported",
+        reason:
+          "The initial raw import profile is qualified on Linux/macOS only.",
+        diagnostics,
+      };
     if (hostPlatform === "win32")
       return inspectWindowsP0TargetSupport(target, diagnostics);
     const mipsReason =
@@ -227,6 +237,17 @@ export class GhidraProvider implements AnalysisProviderCandidate {
     target: BinaryTarget,
     options?: AnalysisProfileResolutionOptions,
   ) {
+    if (
+      target.format === "raw-binary" &&
+      (this.config.ghidraNativeAotJar !== undefined ||
+        this.config.ghidraExistingProject !== undefined ||
+        this.config.ghidraCheckpointDir !== undefined)
+    )
+      return err(
+        new ConfigurationError(
+          "Raw imports do not admit checkpoint, existing-project or extension modes until separately qualified",
+        ),
+      );
     const installation = this.#inspectInstallation();
     if (
       this.config.ghidraCheckpointDir !== undefined &&

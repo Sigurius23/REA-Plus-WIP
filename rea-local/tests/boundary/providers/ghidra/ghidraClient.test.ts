@@ -32,6 +32,8 @@ import { waitForExit as waitForChildExit } from "../../../support/process/proces
 import { createTestTempDirectory } from "../../../fixtures/temporaryDirectory.js";
 import { waitForDetachedProviderChild } from "../../../fixtures/providerProcess.js";
 import { spawnOwnedProviderProcess } from "../../../../src/process/ProviderProcess.js";
+import { OwnedFileHandle } from "../../../../src/filesystem/OwnedFileHandle.js";
+import { ProviderCleanupError } from "../../../../src/domain/providerCleanupError.js";
 
 const fixturePath = fileURLToPath(
   new URL("../../../fixtures/fakeGhidra.mjs", import.meta.url),
@@ -124,6 +126,8 @@ const clients: GhidraClient[] = [];
 const clientFor = (
   launcher: GhidraLauncher,
   options: {
+    readonly targetPath?: string;
+    readonly targetSha256?: string;
     readonly startupTimeoutMs?: number;
     readonly analysisTimeoutSeconds?: number;
     readonly onDiagnostic?: (event: GhidraDiagnostic) => void;
@@ -134,8 +138,8 @@ const clientFor = (
 ): GhidraClient => {
   const client = new GhidraClient({
     launcher,
-    targetPath: fixturePath,
-    targetSha256: TARGET_SHA256,
+    targetPath: options.targetPath ?? fixturePath,
+    targetSha256: options.targetSha256 ?? TARGET_SHA256,
     transport: options.transport ?? HOST_TRANSPORT,
     providerVersion: PROVIDER_VERSION,
     profileDigest: PROFILE_DIGEST,
@@ -162,6 +166,10 @@ describe("GhidraClient captured source snapshot", () => {
   it("exposes the immutable import snapshot only during the live session", async () => {
     const client = clientFor(new FixtureLauncher());
     await expect(client.readTargetSnapshot()).resolves.toMatchObject({
+      ok: false,
+      error: { kind: "protocol" },
+    });
+    await expect(client.hashTargetSnapshot()).resolves.toMatchObject({
       ok: false,
       error: { kind: "protocol" },
     });
@@ -199,6 +207,78 @@ describe("GhidraClient captured source snapshot", () => {
       ok: false,
       error: { kind: "protocol" },
     });
+    await expect(client.hashTargetSnapshot()).resolves.toMatchObject({
+      ok: false,
+      error: { kind: "protocol" },
+    });
+  });
+
+  it("streams the private captured identity after the original changes and preserves custom cancellation", async () => {
+    const root = await createTestTempDirectory("rea-ghidra-snapshot-hash-");
+    const path = join(root, "input.bin");
+    const original = Buffer.alloc(2 * 65536 + 17);
+    for (let index = 0; index < original.length; index++)
+      original[index] = index % 251;
+    const sha256 = createHash("sha256").update(original).digest("hex");
+    await writeFile(path, original);
+    const client = clientFor(new FixtureLauncher(), {
+      targetPath: path,
+      targetSha256: sha256,
+    });
+    const started = await client.start();
+    if (!started.ok) throw started.error;
+    await writeFile(path, "changed original input");
+    await expect(client.hashTargetSnapshot()).resolves.toEqual({
+      ok: true,
+      value: { sha256, bytes: original.length },
+    });
+    const controller = new AbortController();
+    const reason = { message: "caller cancelled this hash", identity: 7 };
+    controller.abort(reason);
+    const cancelled = await client.hashTargetSnapshot(controller.signal);
+    if (cancelled.ok)
+      throw Error("Aborted snapshot hash unexpectedly completed");
+    expect(cancelled.error.kind).toBe("cancelled");
+    expect(cancelled.error.cause).toBe(reason);
+    await expect(client.hashTargetSnapshot()).resolves.toEqual({
+      ok: true,
+      value: { sha256, bytes: original.length },
+    });
+  });
+
+  it("retains a failed hash descriptor close and retries the same owner during shutdown", async () => {
+    const launcher = new FixtureLauncher();
+    const client = clientFor(launcher);
+    const started = await client.start();
+    if (!started.ok) throw started.error;
+    let retained: unknown;
+    const failure = new Error("transient snapshot descriptor close failure");
+    const close = vi
+      .spyOn(OwnedFileHandle.prototype, "close")
+      .mockRejectedValueOnce(failure);
+    try {
+      const hashed = await client.hashTargetSnapshot();
+      retained = close.mock.contexts[0];
+      if (hashed.ok)
+        throw Error("Unconfirmed descriptor close reported success");
+      expect(hashed.error.kind).toBe("protocol");
+      expect(hashed.error.cleanupFailure).toBeInstanceOf(ProviderCleanupError);
+      expect(hashed.error.cleanupFailure?.cleanupIncomplete).toBe(true);
+      expect(
+        hashed.error.cleanupFailure?.cleanupResources.length,
+      ).toBeGreaterThan(0);
+    } finally {
+      close.mockRestore();
+    }
+    if (!(retained instanceof OwnedFileHandle))
+      throw Error("Hash descriptor owner was not captured");
+    expect(retained.handle.fd).toBeGreaterThanOrEqual(0);
+    await client.close();
+    expect(retained.handle.fd).toBe(-1);
+    const runtimeRoot = launcher.runtimeRoots[0];
+    if (runtimeRoot === undefined)
+      throw Error("Ghidra runtime root was not captured");
+    await expect(access(runtimeRoot)).rejects.toMatchObject({ code: "ENOENT" });
   });
 });
 

@@ -1,3 +1,4 @@
+import { attestGhidraRawBinaryLoadImage } from "./GhidraRawLoadImage.js";
 import type { AnalysisOperation } from "../application/AnalysisProvider.js";
 import { AnalysisCancelledError } from "../domain/analysisErrorCore.js";
 import type { BinaryTarget } from "../domain/binaryTargetTypes.js";
@@ -18,6 +19,14 @@ import type { GhidraTargetSnapshot } from "./GhidraClient.js";
 import type { GhidraSessionError } from "./GhidraSessionError.js";
 
 type LoadImageSnapshotClient = {
+  readonly hashTargetSnapshot?: (
+    signal?: AbortSignal,
+  ) => Promise<
+    Result<
+      { readonly sha256: string; readonly bytes: number },
+      GhidraSessionError
+    >
+  >;
   readonly readTargetSnapshot?: (
     maximumBytes?: number,
     signal?: AbortSignal,
@@ -53,6 +62,31 @@ export const attestGhidraNativeLoadImage = async (
   if (isSignalAborted(signal))
     return err(new AnalysisCancelledError(operation));
   const observations = nativeLoadImageObservationSchema.parse(measured);
+  if (target.format === "raw-binary") {
+    if (client.hashTargetSnapshot === undefined)
+      return err(
+        new ProviderAdapterError("ghidra", operation, {
+          diagnostics: {
+            reason:
+              "The Ghidra client does not expose a streaming immutable snapshot identity.",
+          },
+        }),
+      );
+    const snapshot = await client.hashTargetSnapshot(signal);
+    if (!snapshot.ok) return err(mapSessionError(snapshot.error));
+    const result = attestGhidraRawBinaryLoadImage(
+      snapshot.value,
+      target,
+      observations,
+    );
+    return result.ok
+      ? ok(jsonValueSchema.parse(result.value))
+      : err(
+          new ProviderAdapterError("ghidra", operation, {
+            diagnostics: { reason: result.error },
+          }),
+        );
+  }
   if (target.format === "pe") {
     if (nativeAotResult === undefined)
       return err(

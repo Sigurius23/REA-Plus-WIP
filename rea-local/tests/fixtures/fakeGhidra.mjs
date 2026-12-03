@@ -226,6 +226,7 @@ const sessionInfo = ({
     "shutdown",
     "inspect_native_load_image",
     "read_bytes",
+    "search_bytes",
     "address_to_file_offset",
     "address_name",
     "list_documents",

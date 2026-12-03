@@ -1,3 +1,4 @@
+import { hashOpenedRegularFile } from "../filesystem/StableFileHash.js";
 import {
   ghidraCheckpointFailure,
   GhidraCheckpoint,
@@ -312,6 +313,90 @@ export class GhidraClient {
       parameters,
       options.signal === undefined ? {} : { signal: options.signal },
     );
+  }
+
+  /** Stream the private snapshot identity without allocating the complete raw image. */
+  async hashTargetSnapshot(
+    signal?: AbortSignal,
+  ): Promise<
+    Result<
+      { readonly sha256: string; readonly bytes: number },
+      GhidraSessionError
+    >
+  > {
+    if (this.#snapshotPath === undefined)
+      return err(
+        this.#failure(
+          "protocol",
+          "Ghidra target snapshot is unavailable before startup or after close",
+        ),
+      );
+    try {
+      signal?.throwIfAborted();
+      const handle = await openRegularFile(this.#snapshotPath, {
+        symlinks: "reject",
+        signal,
+      });
+      const owner = new OwnedFileHandle(handle);
+      this.#snapshotOwners.add(owner);
+      let outcome:
+        | {
+            readonly kind: "complete";
+            readonly value: { sha256: string; bytes: number };
+          }
+        | { readonly kind: "failed"; readonly cause: unknown };
+      try {
+        outcome = {
+          kind: "complete",
+          value: await hashOpenedRegularFile(
+            handle,
+            this.#snapshotPath,
+            signal,
+          ),
+        };
+      } catch (cause) {
+        outcome = { kind: "failed", cause };
+      }
+      try {
+        await owner.close();
+        this.#snapshotOwners.delete(owner);
+      } catch (cause) {
+        const failure = this.#failure(
+          signal?.aborted === true ? "cancelled" : "protocol",
+          "Ghidra snapshot hash or descriptor cleanup failed",
+          outcome.kind === "failed" ? outcome.cause : cause,
+        );
+        return err(
+          new GhidraSessionError(
+            failure.kind,
+            failure.message,
+            failure.diagnostics,
+            {
+              cause: failure,
+              cleanupFailure: new ProviderCleanupError(
+                "ghidra",
+                [this.#snapshotPath],
+                {
+                  reason:
+                    "The snapshot descriptor remains owned for a later close.",
+                },
+                { cause },
+              ),
+            },
+          ),
+        );
+      }
+      if (outcome.kind === "failed") throw outcome.cause;
+      return ok(outcome.value);
+    } catch (cause) {
+      return err(
+        this.#failure(
+          signal?.aborted === true ? "cancelled" : "protocol",
+          "Ghidra target snapshot could not be hashed for raw import verification",
+          cause,
+        ),
+      );
+    }
   }
 
   /** Read the private immutable source for independent import verification. */

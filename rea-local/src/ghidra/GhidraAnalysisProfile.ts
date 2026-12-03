@@ -1,3 +1,4 @@
+import { ghidraRawBinaryLanguage } from "./GhidraRawBinaryLanguage.js";
 import type {
   AnalysisProfileResolution,
   ProviderIdentity,
@@ -94,6 +95,17 @@ export const resolveGhidraAnalysisProfile = async (
     : null;
   if (pspExtension !== null && !pspExtension.ok) return pspExtension;
   const provider = { ...identity, version: installation.providerVersion };
+  const raw = target.format === "raw-binary" ? target.rawBinary : undefined;
+  const rawLanguage =
+    raw === undefined ? undefined : ghidraRawBinaryLanguage(raw.architecture);
+  if (raw !== undefined && languageOverride !== undefined)
+    return err(
+      new AnalysisUnsupportedTargetError(
+        "resolve_analysis_profile",
+        target.path,
+        "Raw interpretation pins its qualified language; REA_GHIDRA_LANGUAGE_ID cannot override it.",
+      ),
+    );
   const dosMz = target.format === "dos-mz";
   const dosCom = target.format === "dos-com";
   const dos = dosMz || dosCom;
@@ -143,7 +155,22 @@ export const resolveGhidraAnalysisProfile = async (
         ].sort(),
         import_mode: "ephemeral-source-immutable",
         annotation_policy: "atomic-function-entry-metadata-v1",
-        load_image_observations: "source-mappings-entry-context-v2",
+        load_image_observations:
+          target.architecture === "arm"
+            ? "source-mappings-entry-context-tmode-v3"
+            : "source-mappings-entry-context-v2",
+        ...(raw === undefined
+          ? {}
+          : {
+              raw_binary: raw,
+              raw_import: "explicit-base-entry-v1",
+              load_image_evidence: "independent-raw-mapping-context-v1",
+              raw_byte_order: raw.architecture === "m68k" ? "big" : "little",
+              raw_compiler_convention:
+                "analysis-convention-not-producer-identity",
+              raw_mode:
+                raw.architecture === "arm" ? "A32" : "fixed-language-default",
+            }),
         function_body_evidence: "complete-inclusive-ranges-v1",
         function_references: "complete-body-and-entry-reference-manager-v2",
         string_inventory_evidence: "defined-data-coverage-v1",
@@ -190,24 +217,32 @@ export const resolveGhidraAnalysisProfile = async (
             }
           : {}),
         decompiler_jump_loads: true,
-        loader: dosMz
-          ? "MzLoader"
-          : dosCom
+        loader:
+          raw !== undefined
             ? "BinaryLoader"
-            : dex !== null
-              ? GHIDRA_DEX_LOADER
-              : "auto-from-header",
-        language_id: dos
-          ? "x86:LE:16:Real Mode"
-          : dex !== null
-            ? dalvikLanguageForDex(dex.dex)
-            : (languageOverride?.languageId ?? "auto-from-header"),
+            : dosMz
+              ? "MzLoader"
+              : dosCom
+                ? "BinaryLoader"
+                : dex !== null
+                  ? GHIDRA_DEX_LOADER
+                  : "auto-from-header",
+        language_id:
+          rawLanguage !== undefined
+            ? rawLanguage.languageId
+            : dos
+              ? "x86:LE:16:Real Mode"
+              : dex !== null
+                ? dalvikLanguageForDex(dex.dex)
+                : (languageOverride?.languageId ?? "auto-from-header"),
         compiler_spec_id:
-          dos || dex !== null
-            ? DALVIK_COMPILER_SPEC_ID
-            : languageOverride === undefined
-              ? "auto-default"
-              : (languageOverride.compilerSpecId ?? "language-default"),
+          rawLanguage !== undefined
+            ? rawLanguage.compilerSpecId
+            : dos || dex !== null
+              ? DALVIK_COMPILER_SPEC_ID
+              : languageOverride === undefined
+                ? "auto-default"
+                : (languageOverride.compilerSpecId ?? "language-default"),
         ...(languageOverride === undefined
           ? {}
           : { language_selection: "configured-v1" }),

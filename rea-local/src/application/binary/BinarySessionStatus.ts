@@ -92,6 +92,9 @@ export const binarySessionStatus = ({
     : {
         open: true,
         ...common,
+        ...(target.rawBinary === undefined
+          ? {}
+          : { raw_binary: target.rawBinary }),
         ...(target.espFlashSelection === undefined
           ? {}
           : { esp_flash_selection: target.espFlashSelection }),

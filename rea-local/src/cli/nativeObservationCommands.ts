@@ -1,3 +1,4 @@
+import { rawBinaryCliOptions, cliRawBinarySelection } from "./options.js";
 import { z } from "incur";
 import type { Logger } from "pino";
 import type { DirectAnalysis } from "../composition/directAnalysis.js";
@@ -48,6 +49,7 @@ export function registerNativeObservationCommands(
     options: z.object({
       provider: providerSelectionOption,
       "target-format": formatSelectionOption,
+      ...rawBinaryCliOptions,
       "staging-dir": stagingDirSelectionOption,
       detail: z.enum(["complete", "summary"]).default("complete"),
       "evidence-output": z.string().min(1).optional(),
@@ -73,6 +75,7 @@ export function registerNativeObservationCommands(
               ...directAnalysisOptions(logger, {
                 providerId: o.provider,
                 formatHint: o["target-format"],
+                rawBinarySelection: cliRawBinarySelection(o),
                 stagingDir: o["staging-dir"],
               }),
               signal,

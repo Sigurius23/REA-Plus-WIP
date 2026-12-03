@@ -1,3 +1,4 @@
+import { rawBinaryCliOptions, cliRawBinarySelection } from "./options.js";
 import { toolContract } from "../contracts/toolContracts.js";
 import { byteSearchPageFields } from "../domain/native/bytePattern.js";
 import { jsonObjectSchema } from "../domain/jsonValue.js";
@@ -41,6 +42,7 @@ export const registerCoreNativeCommands = (
     args: z.object({ path: z.string().describe("Local executable path") }),
     options: z.object({
       "target-format": formatSelectionOption,
+      ...rawBinaryCliOptions,
       "staging-dir": stagingDirSelectionOption,
       provider: providerSelectionOption,
     }),
@@ -53,6 +55,7 @@ export const registerCoreNativeCommands = (
           directAnalysisOptions(logger, {
             providerId: options.provider,
             formatHint: options["target-format"],
+            rawBinarySelection: cliRawBinarySelection(options),
             stagingDir: options["staging-dir"],
           }),
         ),
@@ -72,6 +75,7 @@ export const registerCoreNativeCommands = (
         .default(256)
         .describe("Requested byte count"),
       "target-format": formatSelectionOption,
+      ...rawBinaryCliOptions,
       "staging-dir": stagingDirSelectionOption,
       provider: providerSelectionOption,
     }),
@@ -84,6 +88,7 @@ export const registerCoreNativeCommands = (
           directAnalysisOptions(logger, {
             providerId: options.provider,
             formatHint: options["target-format"],
+            rawBinarySelection: cliRawBinarySelection(options),
             stagingDir: options["staging-dir"],
           }),
         ),
@@ -97,6 +102,7 @@ export const registerCoreNativeCommands = (
     }),
     options: z.object({
       "target-format": formatSelectionOption,
+      ...rawBinaryCliOptions,
       "staging-dir": stagingDirSelectionOption,
       provider: providerSelectionOption,
     }),
@@ -109,6 +115,7 @@ export const registerCoreNativeCommands = (
           directAnalysisOptions(logger, {
             providerId: options.provider,
             formatHint: options["target-format"],
+            rawBinarySelection: cliRawBinarySelection(options),
             stagingDir: options["staging-dir"],
           }),
         ),
@@ -172,6 +179,7 @@ export const registerCoreNativeCommands = (
         .default(1000)
         .describe("Maximum nodes on this page"),
       "target-format": formatSelectionOption,
+      ...rawBinaryCliOptions,
       "staging-dir": stagingDirSelectionOption,
       provider: providerSelectionOption,
     }),
@@ -193,6 +201,7 @@ export const registerCoreNativeCommands = (
           directAnalysisOptions(logger, {
             providerId: options.provider,
             formatHint: options["target-format"],
+            rawBinarySelection: cliRawBinarySelection(options),
             stagingDir: options["staging-dir"],
           }),
         ),
@@ -207,6 +216,7 @@ export const registerCoreNativeCommands = (
       type: z.string().optional().describe("Exact database type category path"),
       address: z.string().optional().describe("Exact native address"),
       "target-format": formatSelectionOption,
+      ...rawBinaryCliOptions,
       "staging-dir": stagingDirSelectionOption,
       provider: providerSelectionOption,
     }),
@@ -224,6 +234,7 @@ export const registerCoreNativeCommands = (
           directAnalysisOptions(logger, {
             providerId: options.provider,
             formatHint: options["target-format"],
+            rawBinarySelection: cliRawBinarySelection(options),
             stagingDir: options["staging-dir"],
           }),
         ),
@@ -244,6 +255,7 @@ export const registerCoreNativeCommands = (
       }),
       options: z.object({
         "target-format": formatSelectionOption,
+        ...rawBinaryCliOptions,
         "staging-dir": stagingDirSelectionOption,
         provider: providerSelectionOption,
         ...(operation === "inspect_native_instruction"
@@ -272,6 +284,7 @@ export const registerCoreNativeCommands = (
             directAnalysisOptions(logger, {
               providerId: options.provider,
               formatHint: options["target-format"],
+              rawBinarySelection: cliRawBinarySelection(options),
               stagingDir: options["staging-dir"],
             }),
           ),
@@ -332,6 +345,7 @@ const registerNativeDispatchMetadataCommand = (
         .optional()
         .describe("Load or update the local analysis snapshot"),
       "target-format": formatSelectionOption,
+      ...rawBinaryCliOptions,
       "staging-dir": stagingDirSelectionOption,
       provider: providerSelectionOption,
     }),
@@ -373,6 +387,7 @@ const registerNativeDispatchMetadataCommand = (
             snapshotPath: options.snapshot,
             providerId: options.provider,
             formatHint: options["target-format"],
+            rawBinarySelection: cliRawBinarySelection(options),
             stagingDir: options["staging-dir"],
           }),
         ),
@@ -420,6 +435,7 @@ const registerNativeUiActionCommand = (
         .default(500)
         .describe("Maximum returned graph edges"),
       "target-format": formatSelectionOption,
+      ...rawBinaryCliOptions,
       "staging-dir": stagingDirSelectionOption,
       provider: providerSelectionOption,
     }),
@@ -437,6 +453,7 @@ const registerNativeUiActionCommand = (
           directAnalysisOptions(logger, {
             providerId: options.provider,
             formatHint: options["target-format"],
+            rawBinarySelection: cliRawBinarySelection(options),
             stagingDir: options["staging-dir"],
           }),
         ),
@@ -462,6 +479,7 @@ const registerNativeApiCommand = (
         .optional()
         .describe("Load and update a local analysis snapshot"),
       "target-format": formatSelectionOption,
+      ...rawBinaryCliOptions,
       "staging-dir": stagingDirSelectionOption,
       provider: providerSelectionOption,
     }),
@@ -475,6 +493,7 @@ const registerNativeApiCommand = (
             snapshotPath: options.snapshot,
             providerId: options.provider,
             formatHint: options["target-format"],
+            rawBinarySelection: cliRawBinarySelection(options),
             stagingDir: options["staging-dir"],
           }),
         ),
@@ -506,6 +525,7 @@ const registerAnnotationCommand = (
         .optional()
         .describe("Inline entry comment; empty text clears it"),
       "target-format": formatSelectionOption,
+      ...rawBinaryCliOptions,
       "staging-dir": stagingDirSelectionOption,
       provider: providerSelectionOption,
     }),
@@ -527,6 +547,7 @@ const registerAnnotationCommand = (
           directAnalysisOptions(logger, {
             providerId: options.provider,
             formatHint: options["target-format"],
+            rawBinarySelection: cliRawBinarySelection(options),
             stagingDir: options["staging-dir"],
           }),
         ),
@@ -551,6 +572,7 @@ function registerByteSearchCommand(
       ...byteSearchPageFields,
       provider: providerSelectionOption,
       "target-format": formatSelectionOption,
+      ...rawBinaryCliOptions,
       "staging-dir": stagingDirSelectionOption,
     }),
     run: ({ args, options: o }) =>
@@ -586,6 +608,7 @@ function registerByteSearchCommand(
               ...directAnalysisOptions(logger, {
                 providerId: o.provider,
                 formatHint: o["target-format"],
+                rawBinarySelection: cliRawBinarySelection(o),
                 stagingDir: o["staging-dir"],
               }),
               signal,

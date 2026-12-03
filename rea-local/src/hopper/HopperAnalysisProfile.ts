@@ -109,6 +109,14 @@ export const hopperLoaderArgsForTarget = (
   if (target.kind === "database") return ok([]);
   if (target.kind !== "executable")
     return err(new ProviderAdapterError("hopper", "resolve_analysis_profile"));
+  if (target.format === "raw-binary")
+    return err(
+      new AnalysisCapabilityUnavailableError(
+        "hopper",
+        "resolve_analysis_profile",
+        "Raw mappings are qualified only with Ghidra.",
+      ),
+    );
   const architecture = target.architecture;
   if (architecture === "mips")
     return err(
@@ -155,7 +163,10 @@ export const hopperLoaderArgsForTarget = (
 };
 
 const hopperArchitectureFlag = (
-  architecture: Exclude<BinaryArchitecture, "mips" | "dalvik">,
+  architecture: Exclude<
+    BinaryArchitecture,
+    "mips" | "dalvik" | "6502" | "m68k"
+  >,
 ): string => {
   switch (architecture) {
     case "x86":

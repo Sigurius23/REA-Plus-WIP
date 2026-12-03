@@ -4,6 +4,20 @@ Open work on `main` following PR #1 and the field tests.
 
 ## Status
 
+- **Explicit raw CPU imports integrated (2026-12-03, item 62 partial):**
+  Six fixed Ghidra profiles now require independent load/entry declarations and
+  preserve their original/canonical values through target, Evidence and snapshot
+  identity. Real mapping, instruction, entry-context and rebind checks pass.
+  Fixed the inherited Raw Binary/DOS COM preparation assumption and shared
+  execution/cached-subject identity loss; the latter has a direct cache regression.
+  311 tests pass with one Windows-only skip; 154 raw MCP calls, 22 whole CLI/MCP
+  Evidence pairs across 36 CLI checks, 67 historical Evidence matches and static
+  Arc observation parity qualify the slice. Type/lint/docs/discovery and package
+  checks pass (209 tools / six prompts). Four LLVM producers and two manual
+  6502/m68k recipes are distinguished; no device/boot/runtime behavior is claimed.
+  RISC-V, expanded MIPS and PowerPC/DOL remain open. See
+  [qualification](field-tests/upstream-raw-images-2026-12-02.md).
+
 - **Devicetree inspection integrated (2026-12-02, item 62 partial):**
   New target-free CLI/MCP FDT v16/v17 inspection reuses the FIT validator,
   preserves full raw properties/reservations and explicit derived unknowns,
@@ -2026,8 +2040,21 @@ numbered defect was reproduced, and full Arc feature recovery remains open.
         historical pre-version boot headers remain outside the profile. UF2
         file-container reconstruction and MD5/tag interpretation remain unsupported.
         Recursive expansion and raw CPU/board loading are separate scope.
-    - [ ] Qualify raw-image/RISC-V, expanded MIPS and PowerPC/DOL lanes
-      separately. Upstream raw ARM remains A32; Cortex-M/Thumb is not established.
+    - [ ] Qualify CPU and board loaders as separate lanes.
+      - [x] Explicit raw images (2026-12-03): x86/x86_64, ARM A32 LE, arm64 LE,
+        6502 and m68k default 68040-superset profiles; independent load/entry,
+        full source mapping/identity, measured TMode and lifecycle qualification.
+        Fixed raw preparation and shared fallback/cache subject preservation.
+        See [qualification](field-tests/upstream-raw-images-2026-12-02.md).
+      - [ ] RISC-V RV32/RV64 LE executable profiles; ISA declarations and RV32
+        soft-float calling convention require separate qualification.
+      - [ ] PowerPC32 BE executable pinning, then explicit DOL section/BSS loading.
+        Paired-single and other processor variants remain outside the profile.
+      - [ ] Expanded MIPS legacy/attribute, soft-float, relocatable and MIPS16
+        shared-image lanes. Existing qualified carved-MIPS partial declarations
+        remain explicit and supported; the suspected coverage bug was reviewed
+        and was intentional documented behavior, so no tightening was applied.
+      Upstream raw ARM remains A32; Cortex-M/Thumb is not established.
     - [ ] Review native diagnostics, APK signing/JNI/R8, standalone packages,
       language/data inspectors and network/browser/Electron additions against
       overlapping local tools.

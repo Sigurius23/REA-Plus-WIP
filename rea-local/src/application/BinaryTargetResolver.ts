@@ -1,3 +1,8 @@
+import {
+  admitRawBinary,
+  rawBinarySelectionInputSchema,
+} from "../domain/rawBinary.js";
+import type { RawBinarySelectionInput } from "../domain/rawBinary.js";
 import { hasAndroidBootImageMagic } from "../domain/firmware/androidBootImage.js";
 import { hasAndroidOtaPayloadMagic } from "../domain/firmware/androidOtaImage.js";
 import { espFlashSelectionInputSchema } from "../domain/targetFormatSelection.js";
@@ -65,6 +70,7 @@ export interface BinaryTargetResolverOptions {
   readonly hostArchitecture?: NodeJS.Architecture;
   readonly targetKind?: BinaryTarget["kind"];
   readonly formatHint?: TargetFormatHint;
+  readonly rawBinarySelection?: Partial<RawBinarySelectionInput>;
   readonly espFlashSelection?: EspFlashSelectionInput;
   /** Staging root for container-member extraction; unset uses a sibling directory. */
   readonly stagingDir?: string;
@@ -100,17 +106,30 @@ export const parseBinaryTarget = async (
   );
   if (!flash.success)
     return err(new BinaryTargetError(input, flash.error.message));
+  if (options.rawBinarySelection !== undefined && formatHint !== "raw-binary")
+    return err(
+      new BinaryTargetError(
+        input,
+        "Raw CPU/load/entry selection requires format=raw-binary",
+      ),
+    );
+  const rawSelection =
+    formatHint === "raw-binary"
+      ? rawBinarySelectionInputSchema.safeParse(options.rawBinarySelection)
+      : undefined;
+  if (rawSelection !== undefined && !rawSelection.success)
+    return err(new BinaryTargetError(input, rawSelection.error.message));
   const fragment = splitContainerFragment(input);
   if (fragment !== null) {
     const containerInput = isAbsolute(fragment.container)
       ? fragment.container
       : resolve(cwd, fragment.container);
     if (await isExistingRegularFile(containerInput)) {
-      if (formatHint === "esp-flash-image")
+      if (formatHint === "esp-flash-image" || formatHint === "raw-binary")
         return err(
           new BinaryTargetError(
             input,
-            "ESP flash interpretation requires the complete carrier, not an archive member selector",
+            "Explicit flash/raw interpretation requires the complete regular file, not an archive member selector",
           ),
         );
       const member = validateMemberSelector(fragment.member, input);
@@ -141,6 +160,13 @@ export const parseBinaryTarget = async (
     throwIfTargetResolutionCancelled(signal);
     const canonical = await realpath(candidate);
     throwIfTargetResolutionCancelled(signal);
+    if (formatHint === "raw-binary" && !(await stat(canonical)).isFile())
+      return err(
+        new BinaryTargetError(
+          input,
+          "raw-binary requires an explicit regular file, not an application bundle or directory",
+        ),
+      );
     const resolved = await resolveAppBundle(canonical);
     throwIfTargetResolutionCancelled(signal);
     if (!resolved.ok) return err(resolved.error);
@@ -170,6 +196,40 @@ export const parseBinaryTarget = async (
           kind: "archive",
           format: "esp-flash-image",
           espFlashSelection: flash.data,
+        });
+      }
+      if (formatHint === "raw-binary") {
+        if (targetKind !== undefined && targetKind !== "executable")
+          return err(
+            new BinaryTargetError(
+              path,
+              "raw-binary requires an executable analysis target kind",
+            ),
+          );
+        if (rawSelection?.success !== true)
+          return err(
+            new BinaryTargetError(
+              path,
+              "raw-binary requires architecture, load_address and entry_point",
+            ),
+          );
+        const admitted = admitRawBinary({
+          architecture: rawSelection.data.architecture,
+          loadAddress: rawSelection.data.load_address,
+          entryPoint: rawSelection.data.entry_point,
+          fileBytes: metadata.size,
+        });
+        if (!admitted.ok)
+          return err(new BinaryTargetError(path, admitted.error.reason));
+        return ok({
+          path,
+          sourcePath: canonical,
+          sha256: await sha256Handle(handle, path, metadata, signal),
+          kind: "executable",
+          format: "raw-binary",
+          architecture: admitted.value.architecture,
+          availableArchitectures: [admitted.value.architecture],
+          rawBinary: admitted.value,
         });
       }
       if (formatHint === "dos-com") {
@@ -327,6 +387,7 @@ const detectArtifactFormat = async (
       | "pe"
       | "dos-mz"
       | "dos-com"
+      | "raw-binary"
       | "dex"
     >
   | undefined
@@ -416,7 +477,14 @@ const namedArtifactFormat = (
 const isArchiveFormat = (
   format: Exclude<
     BinaryTarget["format"],
-    "analysis-database" | "mach-o" | "elf" | "pe" | "dos-mz" | "dos-com" | "dex"
+    | "analysis-database"
+    | "mach-o"
+    | "elf"
+    | "pe"
+    | "dos-mz"
+    | "dos-com"
+    | "raw-binary"
+    | "dex"
   >,
 ): format is Exclude<
   Extract<BinaryTarget, { kind: "archive" }>["format"],

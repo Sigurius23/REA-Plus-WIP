@@ -1,3 +1,4 @@
+import { rawBinarySelectionInputSchema } from "../domain/rawBinary.js";
 import { isAbsolute } from "node:path";
 import {
   espFlashSelectionInputSchema,
@@ -38,12 +39,13 @@ const stagingDirSchema = localPathStringSchema
   );
 
 /** Input contract for opening a target with an optional staged snapshot. */
-export const openBinaryInputSchema = z
+const ordinaryOpenBinaryInputSchema = z
   .strictObject({
     path: binaryTargetPathSchema,
     ...espFlashSelectionInputSchema.shape,
     staging_dir: stagingDirSchema.optional(),
     format: targetFormatHintSchema
+      .exclude(["raw-binary"])
       .optional()
       .describe(
         "Explicit dos-com or esp-flash-image interpretation; omission preserves header-based detection",
@@ -61,6 +63,18 @@ export const openBinaryInputSchema = z
             message: "Flash offsets require format=esp-flash-image",
           });
   });
+
+/** Raw interpretation requires all mapping declarations in the advertised schema. */
+export const openBinaryInputSchema = z.discriminatedUnion("format", [
+  ordinaryOpenBinaryInputSchema,
+  z.strictObject({
+    path: binaryTargetPathSchema,
+    format: z.literal("raw-binary"),
+    ...rawBinarySelectionInputSchema.shape,
+    provider_id: analysisProviderSelectorSchema.optional(),
+    snapshot_path: snapshotPathSchema.optional(),
+  }),
+]);
 
 /** Input contract for closing a target after an optional atomic snapshot. */
 export const closeBinaryInputSchema = z.strictObject({

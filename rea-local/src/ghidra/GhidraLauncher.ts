@@ -1,3 +1,8 @@
+import {
+  rawBinaryAdmissionSchema,
+  type RawBinaryAdmission,
+} from "../domain/rawBinary.js";
+import { ghidraRawBinaryLanguage } from "./GhidraRawBinaryLanguage.js";
 import type { GhidraPackedProgram } from "./GhidraCheckpoint.js";
 import {
   GHIDRA_SEED_SCRIPT,
@@ -107,6 +112,7 @@ export interface GhidraHeadlessLauncherOptions {
   /** Select the admitted 16-bit real-mode MZ import instead of auto-detection. */
   readonly dosMz?: true;
   readonly dosCom?: true;
+  readonly rawBinary?: RawBinaryAdmission;
   /** Forced Dalvik language committed by the DEX-header analysis profile. */
   readonly dex?: string;
   /** Explicit import language committed by the analysis profile. */
@@ -246,6 +252,9 @@ export class GhidraHeadlessLauncher implements GhidraLauncher {
         descriptorPath: paths.descriptorPath,
         ghidraLogPath: paths.ghidraLogPath,
         scriptLogPath: paths.scriptLogPath,
+        ...(this.options.rawBinary === undefined
+          ? {}
+          : { rawBinary: this.options.rawBinary }),
         ...(this.options.dosCom === undefined
           ? {}
           : { dosCom: this.options.dosCom }),
@@ -457,6 +466,7 @@ export interface GhidraHeadlessArgumentOptions {
   readonly psp?: true;
   readonly dosMz?: true;
   readonly dosCom?: true;
+  readonly rawBinary?: RawBinaryAdmission;
   /** Forced Dalvik language id for a DEX import, committed from the header version. */
   readonly dex?: string;
   readonly languageOverride?: GhidraLanguageOverride;
@@ -474,6 +484,24 @@ export const ghidraHeadlessArguments = (
     (options.platform ?? process.platform) === "win32" ? win32 : posix;
   const bridgeDirectory = scriptPath.dirname(options.bridgeScriptPath);
   const override = options.languageOverride;
+  const raw =
+    options.rawBinary === undefined
+      ? undefined
+      : rawBinaryAdmissionSchema.parse(options.rawBinary);
+  const rawLanguage =
+    raw === undefined ? undefined : ghidraRawBinaryLanguage(raw.architecture);
+  if (
+    raw !== undefined &&
+    (options.packedProgramPath !== undefined ||
+      options.dosMz ||
+      options.dosCom ||
+      options.psp ||
+      options.dex !== undefined ||
+      override !== undefined)
+  )
+    throw new GhidraLaunchError(
+      "Raw import cannot combine another loader, checkpoint or language override",
+    );
   const existing = options.existingProject;
   if (existing !== undefined) {
     if (
@@ -481,6 +509,7 @@ export const ghidraHeadlessArguments = (
       options.psp ||
       options.dosMz ||
       options.dosCom ||
+      options.rawBinary !== undefined ||
       options.dex !== undefined ||
       override !== undefined ||
       options.seedPath !== undefined ||
@@ -543,53 +572,64 @@ export const ghidraHeadlessArguments = (
     ...(options.packedProgramPath !== undefined ? ["-noanalysis"] : []),
     ...(options.packedProgramPath !== undefined
       ? []
-      : options.dosMz === true
+      : raw !== undefined && rawLanguage !== undefined
         ? [
             "-loader",
-            "MzLoader",
+            "BinaryLoader",
+            "-loader-baseAddr",
+            raw.loadAddress.slice(2),
             "-processor",
-            "x86:LE:16:Real Mode",
+            rawLanguage.languageId,
             "-cspec",
-            "default",
+            rawLanguage.compilerSpecId,
           ]
-        : options.dosCom === true
+        : options.dosMz === true
           ? [
               "-loader",
-              "BinaryLoader",
-              "-loader-baseAddr",
-              "1000:0100",
+              "MzLoader",
               "-processor",
               "x86:LE:16:Real Mode",
               "-cspec",
               "default",
             ]
-          : options.psp === true
+          : options.dosCom === true
             ? [
                 "-loader",
-                "PspElfLoader",
+                "BinaryLoader",
+                "-loader-baseAddr",
+                "1000:0100",
                 "-processor",
-                "Allegrex:LE:32:default",
+                "x86:LE:16:Real Mode",
                 "-cspec",
                 "default",
               ]
-            : options.dex !== undefined
+            : options.psp === true
               ? [
                   "-loader",
-                  "DexLoader",
+                  "PspElfLoader",
                   "-processor",
-                  options.dex,
+                  "Allegrex:LE:32:default",
                   "-cspec",
                   "default",
                 ]
-              : override !== undefined
+              : options.dex !== undefined
                 ? [
+                    "-loader",
+                    "DexLoader",
                     "-processor",
-                    override.languageId,
-                    ...(override.compilerSpecId === undefined
-                      ? []
-                      : ["-cspec", override.compilerSpecId]),
+                    options.dex,
+                    "-cspec",
+                    "default",
                   ]
-                : []),
+                : override !== undefined
+                  ? [
+                      "-processor",
+                      override.languageId,
+                      ...(override.compilerSpecId === undefined
+                        ? []
+                        : ["-cspec", override.compilerSpecId]),
+                    ]
+                  : []),
     ...(options.analysisTimeoutSeconds === undefined
       ? []
       : ["-analysisTimeoutPerFile", String(options.analysisTimeoutSeconds)]),
@@ -607,6 +647,16 @@ export const ghidraHeadlessArguments = (
           scriptPath.join(bridgeDirectory, "ReaGhidraPrepareCom.java"),
         ]
       : []),
+    ...(raw === undefined || rawLanguage === undefined
+      ? []
+      : [
+          "-preScript",
+          scriptPath.join(bridgeDirectory, "ReaGhidraPrepareRaw.java"),
+          rawLanguage.languageId,
+          raw.loadAddress,
+          raw.entryPoint,
+          String(raw.fileBytes),
+        ]),
     // Seeds follow any loader preparation and precede default auto-analysis.
     ...(options.seedPath === undefined
       ? []

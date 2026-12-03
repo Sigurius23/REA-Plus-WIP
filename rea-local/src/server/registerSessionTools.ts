@@ -202,6 +202,15 @@ const registerOpenLifecycleTool = ({
       const opened = await logToolExecution(logger, openContract.name, () =>
         session.open(input.path, {
           signal: context.mcpReq.signal,
+          ...(input.format === "raw-binary"
+            ? {
+                rawBinarySelection: {
+                  architecture: input.architecture,
+                  load_address: input.load_address,
+                  entry_point: input.entry_point,
+                },
+              }
+            : {}),
           ...(input.format !== "esp-flash-image"
             ? {}
             : {
@@ -215,7 +224,7 @@ const registerOpenLifecycleTool = ({
                 },
               }),
           ...(input.format === undefined ? {} : { formatHint: input.format }),
-          ...(input.staging_dir === undefined
+          ...(!("staging_dir" in input) || input.staging_dir === undefined
             ? {}
             : { stagingDir: input.staging_dir }),
           ...(input.provider_id === undefined
@@ -231,6 +240,9 @@ const registerOpenLifecycleTool = ({
               value: {
                 path: opened.value.path,
                 format: opened.value.format,
+                ...(opened.value.rawBinary === undefined
+                  ? {}
+                  : { raw_binary: opened.value.rawBinary }),
                 ...(opened.value.espFlashSelection === undefined
                   ? {}
                   : { esp_flash_selection: opened.value.espFlashSelection }),

@@ -1,3 +1,4 @@
+import type { RawBinarySelectionInput } from "../../domain/rawBinary.js";
 import type { EspFlashSelectionInput } from "../../domain/targetFormatSelection.js";
 import type { TargetFormatHint } from "../../domain/targetFormatSelection.js";
 import type { AnalysisProviderSelector } from "../../contracts/providerSelection.js";
@@ -23,6 +24,7 @@ export interface BinarySessionOpenOptions {
   readonly signal?: AbortSignal;
   readonly targetKind?: BinaryTarget["kind"];
   readonly formatHint?: TargetFormatHint;
+  readonly rawBinarySelection?: Partial<RawBinarySelectionInput>;
   readonly espFlashSelection?: EspFlashSelectionInput;
   /** Staging root for container-member extraction; unset stages beside the container. */
   readonly stagingDir?: string;
@@ -73,6 +75,9 @@ export const resolveSessionOpen = async (
     ...(options.targetKind === undefined
       ? {}
       : { targetKind: options.targetKind }),
+    ...(options.rawBinarySelection === undefined
+      ? {}
+      : { rawBinarySelection: options.rawBinarySelection }),
     ...(options.espFlashSelection === undefined
       ? {}
       : { espFlashSelection: options.espFlashSelection }),

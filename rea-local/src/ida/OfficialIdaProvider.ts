@@ -113,6 +113,14 @@ export class OfficialIdaProvider implements AnalysisProviderCandidate {
       target_kind: target.kind,
       target_format: target.format,
     };
+    if (target.format === "raw-binary")
+      return {
+        status: "unsupported",
+        code: "target_format_unsupported",
+        reason:
+          "Explicit raw mapping is qualified only for the Ghidra provider; select Ghidra.",
+        diagnostics,
+      };
     if (target.kind !== "executable")
       return {
         status: "unsupported",

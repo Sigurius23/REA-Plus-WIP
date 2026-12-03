@@ -1,3 +1,7 @@
+import {
+  rawBinarySelectionInputSchema,
+  type RawBinarySelectionInput,
+} from "../domain/rawBinary.js";
 import { isAbsolute } from "node:path";
 import {
   targetFormatHintSchema,
@@ -17,7 +21,36 @@ export const providerSelectionOption = analysisProviderSelectorSchema
 /** Caller-selected native or flash-carrier interpretation. */
 export const formatSelectionOption = targetFormatHintSchema
   .optional()
-  .describe("Explicit dos-com or esp-flash-image interpretation");
+  .describe("Explicit dos-com, esp-flash-image or raw-binary interpretation");
+
+export const rawBinaryCliOptions = {
+  architecture: rawBinarySelectionInputSchema.shape.architecture.optional(),
+  "load-address": rawBinarySelectionInputSchema.shape.load_address.optional(),
+  "entry-point": rawBinarySelectionInputSchema.shape.entry_point.optional(),
+};
+export type RawBinaryCliSelection = {
+  readonly architecture?: RawBinarySelectionInput["architecture"] | undefined;
+  readonly "load-address"?: string | undefined;
+  readonly "entry-point"?: string | undefined;
+};
+export const cliRawBinarySelection = (
+  input: RawBinaryCliSelection,
+): Partial<RawBinarySelectionInput> | undefined =>
+  input.architecture === undefined &&
+  input["load-address"] === undefined &&
+  input["entry-point"] === undefined
+    ? undefined
+    : {
+        ...(input.architecture === undefined
+          ? {}
+          : { architecture: input.architecture }),
+        ...(input["load-address"] === undefined
+          ? {}
+          : { load_address: input["load-address"] }),
+        ...(input["entry-point"] === undefined
+          ? {}
+          : { entry_point: input["entry-point"] }),
+      };
 
 /** Staging root for container-member opens like `/path/app.apk#classes.dex`. */
 export const stagingDirSelectionOption = localPathStringSchema
@@ -37,6 +70,7 @@ export type directAnalysisSettings = {
   readonly snapshotPath?: string | undefined;
   readonly providerId?: AnalysisProviderSelector | undefined;
   readonly formatHint?: TargetFormatHint | undefined;
+  readonly rawBinarySelection?: Partial<RawBinarySelectionInput> | undefined;
   readonly stagingDir?: string | undefined;
 };
 
@@ -46,6 +80,9 @@ export const directAnalysisOptions = (
 ) => ({
   logger,
   snapshotPath: settings.snapshotPath,
+  ...(settings.rawBinarySelection === undefined
+    ? {}
+    : { rawBinarySelection: settings.rawBinarySelection }),
   ...(settings.formatHint === undefined
     ? {}
     : { formatHint: settings.formatHint }),

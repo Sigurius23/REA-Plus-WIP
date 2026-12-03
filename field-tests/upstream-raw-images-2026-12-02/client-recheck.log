@@ -1,0 +1,54 @@
+
+> rea-agents@6.4.0 test:focused
+> node scripts/run-development-tests.mjs focused tests/boundary/providers/ghidra/ghidraClient.test.ts
+
+Focused tests: tests/boundary/providers/ghidra/ghidraClient.test.ts
+
+   • turbo 2.11.7
+   • Running artifacts:skills
+   • Remote caching disabled
+
+metadata:check: cache hit, replaying logs c88eb230cfbc0e3a
+metadata:check: 
+metadata:check: > rea-agents@6.4.0 metadata:check
+metadata:check: > node scripts/generate-package-metadata.mjs --check
+metadata:check: 
+compile: cache miss, executing a5ab0b4abd4911f8
+compile: 
+compile: > rea-agents@6.4.0 compile
+compile: > node scripts/clean-build-output.mjs && tsc -p tsconfig.build.json
+compile: 
+artifacts:skills: cache miss, executing f7bfe9636ff85b89
+artifacts:skills: 
+artifacts:skills: > rea-agents@6.4.0 artifacts:skills
+artifacts:skills: > node scripts/generate-skill-metadata.mjs
+artifacts:skills: 
+
+ Tasks:    3 successful, 3 total
+Cached:    1 cached, 3 total
+  Time:    8.178s 
+
+
+ RUN  v5.0.3 /Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/rea-local
+
+ ✓ |boundary| tests/boundary/providers/ghidra/ghidraClient.test.ts (35 tests) 13766ms
+   ✓ GhidraClient (11)
+     ✓ projects malformed startup as protocol 559ms
+     ✓ projects contradictory startup as protocol 559ms
+     ✓ projects future_id startup as protocol 559ms
+   ✓ GhidraClient startup lifecycle (2)
+     ✓ applies one startup deadline and removes the private runtime 465ms
+     ✓ cancels startup promptly and leaves no project or process 506ms
+   ✓ GhidraClient established requests (2)
+     ✓ cancels queued work and stops active provider work on cancellation 614ms
+   ✓ Ghidra launcher rollback ownership (2)
+     ✓ retains the original process and runtime roots after ownership manifest write failure until cleanup succeeds 1300ms
+     ✓ retains the original process and runtime roots after cancellation after process creation until cleanup succeeds 1273ms
+   ✓ retains spawned rollback-discovered foreign detached processes and runtime roots across later closes 4437ms
+   ✓ retains injected rollback-discovered foreign detached processes and runtime roots across later closes 1508ms
+
+ Test Files  1 passed (1)
+      Tests  35 passed (35)
+   Start at  10:34:41
+   Duration  14.31s (tests 97%, transform 2%, import 1%)
+

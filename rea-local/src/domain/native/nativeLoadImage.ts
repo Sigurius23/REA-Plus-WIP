@@ -1,3 +1,4 @@
+import { rawBinaryAdmissionSchema } from "../rawBinary.js";
 import { z } from "zod";
 import { nativeMetadataRecoverySummarySchema } from "./nativeMetadataRecovery.js";
 import { jsonValueSchema } from "../jsonValue.js";
@@ -84,7 +85,16 @@ export const nativeLoadImageCheckSchema = z.strictObject({
 });
 
 /** Read-only native image verification; verified applies only to declared coverage. */
-export const nativeLoadImageSchema = z.discriminatedUnion("status", [
+export const nativeLoadImageSchema = z.union([
+  z.strictObject({
+    status: z.enum(["verified", "mismatch"]),
+    format: z.literal("raw-binary"),
+    target_sha256: digest,
+    raw_binary: rawBinaryAdmissionSchema,
+    observations: nativeLoadImageObservationSchema,
+    checks: z.array(nativeLoadImageCheckSchema),
+    limitations: z.array(z.string().min(1)),
+  }),
   z.strictObject({
     status: z.literal("unsupported"),
     reason: z.string().min(1),

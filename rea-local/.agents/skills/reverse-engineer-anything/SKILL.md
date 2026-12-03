@@ -57,6 +57,10 @@ explicit path or endpoint and do not need it.
   local path. Complete property bytes and qualified interpretations are preserved;
   use summary and retained devicetree pages for large results. This does not
   establish binding semantics, applied overlays or actual hardware state.
+- Headerless CPU image with known mapping: `open_binary` with `format: raw-binary`,
+  explicit `architecture`, `load_address` and independent `entry_point`; choose
+  Ghidra. No CPU/board detection or device execution is implied. ARM is A32 LE;
+  Thumb and alternate-endian variants need separate support.
 - Firmware image: `inspect_firmware_regions` when advertised. Use
   `extract_firmware` when extraction is requested, with a caller-selected new
   absolute output directory. These tools use caller-supplied Binwalk/Unblob on

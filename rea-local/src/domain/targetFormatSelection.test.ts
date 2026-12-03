@@ -53,6 +53,6 @@ it("rejects unused or misaligned flash selectors and preserves explicit zero", (
       path: "/tmp/a",
       format: "esp-flash-image",
       flash_offset: "0x00000000",
-    }).flash_offset,
-  ).toBe("0x00000000");
+    }),
+  ).toMatchObject({ flash_offset: "0x00000000" });
 });

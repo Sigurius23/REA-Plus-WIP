@@ -102,6 +102,14 @@ export class HopperProvider implements AnalysisProviderCandidate {
       target_format: target.format,
       architecture: target.architecture ?? null,
     };
+    if (target.format === "raw-binary")
+      return {
+        status: "unsupported",
+        code: "target_format_unsupported",
+        reason:
+          "Explicit raw mapping is qualified only for the Ghidra provider; select Ghidra.",
+        diagnostics,
+      };
     if (target.kind !== "executable" && target.kind !== "database")
       return {
         status: "unsupported",

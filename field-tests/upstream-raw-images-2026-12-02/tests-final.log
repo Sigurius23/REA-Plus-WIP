@@ -1,0 +1,86 @@
+
+> rea-agents@6.4.0 test:focused
+> node scripts/run-development-tests.mjs focused src/domain/analysisSnapshot.test.ts src/domain/evidence.test.ts src/domain/evidenceBundle.test.ts src/domain/rawBinary.test.ts src/domain/targetFormatSelection.test.ts src/ghidra/GhidraDosComLoadImage.test.ts src/ghidra/GhidraLanguageOverride.test.ts src/ghidra/GhidraLoadImageValues.test.ts src/ghidra/GhidraProvider.behavior.test.ts src/ghidra/GhidraRawLoadImage.test.ts tests/boundary/filesystem/analysisSnapshot.test.ts tests/boundary/filesystem/dosComTarget.test.ts tests/boundary/filesystem/rawBinaryTarget.test.ts tests/boundary/mcp/toolSchemaValidity.test.ts tests/boundary/providers/ghidra/ghidraClient.test.ts tests/boundary/providers/ghidra/ghidraLauncher.test.ts tests/composition/analysis-sessions/binarySession.test.ts tests/composition/analysis-sessions/binarySessionCleanupRetry.test.ts
+
+Focused tests: src/domain/analysisSnapshot.test.ts, src/domain/evidence.test.ts, src/domain/evidenceBundle.test.ts, src/domain/rawBinary.test.ts, src/domain/targetFormatSelection.test.ts, src/ghidra/GhidraDosComLoadImage.test.ts, src/ghidra/GhidraLanguageOverride.test.ts, src/ghidra/GhidraLoadImageValues.test.ts, src/ghidra/GhidraProvider.behavior.test.ts, src/ghidra/GhidraRawLoadImage.test.ts, tests/boundary/filesystem/analysisSnapshot.test.ts, tests/boundary/filesystem/dosComTarget.test.ts, tests/boundary/filesystem/rawBinaryTarget.test.ts, tests/boundary/mcp/toolSchemaValidity.test.ts, tests/boundary/providers/ghidra/ghidraClient.test.ts, tests/boundary/providers/ghidra/ghidraLauncher.test.ts, tests/composition/analysis-sessions/binarySession.test.ts, tests/composition/analysis-sessions/binarySessionCleanupRetry.test.ts
+
+   • turbo 2.11.7
+   • Running artifacts:skills, artifacts:mcp-catalog
+   • Remote caching disabled
+
+metadata:check: cache hit, replaying logs c88eb230cfbc0e3a
+metadata:check: 
+metadata:check: > rea-agents@6.4.0 metadata:check
+metadata:check: > node scripts/generate-package-metadata.mjs --check
+metadata:check: 
+compile: cache miss, executing d3e65df5926f434e
+compile: 
+compile: > rea-agents@6.4.0 compile
+compile: > node scripts/clean-build-output.mjs && tsc -p tsconfig.build.json
+compile: 
+artifacts:skills: cache miss, executing c1248295d1f4e414
+artifacts:mcp-catalog: cache miss, executing 51bf5ccdaa8095c4
+artifacts:skills: 
+artifacts:skills: > rea-agents@6.4.0 artifacts:skills
+artifacts:skills: > node scripts/generate-skill-metadata.mjs
+artifacts:skills: 
+artifacts:mcp-catalog: 
+artifacts:mcp-catalog: > rea-agents@6.4.0 artifacts:mcp-catalog
+artifacts:mcp-catalog: > node scripts/generate-mcp-tool-catalog.mjs
+artifacts:mcp-catalog: 
+
+ Tasks:    4 successful, 4 total
+Cached:    1 cached, 4 total
+  Time:    9.076s 
+
+
+ RUN  v5.0.3 /Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/rea-local
+
+ ✓ |adapters| src/ghidra/GhidraLanguageOverride.test.ts (18 tests) 43ms
+ ✓ |adapters| src/ghidra/GhidraProvider.behavior.test.ts (44 tests) 225ms
+ ✓ |adapters| src/ghidra/GhidraLoadImageValues.test.ts (38 tests) 28ms
+ ✓ |adapters| src/ghidra/GhidraDosComLoadImage.test.ts (13 tests) 14ms
+ ✓ |adapters| src/ghidra/GhidraRawLoadImage.test.ts (20 tests) 15ms
+ ✓ |boundary| tests/boundary/filesystem/analysisSnapshot.test.ts (11 tests) 612ms
+ ✓ |boundary| tests/boundary/filesystem/dosComTarget.test.ts (6 tests) 132ms
+ ✓ |boundary| tests/boundary/providers/ghidra/ghidraLauncher.test.ts (17 tests | 1 skipped) 11ms
+ ✓ |boundary| tests/boundary/filesystem/rawBinaryTarget.test.ts (2 tests) 14ms
+ ✓ |composition| tests/composition/analysis-sessions/binarySessionCleanupRetry.test.ts (11 tests) 5318ms
+   ✓ retains Hopper process handles, private files, and lease until an actual session cleanup retry succeeds 4993ms
+ ✓ |composition| tests/composition/analysis-sessions/binarySession.test.ts (32 tests) 177ms
+ ✓ |boundary| tests/boundary/providers/ghidra/ghidraClient.test.ts (35 tests) 12804ms
+   ✓ GhidraClient (11)
+     ✓ accepts an owned-socket result above the former 64 MiB ceiling 360ms
+     ✓ projects malformed startup as protocol 562ms
+     ✓ projects contradictory startup as protocol 617ms
+     ✓ projects future_id startup as protocol 673ms
+   ✓ GhidraClient startup lifecycle (2)
+     ✓ applies one startup deadline and removes the private runtime 464ms
+     ✓ cancels startup promptly and leaves no project or process 507ms
+   ✓ GhidraClient established requests (2)
+     ✓ cancels queued work and stops active provider work on cancellation 614ms
+   ✓ Ghidra launcher rollback ownership (2)
+     ✓ retains the original process and runtime roots after ownership manifest write failure until cleanup succeeds 1558ms
+     ✓ retains the original process and runtime roots after cancellation after process creation until cleanup succeeds 1311ms
+   ✓ retains spawned rollback-discovered foreign detached processes and runtime roots across later closes 2615ms
+   ✓ retains injected rollback-discovered foreign detached processes and runtime roots across later closes 1738ms
+ ✓ |domain| src/domain/evidence.test.ts (18 tests) 48ms
+ ✓ |domain| src/domain/analysisSnapshot.test.ts (6 tests) 84ms
+ ✓ |domain| src/domain/rawBinary.test.ts (24 tests) 4ms
+ ✓ |domain| src/domain/targetFormatSelection.test.ts (2 tests) 1ms
+ ✓ |domain| src/domain/evidenceBundle.test.ts (6 tests) 4660ms
+   ✓ evidenceBundleForTarget relationship pruning (2)
+     ✓ projects a valid graph with more than 125,000 dependents 4643ms
+ ✓ |mcp-boundary| tests/boundary/mcp/toolSchemaValidity.test.ts (8 tests) 2911ms
+   ✓ MCP JSON Schema validity (2)
+     ✓ advertises valid input and output schemas for every canonical tool 1247ms
+   ✓ MCP root input schemas (1)
+     ✓ advertises object roots while enforcing union requirements at runtime 1094ms
+   ✓ MCP process input JSON Schema (1)
+     ✓ advertises process strings without weakening terminal input 314ms
+
+ Test Files  18 passed (18)
+      Tests  310 passed | 1 skipped (311)
+   Start at  10:38:53
+   Duration  19.33s (tests 82%, transform 9%, import 8%)
+

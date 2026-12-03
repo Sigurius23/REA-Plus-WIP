@@ -1,3 +1,4 @@
+import { copyEvidenceSubjectTarget } from "../../domain/evidence.js";
 import type { BinaryTarget } from "../../domain/binaryTargetTypes.js";
 import type { AnalysisProfileCommitment } from "../../domain/analysisProfile.js";
 import type { JsonValue } from "../../domain/jsonValue.js";
@@ -288,27 +289,7 @@ export class AnalysisSnapshotCache {
         "Loaded from a local REA+ analysis snapshot; this call did not re-run the provider.",
       ],
       locations: cached.execution.locations,
-      subject:
-        subject === null
-          ? null
-          : subject.architecture === null
-            ? {
-                ...(subject.espFlashSelection === undefined
-                  ? {}
-                  : { espFlashSelection: subject.espFlashSelection }),
-                path: subject.path,
-                sha256: subject.sha256,
-                format: subject.format,
-              }
-            : {
-                ...(subject.espFlashSelection === undefined
-                  ? {}
-                  : { espFlashSelection: subject.espFlashSelection }),
-                path: subject.path,
-                sha256: subject.sha256,
-                format: subject.format,
-                architecture: subject.architecture,
-              },
+      subject: subject === null ? null : copyEvidenceSubjectTarget(subject),
     });
   }
 

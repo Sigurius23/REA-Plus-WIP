@@ -1,6 +1,10 @@
 import { z } from "zod";
 /** Caller-selected interpretation; omission preserves byte-based target detection. */
-export const targetFormatHintSchema = z.enum(["dos-com", "esp-flash-image"]);
+export const targetFormatHintSchema = z.enum([
+  "dos-com",
+  "esp-flash-image",
+  "raw-binary",
+]);
 export type TargetFormatHint = z.infer<typeof targetFormatHintSchema>;
 export const espFlashAddressSchema = z
   .string()

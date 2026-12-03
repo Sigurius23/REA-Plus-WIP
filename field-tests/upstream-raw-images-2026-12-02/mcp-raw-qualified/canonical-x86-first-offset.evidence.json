@@ -1,0 +1,94 @@
+{
+  "evidence_id": "ev_50b7b86ca84c4bd2fafe66785eaf7d5379db15c2b234ea5edc79656991a70492",
+  "subject": {
+    "name": "x86.bin",
+    "digest": {
+      "sha256": "1b743910a0170c92508ff3b40992a5a7ca7de318622244ad4054268a1eba1145"
+    },
+    "format": "raw-binary",
+    "architecture": "x86",
+    "local_path": "/private/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-raw-images-oracles-ju096ync/x86.bin"
+  },
+  "provider": {
+    "id": "ghidra",
+    "name": "Ghidra",
+    "version": "12.1.4"
+  },
+  "analysis_profile": {
+    "provider": {
+      "id": "ghidra",
+      "name": "Ghidra",
+      "version": "12.1.4"
+    },
+    "parameters": {
+      "target_kind": "executable",
+      "target_format": "raw-binary",
+      "architecture": "x86",
+      "available_architectures": [
+        "x86"
+      ],
+      "import_mode": "ephemeral-source-immutable",
+      "annotation_policy": "atomic-function-entry-metadata-v1",
+      "load_image_observations": "source-mappings-entry-context-v2",
+      "raw_binary": {
+        "architecture": "x86",
+        "loadAddress": "0x10000000",
+        "loadAddressSource": "0x10000000",
+        "entryPoint": "0x10000010",
+        "entryPointSource": "0x10000010",
+        "fileBytes": 26
+      },
+      "raw_import": "explicit-base-entry-v1",
+      "load_image_evidence": "independent-raw-mapping-context-v1",
+      "raw_byte_order": "little",
+      "raw_compiler_convention": "analysis-convention-not-producer-identity",
+      "raw_mode": "fixed-language-default",
+      "function_body_evidence": "complete-inclusive-ranges-v1",
+      "function_references": "complete-body-and-entry-reference-manager-v2",
+      "string_inventory_evidence": "defined-data-coverage-v1",
+      "location_resolution": "explicit-address-exact-entry-symbol-first-v3",
+      "instruction_flow_evidence": "decoded-return-pcode-v1",
+      "instruction_references": "exact-address-incoming-v1",
+      "function_boundary_observations": "ghidra-terminal-call-limitations-v1",
+      "no_return_repair": "returning-imports-decoded-return-v2",
+      "process_launch": "inspected-jvm-launch-support-v1",
+      "jump_table_evidence": "typed-case-default-blocks-v1",
+      "decompiler_jump_loads": true,
+      "loader": "BinaryLoader",
+      "language_id": "x86:LE:32:default",
+      "compiler_spec_id": "gcc",
+      "analyzer_preset": "ghidra-default"
+    },
+    "digest": "18636762da508b41a67f243155bbcfaf5508bf0f1fb63a97d16b38e672b0d269"
+  },
+  "predicate_type": "rea.analysis",
+  "operation": "address_to_file_offset",
+  "parameters": {
+    "address": "0x10000000"
+  },
+  "raw_result": {
+    "address": "0x10000000",
+    "file_offset": 0
+  },
+  "normalized_result": {
+    "address": "0x10000000",
+    "file_offset": 0
+  },
+  "confidence": "observed",
+  "authority": "shipped-artifact",
+  "environment": null,
+  "limitations": [
+    "The default profile requires Ghidra to report default auto-analysis complete; an explicitly bounded profile can admit a stable partial Program after its configured deadline. Every observation reports the measured analysis outcome.",
+    "The imported Program and temporary project are ephemeral and deleted on close. Annotation operations edit session database metadata; original executable bytes are never written.",
+    "Cancelling an active Ghidra request terminates its ephemeral database and discards session annotations. The selected target remains open; the next provider query imports the original artifact again.",
+    "Default-space addresses use lowercase 0x-prefixed hexadecimal; other address spaces use <percent-encoded-space>:0x<hex>.",
+    "Offsets come from Ghidra source-byte mappings, not virtual-address arithmetic. Uninitialized memory, missing mappings and ambiguous mappings fail explicitly.",
+    "Ghidra auto-analysis state: analysis_complete=true; analysis_timed_out=false.",
+    "macOS sessions require a matching executable Ghidra native decompiler; REA+ checks for it but does not build native components or change Gatekeeper quarantine state.",
+    "Raw binary is an explicit caller-selected analysis mapping, not format or CPU identification from the bytes. Both load address and instruction entry are declarations.",
+    "The fixed Ghidra language/compiler specification is an analysis convention, not the original compiler or board. ARM is A32 little-endian; m68k uses a 68040-superset decoder. Thumb and alternate-endian variants remain unsupported.",
+    "Reset vectors, runtime boot, devices, memory-mapped I/O, imports and board-specific memory are not established. Language-defined uninitialized memory is an observation, not captured device state. No target code is executed."
+  ],
+  "locations": [],
+  "evidence_links": []
+}

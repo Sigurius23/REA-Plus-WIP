@@ -134,6 +134,14 @@ export class Radare2Provider implements AnalysisProviderCandidate {
       target_format: target.format,
       architecture: target.kind === "executable" ? target.architecture : null,
     };
+    if (target.format === "raw-binary")
+      return {
+        status: "unsupported",
+        code: "target_format_unsupported",
+        reason:
+          "Explicit raw mapping is qualified only for the Ghidra provider; select Ghidra.",
+        diagnostics,
+      };
     if (target.kind !== "executable")
       return {
         status: "unsupported",

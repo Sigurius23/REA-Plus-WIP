@@ -5,7 +5,10 @@ import { NoBinaryOpenError } from "../../domain/configurationErrors.js";
 import { ProviderAdapterError } from "../../domain/providerAdapterError.js";
 import type { AnalysisError } from "../../domain/analysisErrorBase.js";
 import type { JsonValue } from "../../domain/jsonValue.js";
-import type { EvidenceSubjectTarget } from "../../domain/evidence.js";
+import {
+  copyEvidenceSubjectTarget,
+  type EvidenceSubjectTarget,
+} from "../../domain/evidence.js";
 import { err, ok, type Result } from "../../domain/result.js";
 import type {
   AnalysisClient,
@@ -114,17 +117,7 @@ export const bindExecutionTarget = (
   target: BinaryTarget,
 ): Result<AnalysisExecution, AnalysisError> => {
   if (!result.ok) return result;
-  const subject: EvidenceSubjectTarget = {
-    path: target.path,
-    sha256: target.sha256,
-    format:
-      target.format === "analysis-database"
-        ? "analysis-database"
-        : target.format,
-    ...(target.architecture === undefined
-      ? {}
-      : { architecture: target.architecture }),
-  };
+  const subject = copyEvidenceSubjectTarget(target);
   if (
     result.value.subject !== null &&
     result.value.subject.sha256 !== target.sha256 &&

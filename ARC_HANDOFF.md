@@ -1,4 +1,4 @@
-# Arc / REA+ handoff — updated 2026-12-02
+# Arc / REA+ handoff — updated 2026-12-03
 
 ## Start here
 
@@ -27,6 +27,42 @@ URLs, use accounts/profiles, submit requests to its services, or collect live
 UI/runtime behavior.** Owned source fixtures were compiled/analyzed and, where explicitly stated,
 replayed inside the bounded emulator; they were never launched as host programs. The earlier HeyClicky UI permission does not authorize Arc execution.
 
+## Latest explicit raw CPU integration (completed 2026-12-03)
+
+Read `field-tests/upstream-raw-images-2026-12-02.md` and the final frozen runtime,
+source commitments, independent receipts and verification records. The new
+`format: raw-binary` requires architecture, load_address and independent
+entry_point. Six fixed Ghidra profiles preserve caller spellings/canonical
+coordinates, file identity, complete mapping, entry mode and explicit unknowns.
+The profile is static; no board, boot, reset-vector, Thumb or runtime claim.
+
+311 selected tests pass / one Windows-only skip; 154 raw MCP calls (138 successes,
+16 refusals), 36 CLI checks / 22 whole Evidence pairs, 67 historical firmware
+Evidence matches, static Arc parity and the final package gate pass. Snapshot
+controls establish binding and saved Evidence; their provider-cache entry counts
+are zero, so they do not prove a cache hit. The separate application regression
+records and looks up an actual cached execution and preserves its raw subject.
+
+Actual issues fixed: raw entry/load conflation avoided in the new contract;
+shared bridge no longer assumes every Raw Binary import is DOS COM; generic
+fallback and cached-subject copies retain format-specific identity. A stale fake
+handshake capability list and SDK lifecycle/validation handling in qualification
+scripts were also repaired; failed attempts remain alongside the final run.
+
+Runtime: `rea-local/.cache/upstream-raw-images-runtime-2026-12-03-final`;
+source parent `cd24da74dcdcfc68311221b1f0420adbde3ae85e`. The initial frozen
+runtime is retained separately. Disk exhaustion interrupted source work on
+December 2; space was available on December 3 and final native checks resumed.
+Four LLVM producer profiles are independent; 6502/m68k have manual recipes with
+external assemblers/disassemblers explicitly skipped. Native execution was not
+performed. Only macOS Ghidra 12.1.4 was exercised in this field run.
+
+Continue item 62 with basic RISC-V / PowerPC header-and-language profiles, then
+DOL, with advanced MIPS/soft-float/relocation lanes kept independent. The MIPS
+partial-header concern was reviewed against existing docs/profile/Evidence and
+real-verifier assertions: it is intentional qualified support, not a bug.
+Full Arc persistence/features and Client unknown revision 3 remain open.
+
 ## Latest devicetree integration (completed 2026-12-02)
 
 Read `field-tests/upstream-devicetree-2026-12-01.md`, its frozen runtime/source
@@ -51,8 +87,8 @@ completed export/close with an empty verified owned lineage.
 Runtime: `rea-local/.cache/upstream-devicetree-runtime-2026-12-01`;
 source parent `e775520bbae58d5ce0a1073e5bc05d65880a2ecb`. Captures/verification
 span December 1–2; full raw attempt logs remain. No Arc/helper was launched.
-Continue item 62 with the separately qualified raw-image/RISC-V, expanded MIPS
-and PowerPC/DOL lanes, followed by the remaining overlapping tool groups.
+The explicit raw-image follow-up is recorded above. Continue the remaining
+RISC-V, expanded MIPS and PowerPC/DOL lanes independently.
 Compressed/source-dependent OTA, unknown type 14, signatures/source verification,
 recursive expansion, full Arc persistence/features and Client unknown revision 3
 remain open. `dtc` was absent; independent Python fixtures qualify this slice,

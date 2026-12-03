@@ -1,3 +1,8 @@
+import {
+  rawBinaryCliOptions,
+  cliRawBinarySelection,
+  type RawBinaryCliSelection,
+} from "./options.js";
 import { registerNativeObservationCommands } from "./nativeObservationCommands.js";
 import { registerNativeInventoryCommands } from "./nativeInventoryCommands.js";
 import { z } from "incur";
@@ -41,6 +46,7 @@ const procedureOption = z
 const standardAnalysisOptions = {
   snapshot: snapshotOption,
   "target-format": formatSelectionOption,
+  ...rawBinaryCliOptions,
   "staging-dir": stagingDirSelectionOption,
   provider: providerSelectionOption,
 };
@@ -57,7 +63,7 @@ const nativeDeliveryOptions = z.object({
 /** Route parsed standard options into direct-analysis execution options. */
 const directOptions = (
   logger: Logger,
-  options: {
+  options: RawBinaryCliSelection & {
     readonly snapshot?: string | undefined;
     readonly "target-format"?: TargetFormatHint | undefined;
     readonly provider?: AnalysisProviderSelector | undefined;
@@ -68,6 +74,7 @@ const directOptions = (
     snapshotPath: options.snapshot,
     providerId: options.provider,
     formatHint: options["target-format"],
+    rawBinarySelection: cliRawBinarySelection(options),
     stagingDir: options["staging-dir"],
   });
 

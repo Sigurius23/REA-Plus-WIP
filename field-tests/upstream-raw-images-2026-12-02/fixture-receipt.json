@@ -1,0 +1,1119 @@
+{
+  "schema_version": 1,
+  "builder": "field-tests/upstream-raw-images-2026-12-02/build_fixtures.py",
+  "scratch_root": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-raw-images-oracles-ju096ync",
+  "target_executed": false,
+  "production_modules_imported": false,
+  "installed_or_upgraded": false,
+  "tools": [
+    {
+      "name": "llvm-mc",
+      "selected_path": "/opt/homebrew/opt/llvm/bin/llvm-mc",
+      "real_path": "/opt/homebrew/Cellar/llvm/23.1.6/bin/llvm-mc",
+      "sha256": "9ccb08b0d85117a1302c8f5d742357cce0f9352d534c7319bb86f0332ac80833",
+      "version": "Homebrew LLVM version 23.1.6\n  Optimized build.\n\n  Registered Targets:\n    aarch64     - AArch64 (little endian)\n    aarch64_32  - AArch64 (little endian ILP32)\n    aarch64_be  - AArch64 (big endian)\n    amdgcn      - legacy name for amdgpu\n    amdgpu      - AMDGPU gfx6+\n    arm         - ARM\n    arm64       - ARM64 (little endian)\n    arm64_32    - ARM64 (little endian ILP32)\n    armeb       - ARM (big endian)\n    avr         - Atmel AVR Microcontroller\n    bpf         - BPF (host endian)\n    bpfeb       - BPF (big endian)\n    bpfel       - BPF (little endian)\n    hexagon     - Hexagon\n    lanai       - Lanai\n    loongarch32 - 32-bit LoongArch\n    loongarch64 - 64-bit LoongArch\n    mips        - MIPS (32-bit big endian)\n    mips64      - MIPS (64-bit big endian)\n    mips64el    - MIPS (64-bit little endian)\n    mipsel      - MIPS (32-bit little endian)\n    msp430      - MSP430 [experimental]\n    nvptx       - NVIDIA PTX 32-bit\n    nvptx64     - NVIDIA PTX 64-bit\n    ppc32       - PowerPC 32\n    ppc32le     - PowerPC 32 LE\n    ppc64       - PowerPC 64\n    ppc64le     - PowerPC 64 LE\n    r600        - AMD GPUs HD2XXX-HD6XXX\n    riscv32     - 32-bit RISC-V\n    riscv32be   - 32-bit big endian RISC-V\n    riscv64     - 64-bit RISC-V\n    riscv64be   - 64-bit big endian RISC-V\n    sparc       - Sparc\n    sparcel     - Sparc LE\n    sparcv9     - Sparc V9\n    spirv       - SPIR-V Logical\n    spirv32     - SPIR-V 32-bit\n    spirv64     - SPIR-V 64-bit\n    systemz     - SystemZ\n    thumb       - Thumb\n    thumbeb     - Thumb (big endian)\n    ve          - VE\n    wasm32      - WebAssembly 32-bit\n    wasm64      - WebAssembly 64-bit\n    x86         - 32-bit X86: Pentium-Pro and above\n    x86-64      - 64-bit X86: EM64T and AMD64\n    xcore       - XCore\n"
+    },
+    {
+      "name": "llvm-objcopy",
+      "selected_path": "/opt/homebrew/opt/llvm/bin/llvm-objcopy",
+      "real_path": "/opt/homebrew/Cellar/llvm/23.1.6/bin/llvm-objcopy",
+      "sha256": "e3d7523b80a734baaa2d7d852484b83e26a804906e26f67ea44d9dcc7fa40256",
+      "version": "llvm-objcopy, compatible with GNU objcopy\nHomebrew LLVM version 23.1.6\n  Optimized build.\n"
+    },
+    {
+      "name": "llvm-objdump",
+      "selected_path": "/opt/homebrew/opt/llvm/bin/llvm-objdump",
+      "real_path": "/opt/homebrew/Cellar/llvm/23.1.6/bin/llvm-objdump",
+      "sha256": "56c919004740c3c3604b5d5237b4b01190f61246be077513cc4a68a0967e71d3",
+      "version": "Homebrew LLVM version 23.1.6\n  Optimized build.\n\n\n  Registered Targets:\n    aarch64     - AArch64 (little endian)\n    aarch64_32  - AArch64 (little endian ILP32)\n    aarch64_be  - AArch64 (big endian)\n    amdgcn      - legacy name for amdgpu\n    amdgpu      - AMDGPU gfx6+\n    arm         - ARM\n    arm64       - ARM64 (little endian)\n    arm64_32    - ARM64 (little endian ILP32)\n    armeb       - ARM (big endian)\n    avr         - Atmel AVR Microcontroller\n    bpf         - BPF (host endian)\n    bpfeb       - BPF (big endian)\n    bpfel       - BPF (little endian)\n    hexagon     - Hexagon\n    lanai       - Lanai\n    loongarch32 - 32-bit LoongArch\n    loongarch64 - 64-bit LoongArch\n    mips        - MIPS (32-bit big endian)\n    mips64      - MIPS (64-bit big endian)\n    mips64el    - MIPS (64-bit little endian)\n    mipsel      - MIPS (32-bit little endian)\n    msp430      - MSP430 [experimental]\n    nvptx       - NVIDIA PTX 32-bit\n    nvptx64     - NVIDIA PTX 64-bit\n    ppc32       - PowerPC 32\n    ppc32le     - PowerPC 32 LE\n    ppc64       - PowerPC 64\n    ppc64le     - PowerPC 64 LE\n    r600        - AMD GPUs HD2XXX-HD6XXX\n    riscv32     - 32-bit RISC-V\n    riscv32be   - 32-bit big endian RISC-V\n    riscv64     - 64-bit RISC-V\n    riscv64be   - 64-bit big endian RISC-V\n    sparc       - Sparc\n    sparcel     - Sparc LE\n    sparcv9     - Sparc V9\n    spirv       - SPIR-V Logical\n    spirv32     - SPIR-V 32-bit\n    spirv64     - SPIR-V 64-bit\n    systemz     - SystemZ\n    thumb       - Thumb\n    thumbeb     - Thumb (big endian)\n    ve          - VE\n    wasm32      - WebAssembly 32-bit\n    wasm64      - WebAssembly 64-bit\n    x86         - 32-bit X86: Pentium-Pro and above\n    x86-64      - 64-bit X86: EM64T and AMD64\n    xcore       - XCore\n"
+    }
+  ],
+  "producers": [
+    {
+      "architecture": "x86",
+      "status": "assembled-extracted-and-disassembled",
+      "source": "sources/x86.s",
+      "source_sha256": "6d51253564bf08c67d8b06d7e353aba11c6ded1a3c2bfea31cfbf3ddf0e4b746",
+      "object_sha256": "a861acb4c6b0be0a67322a4d1e10223f13e94cad2be044e6577664bb696d2183",
+      "object_bytes": 284,
+      "text_hex": "b82a000000c3",
+      "commands": [
+        {
+          "argv": [
+            "/opt/homebrew/opt/llvm/bin/llvm-mc",
+            "-triple=i386-unknown-none",
+            "-filetype=obj",
+            "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/field-tests/upstream-raw-images-2026-12-02/sources/x86.s",
+            "-o",
+            "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-raw-images-oracles-ju096ync/x86.o"
+          ],
+          "exit_code": 0,
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "argv": [
+            "/opt/homebrew/opt/llvm/bin/llvm-objcopy",
+            "-O",
+            "binary",
+            "--only-section=.text",
+            "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-raw-images-oracles-ju096ync/x86.o",
+            "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-raw-images-oracles-ju096ync/x86.code"
+          ],
+          "exit_code": 0,
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "argv": [
+            "/opt/homebrew/opt/llvm/bin/llvm-objdump",
+            "--disassemble",
+            "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-raw-images-oracles-ju096ync/x86.o"
+          ],
+          "exit_code": 0,
+          "stdout": "\n/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-raw-images-oracles-ju096ync/x86.o:\tfile format elf32-i386\n\nDisassembly of section .text:\n\n00000000 <probe>:\n       0: b8 2a 00 00 00               \tmovl\t$0x2a, %eax\n       5: c3                           \tretl\n",
+          "stderr": ""
+        }
+      ]
+    },
+    {
+      "architecture": "x86_64",
+      "status": "assembled-extracted-and-disassembled",
+      "source": "sources/x86_64.s",
+      "source_sha256": "6d51253564bf08c67d8b06d7e353aba11c6ded1a3c2bfea31cfbf3ddf0e4b746",
+      "object_sha256": "a95c13d32ac1cd3b4749963fac50ad5ccad8e870f49c004b2b9f2d80eaa74a12",
+      "object_bytes": 408,
+      "text_hex": "b82a000000c3",
+      "commands": [
+        {
+          "argv": [
+            "/opt/homebrew/opt/llvm/bin/llvm-mc",
+            "-triple=x86_64-unknown-none",
+            "-filetype=obj",
+            "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/field-tests/upstream-raw-images-2026-12-02/sources/x86_64.s",
+            "-o",
+            "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-raw-images-oracles-ju096ync/x86_64.o"
+          ],
+          "exit_code": 0,
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "argv": [
+            "/opt/homebrew/opt/llvm/bin/llvm-objcopy",
+            "-O",
+            "binary",
+            "--only-section=.text",
+            "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-raw-images-oracles-ju096ync/x86_64.o",
+            "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-raw-images-oracles-ju096ync/x86_64.code"
+          ],
+          "exit_code": 0,
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "argv": [
+            "/opt/homebrew/opt/llvm/bin/llvm-objdump",
+            "--disassemble",
+            "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-raw-images-oracles-ju096ync/x86_64.o"
+          ],
+          "exit_code": 0,
+          "stdout": "\n/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-raw-images-oracles-ju096ync/x86_64.o:\tfile format elf64-x86-64\n\nDisassembly of section .text:\n\n0000000000000000 <probe>:\n       0: b8 2a 00 00 00               \tmovl\t$0x2a, %eax\n       5: c3                           \tretq\n",
+          "stderr": ""
+        }
+      ]
+    },
+    {
+      "architecture": "arm",
+      "status": "assembled-extracted-and-disassembled",
+      "source": "sources/arm.s",
+      "source_sha256": "0777a696294f4d5c22f757b376491e5ccba0ac84f9aefed9a2d2a2f63c7caffa",
+      "object_sha256": "c7d4f3a0ba5cbaeecc213005c49f96a78d488cc252cfae7deab43ba2ebb2db3d",
+      "object_bytes": 300,
+      "text_hex": "2a00a0e31eff2fe1",
+      "commands": [
+        {
+          "argv": [
+            "/opt/homebrew/opt/llvm/bin/llvm-mc",
+            "-triple=armv7-none-eabi",
+            "-filetype=obj",
+            "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/field-tests/upstream-raw-images-2026-12-02/sources/arm.s",
+            "-o",
+            "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-raw-images-oracles-ju096ync/arm.o"
+          ],
+          "exit_code": 0,
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "argv": [
+            "/opt/homebrew/opt/llvm/bin/llvm-objcopy",
+            "-O",
+            "binary",
+            "--only-section=.text",
+            "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-raw-images-oracles-ju096ync/arm.o",
+            "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-raw-images-oracles-ju096ync/arm.code"
+          ],
+          "exit_code": 0,
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "argv": [
+            "/opt/homebrew/opt/llvm/bin/llvm-objdump",
+            "--disassemble",
+            "--mcpu=cortex-a9",
+            "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-raw-images-oracles-ju096ync/arm.o"
+          ],
+          "exit_code": 0,
+          "stdout": "\n/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-raw-images-oracles-ju096ync/arm.o:\tfile format elf32-littlearm\n\nDisassembly of section .text:\n\n00000000 <probe>:\n       0: e3a0002a     \tmov\tr0, #42\n       4: e12fff1e     \tbx\tlr\n",
+          "stderr": ""
+        }
+      ]
+    },
+    {
+      "architecture": "arm64",
+      "status": "assembled-extracted-and-disassembled",
+      "source": "sources/arm64.s",
+      "source_sha256": "41bbec9cd1cbd5c963adf96fef58facc890f45866a4d1ff02bdf2749f2784406",
+      "object_sha256": "8cc79538a3447cc49bd4877044bf090ec5ec360e861ea951267145a1dc7a231b",
+      "object_bytes": 432,
+      "text_hex": "40058052c0035fd6",
+      "commands": [
+        {
+          "argv": [
+            "/opt/homebrew/opt/llvm/bin/llvm-mc",
+            "-triple=aarch64-none-elf",
+            "-filetype=obj",
+            "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/field-tests/upstream-raw-images-2026-12-02/sources/arm64.s",
+            "-o",
+            "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-raw-images-oracles-ju096ync/arm64.o"
+          ],
+          "exit_code": 0,
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "argv": [
+            "/opt/homebrew/opt/llvm/bin/llvm-objcopy",
+            "-O",
+            "binary",
+            "--only-section=.text",
+            "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-raw-images-oracles-ju096ync/arm64.o",
+            "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-raw-images-oracles-ju096ync/arm64.code"
+          ],
+          "exit_code": 0,
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "argv": [
+            "/opt/homebrew/opt/llvm/bin/llvm-objdump",
+            "--disassemble",
+            "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-raw-images-oracles-ju096ync/arm64.o"
+          ],
+          "exit_code": 0,
+          "stdout": "\n/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-raw-images-oracles-ju096ync/arm64.o:\tfile format elf64-littleaarch64\n\nDisassembly of section .text:\n\n0000000000000000 <probe>:\n       0: 52800540     \tmov\tw0, #0x2a               // =42\n       4: d65f03c0     \tret\n",
+          "stderr": ""
+        }
+      ]
+    },
+    {
+      "architecture": "6502",
+      "status": "manual-recipe-external-producer-skipped",
+      "reason": "No matching assembler/disassembler installed on PATH; Homebrew LLVM registered targets omit this architecture",
+      "checked_executables": [
+        "ca65",
+        "cl65"
+      ],
+      "source": "sources/6502.s",
+      "source_sha256": "b6faaa51e4d989a27e2cbd780abb8543de4d8a341ae8ab4babf8e3bf3ef85820",
+      "manual": {
+        "url": "https://www.westerndesigncenter.com/documentation/w65c02s.pdf",
+        "title": "W65C02S Datasheet, February 16, 2024",
+        "page": 22,
+        "basis": "Opcode matrix: A9 is LDA immediate, 60 is RTS. Both are common legacy 6502 instructions, not new 65C02-only instructions."
+      }
+    },
+    {
+      "architecture": "m68k",
+      "status": "manual-recipe-external-producer-skipped",
+      "reason": "No matching assembler/disassembler installed on PATH; Homebrew LLVM registered targets omit this architecture",
+      "checked_executables": [
+        "m68k-elf-as",
+        "m68k-linux-gnu-as",
+        "vasmm68k_mot"
+      ],
+      "source": "sources/m68k.s",
+      "source_sha256": "673a3b4cc35190ae02c9756ceb726c681e772be3d5795a2ce96b489ab284b5c2",
+      "manual": {
+        "url": "https://www.nxp.com/docs/en/reference-manual/M68000PRM.pdf",
+        "title": "Motorola M68000 Family Programmer Reference Manual, 1992",
+        "pages": [
+          "4-134",
+          "4-169"
+        ],
+        "pdf_pages": [
+          238,
+          273
+        ],
+        "basis": "MOVEQ encoding is 0111/Dn/0/imm8; D0 and immediate42 yield 702a. RTS instruction bits yield 4e75. Words are emitted big-endian."
+      }
+    }
+  ],
+  "installed_language_metadata": [
+    {
+      "architecture": "x86",
+      "path": "/opt/homebrew/Cellar/ghidra/12.1.4/libexec/Ghidra/Processors/x86/data/languages/x86.ldefs",
+      "sha256": "fd75871939ac5c767da7d3c0023e09538c9ebf45f0b5939b4c33205e04e0a666",
+      "language": {
+        "processor": "x86",
+        "endian": "little",
+        "size": "32",
+        "variant": "default",
+        "version": "4.9",
+        "slafile": "x86.sla",
+        "processorspec": "x86.pspec",
+        "manualindexfile": "../manuals/x86.idx",
+        "id": "x86:LE:32:default"
+      },
+      "description": "Intel/AMD 32-bit x86",
+      "compiler_specs": [
+        {
+          "name": "Visual Studio",
+          "spec": "x86win.cspec",
+          "id": "windows"
+        },
+        {
+          "name": "clang",
+          "spec": "x86win.cspec",
+          "id": "clangwindows"
+        },
+        {
+          "name": "gcc",
+          "spec": "x86gcc.cspec",
+          "id": "gcc"
+        },
+        {
+          "name": "Borland C++",
+          "spec": "x86borland.cspec",
+          "id": "borlandcpp"
+        },
+        {
+          "name": "Delphi",
+          "spec": "x86delphi.cspec",
+          "id": "borlanddelphi"
+        },
+        {
+          "name": "golang",
+          "spec": "x86-32-golang.cspec",
+          "id": "golang"
+        }
+      ]
+    },
+    {
+      "architecture": "x86_64",
+      "path": "/opt/homebrew/Cellar/ghidra/12.1.4/libexec/Ghidra/Processors/x86/data/languages/x86.ldefs",
+      "sha256": "fd75871939ac5c767da7d3c0023e09538c9ebf45f0b5939b4c33205e04e0a666",
+      "language": {
+        "processor": "x86",
+        "endian": "little",
+        "size": "64",
+        "variant": "default",
+        "version": "4.9",
+        "slafile": "x86-64.sla",
+        "processorspec": "x86-64.pspec",
+        "manualindexfile": "../manuals/x86.idx",
+        "id": "x86:LE:64:default"
+      },
+      "description": "Intel/AMD 64-bit x86",
+      "compiler_specs": [
+        {
+          "name": "Visual Studio",
+          "spec": "x86-64-win.cspec",
+          "id": "windows"
+        },
+        {
+          "name": "clang",
+          "spec": "x86-64-win.cspec",
+          "id": "clangwindows"
+        },
+        {
+          "name": "gcc",
+          "spec": "x86-64-gcc.cspec",
+          "id": "gcc"
+        },
+        {
+          "name": "golang",
+          "spec": "x86-64-golang.cspec",
+          "id": "golang"
+        },
+        {
+          "name": "Swift",
+          "spec": "x86-64-swift.cspec",
+          "id": "swift"
+        }
+      ]
+    },
+    {
+      "architecture": "arm",
+      "path": "/opt/homebrew/Cellar/ghidra/12.1.4/libexec/Ghidra/Processors/ARM/data/languages/ARM.ldefs",
+      "sha256": "7882fd4210f4987835c9eddaf1ae00c0391ed11cd5968081965f37490228612f",
+      "language": {
+        "processor": "ARM",
+        "endian": "little",
+        "size": "32",
+        "variant": "v7",
+        "version": "1.108",
+        "slafile": "ARM7_le.sla",
+        "processorspec": "ARMt.pspec",
+        "manualindexfile": "../manuals/ARM.idx",
+        "id": "ARM:LE:32:v7"
+      },
+      "description": "Generic ARM/Thumb v7 little endian",
+      "compiler_specs": [
+        {
+          "name": "default",
+          "spec": "ARM.cspec",
+          "id": "default"
+        },
+        {
+          "name": "Visual Studio",
+          "spec": "ARM_win.cspec",
+          "id": "windows"
+        },
+        {
+          "name": "APCS",
+          "spec": "ARM_apcs.cspec",
+          "id": "apcs"
+        }
+      ]
+    },
+    {
+      "architecture": "arm64",
+      "path": "/opt/homebrew/Cellar/ghidra/12.1.4/libexec/Ghidra/Processors/AARCH64/data/languages/AARCH64.ldefs",
+      "sha256": "ad7af09d59b0c20dd80bac9f08d388148833c031ea7e440e18f0bf26639b1dfa",
+      "language": {
+        "processor": "AARCH64",
+        "endian": "little",
+        "size": "64",
+        "variant": "v8A",
+        "version": "1.6",
+        "slafile": "AARCH64.sla",
+        "processorspec": "AARCH64.pspec",
+        "manualindexfile": "../manuals/AARCH64.idx",
+        "id": "AARCH64:LE:64:v8A"
+      },
+      "description": "Generic ARM64 v8.5-A LE instructions, LE data, missing some 8.5 vector",
+      "compiler_specs": [
+        {
+          "name": "default",
+          "spec": "AARCH64.cspec",
+          "id": "default"
+        },
+        {
+          "name": "Visual Studio",
+          "spec": "AARCH64_win.cspec",
+          "id": "windows"
+        },
+        {
+          "name": "golang",
+          "spec": "AARCH64_golang.cspec",
+          "id": "golang"
+        },
+        {
+          "name": "Swift",
+          "spec": "AARCH64_swift.cspec",
+          "id": "swift"
+        }
+      ]
+    },
+    {
+      "architecture": "6502",
+      "path": "/opt/homebrew/Cellar/ghidra/12.1.4/libexec/Ghidra/Processors/6502/data/languages/6502.ldefs",
+      "sha256": "146fd35e3c457cdecb5e63ae2e8db4566acdffb7e5693d2ccece3f639b70ae42",
+      "language": {
+        "processor": "6502",
+        "endian": "little",
+        "size": "16",
+        "variant": "default",
+        "version": "1.0",
+        "slafile": "6502.sla",
+        "processorspec": "6502.pspec",
+        "manualindexfile": "../manuals/6502.idx",
+        "id": "6502:LE:16:default"
+      },
+      "description": "6502 Microcontroller Family",
+      "compiler_specs": [
+        {
+          "name": "default",
+          "spec": "6502.cspec",
+          "id": "default"
+        }
+      ]
+    },
+    {
+      "architecture": "m68k",
+      "path": "/opt/homebrew/Cellar/ghidra/12.1.4/libexec/Ghidra/Processors/68000/data/languages/68000.ldefs",
+      "sha256": "c10188260855feb3b38467948aa66c29c23ea40eec1159e04762e74bfc424b5a",
+      "language": {
+        "processor": "68000",
+        "endian": "big",
+        "size": "32",
+        "variant": "default",
+        "version": "1.1",
+        "slafile": "68040.sla",
+        "processorspec": "68000.pspec",
+        "manualindexfile": "../manuals/68000.idx",
+        "id": "68000:BE:32:default"
+      },
+      "description": "Motorola 32-bit 68040",
+      "compiler_specs": [
+        {
+          "name": "default",
+          "spec": "68000.cspec",
+          "id": "default"
+        }
+      ]
+    }
+  ],
+  "files": [
+    {
+      "name": "x86.bin",
+      "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-raw-images-oracles-ju096ync/x86.bin",
+      "architecture": "x86",
+      "bytes": 26,
+      "sha256": "1b743910a0170c92508ff3b40992a5a7ca7de318622244ad4054268a1eba1145",
+      "hex": "5241572d4d4150211122334455667788b82a000000c3deadbeef",
+      "expected": {
+        "kind": "raw-load-candidate",
+        "byte_order": "little",
+        "analysis_address_width": 32,
+        "language_id": "x86:LE:32:default",
+        "compiler_spec_id": "gcc",
+        "code_range": {
+          "offset": 16,
+          "bytes": 6,
+          "hex": "b82a000000c3"
+        },
+        "instructions": [
+          {
+            "file_offset": 16,
+            "bytes": 5,
+            "hex": "b82a000000",
+            "mnemonic_family": "mov"
+          },
+          {
+            "file_offset": 21,
+            "bytes": 1,
+            "hex": "c3",
+            "mnemonic_family": "ret"
+          }
+        ],
+        "selections": [
+          {
+            "label": "distinct-base-and-entry",
+            "load_address": "0x10000000",
+            "entry_point": "0x10000010",
+            "entry_file_offset": 16
+          },
+          {
+            "label": "same-bytes-relocated",
+            "load_address": "0x10001000",
+            "entry_point": "0x10001010",
+            "entry_file_offset": 16
+          },
+          {
+            "label": "same-map-return-entry",
+            "load_address": "0x10000000",
+            "entry_point": "0x10000015",
+            "entry_file_offset": 21
+          }
+        ],
+        "conditional_register_observation": {
+          "entry_file_offset": 16,
+          "register": "eax",
+          "value": 42,
+          "qualification": "If these literal instructions execute under the selected ISA from the first instruction and reach the return; no ABI, host execution or actual runtime return is asserted."
+        },
+        "data_ranges": [
+          {
+            "offset": 0,
+            "bytes": 16,
+            "hex": "5241572d4d4150211122334455667788"
+          },
+          {
+            "offset": 22,
+            "bytes": 4,
+            "hex": "deadbeef"
+          }
+        ]
+      }
+    },
+    {
+      "name": "x86_64.bin",
+      "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-raw-images-oracles-ju096ync/x86_64.bin",
+      "architecture": "x86_64",
+      "bytes": 26,
+      "sha256": "1b743910a0170c92508ff3b40992a5a7ca7de318622244ad4054268a1eba1145",
+      "hex": "5241572d4d4150211122334455667788b82a000000c3deadbeef",
+      "expected": {
+        "kind": "raw-load-candidate",
+        "byte_order": "little",
+        "analysis_address_width": 64,
+        "language_id": "x86:LE:64:default",
+        "compiler_spec_id": "gcc",
+        "code_range": {
+          "offset": 16,
+          "bytes": 6,
+          "hex": "b82a000000c3"
+        },
+        "instructions": [
+          {
+            "file_offset": 16,
+            "bytes": 5,
+            "hex": "b82a000000",
+            "mnemonic_family": "mov"
+          },
+          {
+            "file_offset": 21,
+            "bytes": 1,
+            "hex": "c3",
+            "mnemonic_family": "ret"
+          }
+        ],
+        "selections": [
+          {
+            "label": "distinct-base-and-entry",
+            "load_address": "0x140000000",
+            "entry_point": "0x140000010",
+            "entry_file_offset": 16
+          },
+          {
+            "label": "same-bytes-relocated",
+            "load_address": "0x140001000",
+            "entry_point": "0x140001010",
+            "entry_file_offset": 16
+          },
+          {
+            "label": "same-map-return-entry",
+            "load_address": "0x140000000",
+            "entry_point": "0x140000015",
+            "entry_file_offset": 21
+          }
+        ],
+        "conditional_register_observation": {
+          "entry_file_offset": 16,
+          "register": "eax (zero-extends rax)",
+          "value": 42,
+          "qualification": "If these literal instructions execute under the selected ISA from the first instruction and reach the return; no ABI, host execution or actual runtime return is asserted."
+        },
+        "data_ranges": [
+          {
+            "offset": 0,
+            "bytes": 16,
+            "hex": "5241572d4d4150211122334455667788"
+          },
+          {
+            "offset": 22,
+            "bytes": 4,
+            "hex": "deadbeef"
+          }
+        ]
+      }
+    },
+    {
+      "name": "arm.bin",
+      "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-raw-images-oracles-ju096ync/arm.bin",
+      "architecture": "arm",
+      "bytes": 28,
+      "sha256": "79ed55b39ca7a966ed6a36e9b897948133c5ccab58dc39045a1c5fd1f6db84d8",
+      "hex": "5241572d4d41502111223344556677882a00a0e31eff2fe1deadbeef",
+      "expected": {
+        "kind": "raw-load-candidate",
+        "byte_order": "little",
+        "analysis_address_width": 32,
+        "language_id": "ARM:LE:32:v7",
+        "compiler_spec_id": "default",
+        "code_range": {
+          "offset": 16,
+          "bytes": 8,
+          "hex": "2a00a0e31eff2fe1"
+        },
+        "instructions": [
+          {
+            "file_offset": 16,
+            "bytes": 4,
+            "hex": "2a00a0e3",
+            "mnemonic_family": "mov"
+          },
+          {
+            "file_offset": 20,
+            "bytes": 4,
+            "hex": "1eff2fe1",
+            "mnemonic_family": "bx"
+          }
+        ],
+        "selections": [
+          {
+            "label": "distinct-base-and-entry",
+            "load_address": "0x8000000",
+            "entry_point": "0x8000010",
+            "entry_file_offset": 16
+          },
+          {
+            "label": "same-bytes-relocated",
+            "load_address": "0x8001000",
+            "entry_point": "0x8001010",
+            "entry_file_offset": 16
+          },
+          {
+            "label": "same-map-return-entry",
+            "load_address": "0x8000000",
+            "entry_point": "0x8000014",
+            "entry_file_offset": 20
+          }
+        ],
+        "conditional_register_observation": {
+          "entry_file_offset": 16,
+          "register": "r0",
+          "value": 42,
+          "qualification": "If these literal instructions execute under the selected ISA from the first instruction and reach the return; no ABI, host execution or actual runtime return is asserted."
+        },
+        "data_ranges": [
+          {
+            "offset": 0,
+            "bytes": 16,
+            "hex": "5241572d4d4150211122334455667788"
+          },
+          {
+            "offset": 24,
+            "bytes": 4,
+            "hex": "deadbeef"
+          }
+        ]
+      }
+    },
+    {
+      "name": "arm64.bin",
+      "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-raw-images-oracles-ju096ync/arm64.bin",
+      "architecture": "arm64",
+      "bytes": 28,
+      "sha256": "eb35d1cd0cdb70d160b8353bc43800def3e051870bb62bd97af421f82aac1654",
+      "hex": "5241572d4d415021112233445566778840058052c0035fd6deadbeef",
+      "expected": {
+        "kind": "raw-load-candidate",
+        "byte_order": "little",
+        "analysis_address_width": 64,
+        "language_id": "AARCH64:LE:64:v8A",
+        "compiler_spec_id": "default",
+        "code_range": {
+          "offset": 16,
+          "bytes": 8,
+          "hex": "40058052c0035fd6"
+        },
+        "instructions": [
+          {
+            "file_offset": 16,
+            "bytes": 4,
+            "hex": "40058052",
+            "mnemonic_family": "mov"
+          },
+          {
+            "file_offset": 20,
+            "bytes": 4,
+            "hex": "c0035fd6",
+            "mnemonic_family": "ret"
+          }
+        ],
+        "selections": [
+          {
+            "label": "distinct-base-and-entry",
+            "load_address": "0x180000000",
+            "entry_point": "0x180000010",
+            "entry_file_offset": 16
+          },
+          {
+            "label": "same-bytes-relocated",
+            "load_address": "0x180001000",
+            "entry_point": "0x180001010",
+            "entry_file_offset": 16
+          },
+          {
+            "label": "same-map-return-entry",
+            "load_address": "0x180000000",
+            "entry_point": "0x180000014",
+            "entry_file_offset": 20
+          }
+        ],
+        "conditional_register_observation": {
+          "entry_file_offset": 16,
+          "register": "w0 (zero-extends x0)",
+          "value": 42,
+          "qualification": "If these literal instructions execute under the selected ISA from the first instruction and reach the return; no ABI, host execution or actual runtime return is asserted."
+        },
+        "data_ranges": [
+          {
+            "offset": 0,
+            "bytes": 16,
+            "hex": "5241572d4d4150211122334455667788"
+          },
+          {
+            "offset": 24,
+            "bytes": 4,
+            "hex": "deadbeef"
+          }
+        ]
+      }
+    },
+    {
+      "name": "6502.bin",
+      "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-raw-images-oracles-ju096ync/6502.bin",
+      "architecture": "6502",
+      "bytes": 23,
+      "sha256": "1645d3d3f15e02aae8d220c985e2c807051ad9e964221e35ed51996869270b95",
+      "hex": "5241572d4d4150211122334455667788a92a60deadbeef",
+      "expected": {
+        "kind": "raw-load-candidate",
+        "byte_order": "little",
+        "analysis_address_width": 16,
+        "language_id": "6502:LE:16:default",
+        "compiler_spec_id": "default",
+        "code_range": {
+          "offset": 16,
+          "bytes": 3,
+          "hex": "a92a60"
+        },
+        "instructions": [
+          {
+            "file_offset": 16,
+            "bytes": 2,
+            "hex": "a92a",
+            "mnemonic_family": "lda"
+          },
+          {
+            "file_offset": 18,
+            "bytes": 1,
+            "hex": "60",
+            "mnemonic_family": "rts"
+          }
+        ],
+        "selections": [
+          {
+            "label": "distinct-base-and-entry",
+            "load_address": "0x2000",
+            "entry_point": "0x2010",
+            "entry_file_offset": 16
+          },
+          {
+            "label": "same-bytes-relocated",
+            "load_address": "0x3000",
+            "entry_point": "0x3010",
+            "entry_file_offset": 16
+          },
+          {
+            "label": "same-map-return-entry",
+            "load_address": "0x2000",
+            "entry_point": "0x2012",
+            "entry_file_offset": 18
+          }
+        ],
+        "conditional_register_observation": {
+          "entry_file_offset": 16,
+          "register": "A",
+          "value": 42,
+          "qualification": "If these literal instructions execute under the selected ISA from the first instruction and reach the return; no ABI, host execution or actual runtime return is asserted."
+        },
+        "data_ranges": [
+          {
+            "offset": 0,
+            "bytes": 16,
+            "hex": "5241572d4d4150211122334455667788"
+          },
+          {
+            "offset": 19,
+            "bytes": 4,
+            "hex": "deadbeef"
+          }
+        ]
+      }
+    },
+    {
+      "name": "m68k.bin",
+      "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-raw-images-oracles-ju096ync/m68k.bin",
+      "architecture": "m68k",
+      "bytes": 24,
+      "sha256": "a058ff10b13f66c6fefa4b3552f3bf40a53bf03d0d2792d3bd62a11897fdc700",
+      "hex": "5241572d4d4150211122334455667788702a4e75deadbeef",
+      "expected": {
+        "kind": "raw-load-candidate",
+        "byte_order": "big",
+        "analysis_address_width": 32,
+        "language_id": "68000:BE:32:default",
+        "compiler_spec_id": "default",
+        "code_range": {
+          "offset": 16,
+          "bytes": 4,
+          "hex": "702a4e75"
+        },
+        "instructions": [
+          {
+            "file_offset": 16,
+            "bytes": 2,
+            "hex": "702a",
+            "mnemonic_family": "moveq"
+          },
+          {
+            "file_offset": 18,
+            "bytes": 2,
+            "hex": "4e75",
+            "mnemonic_family": "rts"
+          }
+        ],
+        "selections": [
+          {
+            "label": "distinct-base-and-entry",
+            "load_address": "0x200000",
+            "entry_point": "0x200010",
+            "entry_file_offset": 16
+          },
+          {
+            "label": "same-bytes-relocated",
+            "load_address": "0x201000",
+            "entry_point": "0x201010",
+            "entry_file_offset": 16
+          },
+          {
+            "label": "same-map-return-entry",
+            "load_address": "0x200000",
+            "entry_point": "0x200012",
+            "entry_file_offset": 18
+          }
+        ],
+        "conditional_register_observation": {
+          "entry_file_offset": 16,
+          "register": "D0",
+          "value": 42,
+          "qualification": "If these literal instructions execute under the selected ISA from the first instruction and reach the return; no ABI, host execution or actual runtime return is asserted."
+        },
+        "data_ranges": [
+          {
+            "offset": 0,
+            "bytes": 16,
+            "hex": "5241572d4d4150211122334455667788"
+          },
+          {
+            "offset": 20,
+            "bytes": 4,
+            "hex": "deadbeef"
+          }
+        ]
+      }
+    },
+    {
+      "name": "header-looking-x86.bin",
+      "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-raw-images-oracles-ju096ync/header-looking-x86.bin",
+      "architecture": "x86",
+      "bytes": 26,
+      "sha256": "8380340f10e026c57267935a82b60e17d8914b17372ed0184d339ddccb42253f",
+      "hex": "4d5a0000000000000000000000000000b82a000000c3deadbeef",
+      "expected": {
+        "kind": "forced-raw-header-candidate",
+        "load_address": "0x30000000",
+        "entry_point": "0x30000010",
+        "code_range": {
+          "offset": 16,
+          "bytes": 6,
+          "hex": "b82a000000c3"
+        },
+        "qualification": "MZ prefix is raw bytes, not proof of a valid executable header. Explicit raw selection preserves it."
+      }
+    },
+    {
+      "name": "arm-unaligned-load.bin",
+      "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-raw-images-oracles-ju096ync/arm-unaligned-load.bin",
+      "architecture": "arm",
+      "bytes": 31,
+      "sha256": "8592a3e96862c540e3a03dcbb9dc043503aadf7773398fb8b580ad4de8ba23c5",
+      "hex": "5241572d4d415021112233445566778858595a2a00a0e31eff2fe1deadbeef",
+      "expected": {
+        "kind": "raw-load-candidate",
+        "load_address": "0x08000001",
+        "entry_point": "0x08000014",
+        "entry_file_offset": 19,
+        "code_range": {
+          "offset": 19,
+          "bytes": 8,
+          "hex": "2a00a0e31eff2fe1"
+        },
+        "qualification": "Only instructions require four-byte alignment; prefixed data permits a byte-aligned mapping base."
+      }
+    },
+    {
+      "name": "empty.bin",
+      "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-raw-images-oracles-ju096ync/empty.bin",
+      "architecture": "x86",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "hex": "",
+      "expected": {
+        "kind": "refusal",
+        "reason": "empty file"
+      }
+    },
+    {
+      "name": "6502-top-byte.bin",
+      "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-raw-images-oracles-ju096ync/6502-top-byte.bin",
+      "architecture": "6502",
+      "bytes": 1,
+      "sha256": "8d33f520a3c4cef80d2453aef81b612bfe1cb44c8b2025630ad38662763f13d3",
+      "hex": "60",
+      "expected": {
+        "kind": "raw-load-candidate",
+        "load_address": "0xffff",
+        "entry_point": "0xffff",
+        "code_range": {
+          "offset": 0,
+          "bytes": 1,
+          "hex": "60"
+        },
+        "qualification": "One byte fits exactly at the analysis 16-bit address-space end."
+      }
+    }
+  ],
+  "negative_selections": [
+    {
+      "label": "x86-map-overflow",
+      "fixture": "x86.bin",
+      "architecture": "x86",
+      "load_address": "0xfffffff0",
+      "entry_point": "0xfffffff0",
+      "reason": "mapped bytes exceed the selected analysis address width"
+    },
+    {
+      "label": "x86_64-map-overflow",
+      "fixture": "x86_64.bin",
+      "architecture": "x86_64",
+      "load_address": "0xfffffffffffffff0",
+      "entry_point": "0xfffffffffffffff0",
+      "reason": "mapped bytes exceed the selected analysis address width"
+    },
+    {
+      "label": "arm-map-overflow",
+      "fixture": "arm.bin",
+      "architecture": "arm",
+      "load_address": "0xfffffff0",
+      "entry_point": "0xfffffff0",
+      "reason": "mapped bytes exceed the selected analysis address width"
+    },
+    {
+      "label": "arm64-map-overflow",
+      "fixture": "arm64.bin",
+      "architecture": "arm64",
+      "load_address": "0xfffffffffffffff0",
+      "entry_point": "0xfffffffffffffff0",
+      "reason": "mapped bytes exceed the selected analysis address width"
+    },
+    {
+      "label": "6502-map-overflow",
+      "fixture": "6502.bin",
+      "architecture": "6502",
+      "load_address": "0xfff0",
+      "entry_point": "0xfff0",
+      "reason": "mapped bytes exceed the selected analysis address width"
+    },
+    {
+      "label": "m68k-map-overflow",
+      "fixture": "m68k.bin",
+      "architecture": "m68k",
+      "load_address": "0xfffffff0",
+      "entry_point": "0xfffffff0",
+      "reason": "mapped bytes exceed the selected analysis address width"
+    },
+    {
+      "label": "arm-misaligned-entry",
+      "fixture": "arm.bin",
+      "architecture": "arm",
+      "load_address": "0x08000000",
+      "entry_point": "0x08000011",
+      "reason": "A32 entry must be four-byte aligned; odd bit is not auto-Thumb"
+    },
+    {
+      "label": "arm64-misaligned-entry",
+      "fixture": "arm64.bin",
+      "architecture": "arm64",
+      "load_address": "0x180000000",
+      "entry_point": "0x180000012",
+      "reason": "AArch64 entry must be four-byte aligned"
+    },
+    {
+      "label": "m68k-misaligned-entry",
+      "fixture": "m68k.bin",
+      "architecture": "m68k",
+      "load_address": "0x200000",
+      "entry_point": "0x200011",
+      "reason": "m68k entry must be even"
+    },
+    {
+      "label": "entry-before-map",
+      "fixture": "x86.bin",
+      "architecture": "x86",
+      "load_address": "0x10000000",
+      "entry_point": "0xfffffff",
+      "reason": "entry precedes mapped file"
+    },
+    {
+      "label": "entry-at-exclusive-end",
+      "fixture": "x86.bin",
+      "architecture": "x86",
+      "load_address": "0x10000000",
+      "entry_point": "0x1000001a",
+      "reason": "entry at mapped exclusive end is outside"
+    },
+    {
+      "label": "empty-file",
+      "fixture": "empty.bin",
+      "architecture": "x86",
+      "load_address": "0x1000",
+      "entry_point": "0x1000",
+      "reason": "raw image has no byte"
+    },
+    {
+      "label": "missing-load",
+      "fixture": "x86.bin",
+      "architecture": "x86",
+      "entry_point": "0x10000010",
+      "reason": "load address is caller-required"
+    },
+    {
+      "label": "missing-entry",
+      "fixture": "x86.bin",
+      "architecture": "x86",
+      "load_address": "0x10000000",
+      "reason": "entry address is caller-required"
+    },
+    {
+      "label": "unsupported-raw-riscv",
+      "fixture": "x86.bin",
+      "architecture": "riscv",
+      "load_address": "0x10000000",
+      "entry_point": "0x10000010",
+      "reason": "raw RISC-V is outside the initial fixed profiles"
+    }
+  ],
+  "hex_alias_selection": {
+    "fixture": "arm.bin",
+    "architecture": "arm",
+    "load_address": "0x0000000008000000",
+    "entry_point": "0x0000000008000010",
+    "canonical_load_address": "0x8000000",
+    "canonical_entry_point": "0x8000010"
+  },
+  "coverage_limits": [
+    "No fixture is executed or emulated; instruction/register consequences are conditional ISA interpretations.",
+    "No external assembler/disassembler validates the 6502 or m68k manual recipe on this host.",
+    "Ghidra language definitions declare available metadata, not successful import or complete ISA/board support.",
+    "m68k default language uses 68040.sla; fixtures do not establish an MC68000-only decoder or physical bus width.",
+    "No Thumb, Cortex-M, big-endian ARM, interrupt vectors, loader relocation, firmware board map or runtime ABI is inferred."
+  ]
+}

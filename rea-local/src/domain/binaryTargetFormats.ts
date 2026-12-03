@@ -9,6 +9,7 @@ export const binaryTargetFormatSchema = z.enum({
   pe: "pe",
   "dos-mz": "dos-mz",
   "dos-com": "dos-com",
+  "raw-binary": "raw-binary",
   dex: "dex",
   zip: "zip",
   ipa: "ipa",

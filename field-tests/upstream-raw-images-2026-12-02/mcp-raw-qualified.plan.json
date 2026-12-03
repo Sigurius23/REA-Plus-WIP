@@ -1,0 +1,2837 @@
+{
+  "output_dir": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/field-tests/upstream-raw-images-2026-12-02/mcp-raw-qualified",
+  "runtime_root": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/rea-local/.cache/upstream-raw-images-runtime-2026-12-03",
+  "oracle_receipt": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/field-tests/upstream-raw-images-2026-12-02/fixture-receipt.json",
+  "oracle_receipt_sha256": "c43304e21e1b96ede270d4162eedfb1efe2125f37e8bf657b5bd3447ca80e662",
+  "target_executed": false,
+  "scope": "Independent source-owned raw import, static byte/decode/map/lifecycle qualification",
+  "environment": {
+    "GHIDRA_INSTALL_DIR": "/opt/homebrew/Cellar/ghidra/12.1.4/libexec",
+    "JAVA_HOME": "/opt/homebrew/Cellar/openjdk/27/libexec/openjdk.jdk/Contents/Home",
+    "REA_GHIDRA_STARTUP_TIMEOUT_MS": "330000",
+    "REA_MCP_MAX_RESPONSE_BYTES": "10485760"
+  },
+  "timeout_ms": 390000,
+  "steps": [
+    {
+      "label": "canonical-x86-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-raw-images-oracles-ju096ync/x86.bin",
+        "format": "raw-binary",
+        "provider_id": "ghidra",
+        "architecture": "x86",
+        "load_address": "0x10000000",
+        "entry_point": "0x10000010"
+      },
+      "expect_success": true,
+      "expect_input_valid": true,
+      "oracle": {
+        "category": "open",
+        "fixture": "x86.bin",
+        "selection": {
+          "load_address": "0x10000000",
+          "entry_point": "0x10000010"
+        }
+      }
+    },
+    {
+      "label": "canonical-x86-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x10000010"
+      },
+      "expect_success": true,
+      "expect_input_valid": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "x86.bin",
+        "selection": {
+          "load_address": "0x10000000",
+          "entry_point": "0x10000010"
+        }
+      }
+    },
+    {
+      "label": "canonical-x86-image",
+      "name": "inspect_native_load_image",
+      "arguments": {},
+      "expect_success": true,
+      "expect_input_valid": true,
+      "oracle": {
+        "category": "image",
+        "fixture": "x86.bin",
+        "selection": {
+          "load_address": "0x10000000",
+          "entry_point": "0x10000010"
+        }
+      }
+    },
+    {
+      "label": "canonical-x86-bytes",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x10000000",
+        "length": 26
+      },
+      "expect_success": true,
+      "expect_input_valid": true,
+      "oracle": {
+        "category": "bytes",
+        "fixture": "x86.bin",
+        "selection": {
+          "load_address": "0x10000000",
+          "entry_point": "0x10000010"
+        }
+      }
+    },
+    {
+      "label": "canonical-x86-entry-offset",
+      "name": "address_to_file_offset",
+      "arguments": {
+        "address": "0x10000010"
+      },
+      "expect_success": true,
+      "expect_input_valid": true,
+      "oracle": {
+        "category": "offset",
+        "fixture": "x86.bin",
+        "selection": {
+          "load_address": "0x10000000",
+          "entry_point": "0x10000010"
+        },
+        "file_offset": 16
+      }
+    },
+    {
+      "label": "canonical-x86-session",
+      "name": "binary_session",
+      "arguments": {},
+      "expect_success": true,
+      "expect_input_valid": true,
+      "oracle": {
+        "category": "session",
+        "fixture": "x86.bin",
+        "selection": {
+          "load_address": "0x10000000",
+          "entry_point": "0x10000010"
+        }
+      }
+    },
+    {
+      "label": "canonical-x86-first-offset",
+      "name": "address_to_file_offset",
+      "arguments": {
+        "address": "0x10000000"
+      },
+      "expect_success": true,
+      "expect_input_valid": true,
+      "oracle": {
+        "category": "offset",
+        "fixture": "x86.bin",
+        "selection": {
+          "load_address": "0x10000000",
+          "entry_point": "0x10000010"
+        },
+        "file_offset": 0
+      }
+    },
+    {
+      "label": "canonical-x86-last-offset",
+      "name": "address_to_file_offset",
+      "arguments": {
+        "address": "0x10000019"
+      },
+      "expect_success": true,
+      "expect_input_valid": true,
+      "oracle": {
+        "category": "offset",
+        "fixture": "x86.bin",
+        "selection": {
+          "load_address": "0x10000000",
+          "entry_point": "0x10000010"
+        },
+        "file_offset": 25
+      }
+    },
+    {
+      "label": "canonical-x86-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x10000010"
+      },
+      "expect_success": true,
+      "expect_input_valid": true,
+      "oracle": {
+        "category": "pseudo",
+        "fixture": "x86.bin",
+        "selection": {
+          "load_address": "0x10000000",
+          "entry_point": "0x10000010"
+        }
+      }
+    },
+    {
+      "label": "canonical-x86-decoded-16",
+      "name": "inspect_native_instruction",
+      "arguments": {
+        "address": "0x10000010"
+      },
+      "expect_success": true,
+      "expect_input_valid": true,
+      "oracle": {
+        "category": "decoded",
+        "fixture": "x86.bin",
+        "selection": {
+          "load_address": "0x10000000",
+          "entry_point": "0x10000010"
+        },
+        "instruction": {
+          "file_offset": 16,
+          "bytes": 5,
+          "hex": "b82a000000",
+          "mnemonic_family": "mov"
+        }
+      }
+    },
+    {
+      "label": "canonical-x86-decoded-21",
+      "name": "inspect_native_instruction",
+      "arguments": {
+        "address": "0x10000015"
+      },
+      "expect_success": true,
+      "expect_input_valid": true,
+      "oracle": {
+        "category": "decoded",
+        "fixture": "x86.bin",
+        "selection": {
+          "load_address": "0x10000000",
+          "entry_point": "0x10000010"
+        },
+        "instruction": {
+          "file_offset": 21,
+          "bytes": 1,
+          "hex": "c3",
+          "mnemonic_family": "ret"
+        }
+      }
+    },
+    {
+      "label": "canonical-x86-close",
+      "name": "close_binary",
+      "arguments": {},
+      "expect_success": true,
+      "expect_input_valid": true,
+      "oracle": {
+        "category": "close",
+        "saved_snapshot": false
+      }
+    },
+    {
+      "label": "canonical-x86_64-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-raw-images-oracles-ju096ync/x86_64.bin",
+        "format": "raw-binary",
+        "provider_id": "ghidra",
+        "architecture": "x86_64",
+        "load_address": "0x140000000",
+        "entry_point": "0x140000010"
+      },
+      "expect_success": true,
+      "expect_input_valid": true,
+      "oracle": {
+        "category": "open",
+        "fixture": "x86_64.bin",
+        "selection": {
+          "load_address": "0x140000000",
+          "entry_point": "0x140000010"
+        }
+      }
+    },
+    {
+      "label": "canonical-x86_64-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x140000010"
+      },
+      "expect_success": true,
+      "expect_input_valid": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "x86_64.bin",
+        "selection": {
+          "load_address": "0x140000000",
+          "entry_point": "0x140000010"
+        }
+      }
+    },
+    {
+      "label": "canonical-x86_64-image",
+      "name": "inspect_native_load_image",
+      "arguments": {},
+      "expect_success": true,
+      "expect_input_valid": true,
+      "oracle": {
+        "category": "image",
+        "fixture": "x86_64.bin",
+        "selection": {
+          "load_address": "0x140000000",
+          "entry_point": "0x140000010"
+        }
+      }
+    },
+    {
+      "label": "canonical-x86_64-bytes",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x140000000",
+        "length": 26
+      },
+      "expect_success": true,
+      "expect_input_valid": true,
+      "oracle": {
+        "category": "bytes",
+        "fixture": "x86_64.bin",
+        "selection": {
+          "load_address": "0x140000000",
+          "entry_point": "0x140000010"
+        }
+      }
+    },
+    {
+      "label": "canonical-x86_64-entry-offset",
+      "name": "address_to_file_offset",
+      "arguments": {
+        "address": "0x140000010"
+      },
+      "expect_success": true,
+      "expect_input_valid": true,
+      "oracle": {
+        "category": "offset",
+        "fixture": "x86_64.bin",
+        "selection": {
+          "load_address": "0x140000000",
+          "entry_point": "0x140000010"
+        },
+        "file_offset": 16
+      }
+    },
+    {
+      "label": "canonical-x86_64-session",
+      "name": "binary_session",
+      "arguments": {},
+      "expect_success": true,
+      "expect_input_valid": true,
+      "oracle": {
+        "category": "session",
+        "fixture": "x86_64.bin",
+        "selection": {
+          "load_address": "0x140000000",
+          "entry_point": "0x140000010"
+        }
+      }
+    },
+    {
+      "label": "canonical-x86_64-first-offset",
+      "name": "address_to_file_offset",
+      "arguments": {
+        "address": "0x140000000"
+      },
+      "expect_success": true,
+      "expect_input_valid": true,
+      "oracle": {
+        "category": "offset",
+        "fixture": "x86_64.bin",
+        "selection": {
+          "load_address": "0x140000000",
+          "entry_point": "0x140000010"
+        },
+        "file_offset": 0
+      }
+    },
+    {
+      "label": "canonical-x86_64-last-offset",
+      "name": "address_to_file_offset",
+      "arguments": {
+        "address": "0x140000019"
+      },
+      "expect_success": true,
+      "expect_input_valid": true,
+      "oracle": {
+        "category": "offset",
+        "fixture": "x86_64.bin",
+        "selection": {
+          "load_address": "0x140000000",
+          "entry_point": "0x140000010"
+        },
+        "file_offset": 25
+      }
+    },
+    {
+      "label": "canonical-x86_64-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x140000010"
+      },
+      "expect_success": true,
+      "expect_input_valid": true,
+      "oracle": {
+        "category": "pseudo",
+        "fixture": "x86_64.bin",
+        "selection": {
+          "load_address": "0x140000000",
+          "entry_point": "0x140000010"
+        }
+      }
+    },
+    {
+      "label": "canonical-x86_64-decoded-16",
+      "name": "inspect_native_instruction",
+      "arguments": {
+        "address": "0x140000010"
+      },
+      "expect_success": true,
+      "expect_input_valid": true,
+      "oracle": {
+        "category": "decoded",
+        "fixture": "x86_64.bin",
+        "selection": {
+          "load_address": "0x140000000",
+          "entry_point": "0x140000010"
+        },
+        "instruction": {
+          "file_offset": 16,
+          "bytes": 5,
+          "hex": "b82a000000",
+          "mnemonic_family": "mov"
+        }
+      }
+    },
+    {
+      "label": "canonical-x86_64-decoded-21",
+      "name": "inspect_native_instruction",
+      "arguments": {
+        "address": "0x140000015"
+      },
+      "expect_success": true,
+      "expect_input_valid": true,
+      "oracle": {
+        "category": "decoded",
+        "fixture": "x86_64.bin",
+        "selection": {
+          "load_address": "0x140000000",
+          "entry_point": "0x140000010"
+        },
+        "instruction": {
+          "file_offset": 21,
+          "bytes": 1,
+          "hex": "c3",
+          "mnemonic_family": "ret"
+        }
+      }
+    },
+    {
+      "label": "canonical-x86_64-close",
+      "name": "close_binary",
+      "arguments": {},
+      "expect_success": true,
+      "expect_input_valid": true,
+      "oracle": {
+        "category": "close",
+        "saved_snapshot": false
+      }
+    },
+    {
+      "label": "canonical-arm64-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-raw-images-oracles-ju096ync/arm64.bin",
+        "format": "raw-binary",
+        "provider_id": "ghidra",
+        "architecture": "arm64",
+        "load_address": "0x180000000",
+        "entry_point": "0x180000010"
+      },
+      "expect_success": true,
+      "expect_input_valid": true,
+      "oracle": {
+        "category": "open",
+        "fixture": "arm64.bin",
+        "selection": {
+          "load_address": "0x180000000",
+          "entry_point": "0x180000010"
+        }
+      }
+    },
+    {
+      "label": "canonical-arm64-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x180000010"
+      },
+      "expect_success": true,
+      "expect_input_valid": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "arm64.bin",
+        "selection": {
+          "load_address": "0x180000000",
+          "entry_point": "0x180000010"
+        }
+      }
+    },
+    {
+      "label": "canonical-arm64-image",
+      "name": "inspect_native_load_image",
+      "arguments": {},
+      "expect_success": true,
+      "expect_input_valid": true,
+      "oracle": {
+        "category": "image",
+        "fixture": "arm64.bin",
+        "selection": {
+          "load_address": "0x180000000",
+          "entry_point": "0x180000010"
+        }
+      }
+    },
+    {
+      "label": "canonical-arm64-bytes",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x180000000",
+        "length": 28
+      },
+      "expect_success": true,
+      "expect_input_valid": true,
+      "oracle": {
+        "category": "bytes",
+        "fixture": "arm64.bin",
+        "selection": {
+          "load_address": "0x180000000",
+          "entry_point": "0x180000010"
+        }
+      }
+    },
+    {
+      "label": "canonical-arm64-entry-offset",
+      "name": "address_to_file_offset",
+      "arguments": {
+        "address": "0x180000010"
+      },
+      "expect_success": true,
+      "expect_input_valid": true,
+      "oracle": {
+        "category": "offset",
+        "fixture": "arm64.bin",
+        "selection": {
+          "load_address": "0x180000000",
+          "entry_point": "0x180000010"
+        },
+        "file_offset": 16
+      }
+    },
+    {
+      "label": "canonical-arm64-session",
+      "name": "binary_session",
+      "arguments": {},
+      "expect_success": true,
+      "expect_input_valid": true,
+      "oracle": {
+        "category": "session",
+        "fixture": "arm64.bin",
+        "selection": {
+          "load_address": "0x180000000",
+          "entry_point": "0x180000010"
+        }
+      }
+    },
+    {
+      "label": "canonical-arm64-first-offset",
+      "name": "address_to_file_offset",
+      "arguments": {
+        "address": "0x180000000"
+      },
+      "expect_success": true,
+      "expect_input_valid": true,
+      "oracle": {
+        "category": "offset",
+        "fixture": "arm64.bin",
+        "selection": {
+          "load_address": "0x180000000",
+          "entry_point": "0x180000010"
+        },
+        "file_offset": 0
+      }
+    },
+    {
+      "label": "canonical-arm64-last-offset",
+      "name": "address_to_file_offset",
+      "arguments": {
+        "address": "0x18000001b"
+      },
+      "expect_success": true,
+      "expect_input_valid": true,
+      "oracle": {
+        "category": "offset",
+        "fixture": "arm64.bin",
+        "selection": {
+          "load_address": "0x180000000",
+          "entry_point": "0x180000010"
+        },
+        "file_offset": 27
+      }
+    },
+    {
+      "label": "canonical-arm64-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x180000010"
+      },
+      "expect_success": true,
+      "expect_input_valid": true,
+      "oracle": {
+        "category": "pseudo",
+        "fixture": "arm64.bin",
+        "selection": {
+          "load_address": "0x180000000",
+          "entry_point": "0x180000010"
+        }
+      }
+    },
+    {
+      "label": "canonical-arm64-decoded-16",
+      "name": "inspect_native_instruction",
+      "arguments": {
+        "address": "0x180000010"
+      },
+      "expect_success": true,
+      "expect_input_valid": true,
+      "oracle": {
+        "category": "decoded",
+        "fixture": "arm64.bin",
+        "selection": {
+          "load_address": "0x180000000",
+          "entry_point": "0x180000010"
+        },
+        "instruction": {
+          "file_offset": 16,
+          "bytes": 4,
+          "hex": "40058052",
+          "mnemonic_family": "mov"
+        }
+      }
+    },
+    {
+      "label": "canonical-arm64-decoded-20",
+      "name": "inspect_native_instruction",
+      "arguments": {
+        "address": "0x180000014"
+      },
+      "expect_success": true,
+      "expect_input_valid": true,
+      "oracle": {
+        "category": "decoded",
+        "fixture": "arm64.bin",
+        "selection": {
+          "load_address": "0x180000000",
+          "entry_point": "0x180000010"
+        },
+        "instruction": {
+          "file_offset": 20,
+          "bytes": 4,
+          "hex": "c0035fd6",
+          "mnemonic_family": "ret"
+        }
+      }
+    },
+    {
+      "label": "canonical-arm64-close",
+      "name": "close_binary",
+      "arguments": {},
+      "expect_success": true,
+      "expect_input_valid": true,
+      "oracle": {
+        "category": "close",
+        "saved_snapshot": false
+      }
+    },
+    {
+      "label": "canonical-6502-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-raw-images-oracles-ju096ync/6502.bin",
+        "format": "raw-binary",
+        "provider_id": "ghidra",
+        "architecture": "6502",
+        "load_address": "0x2000",
+        "entry_point": "0x2010"
+      },
+      "expect_success": true,
+      "expect_input_valid": true,
+      "oracle": {
+        "category": "open",
+        "fixture": "6502.bin",
+        "selection": {
+          "load_address": "0x2000",
+          "entry_point": "0x2010"
+        }
+      }
+    },
+    {
+      "label": "canonical-6502-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x2010"
+      },
+      "expect_success": true,
+      "expect_input_valid": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "6502.bin",
+        "selection": {
+          "load_address": "0x2000",
+          "entry_point": "0x2010"
+        }
+      }
+    },
+    {
+      "label": "canonical-6502-image",
+      "name": "inspect_native_load_image",
+      "arguments": {},
+      "expect_success": true,
+      "expect_input_valid": true,
+      "oracle": {
+        "category": "image",
+        "fixture": "6502.bin",
+        "selection": {
+          "load_address": "0x2000",
+          "entry_point": "0x2010"
+        }
+      }
+    },
+    {
+      "label": "canonical-6502-bytes",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x2000",
+        "length": 23
+      },
+      "expect_success": true,
+      "expect_input_valid": true,
+      "oracle": {
+        "category": "bytes",
+        "fixture": "6502.bin",
+        "selection": {
+          "load_address": "0x2000",
+          "entry_point": "0x2010"
+        }
+      }
+    },
+    {
+      "label": "canonical-6502-entry-offset",
+      "name": "address_to_file_offset",
+      "arguments": {
+        "address": "0x2010"
+      },
+      "expect_success": true,
+      "expect_input_valid": true,
+      "oracle": {
+        "category": "offset",
+        "fixture": "6502.bin",
+        "selection": {
+          "load_address": "0x2000",
+          "entry_point": "0x2010"
+        },
+        "file_offset": 16
+      }
+    },
+    {
+      "label": "canonical-6502-session",
+      "name": "binary_session",
+      "arguments": {},
+      "expect_success": true,
+      "expect_input_valid": true,
+      "oracle": {
+        "category": "session",
+        "fixture": "6502.bin",
+        "selection": {
+          "load_address": "0x2000",
+          "entry_point": "0x2010"
+        }
+      }
+    },
+    {
+      "label": "canonical-6502-first-offset",
+      "name": "address_to_file_offset",
+      "arguments": {
+        "address": "0x2000"
+      },
+      "expect_success": true,
+      "expect_input_valid": true,
+      "oracle": {
+        "category": "offset",
+        "fixture": "6502.bin",
+        "selection": {
+          "load_address": "0x2000",
+          "entry_point": "0x2010"
+        },
+        "file_offset": 0
+      }
+    },
+    {
+      "label": "canonical-6502-last-offset",
+      "name": "address_to_file_offset",
+      "arguments": {
+        "address": "0x2016"
+      },
+      "expect_success": true,
+      "expect_input_valid": true,
+      "oracle": {
+        "category": "offset",
+        "fixture": "6502.bin",
+        "selection": {
+          "load_address": "0x2000",
+          "entry_point": "0x2010"
+        },
+        "file_offset": 22
+      }
+    },
+    {
+      "label": "canonical-6502-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x2010"
+      },
+      "expect_success": true,
+      "expect_input_valid": true,
+      "oracle": {
+        "category": "pseudo",
+        "fixture": "6502.bin",
+        "selection": {
+          "load_address": "0x2000",
+          "entry_point": "0x2010"
+        }
+      }
+    },
+    {
+      "label": "canonical-6502-decoded-16",
+      "name": "inspect_native_instruction",
+      "arguments": {
+        "address": "0x2010"
+      },
+      "expect_success": true,
+      "expect_input_valid": true,
+      "oracle": {
+        "category": "decoded",
+        "fixture": "6502.bin",
+        "selection": {
+          "load_address": "0x2000",
+          "entry_point": "0x2010"
+        },
+        "instruction": {
+          "file_offset": 16,
+          "bytes": 2,
+          "hex": "a92a",
+          "mnemonic_family": "lda"
+        }
+      }
+    },
+    {
+      "label": "canonical-6502-decoded-18",
+      "name": "inspect_native_instruction",
+      "arguments": {
+        "address": "0x2012"
+      },
+      "expect_success": true,
+      "expect_input_valid": true,
+      "oracle": {
+        "category": "decoded",
+        "fixture": "6502.bin",
+        "selection": {
+          "load_address": "0x2000",
+          "entry_point": "0x2010"
+        },
+        "instruction": {
+          "file_offset": 18,
+          "bytes": 1,
+          "hex": "60",
+          "mnemonic_family": "rts"
+        }
+      }
+    },
+    {
+      "label": "canonical-6502-close",
+      "name": "close_binary",
+      "arguments": {},
+      "expect_success": true,
+      "expect_input_valid": true,
+      "oracle": {
+        "category": "close",
+        "saved_snapshot": false
+      }
+    },
+    {
+      "label": "canonical-m68k-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-raw-images-oracles-ju096ync/m68k.bin",
+        "format": "raw-binary",
+        "provider_id": "ghidra",
+        "architecture": "m68k",
+        "load_address": "0x200000",
+        "entry_point": "0x200010"
+      },
+      "expect_success": true,
+      "expect_input_valid": true,
+      "oracle": {
+        "category": "open",
+        "fixture": "m68k.bin",
+        "selection": {
+          "load_address": "0x200000",
+          "entry_point": "0x200010"
+        }
+      }
+    },
+    {
+      "label": "canonical-m68k-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x200010"
+      },
+      "expect_success": true,
+      "expect_input_valid": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "m68k.bin",
+        "selection": {
+          "load_address": "0x200000",
+          "entry_point": "0x200010"
+        }
+      }
+    },
+    {
+      "label": "canonical-m68k-image",
+      "name": "inspect_native_load_image",
+      "arguments": {},
+      "expect_success": true,
+      "expect_input_valid": true,
+      "oracle": {
+        "category": "image",
+        "fixture": "m68k.bin",
+        "selection": {
+          "load_address": "0x200000",
+          "entry_point": "0x200010"
+        }
+      }
+    },
+    {
+      "label": "canonical-m68k-bytes",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x200000",
+        "length": 24
+      },
+      "expect_success": true,
+      "expect_input_valid": true,
+      "oracle": {
+        "category": "bytes",
+        "fixture": "m68k.bin",
+        "selection": {
+          "load_address": "0x200000",
+          "entry_point": "0x200010"
+        }
+      }
+    },
+    {
+      "label": "canonical-m68k-entry-offset",
+      "name": "address_to_file_offset",
+      "arguments": {
+        "address": "0x200010"
+      },
+      "expect_success": true,
+      "expect_input_valid": true,
+      "oracle": {
+        "category": "offset",
+        "fixture": "m68k.bin",
+        "selection": {
+          "load_address": "0x200000",
+          "entry_point": "0x200010"
+        },
+        "file_offset": 16
+      }
+    },
+    {
+      "label": "canonical-m68k-session",
+      "name": "binary_session",
+      "arguments": {},
+      "expect_success": true,
+      "expect_input_valid": true,
+      "oracle": {
+        "category": "session",
+        "fixture": "m68k.bin",
+        "selection": {
+          "load_address": "0x200000",
+          "entry_point": "0x200010"
+        }
+      }
+    },
+    {
+      "label": "canonical-m68k-first-offset",
+      "name": "address_to_file_offset",
+      "arguments": {
+        "address": "0x200000"
+      },
+      "expect_success": true,
+      "expect_input_valid": true,
+      "oracle": {
+        "category": "offset",
+        "fixture": "m68k.bin",
+        "selection": {
+          "load_address": "0x200000",
+          "entry_point": "0x200010"
+        },
+        "file_offset": 0
+      }
+    },
+    {
+      "label": "canonical-m68k-last-offset",
+      "name": "address_to_file_offset",
+      "arguments": {
+        "address": "0x200017"
+      },
+      "expect_success": true,
+      "expect_input_valid": true,
+      "oracle": {
+        "category": "offset",
+        "fixture": "m68k.bin",
+        "selection": {
+          "load_address": "0x200000",
+          "entry_point": "0x200010"
+        },
+        "file_offset": 23
+      }
+    },
+    {
+      "label": "canonical-m68k-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x200010"
+      },
+      "expect_success": true,
+      "expect_input_valid": true,
+      "oracle": {
+        "category": "pseudo",
+        "fixture": "m68k.bin",
+        "selection": {
+          "load_address": "0x200000",
+          "entry_point": "0x200010"
+        }
+      }
+    },
+    {
+      "label": "canonical-m68k-decoded-16",
+      "name": "inspect_native_instruction",
+      "arguments": {
+        "address": "0x200010"
+      },
+      "expect_success": true,
+      "expect_input_valid": true,
+      "oracle": {
+        "category": "decoded",
+        "fixture": "m68k.bin",
+        "selection": {
+          "load_address": "0x200000",
+          "entry_point": "0x200010"
+        },
+        "instruction": {
+          "file_offset": 16,
+          "bytes": 2,
+          "hex": "702a",
+          "mnemonic_family": "moveq"
+        }
+      }
+    },
+    {
+      "label": "canonical-m68k-decoded-18",
+      "name": "inspect_native_instruction",
+      "arguments": {
+        "address": "0x200012"
+      },
+      "expect_success": true,
+      "expect_input_valid": true,
+      "oracle": {
+        "category": "decoded",
+        "fixture": "m68k.bin",
+        "selection": {
+          "load_address": "0x200000",
+          "entry_point": "0x200010"
+        },
+        "instruction": {
+          "file_offset": 18,
+          "bytes": 2,
+          "hex": "4e75",
+          "mnemonic_family": "rts"
+        }
+      }
+    },
+    {
+      "label": "canonical-m68k-close",
+      "name": "close_binary",
+      "arguments": {},
+      "expect_success": true,
+      "expect_input_valid": true,
+      "oracle": {
+        "category": "close",
+        "saved_snapshot": false
+      }
+    },
+    {
+      "label": "canonical-arm-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-raw-images-oracles-ju096ync/arm.bin",
+        "format": "raw-binary",
+        "provider_id": "ghidra",
+        "architecture": "arm",
+        "load_address": "0x8000000",
+        "entry_point": "0x8000010"
+      },
+      "expect_success": true,
+      "expect_input_valid": true,
+      "oracle": {
+        "category": "open",
+        "fixture": "arm.bin",
+        "selection": {
+          "load_address": "0x8000000",
+          "entry_point": "0x8000010"
+        }
+      }
+    },
+    {
+      "label": "canonical-arm-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x8000010"
+      },
+      "expect_success": true,
+      "expect_input_valid": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "arm.bin",
+        "selection": {
+          "load_address": "0x8000000",
+          "entry_point": "0x8000010"
+        }
+      }
+    },
+    {
+      "label": "canonical-arm-image",
+      "name": "inspect_native_load_image",
+      "arguments": {},
+      "expect_success": true,
+      "expect_input_valid": true,
+      "oracle": {
+        "category": "image",
+        "fixture": "arm.bin",
+        "selection": {
+          "load_address": "0x8000000",
+          "entry_point": "0x8000010"
+        }
+      }
+    },
+    {
+      "label": "canonical-arm-bytes",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x8000000",
+        "length": 28
+      },
+      "expect_success": true,
+      "expect_input_valid": true,
+      "oracle": {
+        "category": "bytes",
+        "fixture": "arm.bin",
+        "selection": {
+          "load_address": "0x8000000",
+          "entry_point": "0x8000010"
+        }
+      }
+    },
+    {
+      "label": "canonical-arm-entry-offset",
+      "name": "address_to_file_offset",
+      "arguments": {
+        "address": "0x8000010"
+      },
+      "expect_success": true,
+      "expect_input_valid": true,
+      "oracle": {
+        "category": "offset",
+        "fixture": "arm.bin",
+        "selection": {
+          "load_address": "0x8000000",
+          "entry_point": "0x8000010"
+        },
+        "file_offset": 16
+      }
+    },
+    {
+      "label": "canonical-arm-session",
+      "name": "binary_session",
+      "arguments": {},
+      "expect_success": true,
+      "expect_input_valid": true,
+      "oracle": {
+        "category": "session",
+        "fixture": "arm.bin",
+        "selection": {
+          "load_address": "0x8000000",
+          "entry_point": "0x8000010"
+        }
+      }
+    },
+    {
+      "label": "canonical-arm-first-offset",
+      "name": "address_to_file_offset",
+      "arguments": {
+        "address": "0x8000000"
+      },
+      "expect_success": true,
+      "expect_input_valid": true,
+      "oracle": {
+        "category": "offset",
+        "fixture": "arm.bin",
+        "selection": {
+          "load_address": "0x8000000",
+          "entry_point": "0x8000010"
+        },
+        "file_offset": 0
+      }
+    },
+    {
+      "label": "canonical-arm-last-offset",
+      "name": "address_to_file_offset",
+      "arguments": {
+        "address": "0x800001b"
+      },
+      "expect_success": true,
+      "expect_input_valid": true,
+      "oracle": {
+        "category": "offset",
+        "fixture": "arm.bin",
+        "selection": {
+          "load_address": "0x8000000",
+          "entry_point": "0x8000010"
+        },
+        "file_offset": 27
+      }
+    },
+    {
+      "label": "canonical-arm-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x8000010"
+      },
+      "expect_success": true,
+      "expect_input_valid": true,
+      "oracle": {
+        "category": "pseudo",
+        "fixture": "arm.bin",
+        "selection": {
+          "load_address": "0x8000000",
+          "entry_point": "0x8000010"
+        }
+      }
+    },
+    {
+      "label": "canonical-arm-decoded-16",
+      "name": "inspect_native_instruction",
+      "arguments": {
+        "address": "0x8000010"
+      },
+      "expect_success": true,
+      "expect_input_valid": true,
+      "oracle": {
+        "category": "decoded",
+        "fixture": "arm.bin",
+        "selection": {
+          "load_address": "0x8000000",
+          "entry_point": "0x8000010"
+        },
+        "instruction": {
+          "file_offset": 16,
+          "bytes": 4,
+          "hex": "2a00a0e3",
+          "mnemonic_family": "mov"
+        }
+      }
+    },
+    {
+      "label": "canonical-arm-decoded-20",
+      "name": "inspect_native_instruction",
+      "arguments": {
+        "address": "0x8000014"
+      },
+      "expect_success": true,
+      "expect_input_valid": true,
+      "oracle": {
+        "category": "decoded",
+        "fixture": "arm.bin",
+        "selection": {
+          "load_address": "0x8000000",
+          "entry_point": "0x8000010"
+        },
+        "instruction": {
+          "file_offset": 20,
+          "bytes": 4,
+          "hex": "1eff2fe1",
+          "mnemonic_family": "bx"
+        }
+      }
+    },
+    {
+      "label": "canonical-arm-close",
+      "name": "close_binary",
+      "arguments": {
+        "snapshot_path": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/field-tests/upstream-raw-images-2026-12-02/mcp-raw-qualified/arm.snapshot.json"
+      },
+      "expect_success": true,
+      "expect_input_valid": true,
+      "oracle": {
+        "category": "close",
+        "saved_snapshot": true
+      }
+    },
+    {
+      "label": "arm-replay-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-raw-images-oracles-ju096ync/arm.bin",
+        "format": "raw-binary",
+        "provider_id": "ghidra",
+        "architecture": "arm",
+        "load_address": "0x8000000",
+        "entry_point": "0x8000010",
+        "snapshot_path": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/field-tests/upstream-raw-images-2026-12-02/mcp-raw-qualified/arm.snapshot.json"
+      },
+      "expect_success": true,
+      "expect_input_valid": true,
+      "oracle": {
+        "category": "open",
+        "fixture": "arm.bin",
+        "selection": {
+          "load_address": "0x8000000",
+          "entry_point": "0x8000010"
+        }
+      }
+    },
+    {
+      "label": "arm-replay-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x8000010"
+      },
+      "expect_success": true,
+      "expect_input_valid": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "arm.bin",
+        "selection": {
+          "load_address": "0x8000000",
+          "entry_point": "0x8000010"
+        },
+        "equal_evidence_to": "canonical-arm-instructions"
+      }
+    },
+    {
+      "label": "arm-replay-image",
+      "name": "inspect_native_load_image",
+      "arguments": {},
+      "expect_success": true,
+      "expect_input_valid": true,
+      "oracle": {
+        "category": "image",
+        "fixture": "arm.bin",
+        "selection": {
+          "load_address": "0x8000000",
+          "entry_point": "0x8000010"
+        }
+      }
+    },
+    {
+      "label": "arm-replay-bytes",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x8000000",
+        "length": 28
+      },
+      "expect_success": true,
+      "expect_input_valid": true,
+      "oracle": {
+        "category": "bytes",
+        "fixture": "arm.bin",
+        "selection": {
+          "load_address": "0x8000000",
+          "entry_point": "0x8000010"
+        }
+      }
+    },
+    {
+      "label": "arm-replay-entry-offset",
+      "name": "address_to_file_offset",
+      "arguments": {
+        "address": "0x8000010"
+      },
+      "expect_success": true,
+      "expect_input_valid": true,
+      "oracle": {
+        "category": "offset",
+        "fixture": "arm.bin",
+        "selection": {
+          "load_address": "0x8000000",
+          "entry_point": "0x8000010"
+        },
+        "file_offset": 16
+      }
+    },
+    {
+      "label": "arm-replay-session",
+      "name": "binary_session",
+      "arguments": {},
+      "expect_success": true,
+      "expect_input_valid": true,
+      "oracle": {
+        "category": "session",
+        "fixture": "arm.bin",
+        "selection": {
+          "load_address": "0x8000000",
+          "entry_point": "0x8000010"
+        }
+      }
+    },
+    {
+      "label": "arm-snapshot-mismatch",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-raw-images-oracles-ju096ync/arm.bin",
+        "format": "raw-binary",
+        "provider_id": "ghidra",
+        "architecture": "arm",
+        "load_address": "0x8001000",
+        "entry_point": "0x8001010",
+        "snapshot_path": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/field-tests/upstream-raw-images-2026-12-02/mcp-raw-qualified/arm.snapshot.json"
+      },
+      "expect_success": false,
+      "expect_input_valid": true,
+      "oracle": {
+        "category": "open",
+        "fixture": "arm.bin",
+        "selection": {
+          "load_address": "0x8001000",
+          "entry_point": "0x8001010"
+        },
+        "error_code": "evidence_integrity_mismatch"
+      }
+    },
+    {
+      "label": "arm-after-snapshot-mismatch",
+      "name": "binary_session",
+      "arguments": {},
+      "expect_success": true,
+      "expect_input_valid": true,
+      "oracle": {
+        "category": "session",
+        "fixture": "arm.bin",
+        "selection": {
+          "load_address": "0x8000000",
+          "entry_point": "0x8000010"
+        }
+      }
+    },
+    {
+      "label": "arm-relocated-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-raw-images-oracles-ju096ync/arm.bin",
+        "format": "raw-binary",
+        "provider_id": "ghidra",
+        "architecture": "arm",
+        "load_address": "0x8001000",
+        "entry_point": "0x8001010"
+      },
+      "expect_success": true,
+      "expect_input_valid": true,
+      "oracle": {
+        "category": "open",
+        "fixture": "arm.bin",
+        "selection": {
+          "load_address": "0x8001000",
+          "entry_point": "0x8001010"
+        },
+        "differs_from": "canonical-arm-instructions"
+      }
+    },
+    {
+      "label": "arm-relocated-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x8001010"
+      },
+      "expect_success": true,
+      "expect_input_valid": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "arm.bin",
+        "selection": {
+          "load_address": "0x8001000",
+          "entry_point": "0x8001010"
+        }
+      }
+    },
+    {
+      "label": "arm-relocated-image",
+      "name": "inspect_native_load_image",
+      "arguments": {},
+      "expect_success": true,
+      "expect_input_valid": true,
+      "oracle": {
+        "category": "image",
+        "fixture": "arm.bin",
+        "selection": {
+          "load_address": "0x8001000",
+          "entry_point": "0x8001010"
+        }
+      }
+    },
+    {
+      "label": "arm-relocated-bytes",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x8001000",
+        "length": 28
+      },
+      "expect_success": true,
+      "expect_input_valid": true,
+      "oracle": {
+        "category": "bytes",
+        "fixture": "arm.bin",
+        "selection": {
+          "load_address": "0x8001000",
+          "entry_point": "0x8001010"
+        }
+      }
+    },
+    {
+      "label": "arm-relocated-entry-offset",
+      "name": "address_to_file_offset",
+      "arguments": {
+        "address": "0x8001010"
+      },
+      "expect_success": true,
+      "expect_input_valid": true,
+      "oracle": {
+        "category": "offset",
+        "fixture": "arm.bin",
+        "selection": {
+          "load_address": "0x8001000",
+          "entry_point": "0x8001010"
+        },
+        "file_offset": 16
+      }
+    },
+    {
+      "label": "arm-relocated-session",
+      "name": "binary_session",
+      "arguments": {},
+      "expect_success": true,
+      "expect_input_valid": true,
+      "oracle": {
+        "category": "session",
+        "fixture": "arm.bin",
+        "selection": {
+          "load_address": "0x8001000",
+          "entry_point": "0x8001010"
+        }
+      }
+    },
+    {
+      "label": "arm-same-map-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-raw-images-oracles-ju096ync/arm.bin",
+        "format": "raw-binary",
+        "provider_id": "ghidra",
+        "architecture": "arm",
+        "load_address": "0x8001000",
+        "entry_point": "0x8001010"
+      },
+      "expect_success": true,
+      "expect_input_valid": true,
+      "oracle": {
+        "category": "open",
+        "fixture": "arm.bin",
+        "selection": {
+          "load_address": "0x8001000",
+          "entry_point": "0x8001010"
+        }
+      }
+    },
+    {
+      "label": "arm-same-map-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x8001010"
+      },
+      "expect_success": true,
+      "expect_input_valid": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "arm.bin",
+        "selection": {
+          "load_address": "0x8001000",
+          "entry_point": "0x8001010"
+        },
+        "equal_evidence_to": "arm-relocated-instructions"
+      }
+    },
+    {
+      "label": "arm-same-map-session",
+      "name": "binary_session",
+      "arguments": {},
+      "expect_success": true,
+      "expect_input_valid": true,
+      "oracle": {
+        "category": "session",
+        "fixture": "arm.bin",
+        "selection": {
+          "load_address": "0x8001000",
+          "entry_point": "0x8001010"
+        },
+        "same_run_as": "arm-relocated-session"
+      }
+    },
+    {
+      "label": "arm-return-entry-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-raw-images-oracles-ju096ync/arm.bin",
+        "format": "raw-binary",
+        "provider_id": "ghidra",
+        "architecture": "arm",
+        "load_address": "0x8000000",
+        "entry_point": "0x8000014"
+      },
+      "expect_success": true,
+      "expect_input_valid": true,
+      "oracle": {
+        "category": "open",
+        "fixture": "arm.bin",
+        "selection": {
+          "load_address": "0x8000000",
+          "entry_point": "0x8000014"
+        },
+        "differs_from": "canonical-arm-instructions"
+      }
+    },
+    {
+      "label": "arm-return-entry-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x8000014"
+      },
+      "expect_success": true,
+      "expect_input_valid": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "arm.bin",
+        "selection": {
+          "load_address": "0x8000000",
+          "entry_point": "0x8000014"
+        }
+      }
+    },
+    {
+      "label": "arm-return-entry-image",
+      "name": "inspect_native_load_image",
+      "arguments": {},
+      "expect_success": true,
+      "expect_input_valid": true,
+      "oracle": {
+        "category": "image",
+        "fixture": "arm.bin",
+        "selection": {
+          "load_address": "0x8000000",
+          "entry_point": "0x8000014"
+        }
+      }
+    },
+    {
+      "label": "arm-return-entry-bytes",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x8000000",
+        "length": 28
+      },
+      "expect_success": true,
+      "expect_input_valid": true,
+      "oracle": {
+        "category": "bytes",
+        "fixture": "arm.bin",
+        "selection": {
+          "load_address": "0x8000000",
+          "entry_point": "0x8000014"
+        }
+      }
+    },
+    {
+      "label": "arm-return-entry-entry-offset",
+      "name": "address_to_file_offset",
+      "arguments": {
+        "address": "0x8000014"
+      },
+      "expect_success": true,
+      "expect_input_valid": true,
+      "oracle": {
+        "category": "offset",
+        "fixture": "arm.bin",
+        "selection": {
+          "load_address": "0x8000000",
+          "entry_point": "0x8000014"
+        },
+        "file_offset": 20
+      }
+    },
+    {
+      "label": "arm-return-entry-session",
+      "name": "binary_session",
+      "arguments": {},
+      "expect_success": true,
+      "expect_input_valid": true,
+      "oracle": {
+        "category": "session",
+        "fixture": "arm.bin",
+        "selection": {
+          "load_address": "0x8000000",
+          "entry_point": "0x8000014"
+        }
+      }
+    },
+    {
+      "label": "arm-alias-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-raw-images-oracles-ju096ync/arm.bin",
+        "format": "raw-binary",
+        "provider_id": "ghidra",
+        "architecture": "arm",
+        "load_address": "0x0000000008000000",
+        "entry_point": "0x0000000008000010"
+      },
+      "expect_success": true,
+      "expect_input_valid": true,
+      "oracle": {
+        "category": "open",
+        "fixture": "arm.bin",
+        "selection": {
+          "load_address": "0x0000000008000000",
+          "entry_point": "0x0000000008000010"
+        }
+      }
+    },
+    {
+      "label": "arm-alias-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x8000010"
+      },
+      "expect_success": true,
+      "expect_input_valid": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "arm.bin",
+        "selection": {
+          "load_address": "0x0000000008000000",
+          "entry_point": "0x0000000008000010"
+        }
+      }
+    },
+    {
+      "label": "arm-alias-image",
+      "name": "inspect_native_load_image",
+      "arguments": {},
+      "expect_success": true,
+      "expect_input_valid": true,
+      "oracle": {
+        "category": "image",
+        "fixture": "arm.bin",
+        "selection": {
+          "load_address": "0x0000000008000000",
+          "entry_point": "0x0000000008000010"
+        }
+      }
+    },
+    {
+      "label": "arm-alias-bytes",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x8000000",
+        "length": 28
+      },
+      "expect_success": true,
+      "expect_input_valid": true,
+      "oracle": {
+        "category": "bytes",
+        "fixture": "arm.bin",
+        "selection": {
+          "load_address": "0x0000000008000000",
+          "entry_point": "0x0000000008000010"
+        }
+      }
+    },
+    {
+      "label": "arm-alias-entry-offset",
+      "name": "address_to_file_offset",
+      "arguments": {
+        "address": "0x8000010"
+      },
+      "expect_success": true,
+      "expect_input_valid": true,
+      "oracle": {
+        "category": "offset",
+        "fixture": "arm.bin",
+        "selection": {
+          "load_address": "0x0000000008000000",
+          "entry_point": "0x0000000008000010"
+        },
+        "file_offset": 16
+      }
+    },
+    {
+      "label": "arm-alias-session",
+      "name": "binary_session",
+      "arguments": {},
+      "expect_success": true,
+      "expect_input_valid": true,
+      "oracle": {
+        "category": "session",
+        "fixture": "arm.bin",
+        "selection": {
+          "load_address": "0x0000000008000000",
+          "entry_point": "0x0000000008000010"
+        }
+      }
+    },
+    {
+      "label": "arm-alias-close",
+      "name": "close_binary",
+      "arguments": {},
+      "expect_success": true,
+      "expect_input_valid": true,
+      "oracle": {
+        "category": "close"
+      }
+    },
+    {
+      "label": "header-looking-x86-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-raw-images-oracles-ju096ync/header-looking-x86.bin",
+        "format": "raw-binary",
+        "provider_id": "ghidra",
+        "architecture": "x86",
+        "load_address": "0x30000000",
+        "entry_point": "0x30000010"
+      },
+      "expect_success": true,
+      "expect_input_valid": true,
+      "oracle": {
+        "category": "open",
+        "fixture": "header-looking-x86.bin",
+        "selection": {
+          "load_address": "0x30000000",
+          "entry_point": "0x30000010"
+        }
+      }
+    },
+    {
+      "label": "header-looking-x86-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x30000010"
+      },
+      "expect_success": true,
+      "expect_input_valid": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "header-looking-x86.bin",
+        "selection": {
+          "load_address": "0x30000000",
+          "entry_point": "0x30000010"
+        }
+      }
+    },
+    {
+      "label": "header-looking-x86-image",
+      "name": "inspect_native_load_image",
+      "arguments": {},
+      "expect_success": true,
+      "expect_input_valid": true,
+      "oracle": {
+        "category": "image",
+        "fixture": "header-looking-x86.bin",
+        "selection": {
+          "load_address": "0x30000000",
+          "entry_point": "0x30000010"
+        }
+      }
+    },
+    {
+      "label": "header-looking-x86-bytes",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x30000000",
+        "length": 26
+      },
+      "expect_success": true,
+      "expect_input_valid": true,
+      "oracle": {
+        "category": "bytes",
+        "fixture": "header-looking-x86.bin",
+        "selection": {
+          "load_address": "0x30000000",
+          "entry_point": "0x30000010"
+        }
+      }
+    },
+    {
+      "label": "header-looking-x86-entry-offset",
+      "name": "address_to_file_offset",
+      "arguments": {
+        "address": "0x30000010"
+      },
+      "expect_success": true,
+      "expect_input_valid": true,
+      "oracle": {
+        "category": "offset",
+        "fixture": "header-looking-x86.bin",
+        "selection": {
+          "load_address": "0x30000000",
+          "entry_point": "0x30000010"
+        },
+        "file_offset": 16
+      }
+    },
+    {
+      "label": "header-looking-x86-session",
+      "name": "binary_session",
+      "arguments": {},
+      "expect_success": true,
+      "expect_input_valid": true,
+      "oracle": {
+        "category": "session",
+        "fixture": "header-looking-x86.bin",
+        "selection": {
+          "load_address": "0x30000000",
+          "entry_point": "0x30000010"
+        }
+      }
+    },
+    {
+      "label": "header-looking-x86-first-offset",
+      "name": "address_to_file_offset",
+      "arguments": {
+        "address": "0x30000000"
+      },
+      "expect_success": true,
+      "expect_input_valid": true,
+      "oracle": {
+        "category": "offset",
+        "fixture": "header-looking-x86.bin",
+        "selection": {
+          "load_address": "0x30000000",
+          "entry_point": "0x30000010"
+        },
+        "file_offset": 0
+      }
+    },
+    {
+      "label": "header-looking-x86-last-offset",
+      "name": "address_to_file_offset",
+      "arguments": {
+        "address": "0x30000019"
+      },
+      "expect_success": true,
+      "expect_input_valid": true,
+      "oracle": {
+        "category": "offset",
+        "fixture": "header-looking-x86.bin",
+        "selection": {
+          "load_address": "0x30000000",
+          "entry_point": "0x30000010"
+        },
+        "file_offset": 25
+      }
+    },
+    {
+      "label": "header-looking-x86-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x30000010"
+      },
+      "expect_success": true,
+      "expect_input_valid": true,
+      "oracle": {
+        "category": "pseudo",
+        "fixture": "header-looking-x86.bin",
+        "selection": {
+          "load_address": "0x30000000",
+          "entry_point": "0x30000010"
+        }
+      }
+    },
+    {
+      "label": "header-looking-x86-decoded-16",
+      "name": "inspect_native_instruction",
+      "arguments": {
+        "address": "0x30000010"
+      },
+      "expect_success": true,
+      "expect_input_valid": true,
+      "oracle": {
+        "category": "decoded",
+        "fixture": "header-looking-x86.bin",
+        "selection": {
+          "load_address": "0x30000000",
+          "entry_point": "0x30000010"
+        },
+        "instruction": {
+          "file_offset": 16,
+          "bytes": 5,
+          "hex": "b82a000000",
+          "mnemonic_family": "mov"
+        }
+      }
+    },
+    {
+      "label": "header-looking-x86-decoded-21",
+      "name": "inspect_native_instruction",
+      "arguments": {
+        "address": "0x30000015"
+      },
+      "expect_success": true,
+      "expect_input_valid": true,
+      "oracle": {
+        "category": "decoded",
+        "fixture": "header-looking-x86.bin",
+        "selection": {
+          "load_address": "0x30000000",
+          "entry_point": "0x30000010"
+        },
+        "instruction": {
+          "file_offset": 21,
+          "bytes": 1,
+          "hex": "c3",
+          "mnemonic_family": "ret"
+        }
+      }
+    },
+    {
+      "label": "header-looking-x86-close",
+      "name": "close_binary",
+      "arguments": {},
+      "expect_success": true,
+      "expect_input_valid": true,
+      "oracle": {
+        "category": "close"
+      }
+    },
+    {
+      "label": "arm-unaligned-load-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-raw-images-oracles-ju096ync/arm-unaligned-load.bin",
+        "format": "raw-binary",
+        "provider_id": "ghidra",
+        "architecture": "arm",
+        "load_address": "0x08000001",
+        "entry_point": "0x08000014"
+      },
+      "expect_success": true,
+      "expect_input_valid": true,
+      "oracle": {
+        "category": "open",
+        "fixture": "arm-unaligned-load.bin",
+        "selection": {
+          "load_address": "0x08000001",
+          "entry_point": "0x08000014"
+        }
+      }
+    },
+    {
+      "label": "arm-unaligned-load-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x8000014"
+      },
+      "expect_success": true,
+      "expect_input_valid": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "arm-unaligned-load.bin",
+        "selection": {
+          "load_address": "0x08000001",
+          "entry_point": "0x08000014"
+        }
+      }
+    },
+    {
+      "label": "arm-unaligned-load-image",
+      "name": "inspect_native_load_image",
+      "arguments": {},
+      "expect_success": true,
+      "expect_input_valid": true,
+      "oracle": {
+        "category": "image",
+        "fixture": "arm-unaligned-load.bin",
+        "selection": {
+          "load_address": "0x08000001",
+          "entry_point": "0x08000014"
+        }
+      }
+    },
+    {
+      "label": "arm-unaligned-load-bytes",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x8000001",
+        "length": 31
+      },
+      "expect_success": true,
+      "expect_input_valid": true,
+      "oracle": {
+        "category": "bytes",
+        "fixture": "arm-unaligned-load.bin",
+        "selection": {
+          "load_address": "0x08000001",
+          "entry_point": "0x08000014"
+        }
+      }
+    },
+    {
+      "label": "arm-unaligned-load-entry-offset",
+      "name": "address_to_file_offset",
+      "arguments": {
+        "address": "0x8000014"
+      },
+      "expect_success": true,
+      "expect_input_valid": true,
+      "oracle": {
+        "category": "offset",
+        "fixture": "arm-unaligned-load.bin",
+        "selection": {
+          "load_address": "0x08000001",
+          "entry_point": "0x08000014"
+        },
+        "file_offset": 19
+      }
+    },
+    {
+      "label": "arm-unaligned-load-session",
+      "name": "binary_session",
+      "arguments": {},
+      "expect_success": true,
+      "expect_input_valid": true,
+      "oracle": {
+        "category": "session",
+        "fixture": "arm-unaligned-load.bin",
+        "selection": {
+          "load_address": "0x08000001",
+          "entry_point": "0x08000014"
+        }
+      }
+    },
+    {
+      "label": "arm-unaligned-load-first-offset",
+      "name": "address_to_file_offset",
+      "arguments": {
+        "address": "0x8000001"
+      },
+      "expect_success": true,
+      "expect_input_valid": true,
+      "oracle": {
+        "category": "offset",
+        "fixture": "arm-unaligned-load.bin",
+        "selection": {
+          "load_address": "0x08000001",
+          "entry_point": "0x08000014"
+        },
+        "file_offset": 0
+      }
+    },
+    {
+      "label": "arm-unaligned-load-last-offset",
+      "name": "address_to_file_offset",
+      "arguments": {
+        "address": "0x800001f"
+      },
+      "expect_success": true,
+      "expect_input_valid": true,
+      "oracle": {
+        "category": "offset",
+        "fixture": "arm-unaligned-load.bin",
+        "selection": {
+          "load_address": "0x08000001",
+          "entry_point": "0x08000014"
+        },
+        "file_offset": 30
+      }
+    },
+    {
+      "label": "arm-unaligned-load-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x8000014"
+      },
+      "expect_success": true,
+      "expect_input_valid": true,
+      "oracle": {
+        "category": "pseudo",
+        "fixture": "arm-unaligned-load.bin",
+        "selection": {
+          "load_address": "0x08000001",
+          "entry_point": "0x08000014"
+        }
+      }
+    },
+    {
+      "label": "arm-unaligned-load-decoded-19",
+      "name": "inspect_native_instruction",
+      "arguments": {
+        "address": "0x8000014"
+      },
+      "expect_success": true,
+      "expect_input_valid": true,
+      "oracle": {
+        "category": "decoded",
+        "fixture": "arm-unaligned-load.bin",
+        "selection": {
+          "load_address": "0x08000001",
+          "entry_point": "0x08000014"
+        },
+        "instruction": {
+          "file_offset": 19,
+          "bytes": 4,
+          "hex": "2a00a0e3",
+          "mnemonic_family": "mov"
+        }
+      }
+    },
+    {
+      "label": "arm-unaligned-load-decoded-23",
+      "name": "inspect_native_instruction",
+      "arguments": {
+        "address": "0x8000018"
+      },
+      "expect_success": true,
+      "expect_input_valid": true,
+      "oracle": {
+        "category": "decoded",
+        "fixture": "arm-unaligned-load.bin",
+        "selection": {
+          "load_address": "0x08000001",
+          "entry_point": "0x08000014"
+        },
+        "instruction": {
+          "file_offset": 23,
+          "bytes": 4,
+          "hex": "1eff2fe1",
+          "mnemonic_family": "bx"
+        }
+      }
+    },
+    {
+      "label": "arm-unaligned-load-close",
+      "name": "close_binary",
+      "arguments": {},
+      "expect_success": true,
+      "expect_input_valid": true,
+      "oracle": {
+        "category": "close"
+      }
+    },
+    {
+      "label": "6502-top-byte-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-raw-images-oracles-ju096ync/6502-top-byte.bin",
+        "format": "raw-binary",
+        "provider_id": "ghidra",
+        "architecture": "6502",
+        "load_address": "0xffff",
+        "entry_point": "0xffff"
+      },
+      "expect_success": true,
+      "expect_input_valid": true,
+      "oracle": {
+        "category": "open",
+        "fixture": "6502-top-byte.bin",
+        "selection": {
+          "load_address": "0xffff",
+          "entry_point": "0xffff"
+        }
+      }
+    },
+    {
+      "label": "6502-top-byte-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0xffff"
+      },
+      "expect_success": true,
+      "expect_input_valid": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "6502-top-byte.bin",
+        "selection": {
+          "load_address": "0xffff",
+          "entry_point": "0xffff"
+        }
+      }
+    },
+    {
+      "label": "6502-top-byte-image",
+      "name": "inspect_native_load_image",
+      "arguments": {},
+      "expect_success": true,
+      "expect_input_valid": true,
+      "oracle": {
+        "category": "image",
+        "fixture": "6502-top-byte.bin",
+        "selection": {
+          "load_address": "0xffff",
+          "entry_point": "0xffff"
+        }
+      }
+    },
+    {
+      "label": "6502-top-byte-bytes",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0xffff",
+        "length": 1
+      },
+      "expect_success": true,
+      "expect_input_valid": true,
+      "oracle": {
+        "category": "bytes",
+        "fixture": "6502-top-byte.bin",
+        "selection": {
+          "load_address": "0xffff",
+          "entry_point": "0xffff"
+        }
+      }
+    },
+    {
+      "label": "6502-top-byte-entry-offset",
+      "name": "address_to_file_offset",
+      "arguments": {
+        "address": "0xffff"
+      },
+      "expect_success": true,
+      "expect_input_valid": true,
+      "oracle": {
+        "category": "offset",
+        "fixture": "6502-top-byte.bin",
+        "selection": {
+          "load_address": "0xffff",
+          "entry_point": "0xffff"
+        },
+        "file_offset": 0
+      }
+    },
+    {
+      "label": "6502-top-byte-session",
+      "name": "binary_session",
+      "arguments": {},
+      "expect_success": true,
+      "expect_input_valid": true,
+      "oracle": {
+        "category": "session",
+        "fixture": "6502-top-byte.bin",
+        "selection": {
+          "load_address": "0xffff",
+          "entry_point": "0xffff"
+        }
+      }
+    },
+    {
+      "label": "6502-top-byte-first-offset",
+      "name": "address_to_file_offset",
+      "arguments": {
+        "address": "0xffff"
+      },
+      "expect_success": true,
+      "expect_input_valid": true,
+      "oracle": {
+        "category": "offset",
+        "fixture": "6502-top-byte.bin",
+        "selection": {
+          "load_address": "0xffff",
+          "entry_point": "0xffff"
+        },
+        "file_offset": 0
+      }
+    },
+    {
+      "label": "6502-top-byte-last-offset",
+      "name": "address_to_file_offset",
+      "arguments": {
+        "address": "0xffff"
+      },
+      "expect_success": true,
+      "expect_input_valid": true,
+      "oracle": {
+        "category": "offset",
+        "fixture": "6502-top-byte.bin",
+        "selection": {
+          "load_address": "0xffff",
+          "entry_point": "0xffff"
+        },
+        "file_offset": 0
+      }
+    },
+    {
+      "label": "6502-top-byte-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0xffff"
+      },
+      "expect_success": true,
+      "expect_input_valid": true,
+      "oracle": {
+        "category": "pseudo",
+        "fixture": "6502-top-byte.bin",
+        "selection": {
+          "load_address": "0xffff",
+          "entry_point": "0xffff"
+        }
+      }
+    },
+    {
+      "label": "6502-top-byte-decoded-0",
+      "name": "inspect_native_instruction",
+      "arguments": {
+        "address": "0xffff"
+      },
+      "expect_success": true,
+      "expect_input_valid": true,
+      "oracle": {
+        "category": "decoded",
+        "fixture": "6502-top-byte.bin",
+        "selection": {
+          "load_address": "0xffff",
+          "entry_point": "0xffff"
+        },
+        "instruction": {
+          "file_offset": 0,
+          "bytes": 1,
+          "hex": "60",
+          "mnemonic_family": "rts"
+        }
+      }
+    },
+    {
+      "label": "bundle",
+      "name": "export_evidence_bundle",
+      "arguments": {
+        "path": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/field-tests/upstream-raw-images-2026-12-02/mcp-raw-qualified/complete.bundle.json"
+      },
+      "expect_success": true,
+      "expect_input_valid": true,
+      "oracle": {
+        "category": "bundle",
+        "retained_evidence": "6502-top-byte-image"
+      }
+    },
+    {
+      "label": "6502-top-byte-close",
+      "name": "close_binary",
+      "arguments": {},
+      "expect_success": true,
+      "expect_input_valid": true,
+      "oracle": {
+        "category": "close"
+      }
+    },
+    {
+      "label": "refusal-x86-map-overflow",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-raw-images-oracles-ju096ync/x86.bin",
+        "format": "raw-binary",
+        "provider_id": "ghidra",
+        "architecture": "x86",
+        "load_address": "0xfffffff0",
+        "entry_point": "0xfffffff0"
+      },
+      "expect_success": false,
+      "expect_input_valid": true,
+      "oracle": {
+        "category": "open",
+        "fixture": "x86.bin",
+        "selection": {
+          "load_address": "0xfffffff0",
+          "entry_point": "0xfffffff0"
+        },
+        "refusal_reason": "mapped bytes exceed the selected analysis address width",
+        "error_code": "target_unavailable"
+      }
+    },
+    {
+      "label": "refusal-x86_64-map-overflow",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-raw-images-oracles-ju096ync/x86_64.bin",
+        "format": "raw-binary",
+        "provider_id": "ghidra",
+        "architecture": "x86_64",
+        "load_address": "0xfffffffffffffff0",
+        "entry_point": "0xfffffffffffffff0"
+      },
+      "expect_success": false,
+      "expect_input_valid": true,
+      "oracle": {
+        "category": "open",
+        "fixture": "x86_64.bin",
+        "selection": {
+          "load_address": "0xfffffffffffffff0",
+          "entry_point": "0xfffffffffffffff0"
+        },
+        "refusal_reason": "mapped bytes exceed the selected analysis address width",
+        "error_code": "target_unavailable"
+      }
+    },
+    {
+      "label": "refusal-arm-map-overflow",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-raw-images-oracles-ju096ync/arm.bin",
+        "format": "raw-binary",
+        "provider_id": "ghidra",
+        "architecture": "arm",
+        "load_address": "0xfffffff0",
+        "entry_point": "0xfffffff0"
+      },
+      "expect_success": false,
+      "expect_input_valid": true,
+      "oracle": {
+        "category": "open",
+        "fixture": "arm.bin",
+        "selection": {
+          "load_address": "0xfffffff0",
+          "entry_point": "0xfffffff0"
+        },
+        "refusal_reason": "mapped bytes exceed the selected analysis address width",
+        "error_code": "target_unavailable"
+      }
+    },
+    {
+      "label": "refusal-arm64-map-overflow",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-raw-images-oracles-ju096ync/arm64.bin",
+        "format": "raw-binary",
+        "provider_id": "ghidra",
+        "architecture": "arm64",
+        "load_address": "0xfffffffffffffff0",
+        "entry_point": "0xfffffffffffffff0"
+      },
+      "expect_success": false,
+      "expect_input_valid": true,
+      "oracle": {
+        "category": "open",
+        "fixture": "arm64.bin",
+        "selection": {
+          "load_address": "0xfffffffffffffff0",
+          "entry_point": "0xfffffffffffffff0"
+        },
+        "refusal_reason": "mapped bytes exceed the selected analysis address width",
+        "error_code": "target_unavailable"
+      }
+    },
+    {
+      "label": "refusal-6502-map-overflow",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-raw-images-oracles-ju096ync/6502.bin",
+        "format": "raw-binary",
+        "provider_id": "ghidra",
+        "architecture": "6502",
+        "load_address": "0xfff0",
+        "entry_point": "0xfff0"
+      },
+      "expect_success": false,
+      "expect_input_valid": true,
+      "oracle": {
+        "category": "open",
+        "fixture": "6502.bin",
+        "selection": {
+          "load_address": "0xfff0",
+          "entry_point": "0xfff0"
+        },
+        "refusal_reason": "mapped bytes exceed the selected analysis address width",
+        "error_code": "target_unavailable"
+      }
+    },
+    {
+      "label": "refusal-m68k-map-overflow",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-raw-images-oracles-ju096ync/m68k.bin",
+        "format": "raw-binary",
+        "provider_id": "ghidra",
+        "architecture": "m68k",
+        "load_address": "0xfffffff0",
+        "entry_point": "0xfffffff0"
+      },
+      "expect_success": false,
+      "expect_input_valid": true,
+      "oracle": {
+        "category": "open",
+        "fixture": "m68k.bin",
+        "selection": {
+          "load_address": "0xfffffff0",
+          "entry_point": "0xfffffff0"
+        },
+        "refusal_reason": "mapped bytes exceed the selected analysis address width",
+        "error_code": "target_unavailable"
+      }
+    },
+    {
+      "label": "refusal-arm-misaligned-entry",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-raw-images-oracles-ju096ync/arm.bin",
+        "format": "raw-binary",
+        "provider_id": "ghidra",
+        "architecture": "arm",
+        "load_address": "0x08000000",
+        "entry_point": "0x08000011"
+      },
+      "expect_success": false,
+      "expect_input_valid": true,
+      "oracle": {
+        "category": "open",
+        "fixture": "arm.bin",
+        "selection": {
+          "load_address": "0x08000000",
+          "entry_point": "0x08000011"
+        },
+        "refusal_reason": "A32 entry must be four-byte aligned; odd bit is not auto-Thumb",
+        "error_code": "target_unavailable"
+      }
+    },
+    {
+      "label": "refusal-arm64-misaligned-entry",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-raw-images-oracles-ju096ync/arm64.bin",
+        "format": "raw-binary",
+        "provider_id": "ghidra",
+        "architecture": "arm64",
+        "load_address": "0x180000000",
+        "entry_point": "0x180000012"
+      },
+      "expect_success": false,
+      "expect_input_valid": true,
+      "oracle": {
+        "category": "open",
+        "fixture": "arm64.bin",
+        "selection": {
+          "load_address": "0x180000000",
+          "entry_point": "0x180000012"
+        },
+        "refusal_reason": "AArch64 entry must be four-byte aligned",
+        "error_code": "target_unavailable"
+      }
+    },
+    {
+      "label": "refusal-m68k-misaligned-entry",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-raw-images-oracles-ju096ync/m68k.bin",
+        "format": "raw-binary",
+        "provider_id": "ghidra",
+        "architecture": "m68k",
+        "load_address": "0x200000",
+        "entry_point": "0x200011"
+      },
+      "expect_success": false,
+      "expect_input_valid": true,
+      "oracle": {
+        "category": "open",
+        "fixture": "m68k.bin",
+        "selection": {
+          "load_address": "0x200000",
+          "entry_point": "0x200011"
+        },
+        "refusal_reason": "m68k entry must be even",
+        "error_code": "target_unavailable"
+      }
+    },
+    {
+      "label": "refusal-entry-before-map",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-raw-images-oracles-ju096ync/x86.bin",
+        "format": "raw-binary",
+        "provider_id": "ghidra",
+        "architecture": "x86",
+        "load_address": "0x10000000",
+        "entry_point": "0xfffffff"
+      },
+      "expect_success": false,
+      "expect_input_valid": true,
+      "oracle": {
+        "category": "open",
+        "fixture": "x86.bin",
+        "selection": {
+          "load_address": "0x10000000",
+          "entry_point": "0xfffffff"
+        },
+        "refusal_reason": "entry precedes mapped file",
+        "error_code": "target_unavailable"
+      }
+    },
+    {
+      "label": "refusal-entry-at-exclusive-end",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-raw-images-oracles-ju096ync/x86.bin",
+        "format": "raw-binary",
+        "provider_id": "ghidra",
+        "architecture": "x86",
+        "load_address": "0x10000000",
+        "entry_point": "0x1000001a"
+      },
+      "expect_success": false,
+      "expect_input_valid": true,
+      "oracle": {
+        "category": "open",
+        "fixture": "x86.bin",
+        "selection": {
+          "load_address": "0x10000000",
+          "entry_point": "0x1000001a"
+        },
+        "refusal_reason": "entry at mapped exclusive end is outside",
+        "error_code": "target_unavailable"
+      }
+    },
+    {
+      "label": "refusal-empty-file",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-raw-images-oracles-ju096ync/empty.bin",
+        "format": "raw-binary",
+        "provider_id": "ghidra",
+        "architecture": "x86",
+        "load_address": "0x1000",
+        "entry_point": "0x1000"
+      },
+      "expect_success": false,
+      "expect_input_valid": true,
+      "oracle": {
+        "category": "open",
+        "fixture": "empty.bin",
+        "selection": {
+          "load_address": "0x1000",
+          "entry_point": "0x1000"
+        },
+        "refusal_reason": "raw image has no byte",
+        "error_code": "target_unavailable"
+      }
+    },
+    {
+      "label": "refusal-missing-load",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-raw-images-oracles-ju096ync/x86.bin",
+        "format": "raw-binary",
+        "provider_id": "ghidra",
+        "architecture": "x86",
+        "entry_point": "0x10000010"
+      },
+      "expect_success": false,
+      "expect_input_valid": false,
+      "oracle": {
+        "category": "open",
+        "fixture": "x86.bin",
+        "selection": {
+          "entry_point": "0x10000010"
+        },
+        "refusal_reason": "load address is caller-required",
+        "error_code": "invalid_request"
+      }
+    },
+    {
+      "label": "refusal-missing-entry",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-raw-images-oracles-ju096ync/x86.bin",
+        "format": "raw-binary",
+        "provider_id": "ghidra",
+        "architecture": "x86",
+        "load_address": "0x10000000"
+      },
+      "expect_success": false,
+      "expect_input_valid": false,
+      "oracle": {
+        "category": "open",
+        "fixture": "x86.bin",
+        "selection": {
+          "load_address": "0x10000000"
+        },
+        "refusal_reason": "entry address is caller-required",
+        "error_code": "invalid_request"
+      }
+    },
+    {
+      "label": "refusal-unsupported-raw-riscv",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-raw-images-oracles-ju096ync/x86.bin",
+        "format": "raw-binary",
+        "provider_id": "ghidra",
+        "architecture": "riscv",
+        "load_address": "0x10000000",
+        "entry_point": "0x10000010"
+      },
+      "expect_success": false,
+      "expect_input_valid": false,
+      "oracle": {
+        "category": "open",
+        "fixture": "x86.bin",
+        "selection": {
+          "load_address": "0x10000000",
+          "entry_point": "0x10000010",
+          "architecture": "riscv"
+        },
+        "refusal_reason": "raw RISC-V is outside the initial fixed profiles",
+        "error_code": "invalid_request"
+      }
+    },
+    {
+      "label": "closed-after-refusals",
+      "name": "binary_session",
+      "arguments": {},
+      "expect_success": true,
+      "expect_input_valid": true,
+      "oracle": {
+        "category": "closed-session"
+      }
+    }
+  ]
+}

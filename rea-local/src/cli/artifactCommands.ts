@@ -1,3 +1,4 @@
+import { rawBinaryCliOptions, cliRawBinarySelection } from "./options.js";
 import { artifactInventoryInputSchema } from "../contracts/artifactToolContracts.js";
 import {
   targetFormatHintSchema,
@@ -203,6 +204,7 @@ const registerExtractionCommand = (
     }),
     options: z.object({
       "target-format": targetFormatHintSchema.exactOptional(),
+      ...rawBinaryCliOptions,
       flashOffset: espFlashSelectionInputSchema.shape.flash_offset,
       partitionTableOffset:
         espFlashSelectionInputSchema.shape.partition_table_offset,
@@ -274,6 +276,9 @@ const registerExtractionCommand = (
           logger,
           undefined,
           {
+            ...(cliRawBinarySelection(options) === undefined
+              ? {}
+              : { rawBinarySelection: cliRawBinarySelection(options)! }),
             ...(options["target-format"] === undefined
               ? {}
               : { formatHint: options["target-format"] }),
@@ -312,6 +317,7 @@ const registerInspectionCommand = (
     }),
     options: z.object({
       "target-format": targetFormatHintSchema.exactOptional(),
+      ...rawBinaryCliOptions,
       flashOffset: espFlashSelectionInputSchema.shape.flash_offset,
       partitionTableOffset:
         espFlashSelectionInputSchema.shape.partition_table_offset,
@@ -382,6 +388,9 @@ const registerInspectionCommand = (
           logger,
           undefined,
           {
+            ...(cliRawBinarySelection(options) === undefined
+              ? {}
+              : { rawBinarySelection: cliRawBinarySelection(options)! }),
             ...(options["target-format"] === undefined
               ? {}
               : { formatHint: options["target-format"] }),

@@ -1,4 +1,8 @@
 import {
+  rawBinaryAdmissionSchema,
+  type RawBinaryAdmission,
+} from "./rawBinary.js";
+import {
   espFlashSelectionInputSchema,
   type EspFlashSelectionInput,
 } from "./targetFormatSelection.js";
@@ -38,6 +42,7 @@ export const providerSchema = z.object({
   version: z.string().nullable(),
 });
 const subjectSchema = z.object({
+  raw_binary: rawBinaryAdmissionSchema.exactOptional(),
   esp_flash_selection: espFlashSelectionInputSchema.exactOptional(),
   name: z.string().min(1),
   digest: z.object({ sha256: digestSchema }),
@@ -162,12 +167,32 @@ export type EvidenceLocation = z.infer<typeof evidenceLocationSchema>;
 
 /** Minimal immutable local artifact identity accepted by Evidence. */
 export interface EvidenceSubjectTarget {
+  readonly rawBinary?: RawBinaryAdmission;
   readonly espFlashSelection?: EspFlashSelectionInput;
   readonly path: string;
   readonly sha256: string;
   readonly format: z.infer<typeof subjectSchema>["format"];
   readonly architecture?: BinaryArchitecture;
 }
+/** Copy the complete analysis identity, including declared load interpretations. */
+export const copyEvidenceSubjectTarget = (
+  subject: Omit<EvidenceSubjectTarget, "architecture"> & {
+    readonly architecture?: BinaryArchitecture | null | undefined;
+  },
+): EvidenceSubjectTarget => ({
+  path: subject.path,
+  sha256: subject.sha256,
+  format: subject.format,
+  ...(subject.architecture == null
+    ? {}
+    : { architecture: subject.architecture }),
+  ...(subject.rawBinary === undefined
+    ? {}
+    : { rawBinary: structuredClone(subject.rawBinary) }),
+  ...(subject.espFlashSelection === undefined
+    ? {}
+    : { espFlashSelection: structuredClone(subject.espFlashSelection) }),
+});
 type EvidenceAuthority = z.infer<typeof evidenceAuthoritySchema>;
 type ExecutionEnvironment = z.infer<typeof executionEnvironmentSchema>;
 
@@ -203,6 +228,9 @@ export const evidenceSubjectIdentity = (
   subject === null
     ? null
     : {
+        ...(subject.raw_binary === undefined
+          ? {}
+          : { raw_binary: subject.raw_binary }),
         ...(subject.esp_flash_selection === undefined
           ? {}
           : { esp_flash_selection: subject.esp_flash_selection }),
@@ -310,6 +338,9 @@ const normalizeEvidenceObservation = (
     target === undefined
       ? null
       : {
+          ...(target.rawBinary === undefined
+            ? {}
+            : { raw_binary: structuredClone(target.rawBinary) }),
           ...(target.espFlashSelection === undefined
             ? {}
             : {

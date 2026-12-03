@@ -1,0 +1,193 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"evidence_id\":\"ev_9b7873434f120183cc7c8e506a3dd5a5a1ca726fbd255145600420c52f6bb4bb\",\"subject\":{\"name\":\"arm-unaligned-load.bin\",\"digest\":{\"sha256\":\"8592a3e96862c540e3a03dcbb9dc043503aadf7773398fb8b580ad4de8ba23c5\"},\"format\":\"raw-binary\",\"architecture\":\"arm\",\"local_path\":\"/private/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-raw-images-oracles-ju096ync/arm-unaligned-load.bin\"},\"provider\":{\"id\":\"ghidra\",\"name\":\"Ghidra\",\"version\":\"12.1.4\"},\"analysis_profile\":{\"provider\":{\"id\":\"ghidra\",\"name\":\"Ghidra\",\"version\":\"12.1.4\"},\"parameters\":{\"target_kind\":\"executable\",\"target_format\":\"raw-binary\",\"architecture\":\"arm\",\"available_architectures\":[\"arm\"],\"import_mode\":\"ephemeral-source-immutable\",\"annotation_policy\":\"atomic-function-entry-metadata-v1\",\"load_image_observations\":\"source-mappings-entry-context-tmode-v3\",\"raw_binary\":{\"architecture\":\"arm\",\"loadAddress\":\"0x8000001\",\"loadAddressSource\":\"0x08000001\",\"entryPoint\":\"0x8000014\",\"entryPointSource\":\"0x08000014\",\"fileBytes\":31},\"raw_import\":\"explicit-base-entry-v1\",\"load_image_evidence\":\"independent-raw-mapping-context-v1\",\"raw_byte_order\":\"little\",\"raw_compiler_convention\":\"analysis-convention-not-producer-identity\",\"raw_mode\":\"A32\",\"function_body_evidence\":\"complete-inclusive-ranges-v1\",\"function_references\":\"complete-body-and-entry-reference-manager-v2\",\"string_inventory_evidence\":\"defined-data-coverage-v1\",\"location_resolution\":\"explicit-address-exact-entry-symbol-first-v3\",\"instruction_flow_evidence\":\"decoded-return-pcode-v1\",\"instruction_references\":\"exact-address-incoming-v1\",\"function_boundary_observations\":\"ghidra-terminal-call-limitations-v1\",\"no_return_repair\":\"returning-imports-decoded-return-v2\",\"process_launch\":\"inspected-jvm-launch-support-v1\",\"jump_table_evidence\":\"typed-case-default-blocks-v1\",\"decompiler_jump_loads\":true,\"loader\":\"BinaryLoader\",\"language_id\":\"ARM:LE:32:v7\",\"compiler_spec_id\":\"default\",\"analyzer_preset\":\"ghidra-default\"},\"digest\":\"bcce7e4c28031fb09db98f9066fc13d81bba124c70ff670dca6d6671d127fce1\"},\"predicate_type\":\"rea.analysis\",\"operation\":\"inspect_native_instruction\",\"parameters\":{\"address\":\"0x8000018\"},\"raw_result\":{\"address\":\"0x8000018\",\"procedure\":\"0x8000014\",\"architecture\":\"ARM:LE:32:v7\",\"mode\":\"v7\",\"decode_source\":\"listing\",\"references_available\":true,\"status\":\"decoded\",\"bytes\":\"1eff2fe1\",\"length\":4,\"mnemonic\":\"bx\",\"raw_disassembly\":\"bx lr\",\"operands\":[{\"index\":0,\"raw\":\"lr\",\"provider_type\":512,\"memory_addressing\":\"unavailable\",\"components\":[{\"text\":\"lr\",\"value\":\"lr\",\"bit_width\":32,\"kind\":\"register\"}]}],\"flow\":{\"kind\":\"return\",\"conditional\":false,\"computed\":false,\"direct_destinations\":[],\"classification_evidence\":[{\"source\":\"ghidra-listing-flow-type\",\"value\":\"TERMINATOR\"},{\"source\":\"ghidra-instruction-pcode\",\"value\":\"RETURN\"}]},\"references\":[],\"incoming_references\":[],\"limitations\":[\"Operand components are Ghidra decoder tokens; effective memory base/index/displacement roles and per-instruction context mode are unavailable. The mode field is the program language variant.\"]},\"normalized_result\":{\"address\":\"0x8000018\",\"status\":\"decoded\",\"procedure\":\"0x8000014\",\"architecture\":\"ARM:LE:32:v7\",\"mode\":\"v7\",\"bytes\":\"1eff2fe1\",\"length\":4,\"mnemonic\":\"bx\",\"raw_disassembly\":\"bx lr\",\"decode_source\":\"listing\",\"references_available\":true,\"operands\":[{\"index\":0,\"raw\":\"lr\",\"provider_type\":512,\"components\":[{\"kind\":\"register\",\"text\":\"lr\",\"value\":\"lr\",\"bit_width\":32}],\"memory_addressing\":\"unavailable\"}],\"flow\":{\"kind\":\"return\",\"conditional\":false,\"computed\":false,\"direct_destinations\":[],\"classification_evidence\":[{\"source\":\"ghidra-listing-flow-type\",\"value\":\"TERMINATOR\"},{\"source\":\"ghidra-instruction-pcode\",\"value\":\"RETURN\"}]},\"references\":[],\"incoming_references\":[],\"limitations\":[\"Operand components are Ghidra decoder tokens; effective memory base/index/displacement roles and per-instruction context mode are unavailable. The mode field is the program language variant.\"]},\"confidence\":\"observed\",\"authority\":\"shipped-artifact\",\"environment\":null,\"limitations\":[\"The default profile requires Ghidra to report default auto-analysis complete; an explicitly bounded profile can admit a stable partial Program after its configured deadline. Every observation reports the measured analysis outcome.\",\"The imported Program and temporary project are ephemeral and deleted on close. Annotation operations edit session database metadata; original executable bytes are never written.\",\"Cancelling an active Ghidra request terminates its ephemeral database and discards session annotations. The selected target remains open; the next provider query imports the original artifact again.\",\"Default-space addresses use lowercase 0x-prefixed hexadecimal; other address spaces use <percent-encoded-space>:0x<hex>.\",\"Ghidra auto-analysis state: analysis_complete=true; analysis_timed_out=false.\",\"macOS sessions require a matching executable Ghidra native decompiler; REA+ checks for it but does not build native components or change Gatekeeper quarantine state.\",\"Raw binary is an explicit caller-selected analysis mapping, not format or CPU identification from the bytes. Both load address and instruction entry are declarations.\",\"The fixed Ghidra language/compiler specification is an analysis convention, not the original compiler or board. ARM is A32 little-endian; m68k uses a 68040-superset decoder. Thumb and alternate-endian variants remain unsupported.\",\"Reset vectors, runtime boot, devices, memory-mapped I/O, imports and board-specific memory are not established. Language-defined uninitialized memory is an observation, not captured device state. No target code is executed.\"],\"locations\":[],\"evidence_links\":[]}"
+    }
+  ],
+  "structuredContent": {
+    "evidence_id": "ev_9b7873434f120183cc7c8e506a3dd5a5a1ca726fbd255145600420c52f6bb4bb",
+    "subject": {
+      "name": "arm-unaligned-load.bin",
+      "digest": {
+        "sha256": "8592a3e96862c540e3a03dcbb9dc043503aadf7773398fb8b580ad4de8ba23c5"
+      },
+      "format": "raw-binary",
+      "architecture": "arm",
+      "local_path": "/private/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-raw-images-oracles-ju096ync/arm-unaligned-load.bin"
+    },
+    "provider": {
+      "id": "ghidra",
+      "name": "Ghidra",
+      "version": "12.1.4"
+    },
+    "analysis_profile": {
+      "provider": {
+        "id": "ghidra",
+        "name": "Ghidra",
+        "version": "12.1.4"
+      },
+      "parameters": {
+        "target_kind": "executable",
+        "target_format": "raw-binary",
+        "architecture": "arm",
+        "available_architectures": [
+          "arm"
+        ],
+        "import_mode": "ephemeral-source-immutable",
+        "annotation_policy": "atomic-function-entry-metadata-v1",
+        "load_image_observations": "source-mappings-entry-context-tmode-v3",
+        "raw_binary": {
+          "architecture": "arm",
+          "loadAddress": "0x8000001",
+          "loadAddressSource": "0x08000001",
+          "entryPoint": "0x8000014",
+          "entryPointSource": "0x08000014",
+          "fileBytes": 31
+        },
+        "raw_import": "explicit-base-entry-v1",
+        "load_image_evidence": "independent-raw-mapping-context-v1",
+        "raw_byte_order": "little",
+        "raw_compiler_convention": "analysis-convention-not-producer-identity",
+        "raw_mode": "A32",
+        "function_body_evidence": "complete-inclusive-ranges-v1",
+        "function_references": "complete-body-and-entry-reference-manager-v2",
+        "string_inventory_evidence": "defined-data-coverage-v1",
+        "location_resolution": "explicit-address-exact-entry-symbol-first-v3",
+        "instruction_flow_evidence": "decoded-return-pcode-v1",
+        "instruction_references": "exact-address-incoming-v1",
+        "function_boundary_observations": "ghidra-terminal-call-limitations-v1",
+        "no_return_repair": "returning-imports-decoded-return-v2",
+        "process_launch": "inspected-jvm-launch-support-v1",
+        "jump_table_evidence": "typed-case-default-blocks-v1",
+        "decompiler_jump_loads": true,
+        "loader": "BinaryLoader",
+        "language_id": "ARM:LE:32:v7",
+        "compiler_spec_id": "default",
+        "analyzer_preset": "ghidra-default"
+      },
+      "digest": "bcce7e4c28031fb09db98f9066fc13d81bba124c70ff670dca6d6671d127fce1"
+    },
+    "predicate_type": "rea.analysis",
+    "operation": "inspect_native_instruction",
+    "parameters": {
+      "address": "0x8000018"
+    },
+    "raw_result": {
+      "address": "0x8000018",
+      "procedure": "0x8000014",
+      "architecture": "ARM:LE:32:v7",
+      "mode": "v7",
+      "decode_source": "listing",
+      "references_available": true,
+      "status": "decoded",
+      "bytes": "1eff2fe1",
+      "length": 4,
+      "mnemonic": "bx",
+      "raw_disassembly": "bx lr",
+      "operands": [
+        {
+          "index": 0,
+          "raw": "lr",
+          "provider_type": 512,
+          "memory_addressing": "unavailable",
+          "components": [
+            {
+              "text": "lr",
+              "value": "lr",
+              "bit_width": 32,
+              "kind": "register"
+            }
+          ]
+        }
+      ],
+      "flow": {
+        "kind": "return",
+        "conditional": false,
+        "computed": false,
+        "direct_destinations": [],
+        "classification_evidence": [
+          {
+            "source": "ghidra-listing-flow-type",
+            "value": "TERMINATOR"
+          },
+          {
+            "source": "ghidra-instruction-pcode",
+            "value": "RETURN"
+          }
+        ]
+      },
+      "references": [],
+      "incoming_references": [],
+      "limitations": [
+        "Operand components are Ghidra decoder tokens; effective memory base/index/displacement roles and per-instruction context mode are unavailable. The mode field is the program language variant."
+      ]
+    },
+    "normalized_result": {
+      "address": "0x8000018",
+      "status": "decoded",
+      "procedure": "0x8000014",
+      "architecture": "ARM:LE:32:v7",
+      "mode": "v7",
+      "bytes": "1eff2fe1",
+      "length": 4,
+      "mnemonic": "bx",
+      "raw_disassembly": "bx lr",
+      "decode_source": "listing",
+      "references_available": true,
+      "operands": [
+        {
+          "index": 0,
+          "raw": "lr",
+          "provider_type": 512,
+          "components": [
+            {
+              "kind": "register",
+              "text": "lr",
+              "value": "lr",
+              "bit_width": 32
+            }
+          ],
+          "memory_addressing": "unavailable"
+        }
+      ],
+      "flow": {
+        "kind": "return",
+        "conditional": false,
+        "computed": false,
+        "direct_destinations": [],
+        "classification_evidence": [
+          {
+            "source": "ghidra-listing-flow-type",
+            "value": "TERMINATOR"
+          },
+          {
+            "source": "ghidra-instruction-pcode",
+            "value": "RETURN"
+          }
+        ]
+      },
+      "references": [],
+      "incoming_references": [],
+      "limitations": [
+        "Operand components are Ghidra decoder tokens; effective memory base/index/displacement roles and per-instruction context mode are unavailable. The mode field is the program language variant."
+      ]
+    },
+    "confidence": "observed",
+    "authority": "shipped-artifact",
+    "environment": null,
+    "limitations": [
+      "The default profile requires Ghidra to report default auto-analysis complete; an explicitly bounded profile can admit a stable partial Program after its configured deadline. Every observation reports the measured analysis outcome.",
+      "The imported Program and temporary project are ephemeral and deleted on close. Annotation operations edit session database metadata; original executable bytes are never written.",
+      "Cancelling an active Ghidra request terminates its ephemeral database and discards session annotations. The selected target remains open; the next provider query imports the original artifact again.",
+      "Default-space addresses use lowercase 0x-prefixed hexadecimal; other address spaces use <percent-encoded-space>:0x<hex>.",
+      "Ghidra auto-analysis state: analysis_complete=true; analysis_timed_out=false.",
+      "macOS sessions require a matching executable Ghidra native decompiler; REA+ checks for it but does not build native components or change Gatekeeper quarantine state.",
+      "Raw binary is an explicit caller-selected analysis mapping, not format or CPU identification from the bytes. Both load address and instruction entry are declarations.",
+      "The fixed Ghidra language/compiler specification is an analysis convention, not the original compiler or board. ARM is A32 little-endian; m68k uses a 68040-superset decoder. Thumb and alternate-endian variants remain unsupported.",
+      "Reset vectors, runtime boot, devices, memory-mapped I/O, imports and board-specific memory are not established. Language-defined uninitialized memory is an observation, not captured device state. No target code is executed."
+    ],
+    "locations": [],
+    "evidence_links": []
+  }
+}

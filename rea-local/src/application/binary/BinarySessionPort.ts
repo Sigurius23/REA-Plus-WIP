@@ -1,3 +1,4 @@
+import type { RawBinarySelectionInput } from "../../domain/rawBinary.js";
 import type { EspFlashSelectionInput } from "../../domain/targetFormatSelection.js";
 import type { InvestigationRecordPort } from "../investigation/InvestigationRecordPort.js";
 import type { TargetFormatHint } from "../../domain/targetFormatSelection.js";
@@ -45,6 +46,7 @@ export interface BinarySessionPort
       readonly signal?: AbortSignal;
       readonly targetKind?: BinaryTarget["kind"];
       readonly formatHint?: TargetFormatHint;
+      readonly rawBinarySelection?: Partial<RawBinarySelectionInput>;
       readonly espFlashSelection?: EspFlashSelectionInput;
       readonly snapshot?: AnalysisSnapshot;
       readonly providerId?: AnalysisProviderSelector;

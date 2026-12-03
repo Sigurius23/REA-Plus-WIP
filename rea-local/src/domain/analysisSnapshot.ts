@@ -1,3 +1,4 @@
+import { rawBinaryAdmissionSchema } from "./rawBinary.js";
 import { espFlashSelectionInputSchema } from "./targetFormatSelection.js";
 import { binaryTargetFormatSchema } from "./binaryTargetFormats.js";
 import { createHash } from "node:crypto";
@@ -46,6 +47,7 @@ const architectureSchema = z.enum(BINARY_ARCHITECTURES);
 
 const kindSchema = z.enum(["executable", "database", "archive", "artifact"]);
 const subjectSchema = z.object({
+  rawBinary: rawBinaryAdmissionSchema.exactOptional(),
   espFlashSelection: espFlashSelectionInputSchema.exactOptional(),
   path: z.string().min(1),
   sha256: digestSchema,
@@ -62,6 +64,7 @@ const subjectSchema = z.object({
   architecture: architectureSchema.nullable(),
 });
 const targetSchema = z.object({
+  raw_binary: rawBinaryAdmissionSchema.exactOptional(),
   esp_flash_selection: espFlashSelectionInputSchema.exactOptional(),
   sha256: digestSchema,
   kind: kindSchema,
@@ -247,6 +250,9 @@ const snapshotContentDigest = (
       execution.subject === null
         ? null
         : {
+            ...(execution.subject.rawBinary === undefined
+              ? {}
+              : { raw_binary: execution.subject.rawBinary }),
             ...(execution.subject.espFlashSelection === undefined
               ? {}
               : { esp_flash_selection: execution.subject.espFlashSelection }),
@@ -297,6 +303,9 @@ const canonicalJson = (value: unknown): string => {
 export const snapshotTarget = (
   target: BinaryTarget,
 ): AnalysisSnapshotTarget => ({
+  ...(target.rawBinary === undefined
+    ? {}
+    : { raw_binary: structuredClone(target.rawBinary) }),
   ...(target.espFlashSelection === undefined
     ? {}
     : { esp_flash_selection: structuredClone(target.espFlashSelection) }),
@@ -320,6 +329,7 @@ export const snapshotMatchesTarget = (
   snapshot: AnalysisSnapshotTarget,
   target: BinaryTarget,
 ): boolean =>
+  canonicalize(snapshot.raw_binary) === canonicalize(target.rawBinary) &&
   canonicalize(snapshot.esp_flash_selection) ===
     canonicalize(target.espFlashSelection) &&
   snapshot.sha256 === target.sha256 &&
@@ -708,6 +718,8 @@ const isCorrespondingEvidence = (
   evidence.predicate_type === "rea.analysis" &&
   evidence.confidence === "observed" &&
   evidence.authority === "shipped-artifact" &&
+  canonicalize(evidence.subject?.raw_binary) ===
+    canonicalize(snapshot.target.raw_binary) &&
   canonicalize(evidence.subject?.esp_flash_selection) ===
     canonicalize(snapshot.target.esp_flash_selection) &&
   evidence.subject?.digest.sha256 === snapshot.target.sha256 &&
@@ -786,6 +798,8 @@ const isWorkflowEvidence = (
   evidence.predicate_type === "rea.analysis" &&
   evidence.confidence === "derived" &&
   evidence.authority === "shipped-artifact" &&
+  canonicalize(evidence.subject?.raw_binary) ===
+    canonicalize(snapshot.target.raw_binary) &&
   canonicalize(evidence.subject?.esp_flash_selection) ===
     canonicalize(snapshot.target.esp_flash_selection) &&
   evidence.subject?.digest.sha256 === snapshot.target.sha256 &&
@@ -816,6 +830,9 @@ const evidenceContentMetadata = (evidence: Evidence) => ({
     evidence.subject === null
       ? null
       : {
+          ...(evidence.subject.raw_binary === undefined
+            ? {}
+            : { raw_binary: evidence.subject.raw_binary }),
           ...(evidence.subject.esp_flash_selection === undefined
             ? {}
             : { esp_flash_selection: evidence.subject.esp_flash_selection }),

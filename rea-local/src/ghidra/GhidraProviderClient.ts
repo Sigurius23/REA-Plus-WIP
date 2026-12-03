@@ -1,3 +1,5 @@
+import { isDeepStrictEqual } from "node:util";
+import { ghidraRawBinaryLanguage } from "./GhidraRawBinaryLanguage.js";
 import { createAnalysisProfile } from "../domain/analysisProfile.js";
 import { ghidraCheckpointSelectionSchema } from "./GhidraCheckpoint.js";
 import { analysisErrorWithCleanupFailure } from "../domain/analysisErrorCleanup.js";
@@ -101,7 +103,12 @@ import {
 export type GhidraProviderClientFactory = (
   options: GhidraClientOptions,
 ) => Pick<GhidraClient, "start" | "callTool" | "close"> &
-  Partial<Pick<GhidraClient, "runtimeLineage" | "readTargetSnapshot">>;
+  Partial<
+    Pick<
+      GhidraClient,
+      "runtimeLineage" | "readTargetSnapshot" | "hashTargetSnapshot"
+    >
+  >;
 
 type GhidraProviderClientInstance = ReturnType<GhidraProviderClientFactory>;
 
@@ -470,6 +477,26 @@ export const createGhidraProviderClient = (input: {
       }),
     );
   const seeds = seedProfile.data;
+  if (target.format === "raw-binary") {
+    const language = ghidraRawBinaryLanguage(target.architecture);
+    if (
+      !isDeepStrictEqual(
+        committedProfile.parameters.raw_binary,
+        target.rawBinary,
+      ) ||
+      committedProfile.parameters.loader !== "BinaryLoader" ||
+      committedProfile.parameters.language_id !== language.languageId ||
+      committedProfile.parameters.compiler_spec_id !== language.compilerSpecId
+    )
+      return unavailableClient(
+        new ProviderAdapterError("ghidra", "open_binary", {
+          diagnostics: {
+            reason:
+              "The committed raw mapping/language differs from the admitted target; reopen to establish a new profile.",
+          },
+        }),
+      );
+  }
   const languageOverride = ghidraProfileLanguageOverride(
     committedProfile.parameters,
   );
@@ -517,6 +544,13 @@ export const createGhidraProviderClient = (input: {
   // Replaced by the reported outcome once the session handshake is checked.
   const seedLimitations: string[] = [...ghidraSeedLimitations(seeds)];
   const targetLimitations = [
+    ...(target.format === "raw-binary"
+      ? [
+          "Raw binary is an explicit caller-selected analysis mapping, not format or CPU identification from the bytes. Both load address and instruction entry are declarations.",
+          "The fixed Ghidra language/compiler specification is an analysis convention, not the original compiler or board. ARM is A32 little-endian; m68k uses a 68040-superset decoder. Thumb and alternate-endian variants remain unsupported.",
+          "Reset vectors, runtime boot, devices, memory-mapped I/O, imports and board-specific memory are not established. Language-defined uninitialized memory is an observation, not captured device state. No target code is executed.",
+        ]
+      : []),
     ...(target.format === "dos-mz"
       ? [
           "DOS MZ uses 16-bit x86 real mode with the Ghidra load segment 0x1000. Returned addresses are linear byte coordinates; they do not identify a unique segment:offset alias.",
@@ -556,6 +590,9 @@ export const createGhidraProviderClient = (input: {
         : {}),
       ...(target.format === "dos-mz" ? { dosMz: true } : {}),
       ...(target.format === "dos-com" ? { dosCom: true } : {}),
+      ...(target.format === "raw-binary"
+        ? { rawBinary: target.rawBinary }
+        : {}),
       ...(target.format === "dex"
         ? { dex: dalvikLanguageForDex(target.dex) }
         : {}),
@@ -575,6 +612,14 @@ export const createGhidraProviderClient = (input: {
         : "unix-socket",
     providerVersion: prerequisites.value.providerVersion,
     profileDigest: committedProfile.digest,
+    ...(target.format === "raw-binary"
+      ? {
+          expectedLanguageId: ghidraRawBinaryLanguage(target.architecture)
+            .languageId,
+          expectedCompilerSpecId: ghidraRawBinaryLanguage(target.architecture)
+            .compilerSpecId,
+        }
+      : {}),
     ...(["dos-mz", "dos-com"].includes(target.format)
       ? {
           expectedLanguageId: "x86:LE:16:Real Mode",

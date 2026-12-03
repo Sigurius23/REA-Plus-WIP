@@ -1,3 +1,4 @@
+import { rawBinaryAdmissionSchema } from "../domain/rawBinary.js";
 import { espFlashSelectionInputSchema } from "../domain/targetFormatSelection.js";
 import { byteSearchResultSchema } from "../domain/native/bytePattern.js";
 import { analysisDetailOutputSchemaOf } from "./analysisDetail.js";
@@ -381,6 +382,7 @@ export const managedWorkflowOutputSchemas: Readonly<
 export const sessionOutputSchemas = {
   open_binary: lifecycleResultOf(
     z.object({
+      raw_binary: rawBinaryAdmissionSchema.exactOptional(),
       esp_flash_selection: espFlashSelectionInputSchema.exactOptional(),
       path: z.string(),
       format: targetFormatSchema,
@@ -423,6 +425,7 @@ export const sessionOutputSchemas = {
         }),
         sessionProvider.extend({
           open: z.literal(true),
+          raw_binary: rawBinaryAdmissionSchema.exactOptional(),
           esp_flash_selection: espFlashSelectionInputSchema.exactOptional(),
           path: z.string(),
           format: targetFormatSchema,

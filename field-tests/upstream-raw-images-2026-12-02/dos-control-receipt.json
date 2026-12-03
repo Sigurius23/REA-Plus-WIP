@@ -1,0 +1,26 @@
+{
+  "source": ".code16\n.text\n.globl entry\nentry:\nmovw $42, %ax\nretw\n",
+  "commands": [
+    [
+      "/opt/homebrew/opt/llvm/bin/llvm-mc",
+      "-triple=i386-unknown-none",
+      "-filetype=obj",
+      "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-raw-dos-control-oc8_kmah/control.s",
+      "-o",
+      "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-raw-dos-control-oc8_kmah/control.o"
+    ],
+    [
+      "/opt/homebrew/opt/llvm/bin/llvm-objcopy",
+      "-O",
+      "binary",
+      "--only-section=.text",
+      "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-raw-dos-control-oc8_kmah/control.o",
+      "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-raw-dos-control-oc8_kmah/control.com"
+    ]
+  ],
+  "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-raw-dos-control-oc8_kmah/control.com",
+  "bytes": 4,
+  "hex": "b82a00c3",
+  "sha256": "3d67d0bca8c1fed43d6b1c07e41627122d97c22ac2c22753d377b2e091c0729f",
+  "target_executed": false
+}

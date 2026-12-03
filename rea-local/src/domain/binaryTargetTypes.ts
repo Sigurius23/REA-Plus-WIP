@@ -1,6 +1,7 @@
+import type { RawBinaryAdmission } from "./rawBinary.js";
 import type { EspFlashSelectionInput } from "./targetFormatSelection.js";
 /** Provider-neutral CPU families detected from supported executable headers. */
-export const BINARY_ARCHITECTURES = [
+export const HEADER_ARCHITECTURES = [
   "x86",
   "x86_64",
   "arm",
@@ -8,7 +9,14 @@ export const BINARY_ARCHITECTURES = [
   "mips",
   "dalvik",
 ] as const;
+export type HeaderArchitecture = (typeof HEADER_ARCHITECTURES)[number];
+export const BINARY_ARCHITECTURES = [
+  ...HEADER_ARCHITECTURES,
+  "6502",
+  "m68k",
+] as const;
 export type BinaryArchitecture = (typeof BINARY_ARCHITECTURES)[number];
+export type RawOnlyArchitecture = "6502" | "m68k";
 
 /** Facts from an Android DEX header. */
 export interface DexMetadata {
@@ -44,6 +52,7 @@ export interface MipsAbiFlags {
 }
 
 interface BinaryTargetIdentity {
+  readonly rawBinary?: never;
   readonly espFlashSelection?: never;
   readonly path: string;
   readonly sourcePath?: string;
@@ -61,9 +70,9 @@ type NonExecutableMetadata = {
 
 type ExecutableTarget = BinaryTargetIdentity & {
   readonly kind: "executable";
-  readonly architecture: Exclude<BinaryArchitecture, "mips" | "dalvik">;
+  readonly architecture: Exclude<HeaderArchitecture, "mips" | "dalvik">;
   readonly availableArchitectures: readonly Exclude<
-    BinaryArchitecture,
+    HeaderArchitecture,
     "mips" | "dalvik"
   >[];
 };
@@ -73,6 +82,15 @@ type ExecutableTarget = BinaryTargetIdentity & {
  * Each variant carries only metadata established for that exact file kind.
  */
 export type BinaryTarget =
+  | (Omit<BinaryTargetIdentity, "rawBinary"> & {
+      readonly kind: "executable";
+      readonly format: "raw-binary";
+      readonly architecture: RawBinaryAdmission["architecture"];
+      readonly availableArchitectures: readonly RawBinaryAdmission["architecture"][];
+      readonly rawBinary: RawBinaryAdmission;
+      readonly executableRole?: never;
+      readonly managed?: never;
+    })
   | (BinaryTargetIdentity & {
       readonly kind: "executable";
       readonly format: "elf";

@@ -1,0 +1,616 @@
+
+> rea-agents@6.4.0 test:focused
+> node scripts/run-development-tests.mjs focused src/domain/rawBinary.test.ts src/domain/targetFormatSelection.test.ts src/domain/evidence.test.ts src/domain/evidenceBundle.test.ts src/domain/analysisSnapshot.test.ts src/ghidra/GhidraRawLoadImage.test.ts src/ghidra/GhidraDosComLoadImage.test.ts src/ghidra/GhidraLoadImageValues.test.ts src/ghidra/GhidraProvider.behavior.test.ts src/ghidra/GhidraLanguageOverride.test.ts tests/boundary/providers/ghidra/ghidraClient.test.ts tests/boundary/providers/ghidra/ghidraLauncher.test.ts tests/boundary/filesystem/rawBinaryTarget.test.ts tests/boundary/filesystem/dosComTarget.test.ts tests/boundary/filesystem/analysisSnapshot.test.ts tests/boundary/mcp/toolSchemaValidity.test.ts tests/composition/analysis-sessions/binarySession.test.ts tests/composition/analysis-sessions/binarySessionCleanupRetry.test.ts
+
+Focused tests: src/domain/rawBinary.test.ts, src/domain/targetFormatSelection.test.ts, src/domain/evidence.test.ts, src/domain/evidenceBundle.test.ts, src/domain/analysisSnapshot.test.ts, src/ghidra/GhidraRawLoadImage.test.ts, src/ghidra/GhidraDosComLoadImage.test.ts, src/ghidra/GhidraLoadImageValues.test.ts, src/ghidra/GhidraProvider.behavior.test.ts, src/ghidra/GhidraLanguageOverride.test.ts, tests/boundary/providers/ghidra/ghidraClient.test.ts, tests/boundary/providers/ghidra/ghidraLauncher.test.ts, tests/boundary/filesystem/rawBinaryTarget.test.ts, tests/boundary/filesystem/dosComTarget.test.ts, tests/boundary/filesystem/analysisSnapshot.test.ts, tests/boundary/mcp/toolSchemaValidity.test.ts, tests/composition/analysis-sessions/binarySession.test.ts, tests/composition/analysis-sessions/binarySessionCleanupRetry.test.ts
+
+   • turbo 2.11.7
+   • Running artifacts:skills, artifacts:mcp-catalog
+   • Remote caching disabled
+
+metadata:check: cache miss, executing c88eb230cfbc0e3a
+metadata:check: 
+metadata:check: > rea-agents@6.4.0 metadata:check
+metadata:check: > node scripts/generate-package-metadata.mjs --check
+metadata:check: 
+compile: cache miss, executing 2d10e1a6adbfe377
+compile: 
+compile: > rea-agents@6.4.0 compile
+compile: > node scripts/clean-build-output.mjs && tsc -p tsconfig.build.json
+compile: 
+artifacts:skills: cache miss, executing 58033e4b23ebc8f6
+artifacts:mcp-catalog: cache miss, executing 91ff30c3a97e1d8d
+artifacts:skills: 
+artifacts:skills: > rea-agents@6.4.0 artifacts:skills
+artifacts:skills: > node scripts/generate-skill-metadata.mjs
+artifacts:skills: 
+artifacts:mcp-catalog: 
+artifacts:mcp-catalog: > rea-agents@6.4.0 artifacts:mcp-catalog
+artifacts:mcp-catalog: > node scripts/generate-mcp-tool-catalog.mjs
+artifacts:mcp-catalog: 
+
+ Tasks:    4 successful, 4 total
+Cached:    0 cached, 4 total
+  Time:    10.056s 
+
+
+ RUN  v5.0.3 /Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/rea-local
+
+ ✓ |adapters| src/ghidra/GhidraLanguageOverride.test.ts (18 tests) 48ms
+ ✓ |adapters| src/ghidra/GhidraProvider.behavior.test.ts (44 tests) 247ms
+ ✓ |adapters| src/ghidra/GhidraLoadImageValues.test.ts (38 tests) 31ms
+ ✓ |adapters| src/ghidra/GhidraDosComLoadImage.test.ts (13 tests) 15ms
+ ✓ |adapters| src/ghidra/GhidraRawLoadImage.test.ts (20 tests) 14ms
+ ✓ |boundary| tests/boundary/filesystem/analysisSnapshot.test.ts (11 tests) 704ms
+   ✓ analysis snapshot member decoding (9)
+     ✓ restores reordered legacy members with last-key semantics and authenticated shared payloads 395ms
+ ✓ |boundary| tests/boundary/filesystem/dosComTarget.test.ts (6 tests) 119ms
+ ✓ |boundary| tests/boundary/filesystem/rawBinaryTarget.test.ts (2 tests) 11ms
+ ✓ |boundary| tests/boundary/providers/ghidra/ghidraLauncher.test.ts (17 tests | 1 skipped) 13ms
+ ✓ |composition| tests/composition/analysis-sessions/binarySessionCleanupRetry.test.ts (11 tests) 5408ms
+   ✓ retains Hopper process handles, private files, and lease until an actual session cleanup retry succeeds 4958ms
+ ✓ |composition| tests/composition/analysis-sessions/binarySession.test.ts (32 tests) 241ms
+ ❯ |boundary| tests/boundary/providers/ghidra/ghidraClient.test.ts (35 tests | 22 failed) 12567ms
+   ❯ GhidraClient captured source snapshot (3)
+     × exposes the immutable import snapshot only during the live session 254ms
+     × streams the private captured identity after the original changes and preserves custom cancellation 205ms
+     × retains a failed hash descriptor close and retries the same owner during shutdown 172ms
+   ❯ GhidraClient (11)
+     × completes an exact, fragmented post-analysis handshake 200ms
+     × accepts an owned-socket result above the former 64 MiB ceiling 172ms
+     × completes the same authenticated handshake over loopback TCP 171ms
+     × correlates an admitted inventory request after startup 292ms
+     × preserves an authenticated operation failure code and diagnostics 61ms
+     ✓ projects wrong_identity startup as protocol 62ms
+     ✓ projects malformed startup as protocol 566ms
+     ✓ projects contradictory startup as protocol 566ms
+     ✓ projects future_id startup as protocol 615ms
+     × projects analysis_timeout startup as analysis_timeout 65ms
+     ✓ projects exit startup as process 55ms
+   ✓ GhidraClient startup lifecycle (2)
+     ✓ applies one startup deadline and removes the private runtime 464ms
+     ✓ cancels startup promptly and leaves no project or process 508ms
+   × serves an explicitly bounded stable partial Program and retains the exact budget 62ms
+   ❯ GhidraClient established requests (2)
+     × fails an established function request when the provider process exits 63ms
+     × cancels queued work and stops active provider work on cancellation 62ms
+   ❯ GhidraClient runtime removal failures (1)
+     × reports a runtime root it could not remove and removes it on a later close 64ms
+   ❯ GhidraClient cleanup and diagnostics (4)
+     × makes double close idempotent and releases its process runtime 61ms
+     × retains actionable runtime coordinates after successful cleanup 60ms
+     × bounds long-lived launcher diagnostics without interrupting the session 65ms
+     ✓ retains actionable diagnostics without retaining its token 56ms
+   ❯ GhidraClient rejected requests (2)
+     × redacts authentication after failed startup cleanup and retry 62ms
+     × retains an unexpected wire rejection and continues serial requests 61ms
+   ❯ GhidraClient shutdown diagnostics (3)
+     × logs an unexpected shutdown rejection and still removes its process and runtime 60ms
+     × keeps cleanup best effort for shutdown_error 61ms
+     × keeps cleanup best effort for invalid_shutdown_ack 62ms
+   ✓ preserves failed startup and retained Ghidra cleanup capabilities until a verified retry 61ms
+   ✓ Ghidra launcher rollback ownership (2)
+     ✓ retains the original process and runtime roots after ownership manifest write failure until cleanup succeeds 1403ms
+     ✓ retains the original process and runtime roots after cancellation after process creation until cleanup succeeds 1276ms
+   ✓ retains spawned rollback-discovered foreign detached processes and runtime roots across later closes 2978ms
+   ✓ retains injected rollback-discovered foreign detached processes and runtime roots across later closes 1557ms
+   × rejects results from a restarted run instead of attributing the earlier analysis state 64ms
+ ✓ |domain| src/domain/analysisSnapshot.test.ts (6 tests) 62ms
+ ✓ |domain| src/domain/evidence.test.ts (18 tests) 78ms
+ ✓ |domain| src/domain/targetFormatSelection.test.ts (2 tests) 1ms
+ ✓ |domain| src/domain/rawBinary.test.ts (24 tests) 2ms
+ ✓ |domain| src/domain/evidenceBundle.test.ts (6 tests) 5070ms
+   ✓ evidenceBundleForTarget relationship pruning (2)
+     ✓ projects a valid graph with more than 125,000 dependents 5052ms
+ ✓ |mcp-boundary| tests/boundary/mcp/toolSchemaValidity.test.ts (8 tests) 2798ms
+   ✓ MCP JSON Schema validity (2)
+     ✓ advertises valid input and output schemas for every canonical tool 745ms
+   ✓ MCP root input schemas (1)
+     ✓ advertises object roots while enforcing union requirements at runtime 1157ms
+   ✓ MCP process input JSON Schema (1)
+     ✓ advertises process strings without weakening terminal input 530ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 22 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |boundary| tests/boundary/providers/ghidra/ghidraClient.test.ts > GhidraClient captured source snapshot > exposes the immutable import snapshot only during the live session
+AssertionError: expected { ok: false, …(1) } to match object { ok: true }
+(7 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "ok": true,
++   "ok": false,
+  }
+
+ ❯ tests/boundary/providers/ghidra/ghidraClient.test.ts:176:33
+    174|       error: { kind: "protocol" },
+    175|     });
+    176|     await expect(client.start()).resolves.toMatchObject({ ok: true });
+       |                                 ^
+    177|     const abortedRead = new AbortController();
+    178|     abortedRead.abort();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/22]⎯
+
+ FAIL  |boundary| tests/boundary/providers/ghidra/ghidraClient.test.ts > GhidraClient captured source snapshot > streams the private captured identity after the original changes and preserves custom cancellation
+ FAIL  |boundary| tests/boundary/providers/ghidra/ghidraClient.test.ts > GhidraClient captured source snapshot > retains a failed hash descriptor close and retries the same owner during shutdown
+ FAIL  |boundary| tests/boundary/providers/ghidra/ghidraClient.test.ts > GhidraClient > accepts an owned-socket result above the former 64 MiB ceiling
+ FAIL  |boundary| tests/boundary/providers/ghidra/ghidraClient.test.ts > serves an explicitly bounded stable partial Program and retains the exact budget
+ FAIL  |boundary| tests/boundary/providers/ghidra/ghidraClient.test.ts > rejects results from a restarted run instead of attributing the earlier analysis state
+GhidraSessionError: Ghidra bridge handshake is invalid
+ ❯ createGhidraSessionError src/ghidra/GhidraSessionError.ts:53:3
+     51|   readonly redact: (value: string) => string;
+     52| }): GhidraSessionError =>
+     53|   new GhidraSessionError(
+       |   ^
+     54|     failure.kind,
+     55|     failure.message,
+ ❯ GhidraClient.<anonymous> src/ghidra/GhidraSessionError.ts:90:5
+ ❯ GhidraClient.#parseSessionInfo src/ghidra/GhidraClient.ts:894:12
+ ❯ Object.parseSessionInfo src/ghidra/GhidraClient.ts:751:41
+ ❯ completeGhidraStartupHandshake src/ghidra/GhidraClientStartup.ts:51:26
+ ❯ GhidraClient.#startWithin src/ghidra/GhidraClient.ts:744:23
+ ❯ GhidraClient.#start src/ghidra/GhidraClient.ts:586:14
+
+Caused by: Error: Ghidra bridge handshake identity is invalid
+ ❯ parseGhidraSessionInfo src/ghidra/GhidraSessionValues.ts:114:16
+ ❯ GhidraClient.#parseSessionInfo src/ghidra/GhidraClient.ts:855:20
+ ❯ Object.parseSessionInfo src/ghidra/GhidraClient.ts:751:41
+ ❯ completeGhidraStartupHandshake src/ghidra/GhidraClientStartup.ts:51:26
+ ❯ GhidraClient.#startWithin src/ghidra/GhidraClient.ts:744:23
+ ❯ GhidraClient.#start src/ghidra/GhidraClient.ts:586:14
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/22]⎯
+
+ FAIL  |boundary| tests/boundary/providers/ghidra/ghidraClient.test.ts > GhidraClient > completes an exact, fragmented post-analysis handshake
+AssertionError: expected { ok: false, …(1) } to match object { ok: true, value: { …(7) } }
+(7 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "ok": true,
+-   "value": {
+-     "analysis_complete": true,
+-     "analysis_timed_out": false,
+-     "capabilities": [
+-       "ping",
+-       "shutdown",
+-       "inspect_native_load_image",
+-       "read_bytes",
+-       "search_bytes",
+-       "address_to_file_offset",
+-       "address_name",
+-       "list_documents",
+-       "list_names",
+-       "list_procedures",
+-       "list_segments",
+-       "list_strings",
+-       "procedure_address",
+-       "resolve_containing_procedure",
+-       "search_procedures",
+-       "search_strings",
+-       "set_address_name",
+-       "set_addresses_names",
+-       "annotate_native_function",
+-       "inspect_native_data_type",
+-       "inspect_native_instruction",
+-       "resolve_native_call_targets",
+-       "analyze_function",
+-       "procedure_assembly",
+-       "procedure_callees",
+-       "procedure_callers",
+-       "procedure_info",
+-       "procedure_pseudo_code",
+-       "read_function_instructions",
+-       "procedure_references",
+-       "xrefs",
+-     ],
+-     "profile_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+-     "provider": {
+-       "id": "ghidra",
+-       "version": "12.1.4",
+-     },
+-     "read_only": false,
+-     "target": {
+-       "default_address_space": "ram",
+-       "image_base": "0x1000",
+-     },
+-   },
++   "ok": false,
+  }
+
+ ❯ tests/boundary/providers/ghidra/ghidraClient.test.ts:291:21
+    289|
+    290|     const started = await client.start();
+    291|     expect(started).toMatchObject({
+       |                     ^
+    292|       ok: true,
+    293|       value: {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/22]⎯
+
+ FAIL  |boundary| tests/boundary/providers/ghidra/ghidraClient.test.ts > GhidraClient > completes the same authenticated handshake over loopback TCP
+AssertionError: expected { ok: false, …(1) } to match object { ok: true, …(1) }
+(7 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "ok": true,
+-   "value": {
+-     "target": {
+-       "sha256": "fa39b74e616b12bdaca4a53253b260133d614e8e977fe93dc7be0bc3e0582c20",
+-     },
+-   },
++   "ok": false,
+  }
+
+ ❯ tests/boundary/providers/ghidra/ghidraClient.test.ts:349:33
+    347|     });
+    348|
+    349|     await expect(client.start()).resolves.toMatchObject({
+       |                                 ^
+    350|       ok: true,
+    351|       value: {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/22]⎯
+
+ FAIL  |boundary| tests/boundary/providers/ghidra/ghidraClient.test.ts > GhidraClient > correlates an admitted inventory request after startup
+AssertionError: expected { ok: false, …(1) } to match object { ok: true, value: [ { …(3) } ] }
+(7 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "ok": true,
+-   "value": [
+-     {
+-       "address": "0x1000",
+-       "procedure": {
+-         "external": false,
+-         "thunk": false,
+-       },
+-       "value": "fixture_main",
+-     },
+-   ],
++   "ok": false,
+  }
+
+ ❯ tests/boundary/providers/ghidra/ghidraClient.test.ts:365:6
+    363|         document: null,
+    364|       }),
+    365|     ).resolves.toMatchObject({
+       |      ^
+    366|       ok: true,
+    367|       value: [
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/22]⎯
+
+ FAIL  |boundary| tests/boundary/providers/ghidra/ghidraClient.test.ts > GhidraClient > preserves an authenticated operation failure code and diagnostics
+AssertionError: expected { ok: false, …(1) } to match object { ok: false, error: { …(3) } }
+(35 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "error": {
++   "error": GhidraSessionError {
+      "diagnostics": {
+-       "remote_code": "not_found",
+-       "remote_message": "Unknown Ghidra procedure name",
++       "analysis_timeout_seconds": null,
++       "diagnostic_truncated": false,
++       "endpoint_path": "/private/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-ghidra-DmE5L6/bridge.sock",
++       "exit_code": null,
++       "exit_signal": null,
++       "failure_cause": {
++         "message": "Ghidra bridge handshake identity is invalid",
++         "name": "Error",
++       },
++       "failure_kind": "protocol",
++       "failure_message": "Ghidra bridge handshake is invalid",
++       "ghidra_log_path": "/private/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-ghidra-DmE5L6/ghidra.log",
++       "phase": "startup",
++       "process_id": 20228,
++       "profile_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
++       "project_root": "/private/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-ghidra-DmE5L6/project",
++       "provider_version": "12.1.4",
++       "run_id": "7b460388-84a0-43d0-a1a7-5b583d3c0108",
++       "runtime_root": "/private/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-ghidra-DmE5L6",
++       "script_log_path": "/private/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-ghidra-DmE5L6/script.log",
++       "stage": "bridge-handshake",
++       "startup_timeout_ms": 1000,
++       "stderr": {
++         "bytes": 0,
++         "retained_bytes": 0,
++         "text": "",
++       },
++       "stdout": {
++         "bytes": 0,
++         "retained_bytes": 0,
++         "text": "",
+        },
+-     "kind": "remote",
+-     "remoteCode": "not_found",
++       "target_path": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/rea-local/tests/fixtures/fakeGhidra.mjs",
++       "target_sha256": "fa39b74e616b12bdaca4a53253b260133d614e8e977fe93dc7be0bc3e0582c20",
++       "transport": "unix-socket",
++     },
++     "kind": "protocol",
++     "remoteCode": undefined,
+    },
+    "ok": false,
+  }
+
+ ❯ tests/boundary/providers/ghidra/ghidraClient.test.ts:386:20
+    384|     });
+    385|
+    386|     expect(result).toMatchObject({
+       |                    ^
+    387|       ok: false,
+    388|       error: {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/22]⎯
+
+ FAIL  |boundary| tests/boundary/providers/ghidra/ghidraClient.test.ts > GhidraClient > projects analysis_timeout startup as analysis_timeout
+AssertionError: expected 'protocol' to be 'analysis_timeout' // Object.is equality
+
+Expected: "analysis_timeout"
+Received: "protocol"
+
+ ❯ tests/boundary/providers/ghidra/ghidraClient.test.ts:410:47
+    408|     const result = await client.start();
+    409|     expect(result.ok).toBe(false);
+    410|     if (!result.ok) expect(result.error.kind).toBe(expectedKind);
+       |                                               ^
+    411|   });
+    412| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/22]⎯
+
+ FAIL  |boundary| tests/boundary/providers/ghidra/ghidraClient.test.ts > GhidraClient established requests > fails an established function request when the provider process exits
+AssertionError: expected { ok: false, …(1) } to match object { ok: true }
+(7 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "ok": true,
++   "ok": false,
+  }
+
+ ❯ tests/boundary/providers/ghidra/ghidraClient.test.ts:475:33
+    473|   it("fails an established function request when the provider process …
+    474|     const client = clientFor(new FixtureLauncher("exit_tools"));
+    475|     await expect(client.start()).resolves.toMatchObject({ ok: true });
+       |                                 ^
+    476|
+    477|     await expect(
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/22]⎯
+
+ FAIL  |boundary| tests/boundary/providers/ghidra/ghidraClient.test.ts > GhidraClient established requests > cancels queued work and stops active provider work on cancellation
+AssertionError: expected { ok: false, …(1) } to match object { ok: true }
+(7 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "ok": true,
++   "ok": false,
+  }
+
+ ❯ tests/boundary/providers/ghidra/ghidraClient.test.ts:488:33
+    486|     const launcher = new FixtureLauncher("hang_tools");
+    487|     const client = clientFor(launcher);
+    488|     await expect(client.start()).resolves.toMatchObject({ ok: true });
+       |                                 ^
+    489|     const activeController = new AbortController();
+    490|     const active = client.callTool(
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/22]⎯
+
+ FAIL  |boundary| tests/boundary/providers/ghidra/ghidraClient.test.ts > GhidraClient runtime removal failures > reports a runtime root it could not remove and removes it on a later close
+AssertionError: expected { ok: false, …(1) } to match object { ok: true }
+(7 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "ok": true,
++   "ok": false,
+  }
+
+ ❯ tests/boundary/providers/ghidra/ghidraClient.test.ts:535:35
+    533|       const launcher = new FixtureLauncher();
+    534|       const client = clientFor(launcher);
+    535|       await expect(client.start()).resolves.toMatchObject({ ok: true }…
+       |                                   ^
+    536|       const runtimeRoot = launcher.runtimeRoots[0] ?? "";
+    537|       // Without write permission its entries cannot be removed.
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/22]⎯
+
+ FAIL  |boundary| tests/boundary/providers/ghidra/ghidraClient.test.ts > GhidraClient cleanup and diagnostics > makes double close idempotent and releases its process runtime
+AssertionError: expected { ok: false, …(1) } to match object { ok: true }
+(7 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "ok": true,
++   "ok": false,
+  }
+
+ ❯ tests/boundary/providers/ghidra/ghidraClient.test.ts:565:33
+    563|     const launcher = new FixtureLauncher();
+    564|     const client = clientFor(launcher);
+    565|     await expect(client.start()).resolves.toMatchObject({ ok: true });
+       |                                 ^
+    566|
+    567|     await Promise.all([client.close(), client.close()]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/22]⎯
+
+ FAIL  |boundary| tests/boundary/providers/ghidra/ghidraClient.test.ts > GhidraClient cleanup and diagnostics > retains actionable runtime coordinates after successful cleanup
+AssertionError: expected { ok: false, …(1) } to match object { ok: true }
+(7 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "ok": true,
++   "ok": false,
+  }
+
+ ❯ tests/boundary/providers/ghidra/ghidraClient.test.ts:584:33
+    582|       runId: "11111111-1111-4111-8111-111111111111",
+    583|     });
+    584|     await expect(client.start()).resolves.toMatchObject({ ok: true });
+       |                                 ^
+    585|
+    586|     await client.close();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/22]⎯
+
+ FAIL  |boundary| tests/boundary/providers/ghidra/ghidraClient.test.ts > GhidraClient cleanup and diagnostics > bounds long-lived launcher diagnostics without interrupting the session
+AssertionError: expected { ok: false, …(1) } to match object { ok: true }
+(7 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "ok": true,
++   "ok": false,
+  }
+
+ ❯ tests/boundary/providers/ghidra/ghidraClient.test.ts:604:33
+    602|     const launcher = new FixtureLauncher("diagnostic_output");
+    603|     const client = clientFor(launcher);
+    604|     await expect(client.start()).resolves.toMatchObject({ ok: true });
+       |                                 ^
+    605|     await expect(
+    606|       client.callTool("list_strings", { document: null }),
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/22]⎯
+
+ FAIL  |boundary| tests/boundary/providers/ghidra/ghidraClient.test.ts > GhidraClient rejected requests > redacts authentication after failed startup cleanup and retry
+AssertionError: expected { ok: false, …(1) } to match object { ok: true }
+(7 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "ok": true,
++   "ok": false,
+  }
+
+ ❯ tests/boundary/providers/ghidra/ghidraClient.test.ts:718:33
+    716|       error: { kind: "start" },
+    717|     });
+    718|     await expect(client.start()).resolves.toMatchObject({ ok: true });
+       |                                 ^
+    719|     expect(tokens).toHaveLength(2);
+    720|     rejectCompletion = true;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/22]⎯
+
+ FAIL  |boundary| tests/boundary/providers/ghidra/ghidraClient.test.ts > GhidraClient rejected requests > retains an unexpected wire rejection and continues serial requests
+AssertionError: expected { ok: false, …(1) } to match object { ok: false, error: { …(2) } }
+(33 matching properties omitted from actual)
+
+- Expected
++ Received
+
+@@ -1,12 +1,11 @@
+  {
+-   "error": {
++   "error": GhidraSessionError {
+      "diagnostics": {
+        "failure_cause": {
+-         "code": "ECOMPLETION",
+-         "message": "Request completion rejected",
+-         "name": "TypeError",
++         "message": "Ghidra bridge handshake identity is invalid",
++         "name": "Error",
+        },
+      },
+      "kind": "protocol",
+    },
+    "ok": false,
+
+ ❯ tests/boundary/providers/ghidra/ghidraClient.test.ts:769:20
+    767|     const second = client.callTool("list_procedures", { document: null…
+    768|     const result = await first;
+    769|     expect(result).toMatchObject({
+       |                    ^
+    770|       ok: false,
+    771|       error: {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/22]⎯
+
+ FAIL  |boundary| tests/boundary/providers/ghidra/ghidraClient.test.ts > GhidraClient shutdown diagnostics > logs an unexpected shutdown rejection and still removes its process and runtime
+AssertionError: expected { ok: false, …(1) } to match object { ok: true }
+(7 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "ok": true,
++   "ok": false,
+  }
+
+ ❯ tests/boundary/providers/ghidra/ghidraClient.test.ts:821:33
+    819|     );
+    820|     const client = clientFor(launcher, { logger });
+    821|     await expect(client.start()).resolves.toMatchObject({ ok: true });
+       |                                 ^
+    822|     await expect(client.close()).resolves.toEqual({ ok: true, value: n…
+    823|     const warning: unknown[] = logs.map((line) => JSON.parse(line));
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/22]⎯
+
+ FAIL  |boundary| tests/boundary/providers/ghidra/ghidraClient.test.ts > GhidraClient shutdown diagnostics > keeps cleanup best effort for shutdown_error
+ FAIL  |boundary| tests/boundary/providers/ghidra/ghidraClient.test.ts > GhidraClient shutdown diagnostics > keeps cleanup best effort for invalid_shutdown_ack
+AssertionError: expected { ok: false, …(1) } to match object { ok: true }
+(7 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "ok": true,
++   "ok": false,
+  }
+
+ ❯ tests/boundary/providers/ghidra/ghidraClient.test.ts:859:35
+    857|       );
+    858|       const client = clientFor(launcher, { logger });
+    859|       await expect(client.start()).resolves.toMatchObject({ ok: true }…
+       |                                   ^
+    860|       await expect(client.close()).resolves.toEqual({ ok: true, value:…
+    861|       const warning: unknown[] = logs.map((line) => JSON.parse(line));
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/22]⎯
+
+
+ Test Files  1 failed | 17 passed (18)
+      Tests  22 failed | 288 passed | 1 skipped (311)
+   Start at  10:33:08
+   Duration  18.89s (tests 84%, transform 8%, import 8%)
+
