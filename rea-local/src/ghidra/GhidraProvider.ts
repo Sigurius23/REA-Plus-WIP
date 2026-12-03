@@ -46,10 +46,8 @@ import {
   admitGhidraLanguageOverride,
   readGhidraLanguageCatalog,
 } from "./GhidraLanguageCatalog.js";
-import {
-  ghidraProcessorUnsupportedReason,
-  isGhidraPspTarget,
-} from "./GhidraPspProfile.js";
+import { isGhidraPspTarget } from "./GhidraPspProfile.js";
+import { ghidraProcessorUnsupportedReason } from "./GhidraProcessorProfile.js";
 import { resolveGhidraExtensions } from "./extensions/GhidraExtensions.js";
 import {
   CAPABILITIES,
@@ -74,6 +72,7 @@ const SUPPORTED_ARCHITECTURES = new Set([
   "arm",
   "arm64",
   "mips",
+  "riscv",
   "dalvik",
   "6502",
   "m68k",
@@ -196,17 +195,17 @@ export class GhidraProvider implements AnalysisProviderCandidate {
       };
     if (hostPlatform === "win32")
       return inspectWindowsP0TargetSupport(target, diagnostics);
-    const mipsReason =
+    const processorReason =
       isGhidraPspTarget(target) &&
       (hostPlatform !== "linux" ||
         (this.installationHost?.architecture ?? process.arch) !== "x64")
         ? "The initial PSP Allegrex profile is verified on Linux x64 only."
         : ghidraProcessorUnsupportedReason(target);
-    if (mipsReason !== null)
+    if (processorReason !== null)
       return {
         status: "unsupported",
         code: "architecture_unsupported",
-        reason: mipsReason,
+        reason: processorReason,
         diagnostics,
       };
     if (target.format === "mach-o" && target.availableArchitectures.length > 1)
@@ -221,8 +220,7 @@ export class GhidraProvider implements AnalysisProviderCandidate {
       return {
         status: "unsupported",
         code: "architecture_unsupported",
-        reason:
-          "Ghidra v1 requires a supported x86, x86_64, arm, arm64, MIPS, or Dalvik target profile.",
+        reason: "Ghidra v1 requires a qualified executable processor profile.",
         diagnostics,
       };
     return {
@@ -238,14 +236,15 @@ export class GhidraProvider implements AnalysisProviderCandidate {
     options?: AnalysisProfileResolutionOptions,
   ) {
     if (
-      target.format === "raw-binary" &&
+      (target.format === "raw-binary" ||
+        (target.kind === "executable" && target.architecture === "riscv")) &&
       (this.config.ghidraNativeAotJar !== undefined ||
         this.config.ghidraExistingProject !== undefined ||
         this.config.ghidraCheckpointDir !== undefined)
     )
       return err(
         new ConfigurationError(
-          "Raw imports do not admit checkpoint, existing-project or extension modes until separately qualified",
+          "Raw and RISC-V imports do not admit checkpoint, existing-project or extension modes until separately qualified",
         ),
       );
     const installation = this.#inspectInstallation();

@@ -565,6 +565,9 @@ first requested read completes.
 
 ## Explicit raw CPU images
 
+For header-derived RV32/RV64 double-float ELF admission and its explicit ISA
+and linkage limits, see [RISC-V ELF analysis](ghidra-riscv.md).
+
 `open_binary` accepts `format: "raw-binary"` with required `architecture`,
 `load_address` and `entry_point`. File offset zero maps at `load_address`;
 `entry_point` independently selects an instruction inside that complete mapping.

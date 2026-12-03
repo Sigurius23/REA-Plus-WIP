@@ -101,6 +101,14 @@ export class IdaProvider implements AnalysisProviderCandidate {
       target_kind: target.kind,
       target_format: target.format,
     };
+    if (target.kind === "executable" && target.architecture === "riscv")
+      return {
+        status: "unsupported",
+        code: "architecture_unsupported",
+        reason:
+          "This adapter has no qualified RISC-V lane; select the bounded Ghidra double-float ELF profile.",
+        diagnostics,
+      };
     if (target.format === "raw-binary")
       return {
         status: "unsupported",

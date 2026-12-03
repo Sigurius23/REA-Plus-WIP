@@ -7,6 +7,7 @@ export const HEADER_ARCHITECTURES = [
   "arm",
   "arm64",
   "mips",
+  "riscv",
   "dalvik",
 ] as const;
 export type HeaderArchitecture = (typeof HEADER_ARCHITECTURES)[number];
@@ -25,16 +26,23 @@ export interface DexMetadata {
 }
 
 /** Raw ELF facts; family recognition does not establish ISA or ABI support. */
-export interface MipsElfMetadata {
+export interface ElfFamilyMetadata {
   readonly elfClass: 32 | 64;
   readonly byteOrder: "little" | "big";
   readonly type: number;
   readonly flags: number;
+}
+
+/** MIPS declaration sources supplement the raw header without implying support. */
+export interface MipsElfMetadata extends ElfFamilyMetadata {
   /** Undefined until inspected; null means no ABI record was observed. */
   readonly abiFlags?: MipsAbiFlags | null;
   /** Unavailable declaration sources; missing records there remain unknown. */
   readonly limitations?: readonly string[];
 }
+
+/** Raw ELF facts; the ISA and extensions in `.riscv.attributes` are uninspected. */
+export type RiscvElfMetadata = ElfFamilyMetadata;
 
 /** Declared fields of the 24-byte MIPS ABI flags record, not inferred semantics. */
 export interface MipsAbiFlags {
@@ -70,10 +78,13 @@ type NonExecutableMetadata = {
 
 type ExecutableTarget = BinaryTargetIdentity & {
   readonly kind: "executable";
-  readonly architecture: Exclude<HeaderArchitecture, "mips" | "dalvik">;
+  readonly architecture: Exclude<
+    HeaderArchitecture,
+    "mips" | "riscv" | "dalvik"
+  >;
   readonly availableArchitectures: readonly Exclude<
     HeaderArchitecture,
-    "mips" | "dalvik"
+    "mips" | "riscv" | "dalvik"
   >[];
 };
 
@@ -97,6 +108,15 @@ export type BinaryTarget =
       readonly architecture: "mips";
       readonly availableArchitectures: readonly "mips"[];
       readonly mips: MipsElfMetadata;
+      readonly executableRole?: never;
+      readonly managed?: never;
+    })
+  | (BinaryTargetIdentity & {
+      readonly kind: "executable";
+      readonly format: "elf";
+      readonly architecture: "riscv";
+      readonly availableArchitectures: readonly "riscv"[];
+      readonly riscv: RiscvElfMetadata;
       readonly executableRole?: never;
       readonly managed?: never;
     })

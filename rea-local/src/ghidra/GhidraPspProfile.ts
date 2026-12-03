@@ -1,5 +1,4 @@
 import type { BinaryTarget } from "../domain/binaryTargetTypes.js";
-import { ghidraMipsUnsupportedReason } from "./GhidraMipsProfile.js";
 
 /** Allegrex's ELF machine declaration, not a filename or inferred instruction. */
 export const isGhidraPspTarget = (target: BinaryTarget): boolean =>
@@ -10,7 +9,7 @@ export const isGhidraPspTarget = (target: BinaryTarget): boolean =>
   (target.mips.flags & 0x00ff0000) === 0x00a20000;
 
 /** PSP has its own verified interpretation; generic MIPS rules remain unchanged. */
-export const ghidraProcessorUnsupportedReason = (
+export const ghidraPspUnsupportedReason = (
   target: BinaryTarget,
 ): string | null => {
   if (
@@ -18,7 +17,7 @@ export const ghidraProcessorUnsupportedReason = (
     target.architecture !== "mips" ||
     !isGhidraPspTarget(target)
   )
-    return ghidraMipsUnsupportedReason(target);
+    return null;
   const metadata = target.mips;
   if (metadata === undefined) return "PSP analysis requires ELF metadata.";
   if (metadata.elfClass !== 32 || metadata.byteOrder !== "little")

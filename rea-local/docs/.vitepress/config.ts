@@ -76,6 +76,7 @@ export default defineConfig({
           { text: "radare2 and Rizin", link: "/radare2-provider" },
           { text: "Ghidra on Windows", link: "/windows-ghidra-p0" },
           { text: "Ghidra DOS analysis", link: "/ghidra-dos" },
+          { text: "Ghidra RISC-V ELF", link: "/ghidra-riscv" },
           { text: "Ghidra NativeAOT", link: "/ghidra-nativeaot" },
           { text: "Ghidra semantics", link: "/ghidra-provider" },
           { text: "External MCP tools", link: "/external-mcp-bridge" },

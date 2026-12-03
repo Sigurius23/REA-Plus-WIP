@@ -1,5 +1,10 @@
 import { isDeepStrictEqual } from "node:util";
 import { ghidraRawBinaryLanguage } from "./GhidraRawBinaryLanguage.js";
+import {
+  ghidraRiscvLanguageOverride,
+  ghidraRiscvLimitations,
+  ghidraRiscvProfileParameters,
+} from "./GhidraRiscvProfile.js";
 import { createAnalysisProfile } from "../domain/analysisProfile.js";
 import { ghidraCheckpointSelectionSchema } from "./GhidraCheckpoint.js";
 import { analysisErrorWithCleanupFailure } from "../domain/analysisErrorCleanup.js";
@@ -497,6 +502,34 @@ export const createGhidraProviderClient = (input: {
         }),
       );
   }
+  const riscvLanguage = ghidraRiscvLanguageOverride(target);
+  if (target.kind === "executable" && target.architecture === "riscv") {
+    const parameters = ghidraRiscvProfileParameters(target);
+    if (
+      riscvLanguage === undefined ||
+      config.ghidraLanguageOverride !== undefined ||
+      config.ghidraCheckpointDir !== undefined ||
+      config.ghidraExistingProject !== undefined ||
+      config.ghidraNativeAotJar !== undefined ||
+      committedProfile.parameters.language_selection !==
+        "riscv-elf-header-v1" ||
+      committedProfile.parameters.language_id !== riscvLanguage.languageId ||
+      committedProfile.parameters.compiler_spec_id !==
+        riscvLanguage.compilerSpecId ||
+      Object.entries(parameters).some(
+        ([key, value]) =>
+          !isDeepStrictEqual(committedProfile.parameters[key], value),
+      )
+    )
+      return unavailableClient(
+        new ProviderAdapterError("ghidra", "open_binary", {
+          diagnostics: {
+            reason:
+              "The committed RISC-V ELF metadata/language or import configuration differs from the admitted profile; reopen with the bounded fresh-import configuration.",
+          },
+        }),
+      );
+  }
   const languageOverride = ghidraProfileLanguageOverride(
     committedProfile.parameters,
   );
@@ -511,6 +544,7 @@ export const createGhidraProviderClient = (input: {
         },
       }),
     );
+  const effectiveLanguage = riscvLanguage ?? languageOverride;
   const analysisTimeoutSeconds = config.ghidraAnalysisTimeoutSeconds;
   if (
     committedProfile.parameters.analysis_timeout_seconds !==
@@ -544,6 +578,7 @@ export const createGhidraProviderClient = (input: {
   // Replaced by the reported outcome once the session handshake is checked.
   const seedLimitations: string[] = [...ghidraSeedLimitations(seeds)];
   const targetLimitations = [
+    ...ghidraRiscvLimitations(target),
     ...(target.format === "raw-binary"
       ? [
           "Raw binary is an explicit caller-selected analysis mapping, not format or CPU identification from the bytes. Both load address and instruction entry are declarations.",
@@ -596,7 +631,9 @@ export const createGhidraProviderClient = (input: {
       ...(target.format === "dex"
         ? { dex: dalvikLanguageForDex(target.dex) }
         : {}),
-      ...(languageOverride === undefined ? {} : { languageOverride }),
+      ...(effectiveLanguage === undefined
+        ? {}
+        : { languageOverride: effectiveLanguage }),
       ...(seeds === undefined ? {} : { analysisSeeds: seeds }),
       platform: installation.platform,
       ...(extensions.length === 0 ? {} : { analysisExtensions: extensions }),
@@ -612,6 +649,12 @@ export const createGhidraProviderClient = (input: {
         : "unix-socket",
     providerVersion: prerequisites.value.providerVersion,
     profileDigest: committedProfile.digest,
+    ...(riscvLanguage === undefined
+      ? {}
+      : {
+          expectedLanguageId: riscvLanguage.languageId,
+          expectedCompilerSpecId: riscvLanguage.compilerSpecId,
+        }),
     ...(target.format === "raw-binary"
       ? {
           expectedLanguageId: ghidraRawBinaryLanguage(target.architecture)

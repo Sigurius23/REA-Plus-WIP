@@ -1,0 +1,169 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"evidence_id\":\"ev_d45acd2adc423851c9a32a88383b9c616b4ac7a49816ab910ab52cc94bb07955\",\"subject\":{\"name\":\"rv32-double-rvc.elf\",\"digest\":{\"sha256\":\"b71667a6c3e370fc730da707f70ea093ce535a77cd0358cc0ef1249e9d58bb7c\"},\"format\":\"elf\",\"architecture\":\"riscv\",\"local_path\":\"/private/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-riscv-oracles-krjjze6o/rv32-double-rvc.elf\"},\"provider\":{\"id\":\"ghidra\",\"name\":\"Ghidra\",\"version\":\"12.1.4\"},\"analysis_profile\":{\"provider\":{\"id\":\"ghidra\",\"name\":\"Ghidra\",\"version\":\"12.1.4\"},\"parameters\":{\"target_kind\":\"executable\",\"target_format\":\"elf\",\"architecture\":\"riscv\",\"available_architectures\":[\"riscv\"],\"import_mode\":\"ephemeral-source-immutable\",\"annotation_policy\":\"atomic-function-entry-metadata-v1\",\"load_image_observations\":\"source-mappings-entry-context-v2\",\"function_body_evidence\":\"complete-inclusive-ranges-v1\",\"function_references\":\"complete-body-and-entry-reference-manager-v2\",\"string_inventory_evidence\":\"defined-data-coverage-v1\",\"location_resolution\":\"explicit-address-exact-entry-symbol-first-v3\",\"instruction_flow_evidence\":\"decoded-return-pcode-v1\",\"instruction_references\":\"exact-address-incoming-v1\",\"function_boundary_observations\":\"ghidra-terminal-call-limitations-v1\",\"no_return_repair\":\"returning-imports-decoded-return-v2\",\"process_launch\":\"inspected-jvm-launch-support-v1\",\"jump_table_evidence\":\"typed-case-default-blocks-v1\",\"decompiler_jump_loads\":true,\"loader\":\"auto-from-header\",\"language_id\":\"RISCV:LE:32:default\",\"compiler_spec_id\":\"gcc\",\"language_selection\":\"riscv-elf-header-v1\",\"analyzer_preset\":\"ghidra-default\",\"riscv_elf\":{\"elf_class\":32,\"byte_order\":\"little\",\"type\":2,\"flags\":5,\"float_abi_double\":true,\"rvc_declared\":true,\"rve_declared\":false,\"tso_declared\":false},\"riscv_isa_attributes\":\"not-inspected\",\"riscv_linkage\":\"not-inspected\",\"riscv_support_lane\":\"elf32-exec-le-double-float-generic-v1\"},\"digest\":\"72f670ee497a6514de49fe7f43fd66fba03b5fb1321091b866a5cab718aa3248\"},\"predicate_type\":\"rea.analysis\",\"operation\":\"read_function_instructions\",\"parameters\":{\"procedure\":\"0x11016\"},\"raw_result\":{\"value\":{\"procedure\":{\"address\":\"0x11016\",\"name\":\"abs_value\",\"classification\":{\"external\":false,\"thunk\":false,\"thunk_target\":null,\"provenance\":\"ghidra-function-manager\"},\"body\":{\"available\":true,\"provenance\":\"ghidra-function-body-address-set\",\"ranges\":[{\"start\":\"0x11016\",\"end\":\"0x1101f\"}],\"total_bytes\":10,\"span_bytes\":10,\"non_contiguous\":false,\"contains_entry\":true}},\"instructions\":[\"0x11016: bge a0, zero, 0x0001101e\",\"0x1101a: neg a0, a0\",\"0x1101e: ret\"],\"limitations\":[\"Instruction text and ordering are Ghidra-specific representations.\",\"The fast path does not invoke the decompiler or scan whole-program names and strings.\"]},\"limitations\":[]},\"normalized_result\":{\"procedure\":{\"address\":\"0x11016\",\"name\":\"abs_value\",\"classification\":{\"external\":false,\"thunk\":false,\"thunk_target\":null,\"provenance\":\"ghidra-function-manager\"},\"body\":{\"available\":true,\"provenance\":\"ghidra-function-body-address-set\",\"ranges\":[{\"start\":\"0x11016\",\"end\":\"0x1101f\"}],\"total_bytes\":10,\"span_bytes\":10,\"non_contiguous\":false,\"contains_entry\":true}},\"instructions\":[\"0x11016: bge a0, zero, 0x0001101e\",\"0x1101a: neg a0, a0\",\"0x1101e: ret\"],\"limitations\":[\"Instruction text and ordering are Ghidra-specific representations.\",\"The fast path does not invoke the decompiler or scan whole-program names and strings.\"]},\"confidence\":\"observed\",\"authority\":\"shipped-artifact\",\"environment\":null,\"limitations\":[\"The default profile requires Ghidra to report default auto-analysis complete; an explicitly bounded profile can admit a stable partial Program after its configured deadline. Every observation reports the measured analysis outcome.\",\"The imported Program and temporary project are ephemeral and deleted on close. Annotation operations edit session database metadata; original executable bytes are never written.\",\"Cancelling an active Ghidra request terminates its ephemeral database and discards session annotations. The selected target remains open; the next provider query imports the original artifact again.\",\"Default-space addresses use lowercase 0x-prefixed hexadecimal; other address spaces use <percent-encoded-space>:0x<hex>.\",\"This fast path reads only the requested function and does not invoke the decompiler or whole-program string/name inventories.\",\"Instruction text is Ghidra-specific and does not claim textual equivalence with Hopper output.\",\"Ghidra auto-analysis state: analysis_complete=true; analysis_timed_out=false.\",\"macOS sessions require a matching executable Ghidra native decompiler; REA+ checks for it but does not build native components or change Gatekeeper quarantine state.\",\"RISC-V ELF: REA pins Ghidra's generic `RISCV:LE:32:default` language and `gcc` compiler specification. Its stock double-float ABI is an analysis convention consistent with the header declaration, not evidence of the original compiler.\",\"RISC-V `.riscv.attributes` is not inspected: the target's complete ISA and extensions remain unknown. The generic decoder is a superset; a decoded instruction name does not establish implemented p-code or complete instruction semantics.\",\"RISC-V admission reads `e_type` only: ET_EXEC does not establish static linkage. Program headers (`PT_INTERP`) and dynamic dependencies are not inspected by this lane.\"],\"locations\":[],\"evidence_links\":[]}"
+    }
+  ],
+  "structuredContent": {
+    "evidence_id": "ev_d45acd2adc423851c9a32a88383b9c616b4ac7a49816ab910ab52cc94bb07955",
+    "subject": {
+      "name": "rv32-double-rvc.elf",
+      "digest": {
+        "sha256": "b71667a6c3e370fc730da707f70ea093ce535a77cd0358cc0ef1249e9d58bb7c"
+      },
+      "format": "elf",
+      "architecture": "riscv",
+      "local_path": "/private/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-riscv-oracles-krjjze6o/rv32-double-rvc.elf"
+    },
+    "provider": {
+      "id": "ghidra",
+      "name": "Ghidra",
+      "version": "12.1.4"
+    },
+    "analysis_profile": {
+      "provider": {
+        "id": "ghidra",
+        "name": "Ghidra",
+        "version": "12.1.4"
+      },
+      "parameters": {
+        "target_kind": "executable",
+        "target_format": "elf",
+        "architecture": "riscv",
+        "available_architectures": [
+          "riscv"
+        ],
+        "import_mode": "ephemeral-source-immutable",
+        "annotation_policy": "atomic-function-entry-metadata-v1",
+        "load_image_observations": "source-mappings-entry-context-v2",
+        "function_body_evidence": "complete-inclusive-ranges-v1",
+        "function_references": "complete-body-and-entry-reference-manager-v2",
+        "string_inventory_evidence": "defined-data-coverage-v1",
+        "location_resolution": "explicit-address-exact-entry-symbol-first-v3",
+        "instruction_flow_evidence": "decoded-return-pcode-v1",
+        "instruction_references": "exact-address-incoming-v1",
+        "function_boundary_observations": "ghidra-terminal-call-limitations-v1",
+        "no_return_repair": "returning-imports-decoded-return-v2",
+        "process_launch": "inspected-jvm-launch-support-v1",
+        "jump_table_evidence": "typed-case-default-blocks-v1",
+        "decompiler_jump_loads": true,
+        "loader": "auto-from-header",
+        "language_id": "RISCV:LE:32:default",
+        "compiler_spec_id": "gcc",
+        "language_selection": "riscv-elf-header-v1",
+        "analyzer_preset": "ghidra-default",
+        "riscv_elf": {
+          "elf_class": 32,
+          "byte_order": "little",
+          "type": 2,
+          "flags": 5,
+          "float_abi_double": true,
+          "rvc_declared": true,
+          "rve_declared": false,
+          "tso_declared": false
+        },
+        "riscv_isa_attributes": "not-inspected",
+        "riscv_linkage": "not-inspected",
+        "riscv_support_lane": "elf32-exec-le-double-float-generic-v1"
+      },
+      "digest": "72f670ee497a6514de49fe7f43fd66fba03b5fb1321091b866a5cab718aa3248"
+    },
+    "predicate_type": "rea.analysis",
+    "operation": "read_function_instructions",
+    "parameters": {
+      "procedure": "0x11016"
+    },
+    "raw_result": {
+      "value": {
+        "procedure": {
+          "address": "0x11016",
+          "name": "abs_value",
+          "classification": {
+            "external": false,
+            "thunk": false,
+            "thunk_target": null,
+            "provenance": "ghidra-function-manager"
+          },
+          "body": {
+            "available": true,
+            "provenance": "ghidra-function-body-address-set",
+            "ranges": [
+              {
+                "start": "0x11016",
+                "end": "0x1101f"
+              }
+            ],
+            "total_bytes": 10,
+            "span_bytes": 10,
+            "non_contiguous": false,
+            "contains_entry": true
+          }
+        },
+        "instructions": [
+          "0x11016: bge a0, zero, 0x0001101e",
+          "0x1101a: neg a0, a0",
+          "0x1101e: ret"
+        ],
+        "limitations": [
+          "Instruction text and ordering are Ghidra-specific representations.",
+          "The fast path does not invoke the decompiler or scan whole-program names and strings."
+        ]
+      },
+      "limitations": []
+    },
+    "normalized_result": {
+      "procedure": {
+        "address": "0x11016",
+        "name": "abs_value",
+        "classification": {
+          "external": false,
+          "thunk": false,
+          "thunk_target": null,
+          "provenance": "ghidra-function-manager"
+        },
+        "body": {
+          "available": true,
+          "provenance": "ghidra-function-body-address-set",
+          "ranges": [
+            {
+              "start": "0x11016",
+              "end": "0x1101f"
+            }
+          ],
+          "total_bytes": 10,
+          "span_bytes": 10,
+          "non_contiguous": false,
+          "contains_entry": true
+        }
+      },
+      "instructions": [
+        "0x11016: bge a0, zero, 0x0001101e",
+        "0x1101a: neg a0, a0",
+        "0x1101e: ret"
+      ],
+      "limitations": [
+        "Instruction text and ordering are Ghidra-specific representations.",
+        "The fast path does not invoke the decompiler or scan whole-program names and strings."
+      ]
+    },
+    "confidence": "observed",
+    "authority": "shipped-artifact",
+    "environment": null,
+    "limitations": [
+      "The default profile requires Ghidra to report default auto-analysis complete; an explicitly bounded profile can admit a stable partial Program after its configured deadline. Every observation reports the measured analysis outcome.",
+      "The imported Program and temporary project are ephemeral and deleted on close. Annotation operations edit session database metadata; original executable bytes are never written.",
+      "Cancelling an active Ghidra request terminates its ephemeral database and discards session annotations. The selected target remains open; the next provider query imports the original artifact again.",
+      "Default-space addresses use lowercase 0x-prefixed hexadecimal; other address spaces use <percent-encoded-space>:0x<hex>.",
+      "This fast path reads only the requested function and does not invoke the decompiler or whole-program string/name inventories.",
+      "Instruction text is Ghidra-specific and does not claim textual equivalence with Hopper output.",
+      "Ghidra auto-analysis state: analysis_complete=true; analysis_timed_out=false.",
+      "macOS sessions require a matching executable Ghidra native decompiler; REA+ checks for it but does not build native components or change Gatekeeper quarantine state.",
+      "RISC-V ELF: REA pins Ghidra's generic `RISCV:LE:32:default` language and `gcc` compiler specification. Its stock double-float ABI is an analysis convention consistent with the header declaration, not evidence of the original compiler.",
+      "RISC-V `.riscv.attributes` is not inspected: the target's complete ISA and extensions remain unknown. The generic decoder is a superset; a decoded instruction name does not establish implemented p-code or complete instruction semantics.",
+      "RISC-V admission reads `e_type` only: ET_EXEC does not establish static linkage. Program headers (`PT_INTERP`) and dynamic dependencies are not inspected by this lane."
+    ],
+    "locations": [],
+    "evidence_links": []
+  }
+}

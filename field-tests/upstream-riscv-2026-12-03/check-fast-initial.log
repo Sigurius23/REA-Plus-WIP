@@ -1,0 +1,44 @@
+
+> rea-agents@6.4.0 precheck:fast
+> npm run deps:check
+
+
+> rea-agents@6.4.0 deps:check
+> node scripts/check-dependency-install.mjs
+
+
+> rea-agents@6.4.0 check:fast
+> turbo run typecheck lint --output-logs=errors-only
+
+
+   • turbo 2.11.7
+   • Running typecheck, lint
+   • Remote caching disabled
+
+typecheck: cache miss, executing 9031fb8377ab4762
+typecheck: 
+typecheck: > rea-agents@6.4.0 typecheck
+typecheck: > tsc --noEmit
+typecheck: 
+typecheck: src/ghidra/GhidraAnalysisProfile.ts(249,9): error TS2322: Type 'string | undefined' is not assignable to type 'JsonValue'.
+typecheck:   Type 'undefined' is not assignable to type 'JsonValue'.
+typecheck: src/ghidra/GhidraProviderClient.ts(611,42): error TS2379: Argument of type '{ existingProject?: { configured_path: string; project_path: string; project_name: string; program_name: string; sha256: string; bridge_sha256: string; }; environment: Readonly<NodeJS.ProcessEnv>; ... 11 more ...; analysisExtensions?: { ...; }[]; }' is not assignable to parameter of type 'GhidraHeadlessLauncherOptions' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.
+typecheck:   Types of property 'languageOverride' are incompatible.
+typecheck:     Type 'GhidraLanguageOverride | undefined' is not assignable to type 'GhidraLanguageOverride'.
+typecheck:       Type 'undefined' is not assignable to type 'GhidraLanguageOverride'.
+typecheck: src/ghidra/GhidraRiscvProfile.test.ts(99,29): error TS2339: Property 'elfClass' does not exist on type '{ byteOrder: "big"; } | { type: number; } | { elfClass: 32; flags: number; } | { flags: number; }'.
+typecheck:   Property 'elfClass' does not exist on type '{ byteOrder: "big"; }'.
+typecheck: src/ghidra/GhidraRiscvProfile.test.ts(100,30): error TS2339: Property 'byteOrder' does not exist on type '{ byteOrder: "big"; } | { type: number; } | { elfClass: 32; flags: number; } | { flags: number; }'.
+typecheck:   Property 'byteOrder' does not exist on type '{ type: number; }'.
+typecheck: src/ghidra/GhidraRiscvProfile.test.ts(101,24): error TS2339: Property 'type' does not exist on type '{ byteOrder: "big"; } | { type: number; } | { elfClass: 32; flags: number; } | { flags: number; }'.
+typecheck:   Property 'type' does not exist on type '{ byteOrder: "big"; }'.
+typecheck: src/ghidra/GhidraRiscvProfile.test.ts(102,25): error TS2339: Property 'flags' does not exist on type '{ byteOrder: "big"; } | { type: number; } | { elfClass: 32; flags: number; } | { flags: number; }'.
+typecheck:   Property 'flags' does not exist on type '{ byteOrder: "big"; }'.
+typecheck:  ERROR  command (/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/rea-local/) /usr/local/bin/npm run typecheck exited (1)
+
+ Tasks:    1 successful, 2 total
+Cached:    0 cached, 2 total
+  Time:    8.317s 
+Failed:    //#typecheck
+
+ ERROR  run failed: command  exited (1)

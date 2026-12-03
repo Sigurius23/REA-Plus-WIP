@@ -1,0 +1,414 @@
+{
+  "evidence_id": "ev_f593f9ab6bcae6ec3442a58b24d1d862feb809529f895dee5d7aa9e6adcc281b",
+  "subject": {
+    "name": "rv32-double-rvc.elf",
+    "digest": {
+      "sha256": "b71667a6c3e370fc730da707f70ea093ce535a77cd0358cc0ef1249e9d58bb7c"
+    },
+    "format": "elf",
+    "architecture": "riscv",
+    "local_path": "/private/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-riscv-oracles-krjjze6o/rv32-double-rvc.elf"
+  },
+  "provider": {
+    "id": "ghidra",
+    "name": "Ghidra",
+    "version": "12.1.4"
+  },
+  "analysis_profile": {
+    "provider": {
+      "id": "ghidra",
+      "name": "Ghidra",
+      "version": "12.1.4"
+    },
+    "parameters": {
+      "target_kind": "executable",
+      "target_format": "elf",
+      "architecture": "riscv",
+      "available_architectures": [
+        "riscv"
+      ],
+      "import_mode": "ephemeral-source-immutable",
+      "annotation_policy": "atomic-function-entry-metadata-v1",
+      "load_image_observations": "source-mappings-entry-context-v2",
+      "function_body_evidence": "complete-inclusive-ranges-v1",
+      "function_references": "complete-body-and-entry-reference-manager-v2",
+      "string_inventory_evidence": "defined-data-coverage-v1",
+      "location_resolution": "explicit-address-exact-entry-symbol-first-v3",
+      "instruction_flow_evidence": "decoded-return-pcode-v1",
+      "instruction_references": "exact-address-incoming-v1",
+      "function_boundary_observations": "ghidra-terminal-call-limitations-v1",
+      "no_return_repair": "returning-imports-decoded-return-v2",
+      "process_launch": "inspected-jvm-launch-support-v1",
+      "jump_table_evidence": "typed-case-default-blocks-v1",
+      "decompiler_jump_loads": true,
+      "loader": "auto-from-header",
+      "language_id": "RISCV:LE:32:default",
+      "compiler_spec_id": "gcc",
+      "language_selection": "riscv-elf-header-v1",
+      "analyzer_preset": "ghidra-default",
+      "riscv_elf": {
+        "elf_class": 32,
+        "byte_order": "little",
+        "type": 2,
+        "flags": 5,
+        "float_abi_double": true,
+        "rvc_declared": true,
+        "rve_declared": false,
+        "tso_declared": false
+      },
+      "riscv_isa_attributes": "not-inspected",
+      "riscv_linkage": "not-inspected",
+      "riscv_support_lane": "elf32-exec-le-double-float-generic-v1"
+    },
+    "digest": "72f670ee497a6514de49fe7f43fd66fba03b5fb1321091b866a5cab718aa3248"
+  },
+  "predicate_type": "rea.analysis",
+  "operation": "inspect_native_load_image",
+  "parameters": {},
+  "raw_result": {
+    "executable_format": "Executable and Linking Format (ELF)",
+    "language_id": "RISCV:LE:32:default",
+    "compiler_spec_id": "gcc",
+    "image_base": "0x10000",
+    "default_address_space": "ram",
+    "source_files": [
+      {
+        "name": "target-b71667a6c3e3.elf",
+        "size": 5004,
+        "original_sha256": "b71667a6c3e370fc730da707f70ea093ce535a77cd0358cc0ef1249e9d58bb7c",
+        "modified_sha256": "b71667a6c3e370fc730da707f70ea093ce535a77cd0358cc0ef1249e9d58bb7c"
+      }
+    ],
+    "mappings": [
+      {
+        "block": "segment_0.1",
+        "start": "0x10000",
+        "end": "0x10fff",
+        "address_space": "ram",
+        "initialized": true,
+        "loaded": true,
+        "overlay": false,
+        "length": 4096,
+        "source_file_index": 0,
+        "file_offset": 0,
+        "sha256": "001c6fb7007a87f7528b1774f343eb1708c9a43946437b6031c7fee537f2d2ab"
+      },
+      {
+        "block": ".text",
+        "start": "0x11000",
+        "end": "0x11039",
+        "address_space": "ram",
+        "initialized": true,
+        "loaded": true,
+        "overlay": false,
+        "length": 58,
+        "source_file_index": 0,
+        "file_offset": 4096,
+        "sha256": "435f2231966e34189c2ee730891ef3fbb1728f89656d74662bc37d07b653e96a"
+      },
+      {
+        "block": "csr",
+        "start": "csreg:0x0",
+        "end": "csreg:0x3fff",
+        "address_space": "csreg",
+        "initialized": false,
+        "loaded": true,
+        "overlay": false,
+        "length": 16384,
+        "source_file_index": null,
+        "file_offset": null,
+        "sha256": null
+      },
+      {
+        "block": ".riscv.attributes",
+        "start": ".riscv.attributes:0x0",
+        "end": ".riscv.attributes:0x6c",
+        "address_space": ".riscv.attributes",
+        "initialized": true,
+        "loaded": false,
+        "overlay": true,
+        "length": 109,
+        "source_file_index": 0,
+        "file_offset": 4154,
+        "sha256": "fba8edc1fe2bb6bcf25f83b01e388a1a17b172f7b7413e286b869de23a6c3e08"
+      },
+      {
+        "block": ".shstrtab",
+        "start": ".shstrtab:0x0",
+        "end": ".shstrtab:0x32",
+        "address_space": ".shstrtab",
+        "initialized": true,
+        "loaded": false,
+        "overlay": true,
+        "length": 51,
+        "source_file_index": 0,
+        "file_offset": 4713,
+        "sha256": "d814fc07d7bcba5d280d56f04ef06653ae2891a34fbe97c778c84dd3238f571f"
+      },
+      {
+        "block": ".strtab",
+        "start": ".strtab:0x0",
+        "end": ".strtab:0xf0",
+        "address_space": ".strtab",
+        "initialized": true,
+        "loaded": false,
+        "overlay": true,
+        "length": 241,
+        "source_file_index": 0,
+        "file_offset": 4472,
+        "sha256": "1c3931c232144397366cd5371fc3cd1d90485bc003e3030daea8f879837049b1"
+      },
+      {
+        "block": ".symtab",
+        "start": ".symtab:0x0",
+        "end": ".symtab:0xcf",
+        "address_space": ".symtab",
+        "initialized": true,
+        "loaded": false,
+        "overlay": true,
+        "length": 208,
+        "source_file_index": 0,
+        "file_offset": 4264,
+        "sha256": "18d022a47fa3b8b69217d93cb6825263f2895c014c2e4e184585d1c1410c9584"
+      },
+      {
+        "block": "_elfSectionHeaders",
+        "start": "_elfSectionHeaders:0x0",
+        "end": "_elfSectionHeaders:0xef",
+        "address_space": "_elfSectionHeaders",
+        "initialized": true,
+        "loaded": false,
+        "overlay": true,
+        "length": 240,
+        "source_file_index": 0,
+        "file_offset": 4764,
+        "sha256": "90b788ffacb88af8297c596ffa1c790cc638615e59200caf9e467d2275b25ab4"
+      }
+    ],
+    "relocations": [],
+    "entry_points": [
+      "0x11000",
+      "0x11006",
+      "0x1100c",
+      "0x11016",
+      "0x11020",
+      "0x1102c",
+      "0x11030"
+    ],
+    "entry_context": [
+      {
+        "address": "0x11000",
+        "registers": []
+      },
+      {
+        "address": "0x11006",
+        "registers": []
+      },
+      {
+        "address": "0x1100c",
+        "registers": []
+      },
+      {
+        "address": "0x11016",
+        "registers": []
+      },
+      {
+        "address": "0x11020",
+        "registers": []
+      },
+      {
+        "address": "0x1102c",
+        "registers": []
+      },
+      {
+        "address": "0x11030",
+        "registers": []
+      }
+    ]
+  },
+  "normalized_result": {
+    "status": "unsupported",
+    "reason": "Independent load-image verification currently supports DOS MZ and explicit DOS COM targets only.",
+    "observations": {
+      "executable_format": "Executable and Linking Format (ELF)",
+      "language_id": "RISCV:LE:32:default",
+      "compiler_spec_id": "gcc",
+      "image_base": "0x10000",
+      "default_address_space": "ram",
+      "source_files": [
+        {
+          "name": "target-b71667a6c3e3.elf",
+          "size": 5004,
+          "original_sha256": "b71667a6c3e370fc730da707f70ea093ce535a77cd0358cc0ef1249e9d58bb7c",
+          "modified_sha256": "b71667a6c3e370fc730da707f70ea093ce535a77cd0358cc0ef1249e9d58bb7c"
+        }
+      ],
+      "mappings": [
+        {
+          "block": "segment_0.1",
+          "start": "0x10000",
+          "end": "0x10fff",
+          "address_space": "ram",
+          "initialized": true,
+          "loaded": true,
+          "overlay": false,
+          "length": 4096,
+          "source_file_index": 0,
+          "file_offset": 0,
+          "sha256": "001c6fb7007a87f7528b1774f343eb1708c9a43946437b6031c7fee537f2d2ab"
+        },
+        {
+          "block": ".text",
+          "start": "0x11000",
+          "end": "0x11039",
+          "address_space": "ram",
+          "initialized": true,
+          "loaded": true,
+          "overlay": false,
+          "length": 58,
+          "source_file_index": 0,
+          "file_offset": 4096,
+          "sha256": "435f2231966e34189c2ee730891ef3fbb1728f89656d74662bc37d07b653e96a"
+        },
+        {
+          "block": "csr",
+          "start": "csreg:0x0",
+          "end": "csreg:0x3fff",
+          "address_space": "csreg",
+          "initialized": false,
+          "loaded": true,
+          "overlay": false,
+          "length": 16384,
+          "source_file_index": null,
+          "file_offset": null,
+          "sha256": null
+        },
+        {
+          "block": ".riscv.attributes",
+          "start": ".riscv.attributes:0x0",
+          "end": ".riscv.attributes:0x6c",
+          "address_space": ".riscv.attributes",
+          "initialized": true,
+          "loaded": false,
+          "overlay": true,
+          "length": 109,
+          "source_file_index": 0,
+          "file_offset": 4154,
+          "sha256": "fba8edc1fe2bb6bcf25f83b01e388a1a17b172f7b7413e286b869de23a6c3e08"
+        },
+        {
+          "block": ".shstrtab",
+          "start": ".shstrtab:0x0",
+          "end": ".shstrtab:0x32",
+          "address_space": ".shstrtab",
+          "initialized": true,
+          "loaded": false,
+          "overlay": true,
+          "length": 51,
+          "source_file_index": 0,
+          "file_offset": 4713,
+          "sha256": "d814fc07d7bcba5d280d56f04ef06653ae2891a34fbe97c778c84dd3238f571f"
+        },
+        {
+          "block": ".strtab",
+          "start": ".strtab:0x0",
+          "end": ".strtab:0xf0",
+          "address_space": ".strtab",
+          "initialized": true,
+          "loaded": false,
+          "overlay": true,
+          "length": 241,
+          "source_file_index": 0,
+          "file_offset": 4472,
+          "sha256": "1c3931c232144397366cd5371fc3cd1d90485bc003e3030daea8f879837049b1"
+        },
+        {
+          "block": ".symtab",
+          "start": ".symtab:0x0",
+          "end": ".symtab:0xcf",
+          "address_space": ".symtab",
+          "initialized": true,
+          "loaded": false,
+          "overlay": true,
+          "length": 208,
+          "source_file_index": 0,
+          "file_offset": 4264,
+          "sha256": "18d022a47fa3b8b69217d93cb6825263f2895c014c2e4e184585d1c1410c9584"
+        },
+        {
+          "block": "_elfSectionHeaders",
+          "start": "_elfSectionHeaders:0x0",
+          "end": "_elfSectionHeaders:0xef",
+          "address_space": "_elfSectionHeaders",
+          "initialized": true,
+          "loaded": false,
+          "overlay": true,
+          "length": 240,
+          "source_file_index": 0,
+          "file_offset": 4764,
+          "sha256": "90b788ffacb88af8297c596ffa1c790cc638615e59200caf9e467d2275b25ab4"
+        }
+      ],
+      "relocations": [],
+      "entry_points": [
+        "0x11000",
+        "0x11006",
+        "0x1100c",
+        "0x11016",
+        "0x11020",
+        "0x1102c",
+        "0x11030"
+      ],
+      "entry_context": [
+        {
+          "address": "0x11000",
+          "registers": []
+        },
+        {
+          "address": "0x11006",
+          "registers": []
+        },
+        {
+          "address": "0x1100c",
+          "registers": []
+        },
+        {
+          "address": "0x11016",
+          "registers": []
+        },
+        {
+          "address": "0x11020",
+          "registers": []
+        },
+        {
+          "address": "0x1102c",
+          "registers": []
+        },
+        {
+          "address": "0x11030",
+          "registers": []
+        }
+      ]
+    },
+    "limitations": [
+      "Other formats expose measured mappings and source identities; no format-specific verification was performed."
+    ]
+  },
+  "confidence": "observed",
+  "authority": "shipped-artifact",
+  "environment": null,
+  "limitations": [
+    "The default profile requires Ghidra to report default auto-analysis complete; an explicitly bounded profile can admit a stable partial Program after its configured deadline. Every observation reports the measured analysis outcome.",
+    "The imported Program and temporary project are ephemeral and deleted on close. Annotation operations edit session database metadata; original executable bytes are never written.",
+    "Cancelling an active Ghidra request terminates its ephemeral database and discards session annotations. The selected target remains open; the next provider query imports the original artifact again.",
+    "Default-space addresses use lowercase 0x-prefixed hexadecimal; other address spaces use <percent-encoded-space>:0x<hex>.",
+    "Independent verification supports DOS MZ and explicitly selected COM, including measured COM entry context. Measured source mappings use inclusive end addresses and complete region digests; no target execution or project mutation occurs.",
+    "Ghidra auto-analysis state: analysis_complete=true; analysis_timed_out=false.",
+    "macOS sessions require a matching executable Ghidra native decompiler; REA+ checks for it but does not build native components or change Gatekeeper quarantine state.",
+    "RISC-V ELF: REA pins Ghidra's generic `RISCV:LE:32:default` language and `gcc` compiler specification. Its stock double-float ABI is an analysis convention consistent with the header declaration, not evidence of the original compiler.",
+    "RISC-V `.riscv.attributes` is not inspected: the target's complete ISA and extensions remain unknown. The generic decoder is a superset; a decoded instruction name does not establish implemented p-code or complete instruction semantics.",
+    "RISC-V admission reads `e_type` only: ET_EXEC does not establish static linkage. Program headers (`PT_INTERP`) and dynamic dependencies are not inspected by this lane."
+  ],
+  "locations": [],
+  "evidence_links": []
+}

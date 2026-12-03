@@ -2,7 +2,8 @@
 
 ## Start here
 
-Continue the user's **offline Arc reverse-engineering investigation**. Work
+Continue the user's **selective upstream REA integration (item 62)**, then resume
+the saved **offline Arc reverse-engineering investigation**. Work
 autonomously, document actual REA+ problems in `OPEN_TASKS.md`, fix confirmed
 problems, and publish completed work to the existing WIP repository. Do not
 declare the full Arc investigation complete: reducer recovery is repaired,
@@ -26,6 +27,37 @@ Do not depend on worker chat memory.
 URLs, use accounts/profiles, submit requests to its services, or collect live
 UI/runtime behavior.** Owned source fixtures were compiled/analyzed and, where explicitly stated,
 replayed inside the bounded emulator; they were never launched as host programs. The earlier HeyClicky UI permission does not authorize Arc execution.
+
+## Latest RISC-V baseline integration (completed 2026-12-03)
+
+Read `field-tests/upstream-riscv-2026-12-03.md` and its independent source/LLVM
+receipts, frozen runtime and complete public Evidence. The baseline admits
+RV32/RV64 little-endian ET_EXEC with double-float flags 0x4/0x5, pinning the
+stock `RISCV:LE:{32|64}:default` language and `gcc` compiler specification.
+Caller language overrides and unqualified checkpoint/project/extension modes
+are refused. ISA attributes and linkage are uninspected; generic decoding does
+not establish complete p-code semantics. No target code was executed.
+
+481 selected tests pass / one Windows-only skip; 139 MCP calls (118 successes,
+21 expected refusals), 101 Evidence records, 14 whole CLI/MCP pairs, 20 CLI
+refusals and package/build/type/lint/docs/format/discovery checks qualify the
+slice. All 25 snapshot Evidence records roundtrip exactly. Snapshot provider/
+workflow cache entry counts are zero, so this is not a cache-hit claim.
+Arc's complete 2,518-instruction Evidence is identical, including its ID.
+The native Java bridge and previous raw runtime remain byte-identical.
+
+Runtime: `rea-local/.cache/upstream-riscv-runtime-2026-12-03`;
+source parent `7d6b43e0783a68fe77d3eb931732764b261f09b1`. The executable
+controls are independent wrappers around relocation-free LLVM23.1.6 objects;
+no installed ELF linker was available. Only macOS Ghidra12.1.4 was exercised.
+Disk exhaustion was resolved by APFS cloning 291 byte-identical old cache
+catalog copies; every path and content hash was retained, recovering about
+1.7 GB. Failed sandbox tests and the CLI verifier's initial nonexistent-command
+attempt are retained alongside their qualified repeats.
+
+Continue PowerPC32 BE pinning, then DOL. RISC-V ISA/soft-float and expanded
+MIPS lanes remain independent follow-ups. Full Arc persistence/features and
+Client unknown revision 3 remain open.
 
 ## Latest explicit raw CPU integration (completed 2026-12-03)
 
@@ -57,8 +89,9 @@ Four LLVM producer profiles are independent; 6502/m68k have manual recipes with
 external assemblers/disassemblers explicitly skipped. Native execution was not
 performed. Only macOS Ghidra 12.1.4 was exercised in this field run.
 
-Continue item 62 with basic RISC-V / PowerPC header-and-language profiles, then
-DOL, with advanced MIPS/soft-float/relocation lanes kept independent. The MIPS
+The bounded RISC-V profile is now recorded above. Continue item 62 with
+PowerPC header-and-language profiles, then DOL, keeping advanced
+MIPS/soft-float/relocation lanes independent. The MIPS
 partial-header concern was reviewed against existing docs/profile/Evidence and
 real-verifier assertions: it is intentional qualified support, not a bug.
 Full Arc persistence/features and Client unknown revision 3 remain open.

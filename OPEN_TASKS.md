@@ -4,6 +4,20 @@ Open work on `main` following PR #1 and the field tests.
 
 ## Status
 
+- **Bounded RISC-V ELF profiles integrated (2026-12-03, item 62 partial):**
+  RV32/RV64 little-endian ET_EXEC double-float imports retain raw header facts,
+  pin the stock generic language and gcc compiler specification, and enforce
+  those commitments at startup. Other adapters and unqualified import modes
+  refuse the target. ISA attributes, complete p-code coverage and dynamic
+  linkage remain explicit unknowns. 481 selected tests pass / one platform skip;
+  139 MCP calls, 101 Evidence records, 14 complete CLI/MCP Evidence pairs and
+  20 CLI refusals qualify the slice. The saved Arc reducer's complete Evidence
+  is identical. Build/type/lint/docs/format/discovery and package checks pass
+  (209 tools / six prompts). Four LLVM object-to-ELF wrappers are distinguished
+  from source-linked executables. RISC-V ISA/soft-float, PowerPC/DOL, expanded
+  MIPS and full Arc remain open. See
+  [qualification](field-tests/upstream-riscv-2026-12-03.md).
+
 - **Explicit raw CPU imports integrated (2026-12-03, item 62 partial):**
   Six fixed Ghidra profiles now require independent load/entry declarations and
   preserve their original/canonical values through target, Evidence and snapshot
@@ -15,7 +29,8 @@ Open work on `main` following PR #1 and the field tests.
   Arc observation parity qualify the slice. Type/lint/docs/discovery and package
   checks pass (209 tools / six prompts). Four LLVM producers and two manual
   6502/m68k recipes are distinguished; no device/boot/runtime behavior is claimed.
-  RISC-V, expanded MIPS and PowerPC/DOL remain open. See
+  Bounded RISC-V is now qualified above; its advanced follow-ups, expanded MIPS
+  and PowerPC/DOL remain open. See
   [qualification](field-tests/upstream-raw-images-2026-12-02.md).
 
 - **Devicetree inspection integrated (2026-12-02, item 62 partial):**
@@ -2046,8 +2061,12 @@ numbered defect was reproduced, and full Arc feature recovery remains open.
         full source mapping/identity, measured TMode and lifecycle qualification.
         Fixed raw preparation and shared fallback/cache subject preservation.
         See [qualification](field-tests/upstream-raw-images-2026-12-02.md).
-      - [ ] RISC-V RV32/RV64 LE executable profiles; ISA declarations and RV32
-        soft-float calling convention require separate qualification.
+      - [x] RISC-V RV32/RV64 LE ET_EXEC double-float profiles (2026-12-03):
+        explicit header-derived language/compiler pin, metadata/profile binding,
+        honest ISA/linkage unknowns, provider admission and snapshot qualification.
+        See [qualification](field-tests/upstream-riscv-2026-12-03.md).
+      - [ ] RISC-V ISA declarations and RV32 soft-float calling convention;
+        alternate load types, endianness and flag modes require separate lanes.
       - [ ] PowerPC32 BE executable pinning, then explicit DOL section/BSS loading.
         Paired-single and other processor variants remain outside the profile.
       - [ ] Expanded MIPS legacy/attribute, soft-float, relocatable and MIPS16
