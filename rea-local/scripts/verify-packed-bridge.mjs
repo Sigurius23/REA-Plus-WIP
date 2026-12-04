@@ -12,6 +12,7 @@ export async function verifyPackedBridge({ workspace, tarball, packedFiles }) {
     packedHopperBridge,
     packedGhidraBridge,
     "package/bridge/ghidra/ReaGhidraPrepareRaw.java",
+    "package/bridge/ghidra/ReaGhidraPrepareDol.java",
     "package/bridge/ghidra/ReaGhidraSwiftEnumSwitches.java",
     "package/bridge/ghidra/ReaGhidraSwiftErrorCalls.java",
     "package/bridge/ghidra/ReaGhidraRuntimeCalls.java",

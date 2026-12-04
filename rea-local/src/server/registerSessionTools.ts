@@ -204,13 +204,15 @@ const registerOpenLifecycleTool = ({
           signal: context.mcpReq.signal,
           ...(input.format === "raw-binary"
             ? {
-                rawBinarySelection: {
+                loadSelection: {
                   architecture: input.architecture,
                   load_address: input.load_address,
                   entry_point: input.entry_point,
                 },
               }
-            : {}),
+            : input.format === "gamecube-dol" && input.entry_point !== undefined
+              ? { loadSelection: { entry_point: input.entry_point } }
+              : {}),
           ...(input.format !== "esp-flash-image"
             ? {}
             : {
@@ -243,6 +245,9 @@ const registerOpenLifecycleTool = ({
                 ...(opened.value.rawBinary === undefined
                   ? {}
                   : { raw_binary: opened.value.rawBinary }),
+                ...(opened.value.gamecubeDol === undefined
+                  ? {}
+                  : { gamecube_dol: opened.value.gamecubeDol }),
                 ...(opened.value.espFlashSelection === undefined
                   ? {}
                   : { esp_flash_selection: opened.value.espFlashSelection }),

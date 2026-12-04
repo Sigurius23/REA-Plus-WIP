@@ -1,0 +1,239 @@
+{
+  "runtime_root": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/rea-local/.cache/upstream-dol-runtime-2026-12-04-attempt01",
+  "output_dir": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/field-tests/upstream-dol-2026-12-04/mcp-selections-attempt01",
+  "timeout_ms": 330000,
+  "environment": {
+    "GHIDRA_INSTALL_DIR": "/opt/homebrew/Cellar/ghidra/12.1.4/libexec",
+    "JAVA_HOME": "/opt/homebrew/Cellar/openjdk/27/libexec/openjdk.jdk/Contents/Home",
+    "REA_GHIDRA_STARTUP_TIMEOUT_MS": "330000",
+    "REA_MCP_MAX_RESPONSE_BYTES": "10485760"
+  },
+  "steps": [
+    {
+      "label": "dol-tail-entry-alias-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-dol-oracles-dtjtd1hq/dol-tail-entry.dol",
+        "format": "gamecube-dol",
+        "entry_point": "0x800040A0",
+        "provider_id": "ghidra"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "selection",
+        "fixture": "dol-tail-entry"
+      }
+    },
+    {
+      "label": "dol-tail-entry-alias-image",
+      "name": "inspect_native_load_image",
+      "arguments": {},
+      "expect_success": true,
+      "oracle": {
+        "category": "image",
+        "fixture": "dol-tail-entry",
+        "entry_point": "0x800040A0"
+      }
+    },
+    {
+      "label": "dol-tail-entry-alias-close",
+      "name": "close_binary",
+      "arguments": {},
+      "expect_success": true,
+      "oracle": {
+        "category": "selection",
+        "fixture": "dol-tail-entry"
+      }
+    },
+    {
+      "label": "dol-sparse-bss-alias-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-dol-oracles-dtjtd1hq/dol-sparse-bss.dol",
+        "format": "gamecube-dol",
+        "entry_point": "0x0000000080003134",
+        "provider_id": "ghidra"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "selection",
+        "fixture": "dol-sparse-bss"
+      }
+    },
+    {
+      "label": "dol-sparse-bss-alias-image",
+      "name": "inspect_native_load_image",
+      "arguments": {},
+      "expect_success": true,
+      "oracle": {
+        "category": "image",
+        "fixture": "dol-sparse-bss",
+        "entry_point": "0x0000000080003134"
+      }
+    },
+    {
+      "label": "dol-sparse-bss-alias-close",
+      "name": "close_binary",
+      "arguments": {},
+      "expect_success": true,
+      "oracle": {
+        "category": "selection",
+        "fixture": "dol-sparse-bss"
+      }
+    },
+    {
+      "label": "selection-entry_point",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-dol-oracles-dtjtd1hq/dol-sparse-bss.dol",
+        "format": "gamecube-dol",
+        "provider_id": "ghidra",
+        "entry_point": "0x80003100"
+      },
+      "expect_success": false,
+      "oracle": {
+        "category": "selection",
+        "fixture": "dol-sparse-bss"
+      }
+    },
+    {
+      "label": "selection-architecture",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-dol-oracles-dtjtd1hq/dol-sparse-bss.dol",
+        "format": "gamecube-dol",
+        "provider_id": "ghidra",
+        "architecture": "powerpc"
+      },
+      "expect_success": false,
+      "oracle": {
+        "category": "selection",
+        "fixture": "dol-sparse-bss"
+      },
+      "expect_input_valid": false
+    },
+    {
+      "label": "selection-load_address",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-dol-oracles-dtjtd1hq/dol-sparse-bss.dol",
+        "format": "gamecube-dol",
+        "provider_id": "ghidra",
+        "load_address": "0x80003100"
+      },
+      "expect_success": false,
+      "oracle": {
+        "category": "selection",
+        "fixture": "dol-sparse-bss"
+      },
+      "expect_input_valid": false
+    },
+    {
+      "label": "no-auto-format-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-dol-oracles-dtjtd1hq/dol-sparse-bss.dol",
+        "provider_id": "ghidra"
+      },
+      "expect_success": false,
+      "oracle": {
+        "category": "selection",
+        "fixture": "dol-sparse-bss"
+      }
+    },
+    {
+      "label": "provider-hopper",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-dol-oracles-dtjtd1hq/dol-sparse-bss.dol",
+        "format": "gamecube-dol",
+        "provider_id": "hopper"
+      },
+      "expect_success": false,
+      "oracle": {
+        "category": "selection",
+        "fixture": "dol-sparse-bss"
+      }
+    },
+    {
+      "label": "provider-ida",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-dol-oracles-dtjtd1hq/dol-sparse-bss.dol",
+        "format": "gamecube-dol",
+        "provider_id": "ida"
+      },
+      "expect_success": false,
+      "oracle": {
+        "category": "selection",
+        "fixture": "dol-sparse-bss"
+      }
+    },
+    {
+      "label": "provider-ida-official",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-dol-oracles-dtjtd1hq/dol-sparse-bss.dol",
+        "format": "gamecube-dol",
+        "provider_id": "ida-official"
+      },
+      "expect_success": false,
+      "oracle": {
+        "category": "selection",
+        "fixture": "dol-sparse-bss"
+      }
+    },
+    {
+      "label": "provider-radare2",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-dol-oracles-dtjtd1hq/dol-sparse-bss.dol",
+        "format": "gamecube-dol",
+        "provider_id": "radare2"
+      },
+      "expect_success": false,
+      "oracle": {
+        "category": "selection",
+        "fixture": "dol-sparse-bss"
+      }
+    },
+    {
+      "label": "snapshot-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-dol-oracles-dtjtd1hq/dol-sparse-bss.dol",
+        "format": "gamecube-dol",
+        "provider_id": "ghidra",
+        "snapshot_path": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/field-tests/upstream-dol-2026-12-04/sparse.snapshot.json"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "selection",
+        "fixture": "dol-sparse-bss"
+      }
+    },
+    {
+      "label": "snapshot-image",
+      "name": "inspect_native_load_image",
+      "arguments": {},
+      "expect_success": true,
+      "oracle": {
+        "category": "image",
+        "fixture": "dol-sparse-bss"
+      }
+    },
+    {
+      "label": "snapshot-close",
+      "name": "close_binary",
+      "arguments": {},
+      "expect_success": true,
+      "oracle": {
+        "category": "selection",
+        "fixture": "dol-sparse-bss"
+      }
+    }
+  ],
+  "oracle_receipt": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/field-tests/upstream-dol-2026-12-04/fixture-oracles.json",
+  "oracle_receipt_sha256": "a13d48b8cdb34b2a4e4d7c7fbe05e0bb45133fac70f6e7e40d892a5fa38060ae",
+  "target_executed": false
+}

@@ -28,6 +28,46 @@ URLs, use accounts/profiles, submit requests to its services, or collect live
 UI/runtime behavior.** Owned source fixtures were compiled/analyzed and, where explicitly stated,
 replayed inside the bounded emulator; they were never launched as host programs. The earlier HeyClicky UI permission does not authorize Arc execution.
 
+## Latest explicit DOL integration (completed 2026-12-04)
+
+Read `field-tests/upstream-dol-2026-12-04.md` and its final plans, independent
+producer/semantic verifier and sealed artifacts. Explicit `gamecube-dol` maps
+PPC32 BE cached MEM1 sections and BSS-minus-data gaps with the fixed stock
+PowerPC/default analysis convention. No filename detection, Gekko extension,
+original ABI, boot or hardware execution is established. Caller entry omission
+and accepted spelling remain distinct in complete target/Evidence identity.
+
+Final DOL runs: 288 public MCP calls, 222 Evidence records, 38 expected refusals;
+13 independently authored seeded functions; ten complete CLI/MCP pairs and
+22 CLI refusals. All 32 independent source files retain their original hashes.
+221 source/boundary tests pass / one platform skip across 20 files; build,
+type/lint, docs, format, architecture guards, knip, discovery and the installed
+package gate pass. Package exposes 209 tools and six prompts. Native cleanup
+lineages are verified empty. Public snapshot round-trip preserves 15 Evidence
+records but has zero provider/workflow cache entries; a separate application
+boundary test qualifies actual cache replay and entry-identity rejection.
+
+Eight historical RISC-V and 28 PowerPC complete raw/normalized observations,
+and Arc's complete 2,518-instruction reducer observation, are preserved. Mapping
+permission policy tokens advance; Arc also receives the measured new bridge
+commitment and dependent checkpoint identity/source. Whole old Evidence IDs
+are deliberately not retained. The final shipping comparison matches all 1,972
+files in the frozen runtime byte-for-byte, including after removing an unused
+TypeScript-only alias.
+
+Frozen runtime: `rea-local/.cache/upstream-dol-runtime-2026-12-04-attempt02`;
+source parent `4376841b8268fd9748ad72d1c80a04f39c9f02f5`. Earlier attempts are
+separate. One inherited regression close path was correctly refused because
+its historical output existed; its sealed hash is unchanged and the corrected
+fresh-output run passes. DOL caller and double-store C return prototypes remain
+unknown; raw provider text equals the normalized text, so no projection bug is
+established. Source labels are oracle labels, not recovered DOL symbols.
+
+Continue item 62 with **RISC-V ISA declarations/RV32 soft-float qualification**,
+then the remaining advanced processor and inspector/workflow gaps. Full Arc
+persistence/features and Client unknown revision 3 remain open. Preserve the
+offline Arc authority boundary above.
+
 ## Latest PowerPC baseline integration (completed 2026-12-04)
 
 Read `field-tests/upstream-powerpc-2026-12-03.md`; the directory records the
@@ -72,7 +112,7 @@ The first RISC-V regression plan accidentally retained the old snapshot output
 path. Existing-file refusal protected that capture; the corrected final lifecycle
 passed without overwriting it. Failed plans/logs remain alongside qualified results.
 
-Continue **explicit DOL section/BSS loading**. Advanced PowerPC/RISC-V/MIPS,
+DOL is now qualified above. Advanced PowerPC/RISC-V/MIPS,
 full Arc persistence/features and Client unknown revision 3 remain open.
 
 ## Latest RISC-V baseline integration (completed 2026-12-03)
@@ -102,7 +142,7 @@ catalog copies; every path and content hash was retained, recovering about
 1.7 GB. Failed sandbox tests and the CLI verifier's initial nonexistent-command
 attempt are retained alongside their qualified repeats.
 
-PowerPC32 BE pinning is now recorded above; continue DOL. RISC-V ISA/soft-float and expanded
+PowerPC32 BE pinning and the separate DOL profile are now recorded above. RISC-V ISA/soft-float and expanded
 MIPS lanes remain independent follow-ups. Full Arc persistence/features and
 Client unknown revision 3 remain open.
 

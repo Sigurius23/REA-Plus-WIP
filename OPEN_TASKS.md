@@ -4,6 +4,23 @@ Open work on `main` following PR #1 and the field tests.
 
 ## Status
 
+- **Explicit DOL section/BSS loading integrated (2026-12-04, item 62 partial):**
+  Caller-selected `gamecube-dol` maps exact PPC32 BE cached-MEM1 sections and
+  uninitialized BSS gaps; complete raw header and optional entry spelling bind
+  target, profile, Evidence and snapshots. Independent streaming source slices
+  attest mappings, bytes, permissions and entry. Ten positive / 22 negative
+  fixtures qualify 288 final DOL MCP calls, 222 Evidence records, ten complete
+  CLI/MCP pairs and 22 CLI refusals. All 13 separately seeded source functions
+  pass. 221 tests pass / one platform skip; package/build/type/lint/docs/format/
+  architecture/discovery/unused-code checks pass (209 tools / six prompts).
+  Eight RISC-V, 28 PowerPC and Arc's complete 2,518-instruction raw/normalized
+  observations are preserved. Profile permission tokens and Arc checkpoint
+  provenance deliberately change; whole historical Evidence equality is not
+  claimed. Fixed JSON binding/diagnostic/package wiring and obsolete compact
+  schema assertions during integration. Original ABI, Gekko/paired-single,
+  e500/SPE and runtime behavior remain unqualified. See
+  [qualification](field-tests/upstream-dol-2026-12-04.md).
+
 - **Bounded PowerPC ELF profile integrated (2026-12-04, item 62 partial):**
   EM_PPC ELF32 BE ET_EXEC with flags zero now pins the generic PowerPC/default
   compiler model. Raw header facts and ISA/ABI/linkage unknowns bind Evidence;
@@ -15,7 +32,8 @@ Open work on `main` following PR #1 and the field tests.
   format/discovery checks pass (209 tools / six prompts). Fixed the package
   verifier's skipped failure-path lineage audit, with six fault controls that
   preserve primary and cleanup failures. Original PowerPC ABI/caller return
-  typing, processor variants and DOL remain unqualified. See
+  typing and advanced processor variants remain unqualified; the separate DOL
+  profile is qualified above. See
   [qualification](field-tests/upstream-powerpc-2026-12-03.md).
 
 - **Bounded RISC-V ELF profiles integrated (2026-12-03, item 62 partial):**
@@ -28,7 +46,7 @@ Open work on `main` following PR #1 and the field tests.
   20 CLI refusals qualify the slice. The saved Arc reducer's complete Evidence
   is identical. Build/type/lint/docs/format/discovery and package checks pass
   (209 tools / six prompts). Four LLVM object-to-ELF wrappers are distinguished
-  from source-linked executables. RISC-V ISA/soft-float, PowerPC/DOL, expanded
+  from source-linked executables. RISC-V ISA/soft-float, advanced PowerPC modes, expanded
   MIPS and full Arc remain open. See
   [qualification](field-tests/upstream-riscv-2026-12-03.md).
 
@@ -44,7 +62,7 @@ Open work on `main` following PR #1 and the field tests.
   checks pass (209 tools / six prompts). Four LLVM producers and two manual
   6502/m68k recipes are distinguished; no device/boot/runtime behavior is claimed.
   Bounded RISC-V is now qualified above; its advanced follow-ups, expanded MIPS
-  and PowerPC/DOL remain open. See
+  and advanced PowerPC variants remain open; the DOL profile is qualified above. See
   [qualification](field-tests/upstream-raw-images-2026-12-02.md).
 
 - **Devicetree inspection integrated (2026-12-02, item 62 partial):**
@@ -234,7 +252,6 @@ Open work on `main` following PR #1 and the field tests.
   and unchanged runtime/source hashes verify. No new product defect was found.
   See [the checkpoint](field-tests/arc-cache-selection-2026-11-24.md).
 
-
 - **Blob text and CLI decoder defects repaired (2026-11-23, items 73–74):**
   Declared CBOR/MessagePack UTF-8 controls survive tree/strings views, while
   malformed UTF-8 and untyped bytes retain their earlier representation.
@@ -244,7 +261,6 @@ Open work on `main` following PR #1 and the field tests.
   CLI/MCP pairs, source/runtime/history and build/fast/docs/package checks
   qualify the repair. Failed harness attempts remain intact. See
   [the repair checkpoint](field-tests/blob-text-controls-2026-11-23.md).
-
 
 - **Arc suite/context/store producers advanced (2026-11-23, item 63 partial):**
   The suite suffix is a wrapping 64-bit UTF-8 hash seeded at 5381 with multiplier
@@ -259,7 +275,6 @@ Open work on `main` following PR #1 and the field tests.
   bundle records, 20 historical snapshots and empty lineages verify. A typed
   blob-text defect discovered during verification is item 73. See
   [the checkpoint](field-tests/arc-client-producers-2026-11-23.md).
-
 
 - **Arc dependency/default policy advanced (2026-11-23, item 63 partial):**
   The observed scope selects NavigationIDPathKey with Value NavigationIDPath,
@@ -1950,157 +1965,163 @@ numbered defect was reproduced, and full Arc feature recovery remains open.
     capabilities or verified runtime availability.
 
     - [x] Add bounded native function summary delivery and use retained native
-      pages through MCP/CLI (2026-11-20). The complete parent is preserved;
-      default complete behavior and the response budget remain unchanged.
-      See the [44-test and real Arc qualification](field-tests/arc-upstream-retained-2026-11-20.md).
+          pages through MCP/CLI (2026-11-20). The complete parent is preserved;
+          default complete behavior and the response budget remain unchanged.
+          See the [44-test and real Arc qualification](field-tests/arc-upstream-retained-2026-11-20.md).
 
     - [ ] Reconcile shared schema/Evidence/profile, boundary/parser and
-      lifecycle changes while retaining local Swift/Arc/Rize and ownership
-      fixes. Audit findings alone do not prove upstream bug fixes are missing
-      semantically from our different implementation.
+          lifecycle changes while retaining local Swift/Arc/Rize and ownership
+          fixes. Audit findings alone do not prove upstream bug fixes are missing
+          semantically from our different implementation.
     - [x] Port verified selected-project copies (2026-11-24). Exact `.gpr`/
-      Program configuration, whole selected-pair and bridge-source commitment,
-      private verified copy and read-only analyst authority are implemented.
-      Original analysis completeness remains unknown; saved seed reports are
-      historical. Public controls caught and fixed flattened changed-source
-      errors and unclear wrong/unavailable identity handling. 108 tests pass
-      with one platform skip; final CLI/MCP parity, owned controls, seeded Arc
-      regression, package/fast/docs checks and 26 historical snapshots qualify
-      this slice. Arc retains its 10,072-byte / 2,518-instruction reducer body.
-      See [the integration report](field-tests/upstream-ghidra-projects-2026-11-24.md).
+          Program configuration, whole selected-pair and bridge-source commitment,
+          private verified copy and read-only analyst authority are implemented.
+          Original analysis completeness remains unknown; saved seed reports are
+          historical. Public controls caught and fixed flattened changed-source
+          errors and unclear wrong/unavailable identity handling. 108 tests pass
+          with one platform skip; final CLI/MCP parity, owned controls, seeded Arc
+          regression, package/fast/docs checks and 26 historical snapshots qualify
+          this slice. Arc retains its 10,072-byte / 2,518-instruction reducer body.
+          See [the integration report](field-tests/upstream-ghidra-projects-2026-11-24.md).
     - [x] Port opt-in owned Ghidra checkpoints for native Linux/macOS
-      ELF/PE/thin Mach-O, including seeded and bounded analysis (2026-11-24).
-      `REA_GHIDRA_CHECKPOINT_DIR` binds the full profile, bridge, target and
-      saved Program hash. Initial analysis and acknowledged metadata edits are
-      saved; verified private restores preserve the original completion flag.
-      Publication ownership, failed-cleanup retention and stale/corrupt-state
-      refusal are implemented. Real Arc cold/warm results retain all 10,072
-      reducer bytes / 2,518 instructions with the original one-second timeout.
-      Public refusal controls exposed and repaired stale snapshot reuse after
-      failed publication and misleading read-permission diagnostics for a
-      write failure. Missing checkpoint roots under symlinked parents (such as
-      macOS `/tmp`) are now canonicalized before profile binding. Source and
-      lifecycle checks pass; see [the qualification](field-tests/upstream-ghidra-checkpoints-2026-11-24.md).
+          ELF/PE/thin Mach-O, including seeded and bounded analysis (2026-11-24).
+          `REA_GHIDRA_CHECKPOINT_DIR` binds the full profile, bridge, target and
+          saved Program hash. Initial analysis and acknowledged metadata edits are
+          saved; verified private restores preserve the original completion flag.
+          Publication ownership, failed-cleanup retention and stale/corrupt-state
+          refusal are implemented. Real Arc cold/warm results retain all 10,072
+          reducer bytes / 2,518 instructions with the original one-second timeout.
+          Public refusal controls exposed and repaired stale snapshot reuse after
+          failed publication and misleading read-permission diagnostics for a
+          write failure. Missing checkpoint roots under symlinked parents (such as
+          macOS `/tmp`) are now canonicalized before profile binding. Source and
+          lifecycle checks pass; see [the qualification](field-tests/upstream-ghidra-checkpoints-2026-11-24.md).
     - [x] Port retained native inventory/batch pages (2026-11-24). Five
-      inventories/searches and batch_decompile retain complete parents for
-      summaries, original-index item pages and Unicode-safe body pages. CLI
-      supports portable bundles; complete remains default. Real Ghidra controls
-      qualify null-as-unavailable, duplicate selectors and exact parity. Batch
-      admission is sequential, caveats stay per item and interrupted prefixes
-      retain identity. Workflow revision 3 avoids old replay semantics. Fixed
-      the repository-skill verifier's tracked-deletion copy failure exposed by
-      the shared CLI-helper rename. See [qualification](field-tests/upstream-native-pages-2026-11-24.md).
+          inventories/searches and batch_decompile retain complete parents for
+          summaries, original-index item pages and Unicode-safe body pages. CLI
+          supports portable bundles; complete remains default. Real Ghidra controls
+          qualify null-as-unavailable, duplicate selectors and exact parity. Batch
+          admission is sequential, caveats stay per item and interrupted prefixes
+          retain identity. Workflow revision 3 avoids old replay semantics. Fixed
+          the repository-skill verifier's tracked-deletion copy failure exposed by
+          the shared CLI-helper rename. See [qualification](field-tests/upstream-native-pages-2026-11-24.md).
     - [x] Port native-observation/context delivery for procedure addresses,
-      callers/callees, containing-procedure resolution, xrefs and call graphs
-      (2026-11-24). Complete defaults, source indices, unknown profile coverage
-      and context commitments preserve existing local facts. Interrupted graph
-      admission now stops safely with retained prefix facts/caveats; workflow
-      revision 2 avoids historical replay. Public owned/Arc and CLI/MCP parity
-      qualify the slice; see [report](field-tests/upstream-native-observations-2026-11-24.md).
+          callers/callees, containing-procedure resolution, xrefs and call graphs
+          (2026-11-24). Complete defaults, source indices, unknown profile coverage
+          and context commitments preserve existing local facts. Interrupted graph
+          admission now stops safely with retained prefix facts/caveats; workflow
+          revision 2 avoids historical replay. Public owned/Arc and CLI/MCP parity
+          qualify the slice; see [report](field-tests/upstream-native-observations-2026-11-24.md).
     - [x] Port analyzed-memory search_bytes and CLI search-bytes (2026-11-25).
-      Masked signatures, source offsets, inclusive ranges, overlapping pages and
-      explicit exclusions/cursor generation are qualified on owned Ghidra controls
-      and Arc. Fixed auxiliary-source offsets in the existing mapping owner and
-      explicit native ENOSPC classification exposed by this run. Complete CLI/MCP
-      parity and the release package gate pass; see [report](field-tests/upstream-byte-search-2026-11-24.md).
+          Masked signatures, source offsets, inclusive ranges, overlapping pages and
+          explicit exclusions/cursor generation are qualified on owned Ghidra controls
+          and Arc. Fixed auxiliary-source offsets in the existing mapping owner and
+          explicit native ENOSPC classification exposed by this run. Complete CLI/MCP
+          parity and the release package gate pass; see [report](field-tests/upstream-byte-search-2026-11-24.md).
     - [x] Review and selectively integrate decompile_all / bulk export (2026-11-25).
-      File-backed manifests, verified resume, immutable attempt history and
-      per-item caveats complement the existing inline batch tool. Fixed export
-      resource/retention plumbing, publication acknowledgment and known-mutation
-      admission; 50 selected tests, owned/Arc Ghidra, complete CLI/MCP parity and
-      package gates pass. Address layout only; independent-context retries and
-      debug compilation-unit facts are not advertised. See
-      [qualification](field-tests/upstream-decompile-export-2026-11-25.md).
+          File-backed manifests, verified resume, immutable attempt history and
+          per-item caveats complement the existing inline batch tool. Fixed export
+          resource/retention plumbing, publication acknowledgment and known-mutation
+          admission; 50 selected tests, owned/Arc Ghidra, complete CLI/MCP parity and
+          package gates pass. Address layout only; independent-context retries and
+          debug compilation-unit facts are not advertised. See
+          [qualification](field-tests/upstream-decompile-export-2026-11-25.md).
     - [ ] Checkpoint extensions, Windows/special loaders, automatic profile
-      refresh after retirement and automatic crashed-publisher lock recovery
-      remain separate unqualified scope. Reopen to bind a newly saved generation;
-      a stale profile refuses changed state. No PID-only lock reclamation.
+          refresh after retirement and automatic crashed-publisher lock recovery
+          remain separate unqualified scope. Reopen to bind a newly saved generation;
+          a stale profile refuses changed state. No PID-only lock reclamation.
     - [ ] Add structured offline firmware readers and devicetree inspection.
       - [x] Intel HEX / S-record root carriers (2026-11-25): sparse regions,
-        record integrity, declarations and verified extraction; caller capacity,
-        metadata/source ownership and lifecycle vocabularies qualified. 82 tests,
-        public CLI/MCP, Arc and historical checks pass. See
-        [qualification](field-tests/upstream-hex-records-2026-11-25.md).
+            record integrity, declarations and verified extraction; caller capacity,
+            metadata/source ownership and lifecycle vocabularies qualified. 82 tests,
+            public CLI/MCP, Arc and historical checks pass. See
+            [qualification](field-tests/upstream-hex-records-2026-11-25.md).
       - [x] UF2 / DfuSe root readers (2026-11-25): family/numbering/coverage and
-        target/element/CRC facts, strict/continued integrity and verified extraction.
-        Repaired early run/all-element admission, failure/finish state, empty-target
-        metadata and nested snapshot ownership. 129 tests, CLI/MCP, historical
-        compatibility, unchanged Arc and package gates qualify the slice. See
-        [qualification](field-tests/upstream-uf2-dfuse-2026-11-25.md).
+            target/element/CRC facts, strict/continued integrity and verified extraction.
+            Repaired early run/all-element admission, failure/finish state, empty-target
+            metadata and nested snapshot ownership. 129 tests, CLI/MCP, historical
+            compatibility, unchanged Arc and package gates qualify the slice. See
+            [qualification](field-tests/upstream-uf2-dfuse-2026-11-25.md).
       - [x] uImage/FIT and standalone ESP32-family root images (2026-11-25):
-        stored payload/component/segment ranges, integrity facts, configurations
-        and unverified signature metadata. Repaired full-structure FIT recognition,
-        hidden ceilings, aggregate hash admission/CPU diagnostics and overlap
-        retention. 249 tests, public CLI/MCP, historical compatibility, unchanged
-        Arc and package gates qualify the slice. See
-        [qualification](field-tests/upstream-uimage-fit-esp-2026-11-25.md).
+            stored payload/component/segment ranges, integrity facts, configurations
+            and unverified signature metadata. Repaired full-structure FIT recognition,
+            hidden ceilings, aggregate hash admission/CPU diagnostics and overlap
+            retention. 249 tests, public CLI/MCP, historical compatibility, unchanged
+            Arc and package gates qualify the slice. See
+            [qualification](field-tests/upstream-uimage-fit-esp-2026-11-25.md).
       - [x] Explicit ESP flash-dump origin/layout, partition and conditional OTA
-        selection (2026-11-26). Original selectors bind session/snapshot/Evidence;
-        all declarations and partial stored ranges remain visible. Fixed erased
-        OTA false corruption, leading-partition loss, hash/metadata admission and
-        changed-carrier identity refusal. 336 tests, public CLI/MCP, 78 readbacks,
-        14 historical firmware Evidence matches, unchanged Arc and package gates
-        qualify the slice. See
-        [qualification](field-tests/upstream-esp-flash-2026-11-26.md).
+            selection (2026-11-26). Original selectors bind session/snapshot/Evidence;
+            all declarations and partial stored ranges remain visible. Fixed erased
+            OTA false corruption, leading-partition loss, hash/metadata admission and
+            changed-carrier identity refusal. 336 tests, public CLI/MCP, 78 readbacks,
+            14 historical firmware Evidence matches, unchanged Arc and package gates
+            qualify the slice. See
+            [qualification](field-tests/upstream-esp-flash-2026-11-26.md).
       - [x] Android boot/vendor_boot and stored OTA v2 carriers (2026-11-26).
-        Raw headers, components/vendor declarations, AVB/signatures and ordered
-        protobuf operation/extents/hash facts preserve stored-byte provenance and
-        unknowns. Replaced hidden caps, removed table argument-count ceilings and
-        fixed literal Unicode BOM loss. 370 tests, public CLI/MCP, 89 readbacks,
-        21 historical firmware Evidence matches, unchanged Arc and package gates
-        qualify this stored-carrier slice. See
-        [qualification](field-tests/upstream-android-firmware-2026-11-26.md).
+            Raw headers, components/vendor declarations, AVB/signatures and ordered
+            protobuf operation/extents/hash facts preserve stored-byte provenance and
+            unknowns. Replaced hidden caps, removed table argument-count ceilings and
+            fixed literal Unicode BOM loss. 370 tests, public CLI/MCP, 89 readbacks,
+            21 historical firmware Evidence matches, unchanged Arc and package gates
+            qualify this stored-carrier slice. See
+            [qualification](field-tests/upstream-android-firmware-2026-11-26.md).
       - [x] Selected source-independent OTA REPLACE/ZERO reconstruction
-        (2026-12-01): exact original indices, full logical coverage, ordered writes,
-        separate output-byte admission, shared parsing/reconstruction budgets and
-        exact partition-hash policy. No implicit REPLACE padding or source reads.
-        385 tests, public CLI/MCP, ten independent image oracles, unchanged default/
-        historical firmware and Arc Evidence, and package gates qualify this slice.
-        See [qualification](field-tests/upstream-ota-reconstruction-2026-11-26.md).
+            (2026-12-01): exact original indices, full logical coverage, ordered writes,
+            separate output-byte admission, shared parsing/reconstruction budgets and
+            exact partition-hash policy. No implicit REPLACE padding or source reads.
+            385 tests, public CLI/MCP, ten independent image oracles, unchanged default/
+            historical firmware and Arc Evidence, and package gates qualify this slice.
+            See [qualification](field-tests/upstream-ota-reconstruction-2026-11-26.md).
       - [x] Devicetree inspection and retained views (2026-12-02): FDT v16/v17,
-        complete source properties/reservations, qualified cell/reg/reference
-        interpretation and paged metadata/bytes/values. 454 tests, 59 public MCP
-        calls, 60 current CLI calls, 67 historical Evidence matches and static
-        Arc observation parity qualify this slice. See
-        [qualification](field-tests/upstream-devicetree-2026-12-01.md).
+            complete source properties/reservations, qualified cell/reg/reference
+            interpretation and paged metadata/bytes/values. 454 tests, 59 public MCP
+            calls, 60 current CLI calls, 67 historical Evidence matches and static
+            Arc observation parity qualify this slice. See
+            [qualification](field-tests/upstream-devicetree-2026-12-01.md).
       - [ ] Compressed/source-dependent OTA,
-        unknown type 14, signatures and source-image verification remain unqualified;
-        selected partition SHA checks establish consistency only. Legacy OTA v1 and
-        historical pre-version boot headers remain outside the profile. UF2
-        file-container reconstruction and MD5/tag interpretation remain unsupported.
-        Recursive expansion and raw CPU/board loading are separate scope.
+            unknown type 14, signatures and source-image verification remain unqualified;
+            selected partition SHA checks establish consistency only. Legacy OTA v1 and
+            historical pre-version boot headers remain outside the profile. UF2
+            file-container reconstruction and MD5/tag interpretation remain unsupported.
+            Recursive expansion and raw CPU/board loading are separate scope.
     - [ ] Qualify CPU and board loaders as separate lanes.
       - [x] Explicit raw images (2026-12-03): x86/x86_64, ARM A32 LE, arm64 LE,
-        6502 and m68k default 68040-superset profiles; independent load/entry,
-        full source mapping/identity, measured TMode and lifecycle qualification.
-        Fixed raw preparation and shared fallback/cache subject preservation.
-        See [qualification](field-tests/upstream-raw-images-2026-12-02.md).
+            6502 and m68k default 68040-superset profiles; independent load/entry,
+            full source mapping/identity, measured TMode and lifecycle qualification.
+            Fixed raw preparation and shared fallback/cache subject preservation.
+            See [qualification](field-tests/upstream-raw-images-2026-12-02.md).
       - [x] RISC-V RV32/RV64 LE ET_EXEC double-float profiles (2026-12-03):
-        explicit header-derived language/compiler pin, metadata/profile binding,
-        honest ISA/linkage unknowns, provider admission and snapshot qualification.
-        See [qualification](field-tests/upstream-riscv-2026-12-03.md).
+            explicit header-derived language/compiler pin, metadata/profile binding,
+            honest ISA/linkage unknowns, provider admission and snapshot qualification.
+            See [qualification](field-tests/upstream-riscv-2026-12-03.md).
       - [ ] RISC-V ISA declarations and RV32 soft-float calling convention;
-        alternate load types, endianness and flag modes require separate lanes.
+            alternate load types, endianness and flag modes require separate lanes.
       - [x] PowerPC32 BE ET_EXEC, flags-zero language/compiler pinning (2026-12-04):
-        raw metadata, explicit ABI/ISA/linkage unknowns, startup enforcement,
-        provider refusals and independent LLVM/native qualification. Shared
-        pinning preserves RISC-V and Arc Evidence; package failure audits preserve
-        primary errors and failed-workspace coordinates. See
-        [qualification](field-tests/upstream-powerpc-2026-12-03.md).
-      - [ ] Explicit DOL section/BSS loading is next. Paired-single/Gekko,
-        e500/SPE and other PowerPC variants remain outside the qualified profile.
-        Original ABI and complete caller return typing remain unresolved;
-        the observed prototype inference is not established as an REA+ projection bug.
+            raw metadata, explicit ABI/ISA/linkage unknowns, startup enforcement,
+            provider refusals and independent LLVM/native qualification. Shared
+            pinning preserves RISC-V and Arc Evidence; package failure audits preserve
+            primary errors and failed-workspace coordinates. See
+            [qualification](field-tests/upstream-powerpc-2026-12-03.md).
+      - [x] Explicit DOL section/BSS loading (2026-12-04): caller/header identity,
+            bounded cached-MEM1 import, exact BSS gaps, section permissions and
+            independent streaming attestation. 288 final DOL MCP calls, 222 Evidence
+            records, 13 seeded functions, ten whole CLI/MCP pairs and 22 CLI refusals
+            qualify the slice. Package and historical RISC-V/PowerPC/Arc observation
+            regressions pass; see [qualification](field-tests/upstream-dol-2026-12-04.md).
+      - [ ] Paired-single/Gekko, e500/SPE and other PowerPC variants remain
+            outside the qualified profiles. Original ABI and complete caller return
+            typing remain unresolved; the observed prototype inference is not
+            established as an REA+ projection bug.
       - [ ] Expanded MIPS legacy/attribute, soft-float, relocatable and MIPS16
-        shared-image lanes. Existing qualified carved-MIPS partial declarations
-        remain explicit and supported; the suspected coverage bug was reviewed
-        and was intentional documented behavior, so no tightening was applied.
-      Upstream raw ARM remains A32; Cortex-M/Thumb is not established.
+            shared-image lanes. Existing qualified carved-MIPS partial declarations
+            remain explicit and supported; the suspected coverage bug was reviewed
+            and was intentional documented behavior, so no tightening was applied.
+            Upstream raw ARM remains A32; Cortex-M/Thumb is not established.
     - [ ] Review native diagnostics, APK signing/JNI/R8, standalone packages,
-      language/data inspectors and network/browser/Electron additions against
-      overlapping local tools.
+          language/data inspectors and network/browser/Electron additions against
+          overlapping local tools.
     - [ ] Prioritize optional persistent debugger/Frida sessions, desktop/agent
-      environments and NTFS/Windows workflows when needed.
+          environments and NTFS/Windows workflows when needed.
 
     Preserve the 30 differently exposed local tools, including general function
     emulation and Chromium resource inspection/search; do not replace REA+
@@ -2411,7 +2432,6 @@ production defect or helper-global typed domain is claimed.
     closes editor save effects, getter decoding and conditional two-write
     control flow while retaining the remaining store/path and runtime gaps.
 
-
 64. **Decode static Swift witness data alongside executable slots.** Done
     within ordinary local static-conformance layouts. The Arc `DependencyKey`
     witness's inherited-table entry and `TestDependencyKey.Value` entry were
@@ -2432,7 +2452,6 @@ production defect or helper-global typed domain is claimed.
     Evidence remains valid with the optional fields omitted. This supplies a
     missing identity fact for item 63, not its producer/type-flow repair. See
     [the exact scope and verification](field-tests/arc-witness-data-2026-11-21.md).
-
 
 65. **Inspect valid unlisted native instructions without changing the CFG.**
     Done and verified for Ghidra ARM64/x86-64. Arc's selected switch interiors
@@ -2465,7 +2484,6 @@ production defect or helper-global typed domain is claimed.
     runtime dependency selection, store durability and broader Arc coverage
     remain open. This is an offline investigation; no Arc
     executable, fixture library, profile, account or service was used at runtime.
-
 
 66. **Report an expired field recorder as incomplete, not completed.** Fixed
     in the new research harness (2026-11-22); no production REA+ defect or
@@ -2523,7 +2541,6 @@ production defect or helper-global typed domain is claimed.
     higher restore caller/writeback, full apply/UI/browser coverage and runtime
     I/O/durability remain open. No target was executed.
 
-
 67. **Invalidate Swift enum spill proofs for hidden ABI frame arguments.**
     Done and verified within the existing recovery model (2026-11-22).
     Found while continuing item 63. Both historical frame-escape detection
@@ -2549,7 +2566,6 @@ production defect or helper-global typed domain is claimed.
     root, closure origin and invocation-scoped carrier remain open. See the
     [report and verification](field-tests/arc-frame-escape-2026-11-22.md).
 
-
 68. **Preserve the C ABI return of imported Swift runtime allocation.** Done
     and verified while continuing item 63 (2026-11-23).
     In a Swift-compiler-spec Program, the exact libswiftCore allocator import
@@ -2571,7 +2587,6 @@ production defect or helper-global typed domain is claimed.
     false authority, failed harness attempts and exact final receipts are in
     [the report](field-tests/arc-invocation-origin-2026-11-23.md).
 
-
 69. **Preserve the C ABI return of imported Swift keypath construction.** Done
     and verified while continuing item 63 (2026-11-23). A source-built literal
     keypath reproduces the dropped X0 result: the old Program substitutes its
@@ -2589,7 +2604,6 @@ production defect or helper-global typed domain is claimed.
     missing frozen fixture and a verifier label typo remain honestly retained.
     This repairs return flow, not keypath type/origin or active dependency
     selection. See [the report](field-tests/arc-keypath-origin-2026-11-23.md).
-
 
 70. **Inventory generic Swift field declarations independently of ABI lowering.**
     Done and verified (2026-11-23, item 63). The selected field reader formerly
@@ -2609,7 +2623,6 @@ production defect or helper-global typed domain is claimed.
     bridge/recovery/runtime-call implementations are unchanged. Specialization,
     actual captured-instance relation and field stability remain item 63 work.
     See [the report](field-tests/arc-generic-declarations-2026-11-23.md).
-
 
 71. **Decode concrete flat Swift generic field applications.** Done and verified
     (2026-11-23, item 63). Optional `bound_generic_type` validates a complete
@@ -2631,7 +2644,6 @@ production defect or helper-global typed domain is claimed.
     default selection and an invocation carrier remain open. See
     [the report](field-tests/arc-generic-applications-2026-11-23.md).
 
-
 72. **Retain generic Swift member declaration templates.** Done and verified
     (2026-11-23, item 63). Optional `generic_member_type` preserves complete
     depth-zero parameter references and flat external symbolic applications
@@ -2652,7 +2664,6 @@ production defect or helper-global typed domain is claimed.
     profile and physical metadata sources are unchanged. Actual captured
     instance/stability and item 63's invocation carrier remain open. See
     [the report](field-tests/arc-member-templates-2026-11-23.md).
-
 
 73. **Preserve valid controls in declared CBOR/MessagePack UTF-8 text.** Done
     and verified (2026-11-23, found during Arc item 63 verification). The owning

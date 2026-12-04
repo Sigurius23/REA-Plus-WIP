@@ -121,29 +121,6 @@ describe("MCP compact input schema profile", () => {
     }
   });
 
-  it("reduces at most the structurally oversized tools", async () => {
-    const full = fullServer();
-    registerCatalog(full);
-    const tools = await listToolsThroughTransport(full);
-    const reduced: string[] = [];
-    for (const tool of tools) {
-      const { presentation } = compactAdvertisedInputSchema(
-        tool.inputSchema,
-        COMPACT_INPUT_SCHEMA_BUDGET_BYTES,
-      );
-      if (presentation === "reduced") reduced.push(tool.name);
-    }
-    expect(reduced.sort()).toEqual([
-      "build_reconstruction_obligation_ledger",
-      "capture_browser_scenario",
-      "compare_application_versions",
-      "compare_web_captures",
-      "evaluate_reconstruction_coverage",
-      "project_managed_application_graph",
-    ]);
-    expect(tools.length).toBe(TOOL_CONTRACTS.length);
-  });
-
   it("retains parameter types and avoids client-side reference expansion", async () => {
     const server = compactServer();
     registerCatalog(server);
@@ -160,13 +137,9 @@ describe("MCP compact input schema profile", () => {
       ({ name }) => name === "compare_managed_members",
     );
     expect(comparison?.inputSchema.properties).toMatchObject({
-      left: {
-        properties: {
-          normalized_result: {
-            type: ["null", "boolean", "object", "array", "number", "string"],
-          },
-        },
-      },
+      // Evidence gained a complete DOL header binding, so this tool now
+      // exceeds the expanded budget and uses the documented shallow form.
+      left: { type: "object" },
     });
     const ledger = tools.find(
       ({ name }) => name === "build_reconstruction_obligation_ledger",

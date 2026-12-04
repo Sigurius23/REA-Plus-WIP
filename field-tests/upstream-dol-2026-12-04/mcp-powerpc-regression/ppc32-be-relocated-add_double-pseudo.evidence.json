@@ -1,0 +1,91 @@
+{
+  "evidence_id": "ev_7e7d6434dd0ed4795637e7ec4f1357dbd3072feaa116928b6e93dcc7fbd90d61",
+  "subject": {
+    "name": "ppc32-be-relocated.elf",
+    "digest": {
+      "sha256": "bc8502fe9c4e389268a14073d96201940cd18ed9fd084b8ea0fcc6bf4a4eaf16"
+    },
+    "format": "elf",
+    "architecture": "powerpc",
+    "local_path": "/private/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-powerpc-oracles-hwd9zl5x/ppc32-be-relocated.elf"
+  },
+  "provider": {
+    "id": "ghidra",
+    "name": "Ghidra",
+    "version": "12.1.4"
+  },
+  "analysis_profile": {
+    "provider": {
+      "id": "ghidra",
+      "name": "Ghidra",
+      "version": "12.1.4"
+    },
+    "parameters": {
+      "target_kind": "executable",
+      "target_format": "elf",
+      "architecture": "powerpc",
+      "available_architectures": [
+        "powerpc"
+      ],
+      "import_mode": "ephemeral-source-immutable",
+      "annotation_policy": "atomic-function-entry-metadata-v1",
+      "load_image_observations": "source-mappings-entry-context-permissions-v3",
+      "function_body_evidence": "complete-inclusive-ranges-v1",
+      "function_references": "complete-body-and-entry-reference-manager-v2",
+      "string_inventory_evidence": "defined-data-coverage-v1",
+      "location_resolution": "explicit-address-exact-entry-symbol-first-v3",
+      "instruction_flow_evidence": "decoded-return-pcode-v1",
+      "instruction_references": "exact-address-incoming-v1",
+      "function_boundary_observations": "ghidra-terminal-call-limitations-v1",
+      "no_return_repair": "returning-imports-decoded-return-v2",
+      "process_launch": "inspected-jvm-launch-support-v1",
+      "jump_table_evidence": "typed-case-default-blocks-v1",
+      "decompiler_jump_loads": true,
+      "loader": "auto-from-header",
+      "language_id": "PowerPC:BE:32:default",
+      "compiler_spec_id": "default",
+      "language_selection": "powerpc-elf-header-v1",
+      "analyzer_preset": "ghidra-default",
+      "powerpc_elf": {
+        "elf_class": 32,
+        "byte_order": "big",
+        "type": 2,
+        "flags": 0
+      },
+      "powerpc_isa_attributes": "not-inspected",
+      "powerpc_abi": "analysis-convention-not-producer-identity",
+      "powerpc_linkage": "not-inspected",
+      "powerpc_support_lane": "elf32-be-exec-generic-v1"
+    },
+    "digest": "62f77772b8365ee7b6f3ff966153592ac7b1c3d5d7eb2408b5cc05d8fa2d3127"
+  },
+  "predicate_type": "rea.analysis",
+  "operation": "procedure_pseudo_code",
+  "parameters": {
+    "procedure": "0x201008"
+  },
+  "raw_result": {
+    "value": "\ndouble add_double(double param_1,double param_2)\n\n{\n  return param_1 + param_2;\n}\n\n",
+    "limitations": []
+  },
+  "normalized_result": "\ndouble add_double(double param_1,double param_2)\n\n{\n  return param_1 + param_2;\n}\n\n",
+  "confidence": "observed",
+  "authority": "shipped-artifact",
+  "environment": null,
+  "limitations": [
+    "The default profile requires Ghidra to report default auto-analysis complete; an explicitly bounded profile can admit a stable partial Program after its configured deadline. Every observation reports the measured analysis outcome.",
+    "The imported Program and temporary project are ephemeral and deleted on close. Annotation operations edit session database metadata; original executable bytes are never written.",
+    "Cancelling an active Ghidra request terminates its ephemeral database and discards session annotations. The selected target remains open; the next provider query imports the original artifact again.",
+    "Default-space addresses use lowercase 0x-prefixed hexadecimal; other address spaces use <percent-encoded-space>:0x<hex>.",
+    "Pseudocode is Ghidra decompiler output, not original source and not text-equivalent to Hopper output.",
+    "External functions and functions without an analyzable body return null; other decompiler failures remain explicit.",
+    "Ghidra auto-analysis state: analysis_complete=true; analysis_timed_out=false.",
+    "macOS sessions require a matching executable Ghidra native decompiler; REA+ checks for it but does not build native components or change Gatekeeper quarantine state.",
+    "PowerPC ELF: REA pins `PowerPC:BE:32:default` and compiler specification `default`. Ghidra 12.1.4 describes this generic decoder as PowerPC32 big-endian with Altivec/G2; that superset does not identify the original processor or establish complete instruction/p-code semantics.",
+    "PowerPC e_flags 0 does not identify the original floating-point, SysV, EABI or embedded calling convention. The stock compiler specification (r1 stack, integer r3 and floating f1 returns) is an analysis convention, not producer identity. `.gnu.attributes` and other ISA/ABI declarations are not inspected.",
+    "PowerPC paired-single/Gekko, e500/SPE and other processor variants require separate qualification. Runtime values, small-data anchors, device state and external-call behavior remain unknown; no target code is executed.",
+    "PowerPC admission reads `e_type` only: ET_EXEC does not establish static linkage. Program headers (`PT_INTERP`) and dynamic dependencies are not inspected by this lane."
+  ],
+  "locations": [],
+  "evidence_links": []
+}

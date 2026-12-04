@@ -109,12 +109,12 @@ export const hopperLoaderArgsForTarget = (
   if (target.kind === "database") return ok([]);
   if (target.kind !== "executable")
     return err(new ProviderAdapterError("hopper", "resolve_analysis_profile"));
-  if (target.format === "raw-binary")
+  if (target.format === "raw-binary" || target.format === "gamecube-dol")
     return err(
       new AnalysisCapabilityUnavailableError(
         "hopper",
         "resolve_analysis_profile",
-        "Raw mappings are qualified only with Ghidra.",
+        "Raw/DOL mappings are qualified only with Ghidra.",
       ),
     );
   const architecture = target.architecture;

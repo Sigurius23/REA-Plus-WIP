@@ -1,4 +1,10 @@
 import { attestGhidraRawBinaryLoadImage } from "./GhidraRawLoadImage.js";
+import { attestGhidraDolLoadImage } from "./GhidraDolLoadImage.js";
+import { DOL_HEADER_SIZE } from "../domain/gamecubeDol.js";
+import type {
+  StableHashRange,
+  StableFileRangeDigests,
+} from "../filesystem/StableFileHash.js";
 import type { AnalysisOperation } from "../application/AnalysisProvider.js";
 import { AnalysisCancelledError } from "../domain/analysisErrorCore.js";
 import type { BinaryTarget } from "../domain/binaryTargetTypes.js";
@@ -19,6 +25,10 @@ import type { GhidraTargetSnapshot } from "./GhidraClient.js";
 import type { GhidraSessionError } from "./GhidraSessionError.js";
 
 type LoadImageSnapshotClient = {
+  readonly hashTargetSnapshotRanges?: (
+    ranges: readonly StableHashRange[],
+    signal?: AbortSignal,
+  ) => Promise<Result<StableFileRangeDigests, GhidraSessionError>>;
   readonly hashTargetSnapshot?: (
     signal?: AbortSignal,
   ) => Promise<
@@ -62,6 +72,52 @@ export const attestGhidraNativeLoadImage = async (
   if (isSignalAborted(signal))
     return err(new AnalysisCancelledError(operation));
   const observations = nativeLoadImageObservationSchema.parse(measured);
+  if (target.format === "gamecube-dol") {
+    if (client.hashTargetSnapshotRanges === undefined)
+      return err(
+        new ProviderAdapterError("ghidra", operation, {
+          diagnostics: {
+            reason:
+              "The Ghidra client does not expose streaming captured-file range identity for DOL verification.",
+          },
+        }),
+      );
+    const snapshot = await client.hashTargetSnapshotRanges(
+      [
+        { offset: 0, length: DOL_HEADER_SIZE },
+        ...target.gamecubeDol.header.sections.map((section) => ({
+          offset: section.fileOffset,
+          length: section.size,
+        })),
+      ],
+      signal,
+    );
+    if (!snapshot.ok) return err(mapSessionError(snapshot.error));
+    const headerSha256 = snapshot.value.rangeSha256[0];
+    if (headerSha256 === undefined)
+      return err(
+        new ProviderAdapterError("ghidra", operation, {
+          diagnostics: { reason: "DOL captured header digest is missing." },
+        }),
+      );
+    const result = attestGhidraDolLoadImage(
+      {
+        sha256: snapshot.value.sha256,
+        bytes: snapshot.value.bytes,
+        headerSha256,
+        sectionSha256: snapshot.value.rangeSha256.slice(1),
+      },
+      target,
+      observations,
+    );
+    return result.ok
+      ? ok(jsonValueSchema.parse(result.value))
+      : err(
+          new ProviderAdapterError("ghidra", operation, {
+            diagnostics: { reason: result.error },
+          }),
+        );
+  }
   if (target.format === "raw-binary") {
     if (client.hashTargetSnapshot === undefined)
       return err(
@@ -105,7 +161,7 @@ export const attestGhidraNativeLoadImage = async (
           nativeLoadImageSchema.parse({
             status: "unsupported",
             reason:
-              "Independent load-image verification currently supports DOS MZ and explicit DOS COM targets only.",
+              "Independent load-image verification supports qualified DOS, raw and DOL mappings; this target format is not verified.",
             observations: {
               ...observations,
               metadata_recovery: [
@@ -138,7 +194,7 @@ export const attestGhidraNativeLoadImage = async (
         nativeLoadImageSchema.parse({
           status: "unsupported",
           reason:
-            "Independent load-image verification currently supports DOS MZ and explicit DOS COM targets only.",
+            "Independent load-image verification supports qualified DOS, raw and DOL mappings; this target format is not verified.",
           observations,
           limitations: [
             "Other formats expose measured mappings and source identities; no format-specific verification was performed.",

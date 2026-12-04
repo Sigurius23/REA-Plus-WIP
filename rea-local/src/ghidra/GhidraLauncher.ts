@@ -1,4 +1,12 @@
 import {
+  gamecubeDolAdmissionSchema,
+  type GamecubeDolAdmission,
+} from "../domain/gamecubeDolAdmission.js";
+import {
+  ghidraDolSectionFile,
+  GHIDRA_GAMECUBE_DOL_LANGUAGE,
+} from "./GhidraDolProfile.js";
+import {
   rawBinaryAdmissionSchema,
   type RawBinaryAdmission,
 } from "../domain/rawBinary.js";
@@ -113,6 +121,7 @@ export interface GhidraHeadlessLauncherOptions {
   readonly dosMz?: true;
   readonly dosCom?: true;
   readonly rawBinary?: RawBinaryAdmission;
+  readonly gamecubeDol?: GamecubeDolAdmission;
   /** Forced Dalvik language committed by the DEX-header analysis profile. */
   readonly dex?: string;
   /** Explicit import language committed by the analysis profile. */
@@ -201,6 +210,18 @@ export class GhidraHeadlessLauncher implements GhidraLauncher {
         this.options.analysisExtensions ?? [],
         session.runtimeRoot,
       );
+      const dolPath =
+        this.options.gamecubeDol === undefined
+          ? undefined
+          : join(session.runtimeRoot, "dol-sections.txt");
+      if (dolPath !== undefined && this.options.gamecubeDol !== undefined)
+        await writeGhidraRuntimeFile(
+          dolPath,
+          ghidraDolSectionFile(
+            gamecubeDolAdmissionSchema.parse(this.options.gamecubeDol).header,
+          ),
+          platform,
+        );
       await writeGhidraRuntimeFile(
         paths.descriptorPath,
         `${JSON.stringify({
@@ -255,6 +276,10 @@ export class GhidraHeadlessLauncher implements GhidraLauncher {
         ...(this.options.rawBinary === undefined
           ? {}
           : { rawBinary: this.options.rawBinary }),
+        ...(this.options.gamecubeDol === undefined
+          ? {}
+          : { gamecubeDol: this.options.gamecubeDol }),
+        ...(dolPath === undefined ? {} : { dolPath }),
         ...(this.options.dosCom === undefined
           ? {}
           : { dosCom: this.options.dosCom }),
@@ -467,11 +492,13 @@ export interface GhidraHeadlessArgumentOptions {
   readonly dosMz?: true;
   readonly dosCom?: true;
   readonly rawBinary?: RawBinaryAdmission;
+  readonly gamecubeDol?: GamecubeDolAdmission;
   /** Forced Dalvik language id for a DEX import, committed from the header version. */
   readonly dex?: string;
   readonly languageOverride?: GhidraLanguageOverride;
   /** Canonical seed snapshot passed to the pre-analysis seed script. */
   readonly seedPath?: string;
+  readonly dolPath?: string;
 }
 
 /** Build the complete read-only headless invocation in deterministic order. */
@@ -484,6 +511,29 @@ export const ghidraHeadlessArguments = (
     (options.platform ?? process.platform) === "win32" ? win32 : posix;
   const bridgeDirectory = scriptPath.dirname(options.bridgeScriptPath);
   const override = options.languageOverride;
+  const dol =
+    options.gamecubeDol === undefined
+      ? undefined
+      : gamecubeDolAdmissionSchema.parse(options.gamecubeDol);
+  if ((dol === undefined) !== (options.dolPath === undefined))
+    throw new GhidraLaunchError(
+      "DOL admission and its private section plan must be supplied together",
+    );
+  if (
+    dol !== undefined &&
+    (options.packedProgramPath !== undefined ||
+      options.existingProject !== undefined ||
+      options.rawBinary !== undefined ||
+      options.dosMz ||
+      options.dosCom ||
+      options.psp ||
+      options.dex !== undefined ||
+      override !== undefined ||
+      (options.platform ?? process.platform) === "win32")
+  )
+    throw new GhidraLaunchError(
+      "DOL import cannot combine another loader, project, checkpoint, language override or Windows import",
+    );
   const raw =
     options.rawBinary === undefined
       ? undefined
@@ -572,64 +622,75 @@ export const ghidraHeadlessArguments = (
     ...(options.packedProgramPath !== undefined ? ["-noanalysis"] : []),
     ...(options.packedProgramPath !== undefined
       ? []
-      : raw !== undefined && rawLanguage !== undefined
+      : dol !== undefined
         ? [
             "-loader",
             "BinaryLoader",
             "-loader-baseAddr",
-            raw.loadAddress.slice(2),
+            "0",
             "-processor",
-            rawLanguage.languageId,
+            GHIDRA_GAMECUBE_DOL_LANGUAGE.languageId,
             "-cspec",
-            rawLanguage.compilerSpecId,
+            GHIDRA_GAMECUBE_DOL_LANGUAGE.compilerSpecId,
           ]
-        : options.dosMz === true
+        : raw !== undefined && rawLanguage !== undefined
           ? [
               "-loader",
-              "MzLoader",
+              "BinaryLoader",
+              "-loader-baseAddr",
+              raw.loadAddress.slice(2),
               "-processor",
-              "x86:LE:16:Real Mode",
+              rawLanguage.languageId,
               "-cspec",
-              "default",
+              rawLanguage.compilerSpecId,
             ]
-          : options.dosCom === true
+          : options.dosMz === true
             ? [
                 "-loader",
-                "BinaryLoader",
-                "-loader-baseAddr",
-                "1000:0100",
+                "MzLoader",
                 "-processor",
                 "x86:LE:16:Real Mode",
                 "-cspec",
                 "default",
               ]
-            : options.psp === true
+            : options.dosCom === true
               ? [
                   "-loader",
-                  "PspElfLoader",
+                  "BinaryLoader",
+                  "-loader-baseAddr",
+                  "1000:0100",
                   "-processor",
-                  "Allegrex:LE:32:default",
+                  "x86:LE:16:Real Mode",
                   "-cspec",
                   "default",
                 ]
-              : options.dex !== undefined
+              : options.psp === true
                 ? [
                     "-loader",
-                    "DexLoader",
+                    "PspElfLoader",
                     "-processor",
-                    options.dex,
+                    "Allegrex:LE:32:default",
                     "-cspec",
                     "default",
                   ]
-                : override !== undefined
+                : options.dex !== undefined
                   ? [
+                      "-loader",
+                      "DexLoader",
                       "-processor",
-                      override.languageId,
-                      ...(override.compilerSpecId === undefined
-                        ? []
-                        : ["-cspec", override.compilerSpecId]),
+                      options.dex,
+                      "-cspec",
+                      "default",
                     ]
-                  : []),
+                  : override !== undefined
+                    ? [
+                        "-processor",
+                        override.languageId,
+                        ...(override.compilerSpecId === undefined
+                          ? []
+                          : ["-cspec", override.compilerSpecId]),
+                      ]
+                    : []),
     ...(options.analysisTimeoutSeconds === undefined
       ? []
       : ["-analysisTimeoutPerFile", String(options.analysisTimeoutSeconds)]),
@@ -656,6 +717,13 @@ export const ghidraHeadlessArguments = (
           raw.loadAddress,
           raw.entryPoint,
           String(raw.fileBytes),
+        ]),
+    ...(options.dolPath === undefined
+      ? []
+      : [
+          "-preScript",
+          scriptPath.join(bridgeDirectory, "ReaGhidraPrepareDol.java"),
+          options.dolPath,
         ]),
     // Seeds follow any loader preparation and precede default auto-analysis.
     ...(options.seedPath === undefined

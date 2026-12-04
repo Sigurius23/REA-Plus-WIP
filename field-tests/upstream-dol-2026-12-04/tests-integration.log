@@ -1,0 +1,51 @@
+
+> rea-agents@6.4.0 test:focused
+> node scripts/run-development-tests.mjs focused src/ghidra/GhidraDolIntegration.test.ts tests/boundary/filesystem/gamecubeDolTarget.test.ts tests/boundary/mcp/toolSchemaValidity.test.ts
+
+Focused tests: src/ghidra/GhidraDolIntegration.test.ts, tests/boundary/filesystem/gamecubeDolTarget.test.ts, tests/boundary/mcp/toolSchemaValidity.test.ts
+
+   • turbo 2.11.7
+   • Running artifacts:skills, artifacts:mcp-catalog
+   • Remote caching disabled
+
+metadata:check: cache hit, replaying logs 1ea13eac2a81bc1a
+metadata:check: 
+metadata:check: > rea-agents@6.4.0 metadata:check
+metadata:check: > node scripts/generate-package-metadata.mjs --check
+metadata:check: 
+compile: cache hit, replaying logs 8dc1aa8f89290497
+compile: 
+compile: > rea-agents@6.4.0 compile
+compile: > node scripts/clean-build-output.mjs && tsc -p tsconfig.build.json
+compile: 
+artifacts:skills: cache hit, replaying logs e297bf05c8da26c2
+artifacts:skills: 
+artifacts:skills: > rea-agents@6.4.0 artifacts:skills
+artifacts:skills: > node scripts/generate-skill-metadata.mjs
+artifacts:skills: 
+artifacts:mcp-catalog: cache miss, executing aee6302d9a6773bb
+artifacts:mcp-catalog: 
+artifacts:mcp-catalog: > rea-agents@6.4.0 artifacts:mcp-catalog
+artifacts:mcp-catalog: > node scripts/generate-mcp-tool-catalog.mjs
+artifacts:mcp-catalog: 
+
+ Tasks:    4 successful, 4 total
+Cached:    3 cached, 4 total
+  Time:    1.982s 
+
+
+ RUN  v5.0.3 /Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/rea-local
+
+ ✓ |boundary| tests/boundary/filesystem/gamecubeDolTarget.test.ts (1 test) 13ms
+ ✓ |adapters| src/ghidra/GhidraDolIntegration.test.ts (10 tests) 23ms
+ ✓ |mcp-boundary| tests/boundary/mcp/toolSchemaValidity.test.ts (8 tests) 1971ms
+   ✓ MCP JSON Schema validity (2)
+     ✓ advertises valid input and output schemas for every canonical tool 578ms
+   ✓ MCP root input schemas (1)
+     ✓ advertises object roots while enforcing union requirements at runtime 909ms
+
+ Test Files  3 passed (3)
+      Tests  19 passed (19)
+   Start at  15:02:39
+   Duration  3.92s (tests 46%, transform 35%, import 18%, worker 1%)
+

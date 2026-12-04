@@ -200,11 +200,15 @@ public final class ReaGhidraBridge extends HeadlessScript {
             currentProgram.getAddressFactory().getDefaultAddressSpace();
         if (currentProgram.getExecutableFormat().equals("Raw Binary")) {
             boolean dosCom = currentProgram.getLanguageID().getIdAsString().equals("x86:LE:16:Real Mode");
-            String preparation = dosCom ? "REA+ DOS COM prepared" : "REA+ raw binary prepared";
+            boolean dol = currentProgram.getLanguageID().getIdAsString().equals("PowerPC:BE:32:default") &&
+                currentProgram.getCompilerSpec().getCompilerSpecID().getIdAsString().equals("default");
+            String preparation = dosCom ? "REA+ DOS COM prepared" :
+                dol ? "REA+ GameCube DOL prepared" : "REA+ raw binary prepared";
             if (!currentProgram.getOptions(ghidra.program.model.listing.Program.PROGRAM_INFO)
                     .getBoolean(preparation, false)) {
                 throw new IllegalStateException(dosCom ?
                     "REA+ DOS COM entry/context preparation failed" :
+                    dol ? "REA+ DOL section/BSS/entry preparation failed" :
                     "REA+ raw binary mapping/entry preparation failed");
             }
         }
@@ -601,6 +605,9 @@ public final class ReaGhidraBridge extends HeadlessScript {
                 mapping.addProperty("initialized", block.isInitialized());
                 mapping.addProperty("loaded", block.isLoaded());
                 mapping.addProperty("overlay", block.isOverlay());
+                mapping.addProperty("readable", block.isRead());
+                mapping.addProperty("writable", block.isWrite());
+                mapping.addProperty("executable", block.isExecute());
                 mapping.addProperty("length", source.getLength());
                 FileBytes backing = source.getFileBytes().orElse(null);
                 int sourceIndex = backing == null ? -1 : files.indexOf(backing);

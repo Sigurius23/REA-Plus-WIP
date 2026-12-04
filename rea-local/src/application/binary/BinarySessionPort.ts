@@ -46,7 +46,7 @@ export interface BinarySessionPort
       readonly signal?: AbortSignal;
       readonly targetKind?: BinaryTarget["kind"];
       readonly formatHint?: TargetFormatHint;
-      readonly rawBinarySelection?: Partial<RawBinarySelectionInput>;
+      readonly loadSelection?: Partial<RawBinarySelectionInput>;
       readonly espFlashSelection?: EspFlashSelectionInput;
       readonly snapshot?: AnalysisSnapshot;
       readonly providerId?: AnalysisProviderSelector;

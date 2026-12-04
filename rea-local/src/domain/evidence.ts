@@ -1,4 +1,8 @@
 import {
+  gamecubeDolAdmissionSchema,
+  type GamecubeDolAdmission,
+} from "./gamecubeDolAdmission.js";
+import {
   rawBinaryAdmissionSchema,
   type RawBinaryAdmission,
 } from "./rawBinary.js";
@@ -43,6 +47,7 @@ export const providerSchema = z.object({
 });
 const subjectSchema = z.object({
   raw_binary: rawBinaryAdmissionSchema.exactOptional(),
+  gamecube_dol: gamecubeDolAdmissionSchema.exactOptional(),
   esp_flash_selection: espFlashSelectionInputSchema.exactOptional(),
   name: z.string().min(1),
   digest: z.object({ sha256: digestSchema }),
@@ -168,6 +173,7 @@ export type EvidenceLocation = z.infer<typeof evidenceLocationSchema>;
 /** Minimal immutable local artifact identity accepted by Evidence. */
 export interface EvidenceSubjectTarget {
   readonly rawBinary?: RawBinaryAdmission;
+  readonly gamecubeDol?: GamecubeDolAdmission;
   readonly espFlashSelection?: EspFlashSelectionInput;
   readonly path: string;
   readonly sha256: string;
@@ -189,6 +195,9 @@ export const copyEvidenceSubjectTarget = (
   ...(subject.rawBinary === undefined
     ? {}
     : { rawBinary: structuredClone(subject.rawBinary) }),
+  ...(subject.gamecubeDol === undefined
+    ? {}
+    : { gamecubeDol: structuredClone(subject.gamecubeDol) }),
   ...(subject.espFlashSelection === undefined
     ? {}
     : { espFlashSelection: structuredClone(subject.espFlashSelection) }),
@@ -231,6 +240,9 @@ export const evidenceSubjectIdentity = (
         ...(subject.raw_binary === undefined
           ? {}
           : { raw_binary: subject.raw_binary }),
+        ...(subject.gamecube_dol === undefined
+          ? {}
+          : { gamecube_dol: subject.gamecube_dol }),
         ...(subject.esp_flash_selection === undefined
           ? {}
           : { esp_flash_selection: subject.esp_flash_selection }),
@@ -341,6 +353,9 @@ const normalizeEvidenceObservation = (
           ...(target.rawBinary === undefined
             ? {}
             : { raw_binary: structuredClone(target.rawBinary) }),
+          ...(target.gamecubeDol === undefined
+            ? {}
+            : { gamecube_dol: structuredClone(target.gamecubeDol) }),
           ...(target.espFlashSelection === undefined
             ? {}
             : {

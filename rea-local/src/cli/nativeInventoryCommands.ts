@@ -1,4 +1,4 @@
-import { rawBinaryCliOptions, cliRawBinarySelection } from "./options.js";
+import { binaryLoadCliOptions, cliBinaryLoadSelection } from "./options.js";
 import { z } from "incur";
 import { jsonObjectSchema } from "../domain/jsonValue.js";
 import { resolve } from "node:path";
@@ -21,7 +21,7 @@ import { runCliRetainedAnalysis } from "./retainedAnalysis.js";
 const options = {
   provider: providerSelectionOption,
   "target-format": formatSelectionOption,
-  ...rawBinaryCliOptions,
+  ...binaryLoadCliOptions,
   "staging-dir": stagingDirSelectionOption,
   detail: z.enum(["complete", "summary"]).default("complete"),
   "evidence-output": z
@@ -43,7 +43,7 @@ export function registerNativeInventoryCommands(
     options: z.object({
       provider: providerSelectionOption,
       "target-format": formatSelectionOption,
-      ...rawBinaryCliOptions,
+      ...binaryLoadCliOptions,
       "staging-dir": stagingDirSelectionOption,
       output: z
         .string()
@@ -89,7 +89,7 @@ export function registerNativeInventoryCommands(
           directAnalysisOptions(logger, {
             providerId: o.provider,
             formatHint: o["target-format"],
-            rawBinarySelection: cliRawBinarySelection(o),
+            loadSelection: cliBinaryLoadSelection(o),
             stagingDir: o["staging-dir"],
           }),
         );
@@ -121,7 +121,7 @@ export function registerNativeInventoryCommands(
                 ...directAnalysisOptions(logger, {
                   providerId: o.provider,
                   formatHint: o["target-format"],
-                  rawBinarySelection: cliRawBinarySelection(o),
+                  loadSelection: cliBinaryLoadSelection(o),
                   stagingDir: o["staging-dir"],
                 }),
                 signal,
@@ -173,7 +173,7 @@ export function registerNativeInventoryCommands(
                 ...directAnalysisOptions(logger, {
                   providerId: o.provider,
                   formatHint: o["target-format"],
-                  rawBinarySelection: cliRawBinarySelection(o),
+                  loadSelection: cliBinaryLoadSelection(o),
                   stagingDir: o["staging-dir"],
                 }),
                 signal,

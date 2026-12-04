@@ -1,3 +1,7 @@
+import {
+  GHIDRA_GAMECUBE_DOL_LANGUAGE,
+  ghidraDolProfileParameters,
+} from "./GhidraDolProfile.js";
 import { ghidraRawBinaryLanguage } from "./GhidraRawBinaryLanguage.js";
 import type {
   AnalysisProfileResolution,
@@ -95,6 +99,15 @@ export const resolveGhidraAnalysisProfile = async (
     ? await resolveGhidraPspExtension(installation, signal)
     : null;
   if (pspExtension !== null && !pspExtension.ok) return pspExtension;
+  const dol = target.format === "gamecube-dol" ? target.gamecubeDol : undefined;
+  if (dol !== undefined && languageOverride !== undefined)
+    return err(
+      new AnalysisUnsupportedTargetError(
+        "resolve_analysis_profile",
+        target.path,
+        "The bounded DOL profile does not accept REA_GHIDRA_LANGUAGE_ID overrides.",
+      ),
+    );
   const provider = { ...identity, version: installation.providerVersion };
   const headerProfile = ghidraHeaderPinnedElfProfile(target);
   if (headerProfile !== undefined && languageOverride !== undefined)
@@ -167,8 +180,8 @@ export const resolveGhidraAnalysisProfile = async (
         annotation_policy: "atomic-function-entry-metadata-v1",
         load_image_observations:
           target.architecture === "arm"
-            ? "source-mappings-entry-context-tmode-v3"
-            : "source-mappings-entry-context-v2",
+            ? "source-mappings-entry-context-tmode-permissions-v4"
+            : "source-mappings-entry-context-permissions-v3",
         ...(raw === undefined
           ? {}
           : {
@@ -296,6 +309,15 @@ export const resolveGhidraAnalysisProfile = async (
             }),
         ...ghidraMipsProfileParameters(target),
         ...(headerProfile?.parameters ?? {}),
+        ...(dol === undefined
+          ? {}
+          : {
+              ...ghidraDolProfileParameters(dol),
+              loader: "BinaryLoader",
+              language_id: GHIDRA_GAMECUBE_DOL_LANGUAGE.languageId,
+              compiler_spec_id: GHIDRA_GAMECUBE_DOL_LANGUAGE.compilerSpecId,
+              language_selection: "dol-header-map-v1",
+            }),
         ...(pspExtension?.ok === true
           ? {
               mips_support_lane: "psp-elf32-exec-eabi32-allegrex-v2",

@@ -1,6 +1,12 @@
 import { isDeepStrictEqual } from "node:util";
 import { ghidraRawBinaryLanguage } from "./GhidraRawBinaryLanguage.js";
 import {
+  GHIDRA_GAMECUBE_DOL_LANGUAGE,
+  GHIDRA_GAMECUBE_DOL_LIMITATIONS,
+  ghidraDolProfileParameters,
+} from "./GhidraDolProfile.js";
+import { gamecubeDolAdmissionSchema } from "../domain/gamecubeDolAdmission.js";
+import {
   ghidraHeaderPinnedElfProfile,
   isGhidraHeaderPinnedElfTarget,
 } from "./GhidraProcessorProfile.js";
@@ -110,7 +116,10 @@ export type GhidraProviderClientFactory = (
   Partial<
     Pick<
       GhidraClient,
-      "runtimeLineage" | "readTargetSnapshot" | "hashTargetSnapshot"
+      | "runtimeLineage"
+      | "readTargetSnapshot"
+      | "hashTargetSnapshot"
+      | "hashTargetSnapshotRanges"
     >
   >;
 
@@ -481,6 +490,34 @@ export const createGhidraProviderClient = (input: {
       }),
     );
   const seeds = seedProfile.data;
+  if (target.format === "gamecube-dol") {
+    const admission = gamecubeDolAdmissionSchema.safeParse(target.gamecubeDol);
+    if (
+      !admission.success ||
+      config.ghidraLanguageOverride !== undefined ||
+      config.ghidraCheckpointDir !== undefined ||
+      config.ghidraExistingProject !== undefined ||
+      config.ghidraNativeAotJar !== undefined ||
+      committedProfile.parameters.loader !== "BinaryLoader" ||
+      committedProfile.parameters.language_selection !== "dol-header-map-v1" ||
+      committedProfile.parameters.language_id !==
+        GHIDRA_GAMECUBE_DOL_LANGUAGE.languageId ||
+      committedProfile.parameters.compiler_spec_id !==
+        GHIDRA_GAMECUBE_DOL_LANGUAGE.compilerSpecId ||
+      Object.entries(ghidraDolProfileParameters(target.gamecubeDol)).some(
+        ([key, value]) =>
+          !isDeepStrictEqual(committedProfile.parameters[key], value),
+      )
+    )
+      return unavailableClient(
+        new ProviderAdapterError("ghidra", "open_binary", {
+          diagnostics: {
+            reason:
+              "The committed DOL header/caller declaration, language or configuration differs from the admitted profile; reopen the selected file.",
+          },
+        }),
+      );
+  }
   if (target.format === "raw-binary") {
     const language = ghidraRawBinaryLanguage(target.architecture);
     if (
@@ -578,6 +615,9 @@ export const createGhidraProviderClient = (input: {
   // Replaced by the reported outcome once the session handshake is checked.
   const seedLimitations: string[] = [...ghidraSeedLimitations(seeds)];
   const targetLimitations = [
+    ...(target.format === "gamecube-dol"
+      ? GHIDRA_GAMECUBE_DOL_LIMITATIONS
+      : []),
     ...(headerProfile?.limitations ?? []),
     ...(target.format === "raw-binary"
       ? [
@@ -628,6 +668,9 @@ export const createGhidraProviderClient = (input: {
       ...(target.format === "raw-binary"
         ? { rawBinary: target.rawBinary }
         : {}),
+      ...(target.format === "gamecube-dol"
+        ? { gamecubeDol: target.gamecubeDol }
+        : {}),
       ...(target.format === "dex"
         ? { dex: dalvikLanguageForDex(target.dex) }
         : {}),
@@ -649,6 +692,12 @@ export const createGhidraProviderClient = (input: {
         : "unix-socket",
     providerVersion: prerequisites.value.providerVersion,
     profileDigest: committedProfile.digest,
+    ...(target.format === "gamecube-dol"
+      ? {
+          expectedLanguageId: GHIDRA_GAMECUBE_DOL_LANGUAGE.languageId,
+          expectedCompilerSpecId: GHIDRA_GAMECUBE_DOL_LANGUAGE.compilerSpecId,
+        }
+      : {}),
     ...(headerProfile === undefined
       ? {}
       : {

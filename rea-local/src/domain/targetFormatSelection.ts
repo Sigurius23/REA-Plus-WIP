@@ -4,6 +4,7 @@ export const targetFormatHintSchema = z.enum([
   "dos-com",
   "esp-flash-image",
   "raw-binary",
+  "gamecube-dol",
 ]);
 export type TargetFormatHint = z.infer<typeof targetFormatHintSchema>;
 export const espFlashAddressSchema = z

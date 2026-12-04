@@ -1,3 +1,4 @@
+import { gamecubeDolAdmissionSchema } from "../gamecubeDolAdmission.js";
 import { rawBinaryAdmissionSchema } from "../rawBinary.js";
 import { z } from "zod";
 import { nativeMetadataRecoverySummarySchema } from "./nativeMetadataRecovery.js";
@@ -30,6 +31,9 @@ export const nativeLoadImageObservationSchema = z.strictObject({
       start: address,
       end: address,
       address_space: z.string().min(1),
+      readable: z.boolean().exactOptional(),
+      writable: z.boolean().exactOptional(),
+      executable: z.boolean().exactOptional(),
       initialized: z.boolean(),
       loaded: z.boolean(),
       overlay: z.boolean(),
@@ -86,6 +90,15 @@ export const nativeLoadImageCheckSchema = z.strictObject({
 
 /** Read-only native image verification; verified applies only to declared coverage. */
 export const nativeLoadImageSchema = z.union([
+  z.strictObject({
+    status: z.enum(["verified", "mismatch"]),
+    format: z.literal("gamecube-dol"),
+    target_sha256: digest,
+    gamecube_dol: gamecubeDolAdmissionSchema,
+    observations: nativeLoadImageObservationSchema,
+    checks: z.array(nativeLoadImageCheckSchema),
+    limitations: z.array(z.string().min(1)),
+  }),
   z.strictObject({
     status: z.enum(["verified", "mismatch"]),
     format: z.literal("raw-binary"),

@@ -21,20 +21,26 @@ export const providerSelectionOption = analysisProviderSelectorSchema
 /** Caller-selected native or flash-carrier interpretation. */
 export const formatSelectionOption = targetFormatHintSchema
   .optional()
-  .describe("Explicit dos-com, esp-flash-image or raw-binary interpretation");
+  .describe(
+    "Explicit dos-com, esp-flash-image, raw-binary or gamecube-dol interpretation",
+  );
 
-export const rawBinaryCliOptions = {
+export const binaryLoadCliOptions = {
   architecture: rawBinarySelectionInputSchema.shape.architecture.optional(),
   "load-address": rawBinarySelectionInputSchema.shape.load_address.optional(),
-  "entry-point": rawBinarySelectionInputSchema.shape.entry_point.optional(),
+  "entry-point": rawBinarySelectionInputSchema.shape.entry_point
+    .optional()
+    .describe(
+      "Required raw instruction entry; optional matching DOL header entry. Original spelling is preserved.",
+    ),
 };
-export type RawBinaryCliSelection = {
+export type BinaryLoadCliSelection = {
   readonly architecture?: RawBinarySelectionInput["architecture"] | undefined;
   readonly "load-address"?: string | undefined;
   readonly "entry-point"?: string | undefined;
 };
-export const cliRawBinarySelection = (
-  input: RawBinaryCliSelection,
+export const cliBinaryLoadSelection = (
+  input: BinaryLoadCliSelection,
 ): Partial<RawBinarySelectionInput> | undefined =>
   input.architecture === undefined &&
   input["load-address"] === undefined &&
@@ -70,7 +76,7 @@ export type directAnalysisSettings = {
   readonly snapshotPath?: string | undefined;
   readonly providerId?: AnalysisProviderSelector | undefined;
   readonly formatHint?: TargetFormatHint | undefined;
-  readonly rawBinarySelection?: Partial<RawBinarySelectionInput> | undefined;
+  readonly loadSelection?: Partial<RawBinarySelectionInput> | undefined;
   readonly stagingDir?: string | undefined;
 };
 
@@ -80,9 +86,9 @@ export const directAnalysisOptions = (
 ) => ({
   logger,
   snapshotPath: settings.snapshotPath,
-  ...(settings.rawBinarySelection === undefined
+  ...(settings.loadSelection === undefined
     ? {}
-    : { rawBinarySelection: settings.rawBinarySelection }),
+    : { loadSelection: settings.loadSelection }),
   ...(settings.formatHint === undefined
     ? {}
     : { formatHint: settings.formatHint }),

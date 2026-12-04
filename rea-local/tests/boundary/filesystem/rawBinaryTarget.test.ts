@@ -19,7 +19,7 @@ it("keeps independent raw mapping and original declarations in stable target/sna
   await writeFile(path, bytes);
   const selected = await parseBinaryTarget(path, {
     formatHint: "raw-binary",
-    rawBinarySelection: {
+    loadSelection: {
       architecture: "x86",
       load_address: "0x00001000",
       entry_point: "0x00001010",
@@ -42,7 +42,7 @@ it("keeps independent raw mapping and original declarations in stable target/sna
   expect(snapshotMatchesTarget(snapshot, selected.value)).toBe(true);
   const relocated = await parseBinaryTarget(path, {
     formatHint: "raw-binary",
-    rawBinarySelection: {
+    loadSelection: {
       architecture: "x86",
       load_address: "0x2000",
       entry_point: "0x2010",
@@ -66,10 +66,10 @@ it("refuses missing/irrelevant declarations, non-files and empty raw images", as
     entry_point: "0x1000",
   } as const;
   for (const [file, options] of [
-    [path, { rawBinarySelection: selection }],
+    [path, { loadSelection: selection }],
     [path, { formatHint: "raw-binary" }],
-    [root, { formatHint: "raw-binary", rawBinarySelection: selection }],
-    [path, { formatHint: "raw-binary", rawBinarySelection: selection }],
+    [root, { formatHint: "raw-binary", loadSelection: selection }],
+    [path, { formatHint: "raw-binary", loadSelection: selection }],
   ] as const) {
     expect(await parseBinaryTarget(file, options)).toMatchObject({
       ok: false,

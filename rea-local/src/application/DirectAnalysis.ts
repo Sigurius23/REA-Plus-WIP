@@ -100,7 +100,7 @@ export const runDirectAnalysis = async (
     readonly signal?: AbortSignal;
     readonly providerId?: AnalysisProviderSelector;
     readonly formatHint?: TargetFormatHint;
-    readonly rawBinarySelection?: Partial<RawBinarySelectionInput>;
+    readonly loadSelection?: Partial<RawBinarySelectionInput>;
     readonly espFlashSelection?: EspFlashSelectionInput;
     readonly stagingDir?: string;
   } = {},
@@ -110,9 +110,9 @@ export const runDirectAnalysis = async (
       logger: options.logger ?? silentLogger,
       snapshotPath: options.snapshotPath,
       signal,
-      ...(options.rawBinarySelection === undefined
+      ...(options.loadSelection === undefined
         ? {}
-        : { rawBinarySelection: options.rawBinarySelection }),
+        : { loadSelection: options.loadSelection }),
       ...(options.espFlashSelection === undefined
         ? {}
         : { espFlashSelection: options.espFlashSelection }),
@@ -146,7 +146,7 @@ export const runProviderAnalysis = async (
     signal?: AbortSignal,
     targetSelection?: {
       readonly formatHint?: TargetFormatHint;
-      readonly rawBinarySelection?: Partial<RawBinarySelectionInput>;
+      readonly loadSelection?: Partial<RawBinarySelectionInput>;
       readonly espFlashSelection?: EspFlashSelectionInput;
     },
   ]
@@ -221,7 +221,7 @@ const runAnalysis = async (
     readonly signal: AbortSignal;
     readonly providerId?: AnalysisProviderSelector;
     readonly formatHint?: TargetFormatHint;
-    readonly rawBinarySelection?: Partial<RawBinarySelectionInput>;
+    readonly loadSelection?: Partial<RawBinarySelectionInput>;
     readonly espFlashSelection?: EspFlashSelectionInput;
     readonly stagingDir?: string;
   },
@@ -237,9 +237,9 @@ const runAnalysis = async (
         path,
         snapshotPath,
         signal,
-        ...(options.rawBinarySelection === undefined
+        ...(options.loadSelection === undefined
           ? {}
-          : { rawBinarySelection: options.rawBinarySelection }),
+          : { loadSelection: options.loadSelection }),
         ...(options.espFlashSelection === undefined
           ? {}
           : { espFlashSelection: options.espFlashSelection }),
@@ -257,9 +257,9 @@ const runAnalysis = async (
         const preview = await session.previewTarget(prepared.value.target, {
           signal,
           snapshot,
-          ...(options.rawBinarySelection === undefined
+          ...(options.loadSelection === undefined
             ? {}
-            : { rawBinarySelection: options.rawBinarySelection }),
+            : { loadSelection: options.loadSelection }),
           ...(options.espFlashSelection === undefined
             ? {}
             : { espFlashSelection: options.espFlashSelection }),
@@ -295,9 +295,9 @@ const runAnalysis = async (
       }
       const openOptions = {
         signal,
-        ...(options.rawBinarySelection === undefined
+        ...(options.loadSelection === undefined
           ? {}
-          : { rawBinarySelection: options.rawBinarySelection }),
+          : { loadSelection: options.loadSelection }),
         ...(options.espFlashSelection === undefined
           ? {}
           : { espFlashSelection: options.espFlashSelection }),
@@ -510,7 +510,7 @@ const withProcessCancellation = async <Value>(
 const prepareSnapshot = async (options: {
   readonly path: string;
   readonly formatHint?: TargetFormatHint;
-  readonly rawBinarySelection?: Partial<RawBinarySelectionInput>;
+  readonly loadSelection?: Partial<RawBinarySelectionInput>;
   readonly espFlashSelection?: EspFlashSelectionInput;
   readonly stagingDir?: string;
   readonly snapshotPath: string | undefined;
@@ -528,9 +528,9 @@ const prepareSnapshot = async (options: {
   if (!loaded.ok) return loaded;
   const target = await parseBinaryTarget(path, {
     signal: options.signal,
-    ...(options.rawBinarySelection === undefined
+    ...(options.loadSelection === undefined
       ? {}
-      : { rawBinarySelection: options.rawBinarySelection }),
+      : { loadSelection: options.loadSelection }),
     ...(options.espFlashSelection === undefined
       ? {}
       : { espFlashSelection: options.espFlashSelection }),

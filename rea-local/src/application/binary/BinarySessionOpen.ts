@@ -24,7 +24,7 @@ export interface BinarySessionOpenOptions {
   readonly signal?: AbortSignal;
   readonly targetKind?: BinaryTarget["kind"];
   readonly formatHint?: TargetFormatHint;
-  readonly rawBinarySelection?: Partial<RawBinarySelectionInput>;
+  readonly loadSelection?: Partial<RawBinarySelectionInput>;
   readonly espFlashSelection?: EspFlashSelectionInput;
   /** Staging root for container-member extraction; unset stages beside the container. */
   readonly stagingDir?: string;
@@ -75,9 +75,9 @@ export const resolveSessionOpen = async (
     ...(options.targetKind === undefined
       ? {}
       : { targetKind: options.targetKind }),
-    ...(options.rawBinarySelection === undefined
+    ...(options.loadSelection === undefined
       ? {}
-      : { rawBinarySelection: options.rawBinarySelection }),
+      : { loadSelection: options.loadSelection }),
     ...(options.espFlashSelection === undefined
       ? {}
       : { espFlashSelection: options.espFlashSelection }),

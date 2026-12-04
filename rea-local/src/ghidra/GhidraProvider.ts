@@ -189,12 +189,15 @@ export class GhidraProvider implements AnalysisProviderCandidate {
         reason: `Ghidra v1 imports executable targets, not ${target.kind} targets.`,
         diagnostics,
       };
-    if (target.format === "raw-binary" && hostPlatform === "win32")
+    if (
+      (target.format === "raw-binary" || target.format === "gamecube-dol") &&
+      hostPlatform === "win32"
+    )
       return {
         status: "unsupported",
         code: "target_format_unsupported",
         reason:
-          "The initial raw import profile is qualified on Linux/macOS only.",
+          "The initial raw and DOL import profiles are qualified on Linux/macOS only.",
         diagnostics,
       };
     if (hostPlatform === "win32")
@@ -241,6 +244,7 @@ export class GhidraProvider implements AnalysisProviderCandidate {
   ) {
     if (
       (target.format === "raw-binary" ||
+        target.format === "gamecube-dol" ||
         isGhidraHeaderPinnedElfTarget(target)) &&
       (this.config.ghidraNativeAotJar !== undefined ||
         this.config.ghidraExistingProject !== undefined ||
@@ -248,7 +252,7 @@ export class GhidraProvider implements AnalysisProviderCandidate {
     )
       return err(
         new ConfigurationError(
-          "Raw, RISC-V and PowerPC imports do not admit checkpoint, existing-project or extension modes until separately qualified",
+          "Raw, RISC-V, PowerPC and DOL imports do not admit checkpoint, existing-project or extension modes until separately qualified",
         ),
       );
     const installation = this.#inspectInstallation();

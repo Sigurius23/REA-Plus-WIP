@@ -1,4 +1,5 @@
 import type { RawBinaryAdmission } from "./rawBinary.js";
+import type { GamecubeDolAdmission } from "./gamecubeDolAdmission.js";
 import type { EspFlashSelectionInput } from "./targetFormatSelection.js";
 /** Provider-neutral CPU families detected from supported executable headers. */
 export const HEADER_ARCHITECTURES = [
@@ -18,7 +19,6 @@ export const BINARY_ARCHITECTURES = [
   "m68k",
 ] as const;
 export type BinaryArchitecture = (typeof BINARY_ARCHITECTURES)[number];
-export type RawOnlyArchitecture = "6502" | "m68k";
 
 /** Facts from an Android DEX header. */
 export interface DexMetadata {
@@ -64,6 +64,7 @@ export interface MipsAbiFlags {
 }
 
 interface BinaryTargetIdentity {
+  readonly gamecubeDol?: never;
   readonly rawBinary?: never;
   readonly espFlashSelection?: never;
   readonly path: string;
@@ -97,6 +98,15 @@ type ExecutableTarget = BinaryTargetIdentity & {
  * Each variant carries only metadata established for that exact file kind.
  */
 export type BinaryTarget =
+  | (Omit<BinaryTargetIdentity, "gamecubeDol"> & {
+      readonly kind: "executable";
+      readonly format: "gamecube-dol";
+      readonly architecture: "powerpc";
+      readonly availableArchitectures: readonly "powerpc"[];
+      readonly gamecubeDol: GamecubeDolAdmission;
+      readonly executableRole?: never;
+      readonly managed?: never;
+    })
   | (Omit<BinaryTargetIdentity, "rawBinary"> & {
       readonly kind: "executable";
       readonly format: "raw-binary";

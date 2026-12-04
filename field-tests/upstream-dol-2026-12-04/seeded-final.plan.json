@@ -1,0 +1,389 @@
+{
+  "runtime_root": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/rea-local/.cache/upstream-dol-runtime-2026-12-04-attempt02",
+  "output_dir": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/field-tests/upstream-dol-2026-12-04/mcp-seeded-final",
+  "timeout_ms": 330000,
+  "environment": {
+    "GHIDRA_INSTALL_DIR": "/opt/homebrew/Cellar/ghidra/12.1.4/libexec",
+    "JAVA_HOME": "/opt/homebrew/Cellar/openjdk/27/libexec/openjdk.jdk/Contents/Home",
+    "REA_GHIDRA_STARTUP_TIMEOUT_MS": "330000",
+    "REA_MCP_MAX_RESPONSE_BYTES": "10485760",
+    "REA_GHIDRA_SEED_FILE": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/field-tests/upstream-dol-2026-12-04/seeds-all-slots.tsv"
+  },
+  "steps": [
+    {
+      "label": "open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-dol-oracles-dtjtd1hq/dol-all-slots.dol",
+        "provider_id": "ghidra",
+        "format": "gamecube-dol"
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "dol-all-slots",
+        "category": "open"
+      }
+    },
+    {
+      "label": "image",
+      "name": "inspect_native_load_image",
+      "arguments": {},
+      "expect_success": true,
+      "oracle": {
+        "fixture": "dol-all-slots",
+        "category": "image"
+      }
+    },
+    {
+      "label": "return42-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x80003100"
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "dol-all-slots",
+        "category": "instructions",
+        "function": "return42"
+      }
+    },
+    {
+      "label": "return42-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x80003100"
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "dol-all-slots",
+        "category": "pseudo",
+        "function": "return42"
+      }
+    },
+    {
+      "label": "add_double-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x80003108"
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "dol-all-slots",
+        "category": "instructions",
+        "function": "add_double"
+      }
+    },
+    {
+      "label": "add_double-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x80003108"
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "dol-all-slots",
+        "category": "pseudo",
+        "function": "add_double"
+      }
+    },
+    {
+      "label": "memory_add7-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x80003110"
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "dol-all-slots",
+        "category": "instructions",
+        "function": "memory_add7"
+      }
+    },
+    {
+      "label": "memory_add7-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x80003110"
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "dol-all-slots",
+        "category": "pseudo",
+        "function": "memory_add7"
+      }
+    },
+    {
+      "label": "abs_value-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x80003124"
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "dol-all-slots",
+        "category": "instructions",
+        "function": "abs_value"
+      }
+    },
+    {
+      "label": "abs_value-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x80003124"
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "dol-all-slots",
+        "category": "pseudo",
+        "function": "abs_value"
+      }
+    },
+    {
+      "label": "call_add3-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x80003134"
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "dol-all-slots",
+        "category": "instructions",
+        "function": "call_add3"
+      }
+    },
+    {
+      "label": "call_add3-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x80003134"
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "dol-all-slots",
+        "category": "pseudo",
+        "function": "call_add3"
+      }
+    },
+    {
+      "label": "add3-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x80003154"
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "dol-all-slots",
+        "category": "instructions",
+        "function": "add3"
+      }
+    },
+    {
+      "label": "add3-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x80003154"
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "dol-all-slots",
+        "category": "pseudo",
+        "function": "add3"
+      }
+    },
+    {
+      "label": "store_double-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x8000315c"
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "dol-all-slots",
+        "category": "instructions",
+        "function": "store_double"
+      }
+    },
+    {
+      "label": "store_double-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x8000315c"
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "dol-all-slots",
+        "category": "pseudo",
+        "function": "store_double"
+      }
+    },
+    {
+      "label": "tail_return42_text1-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x80004020"
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "dol-all-slots",
+        "category": "instructions",
+        "function": "tail_return42_text1"
+      }
+    },
+    {
+      "label": "tail_return42_text1-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x80004020"
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "dol-all-slots",
+        "category": "pseudo",
+        "function": "tail_return42_text1"
+      }
+    },
+    {
+      "label": "tail_return42_text2-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x80004040"
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "dol-all-slots",
+        "category": "instructions",
+        "function": "tail_return42_text2"
+      }
+    },
+    {
+      "label": "tail_return42_text2-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x80004040"
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "dol-all-slots",
+        "category": "pseudo",
+        "function": "tail_return42_text2"
+      }
+    },
+    {
+      "label": "tail_return42_text3-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x80004060"
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "dol-all-slots",
+        "category": "instructions",
+        "function": "tail_return42_text3"
+      }
+    },
+    {
+      "label": "tail_return42_text3-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x80004060"
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "dol-all-slots",
+        "category": "pseudo",
+        "function": "tail_return42_text3"
+      }
+    },
+    {
+      "label": "tail_return42_text4-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x80004080"
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "dol-all-slots",
+        "category": "instructions",
+        "function": "tail_return42_text4"
+      }
+    },
+    {
+      "label": "tail_return42_text4-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x80004080"
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "dol-all-slots",
+        "category": "pseudo",
+        "function": "tail_return42_text4"
+      }
+    },
+    {
+      "label": "tail_return42_text5-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x800040a0"
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "dol-all-slots",
+        "category": "instructions",
+        "function": "tail_return42_text5"
+      }
+    },
+    {
+      "label": "tail_return42_text5-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x800040a0"
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "dol-all-slots",
+        "category": "pseudo",
+        "function": "tail_return42_text5"
+      }
+    },
+    {
+      "label": "tail_return42_text6-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x800040c0"
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "dol-all-slots",
+        "category": "instructions",
+        "function": "tail_return42_text6"
+      }
+    },
+    {
+      "label": "tail_return42_text6-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x800040c0"
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "dol-all-slots",
+        "category": "pseudo",
+        "function": "tail_return42_text6"
+      }
+    },
+    {
+      "label": "close",
+      "name": "close_binary",
+      "arguments": {},
+      "expect_success": true,
+      "oracle": {
+        "fixture": "dol-all-slots",
+        "category": "close"
+      }
+    }
+  ],
+  "oracle_receipt": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/field-tests/upstream-dol-2026-12-04/fixture-oracles.json",
+  "oracle_receipt_sha256": "a13d48b8cdb34b2a4e4d7c7fbe05e0bb45133fac70f6e7e40d892a5fa38060ae",
+  "target_executed": false
+}

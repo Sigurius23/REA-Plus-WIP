@@ -1,0 +1,73 @@
+
+> rea-agents@6.4.0 test:focused
+> node scripts/run-development-tests.mjs focused src/domain/gamecubeDol.test.ts src/domain/gamecubeDolAdmission.test.ts src/ghidra/GhidraDolLoadImage.test.ts src/ghidra/GhidraDolIntegration.test.ts src/application/binary/DolSubjectRetention.test.ts src/application/binary/RawSubjectRetention.test.ts src/domain/analysisSnapshot.test.ts src/ghidra/GhidraRawLoadImage.test.ts src/ghidra/GhidraLoadImageValues.test.ts src/ghidra/GhidraPowerPcIntegration.test.ts src/ghidra/GhidraPowerPcProfile.test.ts src/ghidra/GhidraRiscvProfile.test.ts src/ghidra/GhidraSnapshotCache.test.ts tests/boundary/filesystem/stableFileHash.test.ts tests/boundary/filesystem/gamecubeDolTarget.test.ts tests/boundary/filesystem/rawBinaryTarget.test.ts tests/boundary/providers/ghidra/ghidraLauncher.test.ts tests/boundary/mcp/compactInputSchemaMcp.test.ts tests/boundary/mcp/outputSchemaSemanticConstraints.test.ts tests/boundary/mcp/toolSchemaValidity.test.ts
+
+Focused tests: src/domain/gamecubeDol.test.ts, src/domain/gamecubeDolAdmission.test.ts, src/ghidra/GhidraDolLoadImage.test.ts, src/ghidra/GhidraDolIntegration.test.ts, src/application/binary/DolSubjectRetention.test.ts, src/application/binary/RawSubjectRetention.test.ts, src/domain/analysisSnapshot.test.ts, src/ghidra/GhidraRawLoadImage.test.ts, src/ghidra/GhidraLoadImageValues.test.ts, src/ghidra/GhidraPowerPcIntegration.test.ts, src/ghidra/GhidraPowerPcProfile.test.ts, src/ghidra/GhidraRiscvProfile.test.ts, src/ghidra/GhidraSnapshotCache.test.ts, tests/boundary/filesystem/stableFileHash.test.ts, tests/boundary/filesystem/gamecubeDolTarget.test.ts, tests/boundary/filesystem/rawBinaryTarget.test.ts, tests/boundary/providers/ghidra/ghidraLauncher.test.ts, tests/boundary/mcp/compactInputSchemaMcp.test.ts, tests/boundary/mcp/outputSchemaSemanticConstraints.test.ts, tests/boundary/mcp/toolSchemaValidity.test.ts
+
+   • turbo 2.11.7
+   • Running artifacts:skills, artifacts:mcp-catalog
+   • Remote caching disabled
+
+metadata:check: cache hit, replaying logs 91e3209952bf5323
+metadata:check: 
+metadata:check: > rea-agents@6.4.0 metadata:check
+metadata:check: > node scripts/generate-package-metadata.mjs --check
+metadata:check: 
+compile: cache hit, replaying logs e6f47d293a9d4670
+compile: 
+compile: > rea-agents@6.4.0 compile
+compile: > node scripts/clean-build-output.mjs && tsc -p tsconfig.build.json
+compile: 
+artifacts:skills: cache hit, replaying logs 2a4d7bd56e30390f
+artifacts:skills: 
+artifacts:skills: > rea-agents@6.4.0 artifacts:skills
+artifacts:skills: > node scripts/generate-skill-metadata.mjs
+artifacts:skills: 
+artifacts:mcp-catalog: cache miss, executing 705c122122aba6aa
+artifacts:mcp-catalog: 
+artifacts:mcp-catalog: > rea-agents@6.4.0 artifacts:mcp-catalog
+artifacts:mcp-catalog: > node scripts/generate-mcp-tool-catalog.mjs
+artifacts:mcp-catalog: 
+
+ Tasks:    4 successful, 4 total
+Cached:    3 cached, 4 total
+  Time:    3.11s 
+
+
+ RUN  v5.0.3 /Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/rea-local
+
+ ✓ |adapters| src/ghidra/GhidraLoadImageValues.test.ts (38 tests) 90ms
+ ✓ |adapters| src/ghidra/GhidraSnapshotCache.test.ts (5 tests) 166ms
+ ✓ |adapters| src/ghidra/GhidraDolIntegration.test.ts (10 tests) 32ms
+ ✓ |adapters| src/ghidra/GhidraDolLoadImage.test.ts (12 tests) 19ms
+ ✓ |adapters| src/ghidra/GhidraRawLoadImage.test.ts (20 tests) 16ms
+ ✓ |adapters| src/ghidra/GhidraPowerPcIntegration.test.ts (23 tests) 29ms
+ ✓ |adapters| src/ghidra/GhidraRiscvProfile.test.ts (17 tests) 5ms
+ ✓ |adapters| src/ghidra/GhidraPowerPcProfile.test.ts (11 tests) 4ms
+ ✓ |boundary| tests/boundary/providers/ghidra/ghidraLauncher.test.ts (17 tests | 1 skipped) 7ms
+ ✓ |boundary| tests/boundary/filesystem/stableFileHash.test.ts (1 test) 11ms
+ ✓ |boundary| tests/boundary/filesystem/gamecubeDolTarget.test.ts (1 test) 10ms
+ ✓ |domain| src/domain/analysisSnapshot.test.ts (6 tests) 42ms
+ ✓ |domain| src/domain/gamecubeDolAdmission.test.ts (29 tests) 8ms
+ ✓ |domain| src/domain/gamecubeDol.test.ts (12 tests) 1ms
+ ✓ |boundary| tests/boundary/filesystem/rawBinaryTarget.test.ts (2 tests) 10ms
+ ✓ |mcp-boundary| tests/boundary/mcp/toolSchemaValidity.test.ts (8 tests) 2083ms
+   ✓ MCP JSON Schema validity (2)
+     ✓ advertises valid input and output schemas for every canonical tool 732ms
+   ✓ MCP root input schemas (1)
+     ✓ advertises object roots while enforcing union requirements at runtime 882ms
+ ✓ |mcp-boundary| tests/boundary/mcp/outputSchemaSemanticConstraints.test.ts (1 test) 72ms
+ ✓ |mcp-boundary| tests/boundary/mcp/compactInputSchemaMcp.test.ts (7 tests) 2328ms
+   ✓ MCP compact input schema profile (5)
+     ✓ advertises every tool input schema within the provider budget 544ms
+     ✓ keeps output schemas and tool descriptions identical to the default profile 721ms
+     ✓ keeps compact schemas valid and accepting canonical examples 644ms
+     ✓ retains parameter types and avoids client-side reference expansion 330ms
+ ✓ |services| src/application/binary/DolSubjectRetention.test.ts (1 test) 7ms
+ ✓ |services| src/application/binary/RawSubjectRetention.test.ts (1 test) 6ms
+
+ Test Files  20 passed (20)
+      Tests  221 passed | 1 skipped (222)
+   Start at  15:13:27
+   Duration  11.94s (transform 56%, tests 22%, import 21%, worker 1%)
+

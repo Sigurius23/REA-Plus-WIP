@@ -1,0 +1,103 @@
+{
+  "status": "observed-unknown-original-prototypes",
+  "no_projection_defect_established": true,
+  "target_executed": false,
+  "observations": [
+    {
+      "source_oracle_label": "call_add3",
+      "unresolved_result_register": "R3",
+      "raw_provider_text_equals_normalized": true,
+      "observed_pseudocode": "\nvoid FUN_80003134(void)\n\n{\n  FUN_80003154();\n  return;\n}\n\n",
+      "instruction_observation": {
+        "procedure": {
+          "address": "0x80003134",
+          "name": "FUN_80003134",
+          "classification": {
+            "external": false,
+            "thunk": false,
+            "thunk_target": null,
+            "provenance": "ghidra-function-manager"
+          },
+          "body": {
+            "available": true,
+            "provenance": "ghidra-function-body-address-set",
+            "ranges": [
+              {
+                "start": "0x80003134",
+                "end": "0x80003153"
+              }
+            ],
+            "total_bytes": 32,
+            "span_bytes": 32,
+            "non_contiguous": false,
+            "contains_entry": true
+          }
+        },
+        "instructions": [
+          "0x80003134: mfspr r0, LR",
+          "0x80003138: stwu r1, -0x10(r1)",
+          "0x8000313c: stw r0, 0xc(r1)",
+          "0x80003140: bl 0x80003154",
+          "0x80003144: lwz r0, 0xc(r1)",
+          "0x80003148: addi r1, r1, 0x10",
+          "0x8000314c: mtspr LR, r0",
+          "0x80003150: blr"
+        ],
+        "limitations": [
+          "Instruction text and ordering are Ghidra-specific representations.",
+          "The fast path does not invoke the decompiler or scan whole-program names and strings."
+        ]
+      },
+      "evidence_ids": [
+        "ev_691349005f31f5301f295f697cb9160a3cb013a241fa86aa2b738e917197962b",
+        "ev_f763b0f3c2fc697f6bf909b1af1fe424dcd3004f61bfc282c601281a5b35e45f"
+      ]
+    },
+    {
+      "source_oracle_label": "store_double",
+      "unresolved_result_register": "F1",
+      "raw_provider_text_equals_normalized": true,
+      "observed_pseudocode": "\nvoid FUN_8000315c(double param_1,double *param_2)\n\n{\n  *param_2 = *param_2 + param_1;\n  return;\n}\n\n",
+      "instruction_observation": {
+        "procedure": {
+          "address": "0x8000315c",
+          "name": "FUN_8000315c",
+          "classification": {
+            "external": false,
+            "thunk": false,
+            "thunk_target": null,
+            "provenance": "ghidra-function-manager"
+          },
+          "body": {
+            "available": true,
+            "provenance": "ghidra-function-body-address-set",
+            "ranges": [
+              {
+                "start": "0x8000315c",
+                "end": "0x8000316b"
+              }
+            ],
+            "total_bytes": 16,
+            "span_bytes": 16,
+            "non_contiguous": false,
+            "contains_entry": true
+          }
+        },
+        "instructions": [
+          "0x8000315c: lfd f2, 0x0(r3)",
+          "0x80003160: fadd f1, f2, f1",
+          "0x80003164: stfd f1, 0x0(r3)",
+          "0x80003168: blr"
+        ],
+        "limitations": [
+          "Instruction text and ordering are Ghidra-specific representations.",
+          "The fast path does not invoke the decompiler or scan whole-program names and strings."
+        ]
+      },
+      "evidence_ids": [
+        "ev_49fc6b1892ada81ba07c48c4e9ec5a8941364ea9b797e22f591f22e51fe417df",
+        "ev_94fbd4da183f578a174878f02e22f4dc6531e85213bf5e50e9bc583aa770e22f"
+      ]
+    }
+  ]
+}

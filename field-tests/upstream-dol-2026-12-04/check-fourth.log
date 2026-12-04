@@ -1,0 +1,38 @@
+
+> rea-agents@6.4.0 precheck:fast
+> npm run deps:check
+
+
+> rea-agents@6.4.0 deps:check
+> node scripts/check-dependency-install.mjs
+
+
+> rea-agents@6.4.0 check:fast
+> turbo run typecheck lint --output-logs=errors-only
+
+
+   • turbo 2.11.7
+   • Running typecheck, lint
+   • Remote caching disabled
+
+typecheck: cache miss, executing 16c2a7ab2ef3d422
+typecheck: 
+typecheck: > rea-agents@6.4.0 typecheck
+typecheck: > tsc --noEmit
+typecheck: 
+typecheck: src/ghidra/GhidraDolIntegration.test.ts(42,44): error TS2379: Argument of type '{ projectRoot: string; targetPath: string; bridgeScriptPath: string; descriptorPath: string; ghidraLogPath: string; scriptLogPath: string; gamecubeDol: GamecubeDolAdmission; ... 5 more ...; languageOverride?: never; } | { ...; } | { ...; } | { ...; } | { ...; }' is not assignable to parameter of type 'GhidraHeadlessArgumentOptions' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.
+typecheck:   Type '{ projectRoot: string; targetPath: string; bridgeScriptPath: string; descriptorPath: string; ghidraLogPath: string; scriptLogPath: string; gamecubeDol: GamecubeDolAdmission; seedPath: string; dolPath: undefined; platform?: never; packedProgramPath?: never; dosMz?: never; languageOverride?: never; }' is not assignable to type 'GhidraHeadlessArgumentOptions' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.
+typecheck:     Types of property 'dolPath' are incompatible.
+typecheck:       Type 'undefined' is not assignable to type 'string'.
+typecheck: tests/boundary/filesystem/gamecubeDolTarget.test.ts(32,73): error TS2322: Type '{ entry_point: string; architecture?: never; load_address?: never; } | { entry_point?: never; architecture: string; load_address?: never; } | { entry_point?: never; architecture?: never; load_address: string; }' is not assignable to type 'Partial<{ architecture: "6502" | "arm" | "arm64" | "m68k" | "x86" | "x86_64"; load_address: string; entry_point: string; }> | undefined'.
+typecheck:   Type '{ entry_point?: never; architecture: string; load_address?: never; }' is not assignable to type 'Partial<{ architecture: "6502" | "arm" | "arm64" | "m68k" | "x86" | "x86_64"; load_address: string; entry_point: string; }>' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.
+typecheck:     Types of property 'architecture' are incompatible.
+typecheck:       Type 'string' is not assignable to type '"6502" | "arm" | "arm64" | "m68k" | "x86" | "x86_64"'.
+typecheck:  ERROR  command (/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/rea-local/) /usr/local/bin/npm run typecheck exited (1)
+
+ Tasks:    1 successful, 2 total
+Cached:    0 cached, 2 total
+  Time:    7.224s 
+Failed:    //#typecheck
+
+ ERROR  run failed: command  exited (1)

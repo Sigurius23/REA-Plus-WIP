@@ -1,0 +1,155 @@
+
+> rea-agents@6.4.0 test:focused
+> node scripts/run-development-tests.mjs focused src/domain/gamecubeDol.test.ts src/domain/gamecubeDolAdmission.test.ts src/ghidra/GhidraDolLoadImage.test.ts src/ghidra/GhidraDolIntegration.test.ts src/application/binary/DolSubjectRetention.test.ts src/application/binary/RawSubjectRetention.test.ts src/domain/analysisSnapshot.test.ts src/ghidra/GhidraRawLoadImage.test.ts src/ghidra/GhidraLoadImageValues.test.ts src/ghidra/GhidraPowerPcIntegration.test.ts src/ghidra/GhidraPowerPcProfile.test.ts src/ghidra/GhidraRiscvProfile.test.ts src/ghidra/GhidraSnapshotCache.test.ts tests/boundary/filesystem/stableFileHash.test.ts tests/boundary/filesystem/gamecubeDolTarget.test.ts tests/boundary/filesystem/rawBinaryTarget.test.ts tests/boundary/providers/ghidra/ghidraLauncher.test.ts tests/boundary/mcp/compactInputSchemaMcp.test.ts tests/boundary/mcp/outputSchemaSemanticConstraints.test.ts tests/boundary/mcp/toolSchemaValidity.test.ts
+
+Focused tests: src/domain/gamecubeDol.test.ts, src/domain/gamecubeDolAdmission.test.ts, src/ghidra/GhidraDolLoadImage.test.ts, src/ghidra/GhidraDolIntegration.test.ts, src/application/binary/DolSubjectRetention.test.ts, src/application/binary/RawSubjectRetention.test.ts, src/domain/analysisSnapshot.test.ts, src/ghidra/GhidraRawLoadImage.test.ts, src/ghidra/GhidraLoadImageValues.test.ts, src/ghidra/GhidraPowerPcIntegration.test.ts, src/ghidra/GhidraPowerPcProfile.test.ts, src/ghidra/GhidraRiscvProfile.test.ts, src/ghidra/GhidraSnapshotCache.test.ts, tests/boundary/filesystem/stableFileHash.test.ts, tests/boundary/filesystem/gamecubeDolTarget.test.ts, tests/boundary/filesystem/rawBinaryTarget.test.ts, tests/boundary/providers/ghidra/ghidraLauncher.test.ts, tests/boundary/mcp/compactInputSchemaMcp.test.ts, tests/boundary/mcp/outputSchemaSemanticConstraints.test.ts, tests/boundary/mcp/toolSchemaValidity.test.ts
+
+   • turbo 2.11.7
+   • Running artifacts:skills, artifacts:mcp-catalog
+   • Remote caching disabled
+
+metadata:check: cache miss, executing 91e3209952bf5323
+metadata:check: 
+metadata:check: > rea-agents@6.4.0 metadata:check
+metadata:check: > node scripts/generate-package-metadata.mjs --check
+metadata:check: 
+compile: cache miss, executing 28bb7261915b8ff3
+compile: 
+compile: > rea-agents@6.4.0 compile
+compile: > node scripts/clean-build-output.mjs && tsc -p tsconfig.build.json
+compile: 
+artifacts:mcp-catalog: cache miss, executing 0c5488258ef3e6c6
+artifacts:skills: cache miss, executing 4cc6c3f152d7a499
+artifacts:mcp-catalog: 
+artifacts:mcp-catalog: > rea-agents@6.4.0 artifacts:mcp-catalog
+artifacts:mcp-catalog: > node scripts/generate-mcp-tool-catalog.mjs
+artifacts:mcp-catalog: 
+artifacts:skills: 
+artifacts:skills: > rea-agents@6.4.0 artifacts:skills
+artifacts:skills: > node scripts/generate-skill-metadata.mjs
+artifacts:skills: 
+
+ Tasks:    4 successful, 4 total
+Cached:    0 cached, 4 total
+  Time:    6.367s 
+
+
+ RUN  v5.0.3 /Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/rea-local
+
+ ✓ |adapters| src/ghidra/GhidraLoadImageValues.test.ts (38 tests) 30ms
+ ✓ |adapters| src/ghidra/GhidraSnapshotCache.test.ts (5 tests) 63ms
+ ✓ |adapters| src/ghidra/GhidraRawLoadImage.test.ts (20 tests) 13ms
+ ✓ |adapters| src/ghidra/GhidraPowerPcIntegration.test.ts (23 tests) 26ms
+ ✓ |adapters| src/ghidra/GhidraPowerPcProfile.test.ts (11 tests) 4ms
+ ✓ |adapters| src/ghidra/GhidraDolIntegration.test.ts (10 tests) 22ms
+ ✓ |adapters| src/ghidra/GhidraDolLoadImage.test.ts (12 tests) 15ms
+ ✓ |adapters| src/ghidra/GhidraRiscvProfile.test.ts (17 tests) 4ms
+ ✓ |boundary| tests/boundary/providers/ghidra/ghidraLauncher.test.ts (17 tests | 1 skipped) 11ms
+ ✓ |boundary| tests/boundary/filesystem/stableFileHash.test.ts (1 test) 10ms
+ ✓ |boundary| tests/boundary/filesystem/rawBinaryTarget.test.ts (2 tests) 9ms
+ ✓ |domain| src/domain/analysisSnapshot.test.ts (6 tests) 42ms
+ ✓ |boundary| tests/boundary/filesystem/gamecubeDolTarget.test.ts (1 test) 10ms
+ ✓ |domain| src/domain/gamecubeDolAdmission.test.ts (29 tests) 9ms
+ ✓ |domain| src/domain/gamecubeDol.test.ts (12 tests) 3ms
+ ❯ |mcp-boundary| tests/boundary/mcp/compactInputSchemaMcp.test.ts (8 tests | 2 failed) 2619ms
+   ❯ MCP compact input schema profile (6)
+     ✓ advertises every tool input schema within the provider budget 547ms
+     ✓ keeps output schemas and tool descriptions identical to the default profile 672ms
+     ✓ keeps compact schemas valid and accepting canonical examples 707ms
+     × reduces at most the structurally oversized tools 300ms
+     × retains parameter types and avoids client-side reference expansion 314ms
+     ✓ parses the profile selection the server startup reads 1ms
+   ✓ MCP compact input schema canonical enforcement (2)
+     ✓ still rejects canonical-invalid arguments the compact advertisement accepts 65ms
+     ✓ compacts plain standard schemas that are not Zod instances 11ms
+ ✓ |mcp-boundary| tests/boundary/mcp/toolSchemaValidity.test.ts (8 tests) 2678ms
+   ✓ MCP JSON Schema validity (2)
+     ✓ advertises valid input and output schemas for every canonical tool 890ms
+   ✓ MCP root input schemas (1)
+     ✓ advertises object roots while enforcing union requirements at runtime 1191ms
+   ✓ MCP process input JSON Schema (1)
+     ✓ advertises process strings without weakening terminal input 305ms
+ ✓ |mcp-boundary| tests/boundary/mcp/outputSchemaSemanticConstraints.test.ts (1 test) 87ms
+ ✓ |services| src/application/binary/DolSubjectRetention.test.ts (1 test) 6ms
+ ✓ |services| src/application/binary/RawSubjectRetention.test.ts (1 test) 4ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |mcp-boundary| tests/boundary/mcp/compactInputSchemaMcp.test.ts > MCP compact input schema profile > reduces at most the structurally oversized tools
+AssertionError: expected [ …(17) ] to deeply equal [ …(6) ]
+
+- Expected
++ Received
+
+  [
+    "build_reconstruction_obligation_ledger",
+    "capture_browser_scenario",
+    "compare_application_versions",
++   "compare_artifacts",
++   "compare_functions",
++   "compare_javascript_export_shapes",
++   "compare_managed_members",
++   "compare_process_captures",
++   "compare_source_to_bundle",
+    "compare_web_captures",
++   "correlate_static_and_runtime",
+    "evaluate_reconstruction_coverage",
++   "inspect_analysis_view",
+    "project_managed_application_graph",
++   "reconcile_javascript_runtime",
++   "trace_application_feature",
++   "verify_managed_native_boundaries",
+  ]
+
+ ❯ tests/boundary/mcp/compactInputSchemaMcp.test.ts:136:28
+    134|       if (presentation === "reduced") reduced.push(tool.name);
+    135|     }
+    136|     expect(reduced.sort()).toEqual([
+       |                            ^
+    137|       "build_reconstruction_obligation_ledger",
+    138|       "capture_browser_scenario",
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |mcp-boundary| tests/boundary/mcp/compactInputSchemaMcp.test.ts > MCP compact input schema profile > retains parameter types and avoids client-side reference expansion
+AssertionError: expected { Object (left, right) } to match object { left: { properties: { …(1) } } }
+(5 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+    "left": {
+-     "properties": {
+-       "normalized_result": {
+-         "type": [
+-           "null",
+-           "boolean",
+-           "object",
+-           "array",
+-           "number",
+-           "string",
+-         ],
+-       },
+-     },
++     "description": "Left-hand input used for comparison or differential execution.",
++     "type": "object",
+    },
+  }
+
+ ❯ tests/boundary/mcp/compactInputSchemaMcp.test.ts:162:48
+    160|       ({ name }) => name === "compare_managed_members",
+    161|     );
+    162|     expect(comparison?.inputSchema.properties).toMatchObject({
+       |                                                ^
+    163|       left: {
+    164|         properties: {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed | 19 passed (20)
+      Tests  2 failed | 220 passed | 1 skipped (223)
+   Start at  15:10:20
+   Duration  6.70s (tests 48%, import 27%, transform 24%, worker 1%)
+

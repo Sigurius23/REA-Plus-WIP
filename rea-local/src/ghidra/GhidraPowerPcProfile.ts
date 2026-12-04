@@ -10,8 +10,10 @@ export const ghidraPowerPcUnsupportedReason = (
 ): string | null => {
   if (target.kind !== "executable" || target.architecture !== "powerpc")
     return null;
+  if (target.format !== "elf")
+    return "PowerPC ELF analysis requires EM_PPC ELF header metadata; other selected formats use their own qualified profiles.";
   const metadata = target.powerpc;
-  if (target.format !== "elf" || metadata === undefined)
+  if (metadata === undefined)
     return "PowerPC analysis requires EM_PPC ELF header metadata; the family name alone does not establish a processor or ABI.";
   if (metadata.elfClass !== 32)
     return "This Ghidra PowerPC lane supports ELF32 only; ELF64 and EM_PPC64 require separate verification.";
@@ -43,6 +45,7 @@ export const ghidraPowerPcProfileParameters = (
   if (
     target.kind !== "executable" ||
     target.architecture !== "powerpc" ||
+    target.format !== "elf" ||
     target.powerpc === undefined
   )
     return {};

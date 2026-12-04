@@ -1,4 +1,8 @@
-import { hashOpenedRegularFile } from "../filesystem/StableFileHash.js";
+import {
+  hashOpenedRegularFileRanges,
+  type StableHashRange,
+  type StableFileRangeDigests,
+} from "../filesystem/StableFileHash.js";
 import {
   ghidraCheckpointFailure,
   GhidraCheckpoint,
@@ -324,6 +328,17 @@ export class GhidraClient {
       GhidraSessionError
     >
   > {
+    const result = await this.hashTargetSnapshotRanges([], signal);
+    return result.ok
+      ? ok({ sha256: result.value.sha256, bytes: result.value.bytes })
+      : result;
+  }
+
+  /** Independent captured-file identity and format-declared byte slices. */
+  async hashTargetSnapshotRanges(
+    ranges: readonly StableHashRange[],
+    signal?: AbortSignal,
+  ): Promise<Result<StableFileRangeDigests, GhidraSessionError>> {
     if (this.#snapshotPath === undefined)
       return err(
         this.#failure(
@@ -342,15 +357,16 @@ export class GhidraClient {
       let outcome:
         | {
             readonly kind: "complete";
-            readonly value: { sha256: string; bytes: number };
+            readonly value: StableFileRangeDigests;
           }
         | { readonly kind: "failed"; readonly cause: unknown };
       try {
         outcome = {
           kind: "complete",
-          value: await hashOpenedRegularFile(
+          value: await hashOpenedRegularFileRanges(
             handle,
             this.#snapshotPath,
+            ranges,
             signal,
           ),
         };
@@ -392,7 +408,7 @@ export class GhidraClient {
       return err(
         this.#failure(
           signal?.aborted === true ? "cancelled" : "protocol",
-          "Ghidra target snapshot could not be hashed for raw import verification",
+          "Ghidra target snapshot could not be hashed for import verification",
           cause,
         ),
       );

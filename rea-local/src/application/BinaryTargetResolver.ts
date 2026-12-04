@@ -3,6 +3,8 @@ import {
   rawBinarySelectionInputSchema,
 } from "../domain/rawBinary.js";
 import type { RawBinarySelectionInput } from "../domain/rawBinary.js";
+import { admitGamecubeDol } from "../domain/gamecubeDolAdmission.js";
+import { DOL_HEADER_SIZE } from "../domain/gamecubeDol.js";
 import { hasAndroidBootImageMagic } from "../domain/firmware/androidBootImage.js";
 import { hasAndroidOtaPayloadMagic } from "../domain/firmware/androidOtaImage.js";
 import { espFlashSelectionInputSchema } from "../domain/targetFormatSelection.js";
@@ -70,7 +72,7 @@ export interface BinaryTargetResolverOptions {
   readonly hostArchitecture?: NodeJS.Architecture;
   readonly targetKind?: BinaryTarget["kind"];
   readonly formatHint?: TargetFormatHint;
-  readonly rawBinarySelection?: Partial<RawBinarySelectionInput>;
+  readonly loadSelection?: Partial<RawBinarySelectionInput>;
   readonly espFlashSelection?: EspFlashSelectionInput;
   /** Staging root for container-member extraction; unset uses a sibling directory. */
   readonly stagingDir?: string;
@@ -106,16 +108,20 @@ export const parseBinaryTarget = async (
   );
   if (!flash.success)
     return err(new BinaryTargetError(input, flash.error.message));
-  if (options.rawBinarySelection !== undefined && formatHint !== "raw-binary")
+  if (
+    options.loadSelection !== undefined &&
+    formatHint !== "raw-binary" &&
+    formatHint !== "gamecube-dol"
+  )
     return err(
       new BinaryTargetError(
         input,
-        "Raw CPU/load/entry selection requires format=raw-binary",
+        "CPU/load/entry selection requires format=raw-binary; only entry_point is allowed with format=gamecube-dol",
       ),
     );
   const rawSelection =
     formatHint === "raw-binary"
-      ? rawBinarySelectionInputSchema.safeParse(options.rawBinarySelection)
+      ? rawBinarySelectionInputSchema.safeParse(options.loadSelection)
       : undefined;
   if (rawSelection !== undefined && !rawSelection.success)
     return err(new BinaryTargetError(input, rawSelection.error.message));
@@ -125,11 +131,15 @@ export const parseBinaryTarget = async (
       ? fragment.container
       : resolve(cwd, fragment.container);
     if (await isExistingRegularFile(containerInput)) {
-      if (formatHint === "esp-flash-image" || formatHint === "raw-binary")
+      if (
+        formatHint === "esp-flash-image" ||
+        formatHint === "raw-binary" ||
+        formatHint === "gamecube-dol"
+      )
         return err(
           new BinaryTargetError(
             input,
-            "Explicit flash/raw interpretation requires the complete regular file, not an archive member selector",
+            "Explicit flash/raw/DOL interpretation requires the complete regular file, not an archive member selector",
           ),
         );
       const member = validateMemberSelector(fragment.member, input);
@@ -160,11 +170,14 @@ export const parseBinaryTarget = async (
     throwIfTargetResolutionCancelled(signal);
     const canonical = await realpath(candidate);
     throwIfTargetResolutionCancelled(signal);
-    if (formatHint === "raw-binary" && !(await stat(canonical)).isFile())
+    if (
+      (formatHint === "raw-binary" || formatHint === "gamecube-dol") &&
+      !(await stat(canonical)).isFile()
+    )
       return err(
         new BinaryTargetError(
           input,
-          "raw-binary requires an explicit regular file, not an application bundle or directory",
+          "Raw/DOL interpretation requires an explicit regular file, not an application bundle or directory",
         ),
       );
     const resolved = await resolveAppBundle(canonical);
@@ -230,6 +243,47 @@ export const parseBinaryTarget = async (
           architecture: admitted.value.architecture,
           availableArchitectures: [admitted.value.architecture],
           rawBinary: admitted.value,
+        });
+      }
+      if (formatHint === "gamecube-dol") {
+        if (targetKind !== undefined && targetKind !== "executable")
+          return err(
+            new BinaryTargetError(
+              path,
+              "gamecube-dol requires an executable analysis target kind",
+            ),
+          );
+        if (
+          options.loadSelection?.architecture !== undefined ||
+          options.loadSelection?.load_address !== undefined
+        )
+          return err(
+            new BinaryTargetError(
+              path,
+              "DOL architecture and section mappings come from the selected format/header; architecture and load_address are not accepted",
+            ),
+          );
+        const header = Buffer.alloc(DOL_HEADER_SIZE);
+        const read = await handle.read(header, 0, header.length, 0);
+        throwIfTargetResolutionCancelled(signal);
+        const admitted = admitGamecubeDol({
+          bytes: header.subarray(0, read.bytesRead),
+          fileSize: metadata.size,
+          ...(options.loadSelection?.entry_point === undefined
+            ? {}
+            : { entryPoint: options.loadSelection.entry_point }),
+        });
+        if (!admitted.ok)
+          return err(new BinaryTargetError(path, admitted.error.reason));
+        return ok({
+          path,
+          sourcePath: canonical,
+          sha256: await sha256Handle(handle, path, metadata, signal),
+          kind: "executable",
+          format: "gamecube-dol",
+          architecture: "powerpc",
+          availableArchitectures: ["powerpc"],
+          gamecubeDol: admitted.value,
         });
       }
       if (formatHint === "dos-com") {
@@ -388,6 +442,7 @@ const detectArtifactFormat = async (
       | "dos-mz"
       | "dos-com"
       | "raw-binary"
+      | "gamecube-dol"
       | "dex"
     >
   | undefined
@@ -484,6 +539,7 @@ const isArchiveFormat = (
     | "dos-mz"
     | "dos-com"
     | "raw-binary"
+    | "gamecube-dol"
     | "dex"
   >,
 ): format is Exclude<

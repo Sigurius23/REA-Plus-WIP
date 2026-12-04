@@ -61,6 +61,11 @@ explicit path or endpoint and do not need it.
   explicit `architecture`, `load_address` and independent `entry_point`; choose
   Ghidra. No CPU/board detection or device execution is implied. ARM is A32 LE;
   Thumb and alternate-endian variants need separate support.
+- DOL with declared section addresses: explicitly select `format: gamecube-dol`
+  and Ghidra. The bounded PPC32 BE profile maps cached MEM1 sections and exact
+  uninitialized BSS gaps. Optional `entry_point` must equal the header entry;
+  caller spelling and omission remain evidence. No filename detection, Gekko
+  extension, boot or device behavior is established.
 - Firmware image: `inspect_firmware_regions` when advertised. Use
   `extract_firmware` when extraction is requested, with a caller-selected new
   absolute output directory. These tools use caller-supplied Binwalk/Unblob on

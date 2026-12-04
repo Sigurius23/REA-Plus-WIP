@@ -40,5 +40,6 @@ ET_EXEC alone does not establish static linkage: admission does not inspect
 `PT_INTERP` or dynamic dependencies. ELF load-image inspection retains useful
 observations with an unsupported verification status. Small-data anchors,
 runtime values, devices, external calls and boot behavior remain unknown.
-No target code is executed. Explicit DOL section/BSS loading is a separate
-follow-up; this ELF profile does not admit a DOL or console disc image.
+No target code is executed. Explicit [DOL section/BSS loading](ghidra-dol.md)
+uses a separate caller-selected profile; this ELF profile does not admit DOL
+or console disc images.

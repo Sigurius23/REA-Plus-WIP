@@ -23,7 +23,8 @@ import {
 export const ghidraProcessorUnsupportedReason = (
   target: BinaryTarget,
 ): string | null => {
-  if (target.kind !== "executable") return null;
+  if (target.kind !== "executable" || target.format === "gamecube-dol")
+    return null;
   if (target.architecture === "riscv")
     return ghidraRiscvUnsupportedReason(target);
   if (target.architecture === "powerpc")
@@ -35,6 +36,7 @@ export const ghidraProcessorUnsupportedReason = (
 /** Recognition remains separate from admission, including refused ELF flags. */
 export const isGhidraHeaderPinnedElfTarget = (target: BinaryTarget): boolean =>
   target.kind === "executable" &&
+  target.format === "elf" &&
   (target.architecture === "riscv" || target.architecture === "powerpc");
 
 interface GhidraHeaderPinnedElfProfile {
@@ -48,7 +50,7 @@ interface GhidraHeaderPinnedElfProfile {
 export const ghidraHeaderPinnedElfProfile = (
   target: BinaryTarget,
 ): GhidraHeaderPinnedElfProfile | undefined => {
-  if (target.kind !== "executable") return undefined;
+  if (target.kind !== "executable" || target.format !== "elf") return undefined;
   if (target.architecture === "riscv") {
     const language = ghidraRiscvLanguageOverride(target);
     return language === undefined

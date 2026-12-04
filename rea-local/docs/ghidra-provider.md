@@ -568,6 +568,9 @@ first requested read completes.
 For header-derived PowerPC32 BE ELF admission and its explicit ISA/ABI limits,
 see [PowerPC ELF analysis](ghidra-powerpc.md).
 
+For explicit DOL section/BSS loading, caller entry provenance and the cached
+MEM1 boundary, see [DOL analysis](ghidra-dol.md).
+
 For header-derived RV32/RV64 double-float ELF admission and its explicit ISA
 and linkage limits, see [RISC-V ELF analysis](ghidra-riscv.md).
 

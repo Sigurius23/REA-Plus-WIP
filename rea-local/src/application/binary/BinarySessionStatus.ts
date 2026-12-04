@@ -95,6 +95,9 @@ export const binarySessionStatus = ({
         ...(target.rawBinary === undefined
           ? {}
           : { raw_binary: target.rawBinary }),
+        ...(target.gamecubeDol === undefined
+          ? {}
+          : { gamecube_dol: target.gamecubeDol }),
         ...(target.espFlashSelection === undefined
           ? {}
           : { esp_flash_selection: target.espFlashSelection }),

@@ -1,4 +1,7 @@
-import { rawBinarySelectionInputSchema } from "../domain/rawBinary.js";
+import {
+  rawBinarySelectionInputSchema,
+  rawBinaryAddressSchema,
+} from "../domain/rawBinary.js";
 import { isAbsolute } from "node:path";
 import {
   espFlashSelectionInputSchema,
@@ -45,7 +48,7 @@ const ordinaryOpenBinaryInputSchema = z
     ...espFlashSelectionInputSchema.shape,
     staging_dir: stagingDirSchema.optional(),
     format: targetFormatHintSchema
-      .exclude(["raw-binary"])
+      .exclude(["raw-binary", "gamecube-dol"])
       .optional()
       .describe(
         "Explicit dos-com or esp-flash-image interpretation; omission preserves header-based detection",
@@ -71,6 +74,17 @@ export const openBinaryInputSchema = z.discriminatedUnion("format", [
     path: binaryTargetPathSchema,
     format: z.literal("raw-binary"),
     ...rawBinarySelectionInputSchema.shape,
+    provider_id: analysisProviderSelectorSchema.optional(),
+    snapshot_path: snapshotPathSchema.optional(),
+  }),
+  z.strictObject({
+    path: binaryTargetPathSchema,
+    format: z.literal("gamecube-dol"),
+    entry_point: rawBinaryAddressSchema
+      .exactOptional()
+      .describe(
+        "Optional entry declaration; must equal the DOL header entry. Original spelling and omission are preserved.",
+      ),
     provider_id: analysisProviderSelectorSchema.optional(),
     snapshot_path: snapshotPathSchema.optional(),
   }),

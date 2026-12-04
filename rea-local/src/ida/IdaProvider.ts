@@ -101,6 +101,14 @@ export class IdaProvider implements AnalysisProviderCandidate {
       target_kind: target.kind,
       target_format: target.format,
     };
+    if (target.format === "raw-binary" || target.format === "gamecube-dol")
+      return {
+        status: "unsupported",
+        code: "target_format_unsupported",
+        reason:
+          "Explicit raw/DOL mapping is qualified only for the Ghidra provider; select Ghidra.",
+        diagnostics,
+      };
     if (
       target.kind === "executable" &&
       (target.architecture === "riscv" || target.architecture === "powerpc")
@@ -111,14 +119,7 @@ export class IdaProvider implements AnalysisProviderCandidate {
         reason: `This adapter has no qualified ${target.architecture === "riscv" ? "RISC-V" : "PowerPC"} lane; select the bounded Ghidra ELF profile.`,
         diagnostics,
       };
-    if (target.format === "raw-binary")
-      return {
-        status: "unsupported",
-        code: "target_format_unsupported",
-        reason:
-          "Explicit raw mapping is qualified only for the Ghidra provider; select Ghidra.",
-        diagnostics,
-      };
+
     if (target.kind === "executable" && target.architecture === "mips")
       return {
         status: "unsupported",

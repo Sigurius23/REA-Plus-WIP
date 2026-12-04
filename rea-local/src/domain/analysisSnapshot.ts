@@ -1,3 +1,4 @@
+import { gamecubeDolAdmissionSchema } from "./gamecubeDolAdmission.js";
 import { rawBinaryAdmissionSchema } from "./rawBinary.js";
 import { espFlashSelectionInputSchema } from "./targetFormatSelection.js";
 import { binaryTargetFormatSchema } from "./binaryTargetFormats.js";
@@ -48,6 +49,7 @@ const architectureSchema = z.enum(BINARY_ARCHITECTURES);
 const kindSchema = z.enum(["executable", "database", "archive", "artifact"]);
 const subjectSchema = z.object({
   rawBinary: rawBinaryAdmissionSchema.exactOptional(),
+  gamecubeDol: gamecubeDolAdmissionSchema.exactOptional(),
   espFlashSelection: espFlashSelectionInputSchema.exactOptional(),
   path: z.string().min(1),
   sha256: digestSchema,
@@ -65,6 +67,7 @@ const subjectSchema = z.object({
 });
 const targetSchema = z.object({
   raw_binary: rawBinaryAdmissionSchema.exactOptional(),
+  gamecube_dol: gamecubeDolAdmissionSchema.exactOptional(),
   esp_flash_selection: espFlashSelectionInputSchema.exactOptional(),
   sha256: digestSchema,
   kind: kindSchema,
@@ -253,6 +256,9 @@ const snapshotContentDigest = (
             ...(execution.subject.rawBinary === undefined
               ? {}
               : { raw_binary: execution.subject.rawBinary }),
+            ...(execution.subject.gamecubeDol === undefined
+              ? {}
+              : { gamecube_dol: execution.subject.gamecubeDol }),
             ...(execution.subject.espFlashSelection === undefined
               ? {}
               : { esp_flash_selection: execution.subject.espFlashSelection }),
@@ -306,6 +312,9 @@ export const snapshotTarget = (
   ...(target.rawBinary === undefined
     ? {}
     : { raw_binary: structuredClone(target.rawBinary) }),
+  ...(target.gamecubeDol === undefined
+    ? {}
+    : { gamecube_dol: structuredClone(target.gamecubeDol) }),
   ...(target.espFlashSelection === undefined
     ? {}
     : { esp_flash_selection: structuredClone(target.espFlashSelection) }),
@@ -330,6 +339,7 @@ export const snapshotMatchesTarget = (
   target: BinaryTarget,
 ): boolean =>
   canonicalize(snapshot.raw_binary) === canonicalize(target.rawBinary) &&
+  canonicalize(snapshot.gamecube_dol) === canonicalize(target.gamecubeDol) &&
   canonicalize(snapshot.esp_flash_selection) ===
     canonicalize(target.espFlashSelection) &&
   snapshot.sha256 === target.sha256 &&
@@ -720,6 +730,8 @@ const isCorrespondingEvidence = (
   evidence.authority === "shipped-artifact" &&
   canonicalize(evidence.subject?.raw_binary) ===
     canonicalize(snapshot.target.raw_binary) &&
+  canonicalize(evidence.subject?.gamecube_dol) ===
+    canonicalize(snapshot.target.gamecube_dol) &&
   canonicalize(evidence.subject?.esp_flash_selection) ===
     canonicalize(snapshot.target.esp_flash_selection) &&
   evidence.subject?.digest.sha256 === snapshot.target.sha256 &&
@@ -800,6 +812,8 @@ const isWorkflowEvidence = (
   evidence.authority === "shipped-artifact" &&
   canonicalize(evidence.subject?.raw_binary) ===
     canonicalize(snapshot.target.raw_binary) &&
+  canonicalize(evidence.subject?.gamecube_dol) ===
+    canonicalize(snapshot.target.gamecube_dol) &&
   canonicalize(evidence.subject?.esp_flash_selection) ===
     canonicalize(snapshot.target.esp_flash_selection) &&
   evidence.subject?.digest.sha256 === snapshot.target.sha256 &&
@@ -833,6 +847,9 @@ const evidenceContentMetadata = (evidence: Evidence) => ({
           ...(evidence.subject.raw_binary === undefined
             ? {}
             : { raw_binary: evidence.subject.raw_binary }),
+          ...(evidence.subject.gamecube_dol === undefined
+            ? {}
+            : { gamecube_dol: evidence.subject.gamecube_dol }),
           ...(evidence.subject.esp_flash_selection === undefined
             ? {}
             : { esp_flash_selection: evidence.subject.esp_flash_selection }),

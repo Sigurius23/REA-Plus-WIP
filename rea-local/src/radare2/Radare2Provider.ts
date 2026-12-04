@@ -134,6 +134,14 @@ export class Radare2Provider implements AnalysisProviderCandidate {
       target_format: target.format,
       architecture: target.kind === "executable" ? target.architecture : null,
     };
+    if (target.format === "raw-binary" || target.format === "gamecube-dol")
+      return {
+        status: "unsupported",
+        code: "target_format_unsupported",
+        reason:
+          "Explicit raw/DOL mapping is qualified only for the Ghidra provider; select Ghidra.",
+        diagnostics,
+      };
     if (
       target.kind === "executable" &&
       (target.architecture === "riscv" || target.architecture === "powerpc")
@@ -144,14 +152,7 @@ export class Radare2Provider implements AnalysisProviderCandidate {
         reason: `The radare2 adapter has no qualified ${target.architecture === "riscv" ? "RISC-V" : "PowerPC"} lane; select the bounded Ghidra ELF profile.`,
         diagnostics,
       };
-    if (target.format === "raw-binary")
-      return {
-        status: "unsupported",
-        code: "target_format_unsupported",
-        reason:
-          "Explicit raw mapping is qualified only for the Ghidra provider; select Ghidra.",
-        diagnostics,
-      };
+
     if (target.kind !== "executable")
       return {
         status: "unsupported",

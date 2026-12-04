@@ -10,6 +10,7 @@ export const binaryTargetFormatSchema = z.enum({
   "dos-mz": "dos-mz",
   "dos-com": "dos-com",
   "raw-binary": "raw-binary",
+  "gamecube-dol": "gamecube-dol",
   dex: "dex",
   zip: "zip",
   ipa: "ipa",
