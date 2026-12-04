@@ -1,10 +1,23 @@
 import type { BinaryTarget } from "../domain/binaryTargetTypes.js";
+import type { GhidraLanguageOverride } from "../config/ghidraLanguageOverride.js";
+import type { JsonValue } from "../domain/jsonValue.js";
 import { ghidraMipsUnsupportedReason } from "./GhidraMipsProfile.js";
 import {
   ghidraPspUnsupportedReason,
   isGhidraPspTarget,
 } from "./GhidraPspProfile.js";
-import { ghidraRiscvUnsupportedReason } from "./GhidraRiscvProfile.js";
+import {
+  ghidraRiscvUnsupportedReason,
+  ghidraRiscvLanguageOverride,
+  ghidraRiscvProfileParameters,
+  ghidraRiscvLimitations,
+} from "./GhidraRiscvProfile.js";
+import {
+  ghidraPowerPcUnsupportedReason,
+  ghidraPowerPcLanguage,
+  ghidraPowerPcProfileParameters,
+  ghidraPowerPcLimitations,
+} from "./GhidraPowerPcProfile.js";
 
 /** Route processor declarations to their qualified interpretation owner. */
 export const ghidraProcessorUnsupportedReason = (
@@ -13,6 +26,50 @@ export const ghidraProcessorUnsupportedReason = (
   if (target.kind !== "executable") return null;
   if (target.architecture === "riscv")
     return ghidraRiscvUnsupportedReason(target);
+  if (target.architecture === "powerpc")
+    return ghidraPowerPcUnsupportedReason(target);
   if (isGhidraPspTarget(target)) return ghidraPspUnsupportedReason(target);
   return ghidraMipsUnsupportedReason(target);
+};
+
+/** Recognition remains separate from admission, including refused ELF flags. */
+export const isGhidraHeaderPinnedElfTarget = (target: BinaryTarget): boolean =>
+  target.kind === "executable" &&
+  (target.architecture === "riscv" || target.architecture === "powerpc");
+
+interface GhidraHeaderPinnedElfProfile {
+  readonly languageSelection: "riscv-elf-header-v1" | "powerpc-elf-header-v1";
+  readonly language: Readonly<Required<GhidraLanguageOverride>>;
+  readonly parameters: Readonly<Record<string, JsonValue>>;
+  readonly limitations: readonly string[];
+}
+
+/** One effective-language owner for the qualified header-pinned ELF families. */
+export const ghidraHeaderPinnedElfProfile = (
+  target: BinaryTarget,
+): GhidraHeaderPinnedElfProfile | undefined => {
+  if (target.kind !== "executable") return undefined;
+  if (target.architecture === "riscv") {
+    const language = ghidraRiscvLanguageOverride(target);
+    return language === undefined
+      ? undefined
+      : {
+          languageSelection: "riscv-elf-header-v1",
+          language,
+          parameters: ghidraRiscvProfileParameters(target),
+          limitations: ghidraRiscvLimitations(target),
+        };
+  }
+  if (target.architecture === "powerpc") {
+    const language = ghidraPowerPcLanguage(target);
+    return language === undefined
+      ? undefined
+      : {
+          languageSelection: "powerpc-elf-header-v1",
+          language,
+          parameters: ghidraPowerPcProfileParameters(target),
+          limitations: ghidraPowerPcLimitations(target),
+        };
+  }
+  return undefined;
 };

@@ -1,4 +1,4 @@
-# Arc / REA+ handoff — updated 2026-12-03
+# Arc / REA+ handoff — updated 2026-12-04
 
 ## Start here
 
@@ -28,6 +28,53 @@ URLs, use accounts/profiles, submit requests to its services, or collect live
 UI/runtime behavior.** Owned source fixtures were compiled/analyzed and, where explicitly stated,
 replayed inside the bounded emulator; they were never launched as host programs. The earlier HeyClicky UI permission does not authorize Arc execution.
 
+## Latest PowerPC baseline integration (completed 2026-12-04)
+
+Read `field-tests/upstream-powerpc-2026-12-03.md`; the directory records the
+December 3 start and December 4 qualification. EM_PPC20 ELF32 BE ET_EXEC with
+flags zero pins `PowerPC:BE:32:default` / compiler `default`. ISA attributes,
+original ABI and linkage remain unknown. Generic PE/Mach-O/raw variants do not
+acquire PowerPC support; EM_PPC64=21 is not this family. All caller overrides
+and unqualified project/checkpoint/extension/Windows modes are refused.
+
+Shared pinning composition keeps existing RISC-V profile values unchanged and
+checks metadata, selection tag, loader and exact authenticated language/compiler.
+524 source tests pass / one platform skip; 75 PowerPC MCP calls (62 successful,
+13 expected refusals), 51 Evidence records, ten whole CLI/MCP pairs and twelve
+CLI refusals pass. All 25 snapshot records roundtrip exactly; provider/workflow
+cache entry counts are zero. Eight historical RISC-V Evidence records across
+four profiles and Arc's complete 2,518-instruction Evidence remain identical.
+Package/build/type/lint/docs/format/discovery gates pass. No target code executed.
+
+Frozen product runtime: `rea-local/.cache/upstream-powerpc-runtime-2026-12-04`;
+source parent `8d8ab4a6033e49840155c3e24271e323f0883d9b`. Two load bases use
+independent wrappers around relocation-free LLVM23.1.6 objects, not source-linked
+executables. The stock opinion leaves variant selection unspecified; no actual
+automatic e500 selection was established. All native Java bridge files are unchanged.
+
+The caller still decompiles as void while its leaf is inferred as integer;
+source LR/stack/control flow is qualified but original interprocedural R3 return
+typing is unresolved. Raw provider text equals normalized output; no REA+
+projection bug was established. See the exact signature-boundary receipt.
+
+Repeated ENOSPC interrupted initial checks; 458 byte-identical historical
+catalog copies were APFS-cloned with all paths/content retained, recovering
+about 2.8 GB. The first package gate failed with a Hopper launch error while
+space was exhausted; exact cause remains unproved. It also exposed a confirmed
+driver bug: failure skipped the final lineage audit. The repository driver now
+always attempts cleanup/audit, retains a failed workspace and preserves primary
+errors; six fault controls and a serial package repeat pass. This post-capture
+development-verifier source hash and fault controls are recorded separately;
+the immutable product runtime's original script copy is unchanged. Initial failed
+package lineage was not recorded.
+
+The first RISC-V regression plan accidentally retained the old snapshot output
+path. Existing-file refusal protected that capture; the corrected final lifecycle
+passed without overwriting it. Failed plans/logs remain alongside qualified results.
+
+Continue **explicit DOL section/BSS loading**. Advanced PowerPC/RISC-V/MIPS,
+full Arc persistence/features and Client unknown revision 3 remain open.
+
 ## Latest RISC-V baseline integration (completed 2026-12-03)
 
 Read `field-tests/upstream-riscv-2026-12-03.md` and its independent source/LLVM
@@ -55,7 +102,7 @@ catalog copies; every path and content hash was retained, recovering about
 1.7 GB. Failed sandbox tests and the CLI verifier's initial nonexistent-command
 attempt are retained alongside their qualified repeats.
 
-Continue PowerPC32 BE pinning, then DOL. RISC-V ISA/soft-float and expanded
+PowerPC32 BE pinning is now recorded above; continue DOL. RISC-V ISA/soft-float and expanded
 MIPS lanes remain independent follow-ups. Full Arc persistence/features and
 Client unknown revision 3 remain open.
 

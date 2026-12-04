@@ -1,0 +1,81 @@
+
+> rea-agents@6.4.0 verify:package
+> npm run build:cached && node scripts/verify-package.mjs
+
+
+> rea-agents@6.4.0 build:cached
+> node scripts/check-dependency-install.mjs && node scripts/run-exclusive.mjs artifacts turbo run artifacts:skills
+
+
+   • turbo 2.11.7
+   • Running artifacts:skills
+   • Remote caching disabled
+
+metadata:check: cache hit, replaying logs c88eb230cfbc0e3a
+metadata:check: 
+metadata:check: > rea-agents@6.4.0 metadata:check
+metadata:check: > node scripts/generate-package-metadata.mjs --check
+metadata:check: 
+compile: cache hit, replaying logs 8b453567874239b0
+compile: 
+compile: > rea-agents@6.4.0 compile
+compile: > node scripts/clean-build-output.mjs && tsc -p tsconfig.build.json
+compile: 
+artifacts:skills: cache hit, replaying logs c9eebe30d9efbe69
+artifacts:skills: 
+artifacts:skills: > rea-agents@6.4.0 artifacts:skills
+artifacts:skills: > node scripts/generate-skill-metadata.mjs
+artifacts:skills: 
+
+ Tasks:    3 successful, 3 total
+Cached:    3 cached, 3 total
+  Time:    517ms >>> FULL TURBO
+
+[verify:package] repository skill: start
+[verify:package] repository skill: complete (4276 ms)
+[verify:package] package archive: start
+[verify:package] package archive: complete (4169 ms)
+[verify:package] package environment: start
+[verify:package] package environment: complete (5 ms)
+[verify:package] package install: start
+[verify:package] package install: complete (16339 ms)
+[verify:package] package update: start
+[verify:package] package update: complete (14858 ms)
+[verify:package] MCP startup: start
+[verify:package] MCP startup: complete (2237 ms)
+[verify:package] MCP module loading: start
+[verify:package] MCP module loading: complete (9634 ms)
+[verify:package] package discovery: start
+[verify:package] package discovery: complete (5331 ms)
+[verify:package] artifact and Electron CLI: start
+[verify:package] artifact and Electron CLI: complete (14393 ms)
+[verify:package] managed analysis CLI: start
+[verify:package] managed analysis CLI: complete (9142 ms)
+[verify:package] unknown provider CLI: start
+[verify:package] unknown provider CLI: complete (1750 ms)
+[verify:package] platform CLI: start
+[verify:package] platform CLI: complete (21025 ms)
+[verify:package] capabilities and search CLI: start
+[verify:package] workspace cleanup: start
+[verify:package] workspace cleanup: complete (3197 ms)
+node:internal/errors:986
+  const err = new Error(message);
+              ^
+
+Error: Command failed: /var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-package-MaY58F/prefix/bin/rea search /Users/sigur/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin/node fixture --json
+
+    at genericNodeError (node:internal/errors:986:15)
+    at wrappedFn (node:internal/errors:540:14)
+    at ChildProcess.exithandler (node:child_process:417:12)
+    at ChildProcess.emit (node:events:514:28)
+    at maybeClose (node:internal/child_process:1172:16)
+    at ChildProcess._handle.onexit (node:internal/child_process:335:5) {
+  code: 1,
+  killed: false,
+  signal: null,
+  cmd: '/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-package-MaY58F/prefix/bin/rea search /Users/sigur/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin/node fixture --json',
+  stdout: '{"error":"Analysis failed","code":"provider_unavailable","category":"unavailable","message":"Hopper could not start. Check the launcher and target details, then retry opening the target.","retryable":true,"remediation":{"action":"Check the Hopper launcher and target details, then retry opening the target."},"details":{"stage":"launch","provider_state":"unknown","retry_action":"retry"}}\n',
+  stderr: ''
+}
+
+Node.js v24.22.3

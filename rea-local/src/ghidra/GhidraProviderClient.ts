@@ -1,10 +1,9 @@
 import { isDeepStrictEqual } from "node:util";
 import { ghidraRawBinaryLanguage } from "./GhidraRawBinaryLanguage.js";
 import {
-  ghidraRiscvLanguageOverride,
-  ghidraRiscvLimitations,
-  ghidraRiscvProfileParameters,
-} from "./GhidraRiscvProfile.js";
+  ghidraHeaderPinnedElfProfile,
+  isGhidraHeaderPinnedElfTarget,
+} from "./GhidraProcessorProfile.js";
 import { createAnalysisProfile } from "../domain/analysisProfile.js";
 import { ghidraCheckpointSelectionSchema } from "./GhidraCheckpoint.js";
 import { analysisErrorWithCleanupFailure } from "../domain/analysisErrorCleanup.js";
@@ -502,21 +501,22 @@ export const createGhidraProviderClient = (input: {
         }),
       );
   }
-  const riscvLanguage = ghidraRiscvLanguageOverride(target);
-  if (target.kind === "executable" && target.architecture === "riscv") {
-    const parameters = ghidraRiscvProfileParameters(target);
+  const headerProfile = ghidraHeaderPinnedElfProfile(target);
+  if (isGhidraHeaderPinnedElfTarget(target)) {
     if (
-      riscvLanguage === undefined ||
+      headerProfile === undefined ||
       config.ghidraLanguageOverride !== undefined ||
       config.ghidraCheckpointDir !== undefined ||
       config.ghidraExistingProject !== undefined ||
       config.ghidraNativeAotJar !== undefined ||
+      committedProfile.parameters.loader !== "auto-from-header" ||
       committedProfile.parameters.language_selection !==
-        "riscv-elf-header-v1" ||
-      committedProfile.parameters.language_id !== riscvLanguage.languageId ||
+        headerProfile.languageSelection ||
+      committedProfile.parameters.language_id !==
+        headerProfile.language.languageId ||
       committedProfile.parameters.compiler_spec_id !==
-        riscvLanguage.compilerSpecId ||
-      Object.entries(parameters).some(
+        headerProfile.language.compilerSpecId ||
+      Object.entries(headerProfile.parameters).some(
         ([key, value]) =>
           !isDeepStrictEqual(committedProfile.parameters[key], value),
       )
@@ -525,7 +525,7 @@ export const createGhidraProviderClient = (input: {
         new ProviderAdapterError("ghidra", "open_binary", {
           diagnostics: {
             reason:
-              "The committed RISC-V ELF metadata/language or import configuration differs from the admitted profile; reopen with the bounded fresh-import configuration.",
+              "The committed pinned ELF metadata/language or import configuration differs from the admitted profile; reopen with the bounded fresh-import configuration.",
           },
         }),
       );
@@ -544,7 +544,7 @@ export const createGhidraProviderClient = (input: {
         },
       }),
     );
-  const effectiveLanguage = riscvLanguage ?? languageOverride;
+  const effectiveLanguage = headerProfile?.language ?? languageOverride;
   const analysisTimeoutSeconds = config.ghidraAnalysisTimeoutSeconds;
   if (
     committedProfile.parameters.analysis_timeout_seconds !==
@@ -578,7 +578,7 @@ export const createGhidraProviderClient = (input: {
   // Replaced by the reported outcome once the session handshake is checked.
   const seedLimitations: string[] = [...ghidraSeedLimitations(seeds)];
   const targetLimitations = [
-    ...ghidraRiscvLimitations(target),
+    ...(headerProfile?.limitations ?? []),
     ...(target.format === "raw-binary"
       ? [
           "Raw binary is an explicit caller-selected analysis mapping, not format or CPU identification from the bytes. Both load address and instruction entry are declarations.",
@@ -649,11 +649,11 @@ export const createGhidraProviderClient = (input: {
         : "unix-socket",
     providerVersion: prerequisites.value.providerVersion,
     profileDigest: committedProfile.digest,
-    ...(riscvLanguage === undefined
+    ...(headerProfile === undefined
       ? {}
       : {
-          expectedLanguageId: riscvLanguage.languageId,
-          expectedCompilerSpecId: riscvLanguage.compilerSpecId,
+          expectedLanguageId: headerProfile.language.languageId,
+          expectedCompilerSpecId: headerProfile.language.compilerSpecId,
         }),
     ...(target.format === "raw-binary"
       ? {

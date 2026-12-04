@@ -1,0 +1,214 @@
+{
+  "runtime_root": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/rea-local/.cache/upstream-powerpc-runtime-2026-12-04",
+  "output_dir": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/field-tests/upstream-powerpc-2026-12-03/mcp-riscv-regression",
+  "oracle_receipt": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/field-tests/upstream-riscv-2026-12-03/fixture-oracles.json",
+  "oracle_receipt_sha256": "f8fca54337bc3e356f36bae107185673febe5117e27a00a76fca1e067ff2ae3d",
+  "target_executed": false,
+  "timeout_ms": 390000,
+  "environment": {
+    "GHIDRA_INSTALL_DIR": "/opt/homebrew/Cellar/ghidra/12.1.4/libexec",
+    "JAVA_HOME": "/opt/homebrew/Cellar/openjdk/27/libexec/openjdk.jdk/Contents/Home",
+    "REA_GHIDRA_STARTUP_TIMEOUT_MS": "330000",
+    "REA_MCP_MAX_RESPONSE_BYTES": "10485760"
+  },
+  "steps": [
+    {
+      "label": "rv32-double-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-riscv-oracles-krjjze6o/rv32-double.elf",
+        "provider_id": "ghidra"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "open",
+        "fixture": "rv32-double"
+      }
+    },
+    {
+      "label": "rv32-double-return42-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x11000"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "rv32-double",
+        "function": "return42"
+      }
+    },
+    {
+      "label": "rv32-double-add_double-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x11008"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "pseudo",
+        "fixture": "rv32-double",
+        "function": "add_double"
+      }
+    },
+    {
+      "label": "rv32-double-close",
+      "name": "close_binary",
+      "arguments": {},
+      "expect_success": true,
+      "oracle": {
+        "category": "close",
+        "fixture": "rv32-double"
+      }
+    },
+    {
+      "label": "rv32-double-rvc-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-riscv-oracles-krjjze6o/rv32-double-rvc.elf",
+        "provider_id": "ghidra"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "open",
+        "fixture": "rv32-double-rvc"
+      }
+    },
+    {
+      "label": "rv32-double-rvc-return42-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x11000"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "rv32-double-rvc",
+        "function": "return42"
+      }
+    },
+    {
+      "label": "rv32-double-rvc-add_double-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x11006"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "pseudo",
+        "fixture": "rv32-double-rvc",
+        "function": "add_double"
+      }
+    },
+    {
+      "label": "rv32-double-rvc-close",
+      "name": "close_binary",
+      "arguments": {},
+      "expect_success": true,
+      "oracle": {
+        "category": "close",
+        "fixture": "rv32-double-rvc"
+      }
+    },
+    {
+      "label": "rv64-double-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-riscv-oracles-krjjze6o/rv64-double.elf",
+        "provider_id": "ghidra"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "open",
+        "fixture": "rv64-double"
+      }
+    },
+    {
+      "label": "rv64-double-return42-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x11000"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "rv64-double",
+        "function": "return42"
+      }
+    },
+    {
+      "label": "rv64-double-add_double-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x11008"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "pseudo",
+        "fixture": "rv64-double",
+        "function": "add_double"
+      }
+    },
+    {
+      "label": "rv64-double-close",
+      "name": "close_binary",
+      "arguments": {},
+      "expect_success": true,
+      "oracle": {
+        "category": "close",
+        "fixture": "rv64-double"
+      }
+    },
+    {
+      "label": "rv64-double-rvc-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-riscv-oracles-krjjze6o/rv64-double-rvc.elf",
+        "provider_id": "ghidra"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "open",
+        "fixture": "rv64-double-rvc"
+      }
+    },
+    {
+      "label": "rv64-double-rvc-return42-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x11000"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "rv64-double-rvc",
+        "function": "return42"
+      }
+    },
+    {
+      "label": "rv64-double-rvc-add_double-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x11006"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "pseudo",
+        "fixture": "rv64-double-rvc",
+        "function": "add_double"
+      }
+    },
+    {
+      "label": "rv64-double-rvc-close",
+      "name": "close_binary",
+      "arguments": {
+        "snapshot_path": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/field-tests/upstream-riscv-2026-12-03/mcp-riscv/rv64-rvc.snapshot.json"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "close",
+        "fixture": "rv64-double-rvc"
+      }
+    }
+  ]
+}

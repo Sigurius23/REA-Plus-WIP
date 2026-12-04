@@ -47,7 +47,10 @@ import {
   readGhidraLanguageCatalog,
 } from "./GhidraLanguageCatalog.js";
 import { isGhidraPspTarget } from "./GhidraPspProfile.js";
-import { ghidraProcessorUnsupportedReason } from "./GhidraProcessorProfile.js";
+import {
+  ghidraProcessorUnsupportedReason,
+  isGhidraHeaderPinnedElfTarget,
+} from "./GhidraProcessorProfile.js";
 import { resolveGhidraExtensions } from "./extensions/GhidraExtensions.js";
 import {
   CAPABILITIES,
@@ -73,6 +76,7 @@ const SUPPORTED_ARCHITECTURES = new Set([
   "arm64",
   "mips",
   "riscv",
+  "powerpc",
   "dalvik",
   "6502",
   "m68k",
@@ -237,14 +241,14 @@ export class GhidraProvider implements AnalysisProviderCandidate {
   ) {
     if (
       (target.format === "raw-binary" ||
-        (target.kind === "executable" && target.architecture === "riscv")) &&
+        isGhidraHeaderPinnedElfTarget(target)) &&
       (this.config.ghidraNativeAotJar !== undefined ||
         this.config.ghidraExistingProject !== undefined ||
         this.config.ghidraCheckpointDir !== undefined)
     )
       return err(
         new ConfigurationError(
-          "Raw and RISC-V imports do not admit checkpoint, existing-project or extension modes until separately qualified",
+          "Raw, RISC-V and PowerPC imports do not admit checkpoint, existing-project or extension modes until separately qualified",
         ),
       );
     const installation = this.#inspectInstallation();

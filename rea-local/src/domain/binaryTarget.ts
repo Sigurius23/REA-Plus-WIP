@@ -3,6 +3,7 @@ import type {
   DexMetadata,
   ElfFamilyMetadata,
   MipsElfMetadata,
+  PowerPcElfMetadata,
   RiscvElfMetadata,
 } from "./binaryTargetTypes.js";
 import { isDexMagic, parseDexHeader } from "./dexHeader.js";
@@ -24,6 +25,12 @@ export type ExecutableMetadata =
       readonly riscv: RiscvElfMetadata;
     }
   | {
+      readonly format: "elf";
+      readonly architecture: "powerpc";
+      readonly availableArchitectures: readonly "powerpc"[];
+      readonly powerpc: PowerPcElfMetadata;
+    }
+  | {
       readonly format: "dex";
       readonly architecture: "dalvik";
       readonly availableArchitectures: readonly "dalvik"[];
@@ -33,22 +40,22 @@ export type ExecutableMetadata =
       readonly format: "mach-o" | "elf" | "dos-mz" | "dos-com";
       readonly architecture: Exclude<
         HeaderArchitecture,
-        "mips" | "riscv" | "dalvik"
+        "mips" | "riscv" | "powerpc" | "dalvik"
       >;
       readonly availableArchitectures: readonly Exclude<
         HeaderArchitecture,
-        "mips" | "riscv" | "dalvik"
+        "mips" | "riscv" | "powerpc" | "dalvik"
       >[];
     }
   | {
       readonly format: "pe";
       readonly architecture: Exclude<
         HeaderArchitecture,
-        "mips" | "riscv" | "dalvik"
+        "mips" | "riscv" | "powerpc" | "dalvik"
       >;
       readonly availableArchitectures: readonly Exclude<
         HeaderArchitecture,
-        "mips" | "riscv" | "dalvik"
+        "mips" | "riscv" | "powerpc" | "dalvik"
       >[];
       readonly executableRole:
         | "application"
@@ -147,7 +154,7 @@ const parseFatMachO = (
     return err("truncated or invalid FAT architecture table");
   const architectures: Exclude<
     HeaderArchitecture,
-    "mips" | "riscv" | "dalvik"
+    "mips" | "riscv" | "powerpc" | "dalvik"
   >[] = [];
   const sliceEnds = new Map<HeaderArchitecture, bigint>();
   for (let index = 0; index < count; index += 1) {
@@ -208,7 +215,11 @@ const parseElf = (
   const machine = little ? bytes.readUInt16LE(18) : bytes.readUInt16BE(18);
   const architecture = elfArchitecture(machine);
   if (architecture === undefined) return err("unsupported ELF architecture");
-  if (architecture === "riscv" || architecture === "mips") {
+  if (
+    architecture === "riscv" ||
+    architecture === "mips" ||
+    architecture === "powerpc"
+  ) {
     const metadata: ElfFamilyMetadata = {
       elfClass: bytes[4] === 1 ? 32 : 64,
       byteOrder: little ? "little" : "big",
@@ -217,6 +228,13 @@ const parseElf = (
         ? bytes.readUInt32LE(bytes[4] === 1 ? 36 : 48)
         : bytes.readUInt32BE(bytes[4] === 1 ? 36 : 48),
     };
+    if (architecture === "powerpc")
+      return ok({
+        format: "elf",
+        architecture,
+        availableArchitectures: [architecture],
+        powerpc: metadata,
+      });
     return architecture === "riscv"
       ? ok({
           format: "elf",
@@ -324,7 +342,9 @@ const peManagedStatus = (
 
 const machArchitecture = (
   cpu: number,
-): Exclude<HeaderArchitecture, "mips" | "riscv" | "dalvik"> | undefined => {
+):
+  | Exclude<HeaderArchitecture, "mips" | "riscv" | "powerpc" | "dalvik">
+  | undefined => {
   switch (cpu) {
     case 7:
       return "x86";
@@ -348,6 +368,8 @@ const elfArchitecture = (
       return "x86_64";
     case 8: // EM_MIPS: ISA, ABI and byte order remain separate ELF facts.
       return "mips";
+    case 20: // EM_PPC only; EM_PPC64 is not this bounded 32-bit family.
+      return "powerpc";
     case 243: // EM_RISCV: ABI flags do not declare the complete ISA.
       return "riscv";
     case 40:
@@ -360,7 +382,9 @@ const elfArchitecture = (
 
 const peArchitecture = (
   machine: number,
-): Exclude<HeaderArchitecture, "mips" | "riscv" | "dalvik"> | undefined => {
+):
+  | Exclude<HeaderArchitecture, "mips" | "riscv" | "powerpc" | "dalvik">
+  | undefined => {
   switch (machine) {
     case 0x14c:
       return "x86";

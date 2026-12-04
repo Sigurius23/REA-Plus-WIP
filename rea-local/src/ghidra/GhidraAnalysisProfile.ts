@@ -24,11 +24,10 @@ import {
 import { ghidraMipsProfileParameters } from "./GhidraMipsProfile.js";
 
 import { isGhidraPspTarget } from "./GhidraPspProfile.js";
-import { ghidraProcessorUnsupportedReason } from "./GhidraProcessorProfile.js";
 import {
-  ghidraRiscvLanguageOverride,
-  ghidraRiscvProfileParameters,
-} from "./GhidraRiscvProfile.js";
+  ghidraProcessorUnsupportedReason,
+  ghidraHeaderPinnedElfProfile,
+} from "./GhidraProcessorProfile.js";
 import { resolveGhidraPspExtension } from "./GhidraPspExtension.js";
 import {
   NATIVE_AOT_MAX_REPORT_BYTES,
@@ -97,13 +96,13 @@ export const resolveGhidraAnalysisProfile = async (
     : null;
   if (pspExtension !== null && !pspExtension.ok) return pspExtension;
   const provider = { ...identity, version: installation.providerVersion };
-  const riscvLanguage = ghidraRiscvLanguageOverride(target);
-  if (riscvLanguage !== undefined && languageOverride !== undefined)
+  const headerProfile = ghidraHeaderPinnedElfProfile(target);
+  if (headerProfile !== undefined && languageOverride !== undefined)
     return err(
       new AnalysisUnsupportedTargetError(
         "resolve_analysis_profile",
         target.path,
-        "The bounded RISC-V profile pins its header-derived language and double-float compiler specification; REA_GHIDRA_LANGUAGE_ID cannot override it.",
+        "The bounded ELF processor profile pins its header-derived language and compiler specification; REA_GHIDRA_LANGUAGE_ID cannot override it.",
       ),
     );
   const raw = target.format === "raw-binary" ? target.rawBinary : undefined;
@@ -245,7 +244,7 @@ export const resolveGhidraAnalysisProfile = async (
               ? "x86:LE:16:Real Mode"
               : dex !== null
                 ? dalvikLanguageForDex(dex.dex)
-                : (riscvLanguage?.languageId ??
+                : (headerProfile?.language.languageId ??
                   languageOverride?.languageId ??
                   "auto-from-header"),
         compiler_spec_id:
@@ -253,13 +252,13 @@ export const resolveGhidraAnalysisProfile = async (
             ? rawLanguage.compilerSpecId
             : dos || dex !== null
               ? DALVIK_COMPILER_SPEC_ID
-              : riscvLanguage !== undefined
-                ? riscvLanguage.compilerSpecId
+              : headerProfile !== undefined
+                ? headerProfile.language.compilerSpecId
                 : languageOverride === undefined
                   ? "auto-default"
                   : (languageOverride.compilerSpecId ?? "language-default"),
-        ...(riscvLanguage !== undefined
-          ? { language_selection: "riscv-elf-header-v1" }
+        ...(headerProfile !== undefined
+          ? { language_selection: headerProfile.languageSelection }
           : languageOverride === undefined
             ? {}
             : { language_selection: "configured-v1" }),
@@ -296,7 +295,7 @@ export const resolveGhidraAnalysisProfile = async (
               analysis_timeout_seconds: analysisTimeoutSeconds,
             }),
         ...ghidraMipsProfileParameters(target),
-        ...ghidraRiscvProfileParameters(target),
+        ...(headerProfile?.parameters ?? {}),
         ...(pspExtension?.ok === true
           ? {
               mips_support_lane: "psp-elf32-exec-eabi32-allegrex-v2",

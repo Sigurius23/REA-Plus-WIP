@@ -1,0 +1,360 @@
+{
+  "evidence_id": "ev_97f9c8cc486353b54247ccbdc2628ae3f394ead2db8abc51b80a2b4da0acd746",
+  "subject": {
+    "name": "ppc32-be-relocated.elf",
+    "digest": {
+      "sha256": "bc8502fe9c4e389268a14073d96201940cd18ed9fd084b8ea0fcc6bf4a4eaf16"
+    },
+    "format": "elf",
+    "architecture": "powerpc",
+    "local_path": "/private/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-powerpc-oracles-hwd9zl5x/ppc32-be-relocated.elf"
+  },
+  "provider": {
+    "id": "ghidra",
+    "name": "Ghidra",
+    "version": "12.1.4"
+  },
+  "analysis_profile": {
+    "provider": {
+      "id": "ghidra",
+      "name": "Ghidra",
+      "version": "12.1.4"
+    },
+    "parameters": {
+      "target_kind": "executable",
+      "target_format": "elf",
+      "architecture": "powerpc",
+      "available_architectures": [
+        "powerpc"
+      ],
+      "import_mode": "ephemeral-source-immutable",
+      "annotation_policy": "atomic-function-entry-metadata-v1",
+      "load_image_observations": "source-mappings-entry-context-v2",
+      "function_body_evidence": "complete-inclusive-ranges-v1",
+      "function_references": "complete-body-and-entry-reference-manager-v2",
+      "string_inventory_evidence": "defined-data-coverage-v1",
+      "location_resolution": "explicit-address-exact-entry-symbol-first-v3",
+      "instruction_flow_evidence": "decoded-return-pcode-v1",
+      "instruction_references": "exact-address-incoming-v1",
+      "function_boundary_observations": "ghidra-terminal-call-limitations-v1",
+      "no_return_repair": "returning-imports-decoded-return-v2",
+      "process_launch": "inspected-jvm-launch-support-v1",
+      "jump_table_evidence": "typed-case-default-blocks-v1",
+      "decompiler_jump_loads": true,
+      "loader": "auto-from-header",
+      "language_id": "PowerPC:BE:32:default",
+      "compiler_spec_id": "default",
+      "language_selection": "powerpc-elf-header-v1",
+      "analyzer_preset": "ghidra-default",
+      "powerpc_elf": {
+        "elf_class": 32,
+        "byte_order": "big",
+        "type": 2,
+        "flags": 0
+      },
+      "powerpc_isa_attributes": "not-inspected",
+      "powerpc_abi": "analysis-convention-not-producer-identity",
+      "powerpc_linkage": "not-inspected",
+      "powerpc_support_lane": "elf32-be-exec-generic-v1"
+    },
+    "digest": "0b026d7de654f87d1d71cf80f427a29925b9fc2c33da4388522e179e02026405"
+  },
+  "predicate_type": "rea.analysis",
+  "operation": "inspect_native_load_image",
+  "parameters": {},
+  "raw_result": {
+    "executable_format": "Executable and Linking Format (ELF)",
+    "language_id": "PowerPC:BE:32:default",
+    "compiler_spec_id": "default",
+    "image_base": "0x200000",
+    "default_address_space": "ram",
+    "source_files": [
+      {
+        "name": "target-bc8502fe9c4e.elf",
+        "size": 4768,
+        "original_sha256": "bc8502fe9c4e389268a14073d96201940cd18ed9fd084b8ea0fcc6bf4a4eaf16",
+        "modified_sha256": "bc8502fe9c4e389268a14073d96201940cd18ed9fd084b8ea0fcc6bf4a4eaf16"
+      }
+    ],
+    "mappings": [
+      {
+        "block": "segment_0.1",
+        "start": "0x200000",
+        "end": "0x200fff",
+        "address_space": "ram",
+        "initialized": true,
+        "loaded": true,
+        "overlay": false,
+        "length": 4096,
+        "source_file_index": 0,
+        "file_offset": 0,
+        "sha256": "94f81c3acbf059e6449f55b1933fa53f0674b40b53e7f6e01a18fb7964502d95"
+      },
+      {
+        "block": ".text",
+        "start": "0x201000",
+        "end": "0x20106b",
+        "address_space": "ram",
+        "initialized": true,
+        "loaded": true,
+        "overlay": false,
+        "length": 108,
+        "source_file_index": 0,
+        "file_offset": 4096,
+        "sha256": "3df8036b189d12fd06795ec2ddfb1eb8e907bdfa0424a70771d0d323d9b738f8"
+      },
+      {
+        "block": ".shstrtab",
+        "start": ".shstrtab:0x0",
+        "end": ".shstrtab:0x20",
+        "address_space": ".shstrtab",
+        "initialized": true,
+        "loaded": false,
+        "overlay": true,
+        "length": 33,
+        "source_file_index": 0,
+        "file_offset": 4534,
+        "sha256": "cfe1c285bc63572ad3c047ec40cad0d2a03d7ff012ba35a3aead471370c13931"
+      },
+      {
+        "block": ".strtab",
+        "start": ".strtab:0x0",
+        "end": ".strtab:0x89",
+        "address_space": ".strtab",
+        "initialized": true,
+        "loaded": false,
+        "overlay": true,
+        "length": 138,
+        "source_file_index": 0,
+        "file_offset": 4396,
+        "sha256": "7101c07eaf1a386756d53e9c33b6b3de92214b644561830a6b9791b8fa2aee8e"
+      },
+      {
+        "block": ".symtab",
+        "start": ".symtab:0x0",
+        "end": ".symtab:0xbf",
+        "address_space": ".symtab",
+        "initialized": true,
+        "loaded": false,
+        "overlay": true,
+        "length": 192,
+        "source_file_index": 0,
+        "file_offset": 4204,
+        "sha256": "f6c06d13c6a5145b32bb5be93743b6ad3ab709ff24f51605d7222e7bd42b7835"
+      },
+      {
+        "block": "_elfSectionHeaders",
+        "start": "_elfSectionHeaders:0x0",
+        "end": "_elfSectionHeaders:0xc7",
+        "address_space": "_elfSectionHeaders",
+        "initialized": true,
+        "loaded": false,
+        "overlay": true,
+        "length": 200,
+        "source_file_index": 0,
+        "file_offset": 4568,
+        "sha256": "f079c8d83673139d37dbd1fca3ae3639576bade96fcf1355cdd7c5a19b134430"
+      }
+    ],
+    "relocations": [],
+    "entry_points": [
+      "0x201000",
+      "0x201008",
+      "0x201010",
+      "0x201024",
+      "0x201034",
+      "0x201054",
+      "0x20105c"
+    ],
+    "entry_context": [
+      {
+        "address": "0x201000",
+        "registers": []
+      },
+      {
+        "address": "0x201008",
+        "registers": []
+      },
+      {
+        "address": "0x201010",
+        "registers": []
+      },
+      {
+        "address": "0x201024",
+        "registers": []
+      },
+      {
+        "address": "0x201034",
+        "registers": []
+      },
+      {
+        "address": "0x201054",
+        "registers": []
+      },
+      {
+        "address": "0x20105c",
+        "registers": []
+      }
+    ]
+  },
+  "normalized_result": {
+    "status": "unsupported",
+    "reason": "Independent load-image verification currently supports DOS MZ and explicit DOS COM targets only.",
+    "observations": {
+      "executable_format": "Executable and Linking Format (ELF)",
+      "language_id": "PowerPC:BE:32:default",
+      "compiler_spec_id": "default",
+      "image_base": "0x200000",
+      "default_address_space": "ram",
+      "source_files": [
+        {
+          "name": "target-bc8502fe9c4e.elf",
+          "size": 4768,
+          "original_sha256": "bc8502fe9c4e389268a14073d96201940cd18ed9fd084b8ea0fcc6bf4a4eaf16",
+          "modified_sha256": "bc8502fe9c4e389268a14073d96201940cd18ed9fd084b8ea0fcc6bf4a4eaf16"
+        }
+      ],
+      "mappings": [
+        {
+          "block": "segment_0.1",
+          "start": "0x200000",
+          "end": "0x200fff",
+          "address_space": "ram",
+          "initialized": true,
+          "loaded": true,
+          "overlay": false,
+          "length": 4096,
+          "source_file_index": 0,
+          "file_offset": 0,
+          "sha256": "94f81c3acbf059e6449f55b1933fa53f0674b40b53e7f6e01a18fb7964502d95"
+        },
+        {
+          "block": ".text",
+          "start": "0x201000",
+          "end": "0x20106b",
+          "address_space": "ram",
+          "initialized": true,
+          "loaded": true,
+          "overlay": false,
+          "length": 108,
+          "source_file_index": 0,
+          "file_offset": 4096,
+          "sha256": "3df8036b189d12fd06795ec2ddfb1eb8e907bdfa0424a70771d0d323d9b738f8"
+        },
+        {
+          "block": ".shstrtab",
+          "start": ".shstrtab:0x0",
+          "end": ".shstrtab:0x20",
+          "address_space": ".shstrtab",
+          "initialized": true,
+          "loaded": false,
+          "overlay": true,
+          "length": 33,
+          "source_file_index": 0,
+          "file_offset": 4534,
+          "sha256": "cfe1c285bc63572ad3c047ec40cad0d2a03d7ff012ba35a3aead471370c13931"
+        },
+        {
+          "block": ".strtab",
+          "start": ".strtab:0x0",
+          "end": ".strtab:0x89",
+          "address_space": ".strtab",
+          "initialized": true,
+          "loaded": false,
+          "overlay": true,
+          "length": 138,
+          "source_file_index": 0,
+          "file_offset": 4396,
+          "sha256": "7101c07eaf1a386756d53e9c33b6b3de92214b644561830a6b9791b8fa2aee8e"
+        },
+        {
+          "block": ".symtab",
+          "start": ".symtab:0x0",
+          "end": ".symtab:0xbf",
+          "address_space": ".symtab",
+          "initialized": true,
+          "loaded": false,
+          "overlay": true,
+          "length": 192,
+          "source_file_index": 0,
+          "file_offset": 4204,
+          "sha256": "f6c06d13c6a5145b32bb5be93743b6ad3ab709ff24f51605d7222e7bd42b7835"
+        },
+        {
+          "block": "_elfSectionHeaders",
+          "start": "_elfSectionHeaders:0x0",
+          "end": "_elfSectionHeaders:0xc7",
+          "address_space": "_elfSectionHeaders",
+          "initialized": true,
+          "loaded": false,
+          "overlay": true,
+          "length": 200,
+          "source_file_index": 0,
+          "file_offset": 4568,
+          "sha256": "f079c8d83673139d37dbd1fca3ae3639576bade96fcf1355cdd7c5a19b134430"
+        }
+      ],
+      "relocations": [],
+      "entry_points": [
+        "0x201000",
+        "0x201008",
+        "0x201010",
+        "0x201024",
+        "0x201034",
+        "0x201054",
+        "0x20105c"
+      ],
+      "entry_context": [
+        {
+          "address": "0x201000",
+          "registers": []
+        },
+        {
+          "address": "0x201008",
+          "registers": []
+        },
+        {
+          "address": "0x201010",
+          "registers": []
+        },
+        {
+          "address": "0x201024",
+          "registers": []
+        },
+        {
+          "address": "0x201034",
+          "registers": []
+        },
+        {
+          "address": "0x201054",
+          "registers": []
+        },
+        {
+          "address": "0x20105c",
+          "registers": []
+        }
+      ]
+    },
+    "limitations": [
+      "Other formats expose measured mappings and source identities; no format-specific verification was performed."
+    ]
+  },
+  "confidence": "observed",
+  "authority": "shipped-artifact",
+  "environment": null,
+  "limitations": [
+    "The default profile requires Ghidra to report default auto-analysis complete; an explicitly bounded profile can admit a stable partial Program after its configured deadline. Every observation reports the measured analysis outcome.",
+    "The imported Program and temporary project are ephemeral and deleted on close. Annotation operations edit session database metadata; original executable bytes are never written.",
+    "Cancelling an active Ghidra request terminates its ephemeral database and discards session annotations. The selected target remains open; the next provider query imports the original artifact again.",
+    "Default-space addresses use lowercase 0x-prefixed hexadecimal; other address spaces use <percent-encoded-space>:0x<hex>.",
+    "Independent verification supports DOS MZ and explicitly selected COM, including measured COM entry context. Measured source mappings use inclusive end addresses and complete region digests; no target execution or project mutation occurs.",
+    "Ghidra auto-analysis state: analysis_complete=true; analysis_timed_out=false.",
+    "macOS sessions require a matching executable Ghidra native decompiler; REA+ checks for it but does not build native components or change Gatekeeper quarantine state.",
+    "PowerPC ELF: REA pins `PowerPC:BE:32:default` and compiler specification `default`. Ghidra 12.1.4 describes this generic decoder as PowerPC32 big-endian with Altivec/G2; that superset does not identify the original processor or establish complete instruction/p-code semantics.",
+    "PowerPC e_flags 0 does not identify the original floating-point, SysV, EABI or embedded calling convention. The stock compiler specification (r1 stack, integer r3 and floating f1 returns) is an analysis convention, not producer identity. `.gnu.attributes` and other ISA/ABI declarations are not inspected.",
+    "PowerPC paired-single/Gekko, e500/SPE and other processor variants require separate qualification. Runtime values, small-data anchors, device state and external-call behavior remain unknown; no target code is executed.",
+    "PowerPC admission reads `e_type` only: ET_EXEC does not establish static linkage. Program headers (`PT_INTERP`) and dynamic dependencies are not inspected by this lane."
+  ],
+  "locations": [],
+  "evidence_links": []
+}

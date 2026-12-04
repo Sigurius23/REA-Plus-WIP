@@ -118,12 +118,12 @@ export const hopperLoaderArgsForTarget = (
       ),
     );
   const architecture = target.architecture;
-  if (architecture === "riscv")
+  if (architecture === "riscv" || architecture === "powerpc")
     return err(
       new AnalysisCapabilityUnavailableError(
         "hopper",
         "resolve_analysis_profile",
-        "Hopper has no qualified RISC-V loader profile; select the bounded Ghidra ELF profile.",
+        "Hopper has no qualified RISC-V or PowerPC loader profile; select the bounded Ghidra ELF profile.",
       ),
     );
   if (architecture === "mips")
@@ -173,7 +173,7 @@ export const hopperLoaderArgsForTarget = (
 const hopperArchitectureFlag = (
   architecture: Exclude<
     BinaryArchitecture,
-    "mips" | "riscv" | "dalvik" | "6502" | "m68k"
+    "mips" | "riscv" | "powerpc" | "dalvik" | "6502" | "m68k"
   >,
 ): string => {
   switch (architecture) {

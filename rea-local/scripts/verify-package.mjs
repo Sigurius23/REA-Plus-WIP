@@ -37,6 +37,8 @@ let mcpModuleLoading;
 let update;
 let repositorySkill;
 let report;
+const failures = [];
+let retainedWorkspace;
 
 const runStage = async (name, action) => {
   const started = performance.now();
@@ -215,14 +217,39 @@ try {
     mcpStartup,
     mcpModuleLoading,
   };
-} finally {
+} catch (cause) {
+  failures.push(cause);
+}
+try {
   await runStage("workspace cleanup", () =>
     rm(workspace, { recursive: true, force: true }),
   );
+} catch (cause) {
+  failures.push(cause);
+  retainedWorkspace = workspace;
 }
-const verifierLineage = await runStage("verifier lineage", () =>
-  completeVerifierRun(verifierRun),
-);
+let verifierLineage;
+try {
+  verifierLineage = await runStage("verifier lineage", () =>
+    completeVerifierRun(verifierRun),
+  );
+} catch (cause) {
+  failures.push(cause);
+}
 process.stdout.write(
-  `${JSON.stringify({ verifier_run: verifierLineage, ...report })}\n`,
+  `${JSON.stringify({
+    verifier_run: verifierLineage,
+    ...(failures.length === 0
+      ? report
+      : { status: "failed", retained_workspace: retainedWorkspace }),
+  })}\n`,
 );
+if (failures.length === 1) throw failures[0];
+if (failures.length > 1)
+  throw new AggregateError(
+    failures,
+    "Package verification and finalization failed",
+    {
+      cause: failures[0],
+    },
+  );

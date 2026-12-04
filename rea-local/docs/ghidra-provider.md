@@ -565,6 +565,9 @@ first requested read completes.
 
 ## Explicit raw CPU images
 
+For header-derived PowerPC32 BE ELF admission and its explicit ISA/ABI limits,
+see [PowerPC ELF analysis](ghidra-powerpc.md).
+
 For header-derived RV32/RV64 double-float ELF admission and its explicit ISA
 and linkage limits, see [RISC-V ELF analysis](ghidra-riscv.md).
 

@@ -1,0 +1,121 @@
+{
+  "classification": "unresolved decompiler interprocedural signature coverage; not established as an REA+ projection bug",
+  "source": {
+    "path": "controls.S",
+    "bytes": 1364,
+    "sha256": "e9bea3a63ee99a4463beb4ed81fea27ca680274acd54afbef467741a9e88aeef"
+  },
+  "records": [
+    {
+      "fixture": "ppc32-be",
+      "source_functions": [
+        {
+          "name": "call_add3",
+          "text_offset": 52,
+          "address": 69684,
+          "file_offset": 4148,
+          "size": 32,
+          "hex": "7c0802a69421fff09001000c480000158001000c382100107c0803a64e800020",
+          "source_lines": [
+            47,
+            58
+          ],
+          "semantics": "Saves LR in a16-byte stack frame, calls the known leaf add3, restores stack/LR and returns."
+        },
+        {
+          "name": "add3",
+          "text_offset": 84,
+          "address": 69716,
+          "file_offset": 4180,
+          "size": 8,
+          "hex": "386300034e800020",
+          "source_lines": [
+            62,
+            66
+          ],
+          "semantics": "Adds3 to r3 modulo32 and returns through LR."
+        }
+      ],
+      "observations": {
+        "call_add3": {
+          "path": "field-tests/upstream-powerpc-2026-12-03/mcp-powerpc/ppc32-be-call_add3-pseudo.evidence.json",
+          "sha256": "72bb1cfee0ffcecc408ddab7463437e5499125288fcdd2857491db9bf6fdb944",
+          "evidence_id": "ev_57578d80589343d5ef10424321723f1f45ebefdd047a6a7ebb00227b868a8567",
+          "provider_value_equals_normalized": true,
+          "pseudocode": "\nvoid call_add3(void)\n\n{\n  add3();\n  return;\n}\n\n"
+        },
+        "add3": {
+          "path": "field-tests/upstream-powerpc-2026-12-03/mcp-powerpc/ppc32-be-add3-pseudo.evidence.json",
+          "sha256": "978fcc0e4b49fcba33e4a9ec004f78b0d697dc034e035269e042dc64e396f93b",
+          "evidence_id": "ev_6d2c9152a6347da2b3d7469fca748ad9ffe726d09dc6a16a643405c532dd40da",
+          "provider_value_equals_normalized": true,
+          "pseudocode": "\nint add3(int param_1)\n\n{\n  return param_1 + 3;\n}\n\n"
+        }
+      }
+    },
+    {
+      "fixture": "ppc32-be-relocated",
+      "source_functions": [
+        {
+          "name": "call_add3",
+          "text_offset": 52,
+          "address": 2101300,
+          "file_offset": 4148,
+          "size": 32,
+          "hex": "7c0802a69421fff09001000c480000158001000c382100107c0803a64e800020",
+          "source_lines": [
+            47,
+            58
+          ],
+          "semantics": "Saves LR in a16-byte stack frame, calls the known leaf add3, restores stack/LR and returns."
+        },
+        {
+          "name": "add3",
+          "text_offset": 84,
+          "address": 2101332,
+          "file_offset": 4180,
+          "size": 8,
+          "hex": "386300034e800020",
+          "source_lines": [
+            62,
+            66
+          ],
+          "semantics": "Adds3 to r3 modulo32 and returns through LR."
+        }
+      ],
+      "observations": {
+        "call_add3": {
+          "path": "field-tests/upstream-powerpc-2026-12-03/mcp-powerpc/ppc32-be-relocated-call_add3-pseudo.evidence.json",
+          "sha256": "d486c776df43937b6b7158c7f65a5d24adab1213d60c97799e321c462da672ff",
+          "evidence_id": "ev_872ef8fe4dddc4bb58fd853df3296d6b2ca41d1ea0fde9d14209d9e6b7270751",
+          "provider_value_equals_normalized": true,
+          "pseudocode": "\nvoid call_add3(void)\n\n{\n  add3();\n  return;\n}\n\n"
+        },
+        "add3": {
+          "path": "field-tests/upstream-powerpc-2026-12-03/mcp-powerpc/ppc32-be-relocated-add3-pseudo.evidence.json",
+          "sha256": "6a527d498df56039e65ef878cbd114c1b330dfab1f3593d93bbc257977953883",
+          "evidence_id": "ev_865c0f308d98fc088df9bd8c33663f1073431ed86bf5c93163dd8cb75c99d205",
+          "provider_value_equals_normalized": true,
+          "pseudocode": "\nint add3(int param_1)\n\n{\n  return param_1 + 3;\n}\n\n"
+        }
+      }
+    }
+  ],
+  "source_facts": "Caller epilogue does not write R3 after known local add3; function symbols/sizes do not encode original C prototypes.",
+  "bridge_facts": "Ghidra DecompiledFunction.getC() is returned; raw saved provider pseudocode equals normalized result. Swift runtime signature changes require Mach-O/AppleSilicon/swift and do not admit this target.",
+  "bridge_sources": [
+    {
+      "path": "rea-local/bridge/ghidra/ReaGhidraBridge.java",
+      "sha256": "d915b8f3e42cd857c08907123ee564cc7b544d5175851f14c64109bd631a68a8"
+    },
+    {
+      "path": "rea-local/bridge/ghidra/ReaGhidraRuntimeCalls.java",
+      "sha256": "3563880097bb1aa1fe2ef34ad70e761e28a0d6884b0df8eafc8e35e33ff4383f"
+    }
+  ],
+  "inference": "Stock prototype inference is plausible, but exact cause is unproved without a standalone comparison.",
+  "qualified_scope": "Direct target, source bytes, LR/stack save/restore; no claim of complete caller parameter/R3 return typing.",
+  "extra_native_runs": false,
+  "target_executed": false,
+  "oracle_or_semantic_checks_weakened": false
+}

@@ -4,6 +4,20 @@ Open work on `main` following PR #1 and the field tests.
 
 ## Status
 
+- **Bounded PowerPC ELF profile integrated (2026-12-04, item 62 partial):**
+  EM_PPC ELF32 BE ET_EXEC with flags zero now pins the generic PowerPC/default
+  compiler model. Raw header facts and ISA/ABI/linkage unknowns bind Evidence;
+  other providers and unqualified import modes refuse it. Shared ELF pinning
+  retains all four RISC-V profiles. 524 selected tests pass / one platform skip;
+  75 PowerPC MCP calls, 51 Evidence records, ten whole CLI/MCP pairs and twelve
+  CLI refusals qualify the slice. Eight historical RISC-V Evidence records and
+  Arc's complete reducer Evidence are unchanged. Package/build/type/lint/docs/
+  format/discovery checks pass (209 tools / six prompts). Fixed the package
+  verifier's skipped failure-path lineage audit, with six fault controls that
+  preserve primary and cleanup failures. Original PowerPC ABI/caller return
+  typing, processor variants and DOL remain unqualified. See
+  [qualification](field-tests/upstream-powerpc-2026-12-03.md).
+
 - **Bounded RISC-V ELF profiles integrated (2026-12-03, item 62 partial):**
   RV32/RV64 little-endian ET_EXEC double-float imports retain raw header facts,
   pin the stock generic language and gcc compiler specification, and enforce
@@ -2067,8 +2081,16 @@ numbered defect was reproduced, and full Arc feature recovery remains open.
         See [qualification](field-tests/upstream-riscv-2026-12-03.md).
       - [ ] RISC-V ISA declarations and RV32 soft-float calling convention;
         alternate load types, endianness and flag modes require separate lanes.
-      - [ ] PowerPC32 BE executable pinning, then explicit DOL section/BSS loading.
-        Paired-single and other processor variants remain outside the profile.
+      - [x] PowerPC32 BE ET_EXEC, flags-zero language/compiler pinning (2026-12-04):
+        raw metadata, explicit ABI/ISA/linkage unknowns, startup enforcement,
+        provider refusals and independent LLVM/native qualification. Shared
+        pinning preserves RISC-V and Arc Evidence; package failure audits preserve
+        primary errors and failed-workspace coordinates. See
+        [qualification](field-tests/upstream-powerpc-2026-12-03.md).
+      - [ ] Explicit DOL section/BSS loading is next. Paired-single/Gekko,
+        e500/SPE and other PowerPC variants remain outside the qualified profile.
+        Original ABI and complete caller return typing remain unresolved;
+        the observed prototype inference is not established as an REA+ projection bug.
       - [ ] Expanded MIPS legacy/attribute, soft-float, relocatable and MIPS16
         shared-image lanes. Existing qualified carved-MIPS partial declarations
         remain explicit and supported; the suspected coverage bug was reviewed

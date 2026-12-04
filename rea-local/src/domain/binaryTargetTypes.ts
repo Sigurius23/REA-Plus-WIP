@@ -8,6 +8,7 @@ export const HEADER_ARCHITECTURES = [
   "arm64",
   "mips",
   "riscv",
+  "powerpc",
   "dalvik",
 ] as const;
 export type HeaderArchitecture = (typeof HEADER_ARCHITECTURES)[number];
@@ -43,6 +44,9 @@ export interface MipsElfMetadata extends ElfFamilyMetadata {
 
 /** Raw ELF facts; the ISA and extensions in `.riscv.attributes` are uninspected. */
 export type RiscvElfMetadata = ElfFamilyMetadata;
+
+/** EM_PPC header facts; original ABI and processor extensions are uninspected. */
+export type PowerPcElfMetadata = ElfFamilyMetadata;
 
 /** Declared fields of the 24-byte MIPS ABI flags record, not inferred semantics. */
 export interface MipsAbiFlags {
@@ -80,11 +84,11 @@ type ExecutableTarget = BinaryTargetIdentity & {
   readonly kind: "executable";
   readonly architecture: Exclude<
     HeaderArchitecture,
-    "mips" | "riscv" | "dalvik"
+    "mips" | "riscv" | "powerpc" | "dalvik"
   >;
   readonly availableArchitectures: readonly Exclude<
     HeaderArchitecture,
-    "mips" | "riscv" | "dalvik"
+    "mips" | "riscv" | "powerpc" | "dalvik"
   >[];
 };
 
@@ -117,6 +121,15 @@ export type BinaryTarget =
       readonly architecture: "riscv";
       readonly availableArchitectures: readonly "riscv"[];
       readonly riscv: RiscvElfMetadata;
+      readonly executableRole?: never;
+      readonly managed?: never;
+    })
+  | (BinaryTargetIdentity & {
+      readonly kind: "executable";
+      readonly format: "elf";
+      readonly architecture: "powerpc";
+      readonly availableArchitectures: readonly "powerpc"[];
+      readonly powerpc: PowerPcElfMetadata;
       readonly executableRole?: never;
       readonly managed?: never;
     })
