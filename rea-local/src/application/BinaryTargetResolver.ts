@@ -1,3 +1,4 @@
+import { readRiscvElfAttributes } from "./RiscvElfAttributes.js";
 import {
   admitRawBinary,
   rawBinarySelectionInputSchema,
@@ -68,6 +69,8 @@ import {
 
 /** Options for resolving a local binary target and its stable identity. */
 export interface BinaryTargetResolverOptions {
+  /** Capacity for eagerly retained target metadata, including representation expansion. */
+  readonly metadataBudgetBytes?: number;
   readonly cwd?: string;
   readonly hostArchitecture?: NodeJS.Architecture;
   readonly targetKind?: BinaryTarget["kind"];
@@ -332,6 +335,7 @@ export const parseBinaryTarget = async (
         handle,
         hostArchitecture,
         signal,
+        options.metadataBudgetBytes,
       );
       if (!detected.ok) return err(new BinaryTargetError(path, detected.error));
       return ok({
@@ -619,6 +623,9 @@ const readExecutableMetadata = async (
   handle: FileHandle,
   hostArchitecture: NodeJS.Architecture,
   signal?: AbortSignal,
+  // The actual minimum supported stdio receive frame bounds retained metadata;
+  // larger source ranges are streamed and remain explicitly partial, not absent.
+  metadataBudgetBytes = 10 * 1024 * 1024,
 ): Promise<Result<ExecutableMetadata, string>> => {
   throwIfTargetResolutionCancelled(signal);
   const prefix = Buffer.alloc(4096);
@@ -678,6 +685,19 @@ const readExecutableMetadata = async (
     }
   }
   const parsed = parseExecutableHeader(bytes, hostArchitecture, fileSize);
+  if (parsed.ok && parsed.value.architecture === "riscv") {
+    const attributes = await readRiscvElfAttributes(
+      handle,
+      parsed.value.riscv,
+      () => throwIfTargetResolutionCancelled(signal),
+      { representationBudgetBytes: metadataBudgetBytes },
+    );
+    if (!attributes.ok) return attributes;
+    return ok({
+      ...parsed.value,
+      riscv: { ...parsed.value.riscv, attributes: attributes.value },
+    });
+  }
   if (
     !parsed.ok ||
     parsed.value.architecture !== "mips" ||

@@ -1,3 +1,4 @@
+import type { RiscvAttributesInspection } from "./riscvAttributes.js";
 import type { RawBinaryAdmission } from "./rawBinary.js";
 import type { GamecubeDolAdmission } from "./gamecubeDolAdmission.js";
 import type { EspFlashSelectionInput } from "./targetFormatSelection.js";
@@ -42,8 +43,11 @@ export interface MipsElfMetadata extends ElfFamilyMetadata {
   readonly limitations?: readonly string[];
 }
 
-/** Raw ELF facts; the ISA and extensions in `.riscv.attributes` are uninspected. */
-export type RiscvElfMetadata = ElfFamilyMetadata;
+/** Raw ELF facts and measured typed attribute-source coverage. */
+export interface RiscvElfMetadata extends ElfFamilyMetadata {
+  /** Undefined for a header-only observation; absence is never inferred from it. */
+  readonly attributes?: RiscvAttributesInspection;
+}
 
 /** EM_PPC header facts; original ABI and processor extensions are uninspected. */
 export type PowerPcElfMetadata = ElfFamilyMetadata;

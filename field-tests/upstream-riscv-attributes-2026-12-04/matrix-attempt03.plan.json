@@ -1,0 +1,2379 @@
+{
+  "runtime_root": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/rea-local/.cache/upstream-riscv-attributes-runtime-2026-12-05-attempt02",
+  "output_dir": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/field-tests/upstream-riscv-attributes-2026-12-04/mcp-matrix-attempt03",
+  "environment": {
+    "GHIDRA_INSTALL_DIR": "/opt/homebrew/Cellar/ghidra/12.1.4/libexec",
+    "JAVA_HOME": "/opt/homebrew/Cellar/openjdk/27/libexec/openjdk.jdk/Contents/Home",
+    "REA_GHIDRA_STARTUP_TIMEOUT_MS": "330000",
+    "REA_MCP_MAX_RESPONSE_BYTES": "10485760"
+  },
+  "timeout_ms": 390000,
+  "steps": [
+    {
+      "label": "rv32-soft-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-riscv-attributes-oracles-c84yytl4/rv32-soft.elf",
+        "provider_id": "ghidra"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "open",
+        "fixture": "rv32-soft"
+      }
+    },
+    {
+      "label": "rv32-soft-return42-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x11000"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "rv32-soft",
+        "function": "return42"
+      }
+    },
+    {
+      "label": "rv32-soft-return42-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x11000"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "pseudo",
+        "fixture": "rv32-soft",
+        "function": "return42"
+      }
+    },
+    {
+      "label": "rv32-soft-return_u64_constant-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x11008"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "rv32-soft",
+        "function": "return_u64_constant"
+      }
+    },
+    {
+      "label": "rv32-soft-return_u64_constant-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x11008"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "pseudo",
+        "fixture": "rv32-soft",
+        "function": "return_u64_constant"
+      }
+    },
+    {
+      "label": "rv32-soft-add_u64-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x1101c"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "rv32-soft",
+        "function": "add_u64"
+      }
+    },
+    {
+      "label": "rv32-soft-add_u64-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x1101c"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "pseudo",
+        "fixture": "rv32-soft",
+        "function": "add_u64"
+      }
+    },
+    {
+      "label": "rv32-soft-memory_add_u64-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x11030"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "rv32-soft",
+        "function": "memory_add_u64"
+      }
+    },
+    {
+      "label": "rv32-soft-memory_add_u64-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x11030"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "pseudo",
+        "fixture": "rv32-soft",
+        "function": "memory_add_u64"
+      }
+    },
+    {
+      "label": "rv32-soft-stack_pair-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x11058"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "rv32-soft",
+        "function": "stack_pair"
+      }
+    },
+    {
+      "label": "rv32-soft-stack_pair-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x11058"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "pseudo",
+        "fixture": "rv32-soft",
+        "function": "stack_pair"
+      }
+    },
+    {
+      "label": "rv32-soft-choose_double-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x11068"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "rv32-soft",
+        "function": "choose_double"
+      }
+    },
+    {
+      "label": "rv32-soft-choose_double-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x11068"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "pseudo",
+        "fixture": "rv32-soft",
+        "function": "choose_double"
+      }
+    },
+    {
+      "label": "rv32-soft-store_double-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x11080"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "rv32-soft",
+        "function": "store_double"
+      }
+    },
+    {
+      "label": "rv32-soft-store_double-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x11080"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "pseudo",
+        "fixture": "rv32-soft",
+        "function": "store_double"
+      }
+    },
+    {
+      "label": "rv32-soft-call_add3-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x1108c"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "rv32-soft",
+        "function": "call_add3"
+      }
+    },
+    {
+      "label": "rv32-soft-call_add3-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x1108c"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "pseudo",
+        "fixture": "rv32-soft",
+        "function": "call_add3"
+      }
+    },
+    {
+      "label": "rv32-soft-add3-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x110a4"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "rv32-soft",
+        "function": "add3"
+      }
+    },
+    {
+      "label": "rv32-soft-add3-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x110a4"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "pseudo",
+        "fixture": "rv32-soft",
+        "function": "add3"
+      }
+    },
+    {
+      "label": "rv32-soft-image",
+      "name": "inspect_native_load_image",
+      "arguments": {},
+      "expect_success": true,
+      "oracle": {
+        "category": "image",
+        "fixture": "rv32-soft"
+      }
+    },
+    {
+      "label": "rv32-soft-text-bytes",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x11000",
+        "length": 172
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "bytes",
+        "fixture": "rv32-soft"
+      }
+    },
+    {
+      "label": "rv32-soft-text-last-offset",
+      "name": "address_to_file_offset",
+      "arguments": {
+        "address": "0x110ab"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "offset",
+        "fixture": "rv32-soft",
+        "expected_offset": 4267
+      }
+    },
+    {
+      "label": "rv32-soft-documents",
+      "name": "list_documents",
+      "arguments": {},
+      "expect_success": true,
+      "oracle": {
+        "category": "documents",
+        "fixture": "rv32-soft"
+      }
+    },
+    {
+      "label": "rv32-soft-cache-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x11000",
+        "document": {
+          "$json_file": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/field-tests/upstream-riscv-attributes-2026-12-04/mcp-matrix-attempt03/rv32-soft-documents.evidence.json",
+          "select": [
+            "normalized_result",
+            0
+          ]
+        }
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "rv32-soft",
+        "function": "return42"
+      }
+    },
+    {
+      "label": "rv32-soft-close",
+      "name": "close_binary",
+      "arguments": {
+        "snapshot_path": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/field-tests/upstream-riscv-attributes-2026-12-04/rv32-soft-attempt03.snapshot.json"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "close",
+        "fixture": "rv32-soft"
+      }
+    },
+    {
+      "label": "rv32-soft-rvc-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-riscv-attributes-oracles-c84yytl4/rv32-soft-rvc.elf",
+        "provider_id": "ghidra"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "open",
+        "fixture": "rv32-soft-rvc"
+      }
+    },
+    {
+      "label": "rv32-soft-rvc-return42-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x11000"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "rv32-soft-rvc",
+        "function": "return42"
+      }
+    },
+    {
+      "label": "rv32-soft-rvc-return42-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x11000"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "pseudo",
+        "fixture": "rv32-soft-rvc",
+        "function": "return42"
+      }
+    },
+    {
+      "label": "rv32-soft-rvc-return_u64_constant-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x11006"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "rv32-soft-rvc",
+        "function": "return_u64_constant"
+      }
+    },
+    {
+      "label": "rv32-soft-rvc-return_u64_constant-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x11006"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "pseudo",
+        "fixture": "rv32-soft-rvc",
+        "function": "return_u64_constant"
+      }
+    },
+    {
+      "label": "rv32-soft-rvc-add_u64-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x11018"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "rv32-soft-rvc",
+        "function": "add_u64"
+      }
+    },
+    {
+      "label": "rv32-soft-rvc-add_u64-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x11018"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "pseudo",
+        "fixture": "rv32-soft-rvc",
+        "function": "add_u64"
+      }
+    },
+    {
+      "label": "rv32-soft-rvc-memory_add_u64-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x11024"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "rv32-soft-rvc",
+        "function": "memory_add_u64"
+      }
+    },
+    {
+      "label": "rv32-soft-rvc-memory_add_u64-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x11024"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "pseudo",
+        "fixture": "rv32-soft-rvc",
+        "function": "memory_add_u64"
+      }
+    },
+    {
+      "label": "rv32-soft-rvc-stack_pair-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x1103e"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "rv32-soft-rvc",
+        "function": "stack_pair"
+      }
+    },
+    {
+      "label": "rv32-soft-rvc-stack_pair-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x1103e"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "pseudo",
+        "fixture": "rv32-soft-rvc",
+        "function": "stack_pair"
+      }
+    },
+    {
+      "label": "rv32-soft-rvc-choose_double-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x11046"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "rv32-soft-rvc",
+        "function": "choose_double"
+      }
+    },
+    {
+      "label": "rv32-soft-rvc-choose_double-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x11046"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "pseudo",
+        "fixture": "rv32-soft-rvc",
+        "function": "choose_double"
+      }
+    },
+    {
+      "label": "rv32-soft-rvc-store_double-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x11052"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "rv32-soft-rvc",
+        "function": "store_double"
+      }
+    },
+    {
+      "label": "rv32-soft-rvc-store_double-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x11052"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "pseudo",
+        "fixture": "rv32-soft-rvc",
+        "function": "store_double"
+      }
+    },
+    {
+      "label": "rv32-soft-rvc-call_add3-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x11058"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "rv32-soft-rvc",
+        "function": "call_add3"
+      }
+    },
+    {
+      "label": "rv32-soft-rvc-call_add3-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x11058"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "pseudo",
+        "fixture": "rv32-soft-rvc",
+        "function": "call_add3"
+      }
+    },
+    {
+      "label": "rv32-soft-rvc-add3-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x11064"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "rv32-soft-rvc",
+        "function": "add3"
+      }
+    },
+    {
+      "label": "rv32-soft-rvc-add3-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x11064"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "pseudo",
+        "fixture": "rv32-soft-rvc",
+        "function": "add3"
+      }
+    },
+    {
+      "label": "rv32-soft-rvc-image",
+      "name": "inspect_native_load_image",
+      "arguments": {},
+      "expect_success": true,
+      "oracle": {
+        "category": "image",
+        "fixture": "rv32-soft-rvc"
+      }
+    },
+    {
+      "label": "rv32-soft-rvc-text-bytes",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x11000",
+        "length": 104
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "bytes",
+        "fixture": "rv32-soft-rvc"
+      }
+    },
+    {
+      "label": "rv32-soft-rvc-text-last-offset",
+      "name": "address_to_file_offset",
+      "arguments": {
+        "address": "0x11067"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "offset",
+        "fixture": "rv32-soft-rvc",
+        "expected_offset": 4199
+      }
+    },
+    {
+      "label": "rv32-soft-rvc-close",
+      "name": "close_binary",
+      "arguments": {},
+      "expect_success": true,
+      "oracle": {
+        "category": "close",
+        "fixture": "rv32-soft-rvc"
+      }
+    },
+    {
+      "label": "rv32-soft-fp-isa-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-riscv-attributes-oracles-c84yytl4/rv32-soft-fp-isa.elf",
+        "provider_id": "ghidra"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "open",
+        "fixture": "rv32-soft-fp-isa"
+      }
+    },
+    {
+      "label": "rv32-soft-fp-isa-return42-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x11000"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "rv32-soft-fp-isa",
+        "function": "return42"
+      }
+    },
+    {
+      "label": "rv32-soft-fp-isa-return42-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x11000"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "pseudo",
+        "fixture": "rv32-soft-fp-isa",
+        "function": "return42"
+      }
+    },
+    {
+      "label": "rv32-soft-fp-isa-return_u64_constant-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x11008"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "rv32-soft-fp-isa",
+        "function": "return_u64_constant"
+      }
+    },
+    {
+      "label": "rv32-soft-fp-isa-return_u64_constant-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x11008"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "pseudo",
+        "fixture": "rv32-soft-fp-isa",
+        "function": "return_u64_constant"
+      }
+    },
+    {
+      "label": "rv32-soft-fp-isa-add_u64-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x1101c"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "rv32-soft-fp-isa",
+        "function": "add_u64"
+      }
+    },
+    {
+      "label": "rv32-soft-fp-isa-add_u64-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x1101c"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "pseudo",
+        "fixture": "rv32-soft-fp-isa",
+        "function": "add_u64"
+      }
+    },
+    {
+      "label": "rv32-soft-fp-isa-memory_add_u64-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x11030"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "rv32-soft-fp-isa",
+        "function": "memory_add_u64"
+      }
+    },
+    {
+      "label": "rv32-soft-fp-isa-memory_add_u64-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x11030"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "pseudo",
+        "fixture": "rv32-soft-fp-isa",
+        "function": "memory_add_u64"
+      }
+    },
+    {
+      "label": "rv32-soft-fp-isa-stack_pair-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x11058"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "rv32-soft-fp-isa",
+        "function": "stack_pair"
+      }
+    },
+    {
+      "label": "rv32-soft-fp-isa-stack_pair-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x11058"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "pseudo",
+        "fixture": "rv32-soft-fp-isa",
+        "function": "stack_pair"
+      }
+    },
+    {
+      "label": "rv32-soft-fp-isa-choose_double-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x11068"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "rv32-soft-fp-isa",
+        "function": "choose_double"
+      }
+    },
+    {
+      "label": "rv32-soft-fp-isa-choose_double-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x11068"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "pseudo",
+        "fixture": "rv32-soft-fp-isa",
+        "function": "choose_double"
+      }
+    },
+    {
+      "label": "rv32-soft-fp-isa-store_double-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x1109c"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "rv32-soft-fp-isa",
+        "function": "store_double"
+      }
+    },
+    {
+      "label": "rv32-soft-fp-isa-store_double-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x1109c"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "pseudo",
+        "fixture": "rv32-soft-fp-isa",
+        "function": "store_double"
+      }
+    },
+    {
+      "label": "rv32-soft-fp-isa-add_double-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x110b8"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "rv32-soft-fp-isa",
+        "function": "add_double"
+      }
+    },
+    {
+      "label": "rv32-soft-fp-isa-add_double-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x110b8"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "pseudo",
+        "fixture": "rv32-soft-fp-isa",
+        "function": "add_double"
+      }
+    },
+    {
+      "label": "rv32-soft-fp-isa-call_add3-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x110ec"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "rv32-soft-fp-isa",
+        "function": "call_add3"
+      }
+    },
+    {
+      "label": "rv32-soft-fp-isa-call_add3-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x110ec"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "pseudo",
+        "fixture": "rv32-soft-fp-isa",
+        "function": "call_add3"
+      }
+    },
+    {
+      "label": "rv32-soft-fp-isa-add3-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x11104"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "rv32-soft-fp-isa",
+        "function": "add3"
+      }
+    },
+    {
+      "label": "rv32-soft-fp-isa-add3-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x11104"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "pseudo",
+        "fixture": "rv32-soft-fp-isa",
+        "function": "add3"
+      }
+    },
+    {
+      "label": "rv32-soft-fp-isa-image",
+      "name": "inspect_native_load_image",
+      "arguments": {},
+      "expect_success": true,
+      "oracle": {
+        "category": "image",
+        "fixture": "rv32-soft-fp-isa"
+      }
+    },
+    {
+      "label": "rv32-soft-fp-isa-text-bytes",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x11000",
+        "length": 268
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "bytes",
+        "fixture": "rv32-soft-fp-isa"
+      }
+    },
+    {
+      "label": "rv32-soft-fp-isa-text-last-offset",
+      "name": "address_to_file_offset",
+      "arguments": {
+        "address": "0x1110b"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "offset",
+        "fixture": "rv32-soft-fp-isa",
+        "expected_offset": 4363
+      }
+    },
+    {
+      "label": "rv32-soft-fp-isa-close",
+      "name": "close_binary",
+      "arguments": {},
+      "expect_success": true,
+      "oracle": {
+        "category": "close",
+        "fixture": "rv32-soft-fp-isa"
+      }
+    },
+    {
+      "label": "rv32-double-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-riscv-attributes-oracles-c84yytl4/rv32-double.elf",
+        "provider_id": "ghidra"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "open",
+        "fixture": "rv32-double"
+      }
+    },
+    {
+      "label": "rv32-double-return42-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x11000"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "rv32-double",
+        "function": "return42"
+      }
+    },
+    {
+      "label": "rv32-double-return42-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x11000"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "pseudo",
+        "fixture": "rv32-double",
+        "function": "return42"
+      }
+    },
+    {
+      "label": "rv32-double-return_u64_constant-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x11008"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "rv32-double",
+        "function": "return_u64_constant"
+      }
+    },
+    {
+      "label": "rv32-double-return_u64_constant-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x11008"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "pseudo",
+        "fixture": "rv32-double",
+        "function": "return_u64_constant"
+      }
+    },
+    {
+      "label": "rv32-double-add_u64-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x1101c"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "rv32-double",
+        "function": "add_u64"
+      }
+    },
+    {
+      "label": "rv32-double-add_u64-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x1101c"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "pseudo",
+        "fixture": "rv32-double",
+        "function": "add_u64"
+      }
+    },
+    {
+      "label": "rv32-double-memory_add_u64-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x11030"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "rv32-double",
+        "function": "memory_add_u64"
+      }
+    },
+    {
+      "label": "rv32-double-memory_add_u64-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x11030"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "pseudo",
+        "fixture": "rv32-double",
+        "function": "memory_add_u64"
+      }
+    },
+    {
+      "label": "rv32-double-stack_pair-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x11058"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "rv32-double",
+        "function": "stack_pair"
+      }
+    },
+    {
+      "label": "rv32-double-stack_pair-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x11058"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "pseudo",
+        "fixture": "rv32-double",
+        "function": "stack_pair"
+      }
+    },
+    {
+      "label": "rv32-double-choose_double-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x11068"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "rv32-double",
+        "function": "choose_double"
+      }
+    },
+    {
+      "label": "rv32-double-choose_double-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x11068"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "pseudo",
+        "fixture": "rv32-double",
+        "function": "choose_double"
+      }
+    },
+    {
+      "label": "rv32-double-store_double-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x11078"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "rv32-double",
+        "function": "store_double"
+      }
+    },
+    {
+      "label": "rv32-double-store_double-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x11078"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "pseudo",
+        "fixture": "rv32-double",
+        "function": "store_double"
+      }
+    },
+    {
+      "label": "rv32-double-add_double-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x11080"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "rv32-double",
+        "function": "add_double"
+      }
+    },
+    {
+      "label": "rv32-double-add_double-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x11080"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "pseudo",
+        "fixture": "rv32-double",
+        "function": "add_double"
+      }
+    },
+    {
+      "label": "rv32-double-call_add3-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x11088"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "rv32-double",
+        "function": "call_add3"
+      }
+    },
+    {
+      "label": "rv32-double-call_add3-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x11088"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "pseudo",
+        "fixture": "rv32-double",
+        "function": "call_add3"
+      }
+    },
+    {
+      "label": "rv32-double-add3-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x110a0"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "rv32-double",
+        "function": "add3"
+      }
+    },
+    {
+      "label": "rv32-double-add3-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x110a0"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "pseudo",
+        "fixture": "rv32-double",
+        "function": "add3"
+      }
+    },
+    {
+      "label": "rv32-double-image",
+      "name": "inspect_native_load_image",
+      "arguments": {},
+      "expect_success": true,
+      "oracle": {
+        "category": "image",
+        "fixture": "rv32-double"
+      }
+    },
+    {
+      "label": "rv32-double-text-bytes",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x11000",
+        "length": 168
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "bytes",
+        "fixture": "rv32-double"
+      }
+    },
+    {
+      "label": "rv32-double-text-last-offset",
+      "name": "address_to_file_offset",
+      "arguments": {
+        "address": "0x110a7"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "offset",
+        "fixture": "rv32-double",
+        "expected_offset": 4263
+      }
+    },
+    {
+      "label": "rv32-double-close",
+      "name": "close_binary",
+      "arguments": {},
+      "expect_success": true,
+      "oracle": {
+        "category": "close",
+        "fixture": "rv32-double"
+      }
+    },
+    {
+      "label": "rv64-double-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-riscv-attributes-oracles-c84yytl4/rv64-double.elf",
+        "provider_id": "ghidra"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "open",
+        "fixture": "rv64-double"
+      }
+    },
+    {
+      "label": "rv64-double-return42-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x11000"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "rv64-double",
+        "function": "return42"
+      }
+    },
+    {
+      "label": "rv64-double-return42-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x11000"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "pseudo",
+        "fixture": "rv64-double",
+        "function": "return42"
+      }
+    },
+    {
+      "label": "rv64-double-add_u64-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x11008"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "rv64-double",
+        "function": "add_u64"
+      }
+    },
+    {
+      "label": "rv64-double-add_u64-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x11008"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "pseudo",
+        "fixture": "rv64-double",
+        "function": "add_u64"
+      }
+    },
+    {
+      "label": "rv64-double-memory_add_u64-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x11010"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "rv64-double",
+        "function": "memory_add_u64"
+      }
+    },
+    {
+      "label": "rv64-double-memory_add_u64-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x11010"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "pseudo",
+        "fixture": "rv64-double",
+        "function": "memory_add_u64"
+      }
+    },
+    {
+      "label": "rv64-double-stack_pair-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x11024"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "rv64-double",
+        "function": "stack_pair"
+      }
+    },
+    {
+      "label": "rv64-double-stack_pair-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x11024"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "pseudo",
+        "fixture": "rv64-double",
+        "function": "stack_pair"
+      }
+    },
+    {
+      "label": "rv64-double-choose_double-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x11034"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "rv64-double",
+        "function": "choose_double"
+      }
+    },
+    {
+      "label": "rv64-double-choose_double-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x11034"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "pseudo",
+        "fixture": "rv64-double",
+        "function": "choose_double"
+      }
+    },
+    {
+      "label": "rv64-double-store_double-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x11044"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "rv64-double",
+        "function": "store_double"
+      }
+    },
+    {
+      "label": "rv64-double-store_double-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x11044"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "pseudo",
+        "fixture": "rv64-double",
+        "function": "store_double"
+      }
+    },
+    {
+      "label": "rv64-double-add_double-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x1104c"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "rv64-double",
+        "function": "add_double"
+      }
+    },
+    {
+      "label": "rv64-double-add_double-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x1104c"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "pseudo",
+        "fixture": "rv64-double",
+        "function": "add_double"
+      }
+    },
+    {
+      "label": "rv64-double-call_add3-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x11054"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "rv64-double",
+        "function": "call_add3"
+      }
+    },
+    {
+      "label": "rv64-double-call_add3-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x11054"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "pseudo",
+        "fixture": "rv64-double",
+        "function": "call_add3"
+      }
+    },
+    {
+      "label": "rv64-double-add3-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x1106c"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "rv64-double",
+        "function": "add3"
+      }
+    },
+    {
+      "label": "rv64-double-add3-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x1106c"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "pseudo",
+        "fixture": "rv64-double",
+        "function": "add3"
+      }
+    },
+    {
+      "label": "rv64-double-image",
+      "name": "inspect_native_load_image",
+      "arguments": {},
+      "expect_success": true,
+      "oracle": {
+        "category": "image",
+        "fixture": "rv64-double"
+      }
+    },
+    {
+      "label": "rv64-double-text-bytes",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x11000",
+        "length": 116
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "bytes",
+        "fixture": "rv64-double"
+      }
+    },
+    {
+      "label": "rv64-double-text-last-offset",
+      "name": "address_to_file_offset",
+      "arguments": {
+        "address": "0x11073"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "offset",
+        "fixture": "rv64-double",
+        "expected_offset": 4211
+      }
+    },
+    {
+      "label": "rv64-double-close",
+      "name": "close_binary",
+      "arguments": {},
+      "expect_success": true,
+      "oracle": {
+        "category": "close",
+        "fixture": "rv64-double"
+      }
+    },
+    {
+      "label": "rv32-attrs-absent-table-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-riscv-attributes-oracles-c84yytl4/rv32-attrs-absent-table.elf",
+        "provider_id": "ghidra"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "open",
+        "fixture": "rv32-attrs-absent-table"
+      }
+    },
+    {
+      "label": "rv32-attrs-absent-table-return42-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x11000"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "rv32-attrs-absent-table",
+        "function": "return42"
+      }
+    },
+    {
+      "label": "rv32-attrs-absent-table-close",
+      "name": "close_binary",
+      "arguments": {},
+      "expect_success": true,
+      "oracle": {
+        "category": "close",
+        "fixture": "rv32-attrs-absent-table"
+      }
+    },
+    {
+      "label": "rv32-attrs-name-not-type-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-riscv-attributes-oracles-c84yytl4/rv32-attrs-name-not-type.elf",
+        "provider_id": "ghidra"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "open",
+        "fixture": "rv32-attrs-name-not-type"
+      }
+    },
+    {
+      "label": "rv32-attrs-name-not-type-return42-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x11000"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "rv32-attrs-name-not-type",
+        "function": "return42"
+      }
+    },
+    {
+      "label": "rv32-attrs-name-not-type-close",
+      "name": "close_binary",
+      "arguments": {},
+      "expect_success": true,
+      "oracle": {
+        "category": "close",
+        "fixture": "rv32-attrs-name-not-type"
+      }
+    },
+    {
+      "label": "rv32-attrs-known-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-riscv-attributes-oracles-c84yytl4/rv32-attrs-known.elf",
+        "provider_id": "ghidra"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "open",
+        "fixture": "rv32-attrs-known"
+      }
+    },
+    {
+      "label": "rv32-attrs-known-return42-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x11000"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "rv32-attrs-known",
+        "function": "return42"
+      }
+    },
+    {
+      "label": "rv32-attrs-known-close",
+      "name": "close_binary",
+      "arguments": {},
+      "expect_success": true,
+      "oracle": {
+        "category": "close",
+        "fixture": "rv32-attrs-known"
+      }
+    },
+    {
+      "label": "rv32-attrs-unknown-optional-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-riscv-attributes-oracles-c84yytl4/rv32-attrs-unknown-optional.elf",
+        "provider_id": "ghidra"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "open",
+        "fixture": "rv32-attrs-unknown-optional"
+      }
+    },
+    {
+      "label": "rv32-attrs-unknown-optional-return42-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x11000"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "rv32-attrs-unknown-optional",
+        "function": "return42"
+      }
+    },
+    {
+      "label": "rv32-attrs-unknown-optional-close",
+      "name": "close_binary",
+      "arguments": {},
+      "expect_success": true,
+      "oracle": {
+        "category": "close",
+        "fixture": "rv32-attrs-unknown-optional"
+      }
+    },
+    {
+      "label": "rv32-attrs-wide-optional-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-riscv-attributes-oracles-c84yytl4/rv32-attrs-wide-optional.elf",
+        "provider_id": "ghidra"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "open",
+        "fixture": "rv32-attrs-wide-optional"
+      }
+    },
+    {
+      "label": "rv32-attrs-wide-optional-return42-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x11000"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "rv32-attrs-wide-optional",
+        "function": "return42"
+      }
+    },
+    {
+      "label": "rv32-attrs-wide-optional-close",
+      "name": "close_binary",
+      "arguments": {},
+      "expect_success": true,
+      "oracle": {
+        "category": "close",
+        "fixture": "rv32-attrs-wide-optional"
+      }
+    },
+    {
+      "label": "rv32-attrs-unknown-mandatory-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-riscv-attributes-oracles-c84yytl4/rv32-attrs-unknown-mandatory.elf",
+        "provider_id": "ghidra"
+      },
+      "expect_success": false,
+      "oracle": {
+        "category": "refusal",
+        "fixture": "rv32-attrs-unknown-mandatory"
+      }
+    },
+    {
+      "label": "rv32-attrs-foreign-vendor-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-riscv-attributes-oracles-c84yytl4/rv32-attrs-foreign-vendor.elf",
+        "provider_id": "ghidra"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "open",
+        "fixture": "rv32-attrs-foreign-vendor"
+      }
+    },
+    {
+      "label": "rv32-attrs-foreign-vendor-return42-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x11000"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "rv32-attrs-foreign-vendor",
+        "function": "return42"
+      }
+    },
+    {
+      "label": "rv32-attrs-foreign-vendor-close",
+      "name": "close_binary",
+      "arguments": {},
+      "expect_success": true,
+      "oracle": {
+        "category": "close",
+        "fixture": "rv32-attrs-foreign-vendor"
+      }
+    },
+    {
+      "label": "rv32-attrs-unknown-scope-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-riscv-attributes-oracles-c84yytl4/rv32-attrs-unknown-scope.elf",
+        "provider_id": "ghidra"
+      },
+      "expect_success": false,
+      "oracle": {
+        "category": "refusal",
+        "fixture": "rv32-attrs-unknown-scope"
+      }
+    },
+    {
+      "label": "rv32-attrs-future-format-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-riscv-attributes-oracles-c84yytl4/rv32-attrs-future-format.elf",
+        "provider_id": "ghidra"
+      },
+      "expect_success": false,
+      "oracle": {
+        "category": "refusal",
+        "fixture": "rv32-attrs-future-format"
+      }
+    },
+    {
+      "label": "rv32-attrs-duplicate-identical-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-riscv-attributes-oracles-c84yytl4/rv32-attrs-duplicate-identical.elf",
+        "provider_id": "ghidra"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "open",
+        "fixture": "rv32-attrs-duplicate-identical"
+      }
+    },
+    {
+      "label": "rv32-attrs-duplicate-identical-return42-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x11000"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "rv32-attrs-duplicate-identical",
+        "function": "return42"
+      }
+    },
+    {
+      "label": "rv32-attrs-duplicate-identical-close",
+      "name": "close_binary",
+      "arguments": {},
+      "expect_success": true,
+      "oracle": {
+        "category": "close",
+        "fixture": "rv32-attrs-duplicate-identical"
+      }
+    },
+    {
+      "label": "rv32-attrs-duplicate-conflict-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-riscv-attributes-oracles-c84yytl4/rv32-attrs-duplicate-conflict.elf",
+        "provider_id": "ghidra"
+      },
+      "expect_success": false,
+      "oracle": {
+        "category": "refusal",
+        "fixture": "rv32-attrs-duplicate-conflict"
+      }
+    },
+    {
+      "label": "rv32-attrs-vendor-conflict-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-riscv-attributes-oracles-c84yytl4/rv32-attrs-vendor-conflict.elf",
+        "provider_id": "ghidra"
+      },
+      "expect_success": false,
+      "oracle": {
+        "category": "refusal",
+        "fixture": "rv32-attrs-vendor-conflict"
+      }
+    },
+    {
+      "label": "rv32-attrs-sections-identical-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-riscv-attributes-oracles-c84yytl4/rv32-attrs-sections-identical.elf",
+        "provider_id": "ghidra"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "open",
+        "fixture": "rv32-attrs-sections-identical"
+      }
+    },
+    {
+      "label": "rv32-attrs-sections-identical-return42-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x11000"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "rv32-attrs-sections-identical",
+        "function": "return42"
+      }
+    },
+    {
+      "label": "rv32-attrs-sections-identical-close",
+      "name": "close_binary",
+      "arguments": {},
+      "expect_success": true,
+      "oracle": {
+        "category": "close",
+        "fixture": "rv32-attrs-sections-identical"
+      }
+    },
+    {
+      "label": "rv32-attrs-sections-conflict-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-riscv-attributes-oracles-c84yytl4/rv32-attrs-sections-conflict.elf",
+        "provider_id": "ghidra"
+      },
+      "expect_success": false,
+      "oracle": {
+        "category": "refusal",
+        "fixture": "rv32-attrs-sections-conflict"
+      }
+    },
+    {
+      "label": "rv32-attrs-program-alias-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-riscv-attributes-oracles-c84yytl4/rv32-attrs-program-alias.elf",
+        "provider_id": "ghidra"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "open",
+        "fixture": "rv32-attrs-program-alias"
+      }
+    },
+    {
+      "label": "rv32-attrs-program-alias-return42-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x11000"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "rv32-attrs-program-alias",
+        "function": "return42"
+      }
+    },
+    {
+      "label": "rv32-attrs-program-alias-close",
+      "name": "close_binary",
+      "arguments": {},
+      "expect_success": true,
+      "oracle": {
+        "category": "close",
+        "fixture": "rv32-attrs-program-alias"
+      }
+    },
+    {
+      "label": "rv32-attrs-program-only-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-riscv-attributes-oracles-c84yytl4/rv32-attrs-program-only.elf",
+        "provider_id": "ghidra"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "open",
+        "fixture": "rv32-attrs-program-only"
+      }
+    },
+    {
+      "label": "rv32-attrs-program-only-return42-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x11000"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "rv32-attrs-program-only",
+        "function": "return42"
+      }
+    },
+    {
+      "label": "rv32-attrs-program-only-close",
+      "name": "close_binary",
+      "arguments": {},
+      "expect_success": true,
+      "oracle": {
+        "category": "close",
+        "fixture": "rv32-attrs-program-only"
+      }
+    },
+    {
+      "label": "rv32-attrs-program-conflict-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-riscv-attributes-oracles-c84yytl4/rv32-attrs-program-conflict.elf",
+        "provider_id": "ghidra"
+      },
+      "expect_success": false,
+      "oracle": {
+        "category": "refusal",
+        "fixture": "rv32-attrs-program-conflict"
+      }
+    },
+    {
+      "label": "rv32-attrs-uppercase-arch-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-riscv-attributes-oracles-c84yytl4/rv32-attrs-uppercase-arch.elf",
+        "provider_id": "ghidra"
+      },
+      "expect_success": false,
+      "oracle": {
+        "category": "refusal",
+        "fixture": "rv32-attrs-uppercase-arch"
+      }
+    },
+    {
+      "label": "rv32-attrs-versionless-arch-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-riscv-attributes-oracles-c84yytl4/rv32-attrs-versionless-arch.elf",
+        "provider_id": "ghidra"
+      },
+      "expect_success": false,
+      "oracle": {
+        "category": "refusal",
+        "fixture": "rv32-attrs-versionless-arch"
+      }
+    },
+    {
+      "label": "rv32-attrs-embedded-arch-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-riscv-attributes-oracles-c84yytl4/rv32-attrs-embedded-arch.elf",
+        "provider_id": "ghidra"
+      },
+      "expect_success": false,
+      "oracle": {
+        "category": "refusal",
+        "fixture": "rv32-attrs-embedded-arch"
+      }
+    },
+    {
+      "label": "rv32-attrs-unknown-extension-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-riscv-attributes-oracles-c84yytl4/rv32-attrs-unknown-extension.elf",
+        "provider_id": "ghidra"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "open",
+        "fixture": "rv32-attrs-unknown-extension"
+      }
+    },
+    {
+      "label": "rv32-attrs-unknown-extension-return42-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x11000"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "rv32-attrs-unknown-extension",
+        "function": "return42"
+      }
+    },
+    {
+      "label": "rv32-attrs-unknown-extension-close",
+      "name": "close_binary",
+      "arguments": {},
+      "expect_success": true,
+      "oracle": {
+        "category": "close",
+        "fixture": "rv32-attrs-unknown-extension"
+      }
+    },
+    {
+      "label": "rv32-attrs-gp-shadow-stack-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-riscv-attributes-oracles-c84yytl4/rv32-attrs-gp-shadow-stack.elf",
+        "provider_id": "ghidra"
+      },
+      "expect_success": false,
+      "oracle": {
+        "category": "refusal",
+        "fixture": "rv32-attrs-gp-shadow-stack"
+      }
+    },
+    {
+      "label": "rv32-attrs-stack-align-conflict-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-riscv-attributes-oracles-c84yytl4/rv32-attrs-stack-align-conflict.elf",
+        "provider_id": "ghidra"
+      },
+      "expect_success": false,
+      "oracle": {
+        "category": "refusal",
+        "fixture": "rv32-attrs-stack-align-conflict"
+      }
+    },
+    {
+      "label": "rv32-attrs-noncanonical-uleb-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-riscv-attributes-oracles-c84yytl4/rv32-attrs-noncanonical-uleb.elf",
+        "provider_id": "ghidra"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "open",
+        "fixture": "rv32-attrs-noncanonical-uleb"
+      }
+    },
+    {
+      "label": "rv32-attrs-noncanonical-uleb-return42-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x11000"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "rv32-attrs-noncanonical-uleb",
+        "function": "return42"
+      }
+    },
+    {
+      "label": "rv32-attrs-noncanonical-uleb-close",
+      "name": "close_binary",
+      "arguments": {},
+      "expect_success": true,
+      "oracle": {
+        "category": "close",
+        "fixture": "rv32-attrs-noncanonical-uleb"
+      }
+    },
+    {
+      "label": "rv32-attrs-partial-table-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-riscv-attributes-oracles-c84yytl4/rv32-attrs-partial-table.elf",
+        "provider_id": "ghidra"
+      },
+      "expect_success": false,
+      "oracle": {
+        "category": "refusal",
+        "fixture": "rv32-attrs-partial-table"
+      }
+    },
+    {
+      "label": "rv32-attrs-partial-after-attributes-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-riscv-attributes-oracles-c84yytl4/rv32-attrs-partial-after-attributes.elf",
+        "provider_id": "ghidra"
+      },
+      "expect_success": false,
+      "oracle": {
+        "category": "refusal",
+        "fixture": "rv32-attrs-partial-after-attributes"
+      }
+    },
+    {
+      "label": "rv32-attrs-empty-section-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-riscv-attributes-oracles-c84yytl4/rv32-attrs-empty-section.elf",
+        "provider_id": "ghidra"
+      },
+      "expect_success": false,
+      "oracle": {
+        "category": "refusal",
+        "fixture": "rv32-attrs-empty-section"
+      }
+    },
+    {
+      "label": "rv32-attrs-truncated-vendor-length-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-riscv-attributes-oracles-c84yytl4/rv32-attrs-truncated-vendor-length.elf",
+        "provider_id": "ghidra"
+      },
+      "expect_success": false,
+      "oracle": {
+        "category": "refusal",
+        "fixture": "rv32-attrs-truncated-vendor-length"
+      }
+    },
+    {
+      "label": "rv32-attrs-vendor-zero-length-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-riscv-attributes-oracles-c84yytl4/rv32-attrs-vendor-zero-length.elf",
+        "provider_id": "ghidra"
+      },
+      "expect_success": false,
+      "oracle": {
+        "category": "refusal",
+        "fixture": "rv32-attrs-vendor-zero-length"
+      }
+    },
+    {
+      "label": "rv32-attrs-vendor-overrun-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-riscv-attributes-oracles-c84yytl4/rv32-attrs-vendor-overrun.elf",
+        "provider_id": "ghidra"
+      },
+      "expect_success": false,
+      "oracle": {
+        "category": "refusal",
+        "fixture": "rv32-attrs-vendor-overrun"
+      }
+    },
+    {
+      "label": "rv32-attrs-unterminated-vendor-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-riscv-attributes-oracles-c84yytl4/rv32-attrs-unterminated-vendor.elf",
+        "provider_id": "ghidra"
+      },
+      "expect_success": false,
+      "oracle": {
+        "category": "refusal",
+        "fixture": "rv32-attrs-unterminated-vendor"
+      }
+    },
+    {
+      "label": "rv32-attrs-short-subsection-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-riscv-attributes-oracles-c84yytl4/rv32-attrs-short-subsection.elf",
+        "provider_id": "ghidra"
+      },
+      "expect_success": false,
+      "oracle": {
+        "category": "refusal",
+        "fixture": "rv32-attrs-short-subsection"
+      }
+    },
+    {
+      "label": "rv32-attrs-subsection-overrun-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-riscv-attributes-oracles-c84yytl4/rv32-attrs-subsection-overrun.elf",
+        "provider_id": "ghidra"
+      },
+      "expect_success": false,
+      "oracle": {
+        "category": "refusal",
+        "fixture": "rv32-attrs-subsection-overrun"
+      }
+    },
+    {
+      "label": "rv32-attrs-unterminated-tag-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-riscv-attributes-oracles-c84yytl4/rv32-attrs-unterminated-tag.elf",
+        "provider_id": "ghidra"
+      },
+      "expect_success": false,
+      "oracle": {
+        "category": "refusal",
+        "fixture": "rv32-attrs-unterminated-tag"
+      }
+    },
+    {
+      "label": "rv32-attrs-unterminated-value-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-riscv-attributes-oracles-c84yytl4/rv32-attrs-unterminated-value.elf",
+        "provider_id": "ghidra"
+      },
+      "expect_success": false,
+      "oracle": {
+        "category": "refusal",
+        "fixture": "rv32-attrs-unterminated-value"
+      }
+    },
+    {
+      "label": "rv32-attrs-unterminated-string-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-riscv-attributes-oracles-c84yytl4/rv32-attrs-unterminated-string.elf",
+        "provider_id": "ghidra"
+      },
+      "expect_success": false,
+      "oracle": {
+        "category": "refusal",
+        "fixture": "rv32-attrs-unterminated-string"
+      }
+    },
+    {
+      "label": "rv32-attrs-source-outside-file-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-riscv-attributes-oracles-c84yytl4/rv32-attrs-source-outside-file.elf",
+        "provider_id": "ghidra"
+      },
+      "expect_success": false,
+      "oracle": {
+        "category": "refusal",
+        "fixture": "rv32-attrs-source-outside-file"
+      }
+    },
+    {
+      "label": "rv32-attrs-source-partial-file-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-riscv-attributes-oracles-c84yytl4/rv32-attrs-source-partial-file.elf",
+        "provider_id": "ghidra"
+      },
+      "expect_success": false,
+      "oracle": {
+        "category": "refusal",
+        "fixture": "rv32-attrs-source-partial-file"
+      }
+    },
+    {
+      "label": "replay-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-riscv-attributes-oracles-c84yytl4/rv32-soft.elf",
+        "provider_id": "ghidra",
+        "snapshot_path": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/field-tests/upstream-riscv-attributes-2026-12-04/rv32-soft-attempt03.snapshot.json"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "replay-open",
+        "fixture": "rv32-soft"
+      }
+    },
+    {
+      "label": "replay-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x11000",
+        "document": {
+          "$json_file": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/field-tests/upstream-riscv-attributes-2026-12-04/mcp-matrix-attempt03/rv32-soft-documents.evidence.json",
+          "select": [
+            "normalized_result",
+            0
+          ]
+        }
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "replay-instructions",
+        "fixture": "rv32-soft",
+        "function": "return42"
+      }
+    },
+    {
+      "label": "replay-close",
+      "name": "close_binary",
+      "arguments": {},
+      "expect_success": true,
+      "oracle": {
+        "category": "close",
+        "fixture": "rv32-soft"
+      }
+    }
+  ],
+  "oracle_receipt": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/field-tests/upstream-riscv-attributes-2026-12-04/fixture-oracles.json",
+  "oracle_receipt_sha256": "974b5131e4ce00490a4a451c201c4c55c8bd9ad5d94f2b682ee9ab0159caed37",
+  "target_executed": false
+}

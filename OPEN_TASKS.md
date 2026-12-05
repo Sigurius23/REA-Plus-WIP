@@ -4,6 +4,27 @@ Open work on `main` following PR #1 and the field tests.
 
 ## Status
 
+- **RISC-V attributes / RV32 soft-float integrated (2026-12-05, item 62 partial):**
+  Typed section/program sources retain exact bytes/ULEBs, duplicates and partial
+  coverage. An owned data-only module pins stock Ghidra12.1.4 resources for
+  RV32 ILP32; installed files remain unchanged. The final real MCP matrix passes
+  186 calls / 124 Evidence / 26 expected refusals across 43 independent controls.
+  Twelve complete CLI/MCP Evidence pairs and all 26 complete refusal diagnostics
+  agree; actual primitive-cache replay passes. Fixed foreign-vendor framing,
+  private decoder recompilation and an observed partial-table Ghidra loader
+  crash (new private-lane typed refusal, metadata retained). The original source
+  receipt is unchanged; qualified policy is 17 accepts / 26 refusals. Source and
+  boundary checks pass 236 tests / one Windows skip. Automatic wide-return
+  inference remains an explicit engine limitation, with complete instructions
+  and equal raw/normalized provider text. Eight historical RISC-V observations,
+  28 whole PowerPC and 15 whole DOL Evidence records, and Arc's complete
+  2,518-instruction reducer are preserved with only measured RISC-V metadata /
+  Arc checkpoint provenance changes. The installed-package gate passes (209
+  tools / six prompts); all final native lineages are empty. Disk space is
+  restored. Expanded MIPS and remaining processor/inspector/workflow gaps are
+  next; full Arc persistence/features remain open. See
+  [qualification](field-tests/upstream-riscv-attributes-2026-12-04.md).
+
 - **Explicit DOL section/BSS loading integrated (2026-12-04, item 62 partial):**
   Caller-selected `gamecube-dol` maps exact PPC32 BE cached-MEM1 sections and
   uninitialized BSS gaps; complete raw header and optional entry spelling bind
@@ -2094,8 +2115,14 @@ numbered defect was reproduced, and full Arc feature recovery remains open.
             explicit header-derived language/compiler pin, metadata/profile binding,
             honest ISA/linkage unknowns, provider admission and snapshot qualification.
             See [qualification](field-tests/upstream-riscv-2026-12-03.md).
-      - [ ] RISC-V ISA declarations and RV32 soft-float calling convention;
-            alternate load types, endianness and flag modes require separate lanes.
+      - [x] Typed RISC-V ELF attribute sources and bounded RV32 ILP32 soft-float
+            convention (2026-12-05): exact raw encodings, unknowns, conflicts and
+            measured coverage; private source-bound stock12.1.4 module; 186 MCP
+            calls / 124 Evidence / 26 refusals, 12 whole CLI pairs and actual
+            cache replay. See [qualification](field-tests/upstream-riscv-attributes-2026-12-04.md).
+      - [ ] Remaining RISC-V ISA versions/dependencies and mapping-symbol overrides,
+            RV64 soft/single/quad-float, alternate load types/endianness/flags and
+            complete original prototype/ABI recovery require separate lanes.
       - [x] PowerPC32 BE ET_EXEC, flags-zero language/compiler pinning (2026-12-04):
             raw metadata, explicit ABI/ISA/linkage unknowns, startup enforcement,
             provider refusals and independent LLVM/native qualification. Shared

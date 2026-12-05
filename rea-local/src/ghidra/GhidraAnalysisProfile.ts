@@ -1,3 +1,5 @@
+import { isGhidraRv32SoftFloatTarget } from "./GhidraRiscvProfile.js";
+import { resolveGhidraRiscvSoftFloatModule } from "./GhidraRiscvSoftFloat.js";
 import {
   GHIDRA_GAMECUBE_DOL_LANGUAGE,
   ghidraDolProfileParameters,
@@ -108,6 +110,10 @@ export const resolveGhidraAnalysisProfile = async (
         "The bounded DOL profile does not accept REA_GHIDRA_LANGUAGE_ID overrides.",
       ),
     );
+  const softFloatModule = isGhidraRv32SoftFloatTarget(target)
+    ? await resolveGhidraRiscvSoftFloatModule(installation, signal)
+    : null;
+  if (softFloatModule !== null && !softFloatModule.ok) return softFloatModule;
   const provider = { ...identity, version: installation.providerVersion };
   const headerProfile = ghidraHeaderPinnedElfProfile(target);
   if (headerProfile !== undefined && languageOverride !== undefined)
@@ -309,6 +315,9 @@ export const resolveGhidraAnalysisProfile = async (
             }),
         ...ghidraMipsProfileParameters(target),
         ...(headerProfile?.parameters ?? {}),
+        ...(softFloatModule?.ok === true
+          ? { riscv_soft_float_module: { ...softFloatModule.value } }
+          : {}),
         ...(dol === undefined
           ? {}
           : {

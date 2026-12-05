@@ -61,6 +61,11 @@ explicit path or endpoint and do not need it.
   explicit `architecture`, `load_address` and independent `entry_point`; choose
   Ghidra. No CPU/board detection or device execution is implied. ARM is A32 LE;
   Thumb and alternate-endian variants need separate support.
+- RISC-V ELF: use ordinary `open_binary` with Ghidra. The bounded LE ET_EXEC
+  profiles cover RV32/RV64 double-float and RV32 soft-float ILP32 on stock
+  Ghidra12.1.4. Inspect retained attribute coverage and declarations before
+  drawing ISA/ABI conclusions; wide return-type inference can remain unknown.
+  See the RISC-V guide for the private compiler module and refused modes.
 - DOL with declared section addresses: explicitly select `format: gamecube-dol`
   and Ghidra. The bounded PPC32 BE profile maps cached MEM1 sections and exact
   uninitialized BSS gaps. Optional `entry_point` must equal the header entry;

@@ -201,7 +201,7 @@ describe("RISC-V target admission and profile identity", () => {
   it.each([
     [{ byteOrder: "big" }, "little-endian"],
     [{ type: 3 }, "ET_EXEC"],
-    [{ flags: 1 }, "EF_RISCV_FLOAT_ABI_DOUBLE"],
+    [{ elfClass: 64, flags: 1 }, "RV64 soft-"],
     [{ flags: 0xd }, "EF_RISCV_RVE"],
   ] satisfies [Partial<RiscvElfMetadata>, string][])(
     "preserves the processor-specific refusal through provider admission %j",

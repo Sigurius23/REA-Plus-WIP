@@ -1,4 +1,9 @@
 import {
+  snapshotGhidraRiscvSoftFloatModule,
+  type GhidraRiscvSoftFloatModule,
+  GHIDRA_RV32_SOFT_FLOAT_LANGUAGE,
+} from "./GhidraRiscvSoftFloat.js";
+import {
   gamecubeDolAdmissionSchema,
   type GamecubeDolAdmission,
 } from "../domain/gamecubeDolAdmission.js";
@@ -130,6 +135,7 @@ export interface GhidraHeadlessLauncherOptions {
   readonly analysisSeeds?: GhidraSeedCommitment;
   readonly analysisExtensions?: readonly GhidraExtension[];
   readonly pspExtension?: GhidraPspExtension;
+  readonly riscvSoftFloatModule?: GhidraRiscvSoftFloatModule;
   /** Spawn seam for provider-boundary lifecycle tests. */
   readonly spawnProcess?: typeof spawnOwnedProviderProcess;
 }
@@ -192,6 +198,44 @@ export class GhidraHeadlessLauncher implements GhidraLauncher {
           );
       }
       await createGhidraRuntimeDirectories(paths, platform);
+      const softFloatModule = this.options.riscvSoftFloatModule;
+      if (
+        softFloatModule !== undefined &&
+        (platform === "win32" ||
+          session.packedProgram !== undefined ||
+          this.options.existingProject !== undefined ||
+          this.options.rawBinary !== undefined ||
+          this.options.gamecubeDol !== undefined ||
+          this.options.dosMz ||
+          this.options.dosCom ||
+          this.options.dex !== undefined ||
+          this.options.pspExtension !== undefined ||
+          (this.options.analysisExtensions?.length ?? 0) > 0 ||
+          this.options.languageOverride?.languageId !==
+            GHIDRA_RV32_SOFT_FLOAT_LANGUAGE.languageId ||
+          this.options.languageOverride.compilerSpecId !==
+            GHIDRA_RV32_SOFT_FLOAT_LANGUAGE.compilerSpecId)
+      )
+        throw new GhidraLaunchError(
+          "Private RV32 soft-float import cannot combine another loader, project, checkpoint, extension or compiler convention",
+        );
+      if (
+        softFloatModule !== undefined &&
+        (await realpath(dirname(dirname(this.options.analyzeHeadlessPath)))) !==
+          softFloatModule.installation_root
+      )
+        throw new GhidraLaunchError(
+          "The RV32 compiler module does not belong to the selected Ghidra installation",
+        );
+      const externalModulePath =
+        softFloatModule === undefined
+          ? undefined
+          : await snapshotGhidraRiscvSoftFloatModule(
+              softFloatModule,
+              session.runtimeRoot,
+              options.signal,
+            );
+
       if (this.options.existingProject !== undefined)
         await this.#projectFiles.copy(
           this.options.existingProject,
@@ -321,6 +365,9 @@ export class GhidraHeadlessLauncher implements GhidraLauncher {
               homeRoot: paths.homeRoot,
               tempRoot: paths.tempRoot,
               arguments: headlessArguments,
+              ...(externalModulePath === undefined
+                ? {}
+                : { externalModulePath }),
               environment,
               ...(options.signal === undefined
                 ? {}

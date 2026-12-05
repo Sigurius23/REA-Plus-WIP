@@ -1,3 +1,5 @@
+import { isGhidraRv32SoftFloatTarget } from "./GhidraRiscvProfile.js";
+import { ghidraRiscvSoftFloatModuleSchema } from "./GhidraRiscvSoftFloat.js";
 import { isDeepStrictEqual } from "node:util";
 import { ghidraRawBinaryLanguage } from "./GhidraRawBinaryLanguage.js";
 import {
@@ -490,6 +492,26 @@ export const createGhidraProviderClient = (input: {
       }),
     );
   const seeds = seedProfile.data;
+  const softFloatModule = ghidraRiscvSoftFloatModuleSchema
+    .optional()
+    .safeParse(committedProfile.parameters.riscv_soft_float_module);
+  if (
+    !softFloatModule.success ||
+    isGhidraRv32SoftFloatTarget(target) !==
+      (softFloatModule.data !== undefined) ||
+    (softFloatModule.data !== undefined &&
+      softFloatModule.data.ghidra_version !==
+        prerequisites.value.providerVersion)
+  )
+    return unavailableClient(
+      new ProviderAdapterError("ghidra", "open_binary", {
+        diagnostics: {
+          reason:
+            "The private RV32 compiler-module commitment is missing or differs from the admitted installation/profile; reopen the selected target.",
+        },
+      }),
+    );
+
   if (target.format === "gamecube-dol") {
     const admission = gamecubeDolAdmissionSchema.safeParse(target.gamecubeDol);
     if (
@@ -663,6 +685,9 @@ export const createGhidraProviderClient = (input: {
       ...(pspExtension?.success === true
         ? { pspExtension: pspExtension.data }
         : {}),
+      ...(softFloatModule.data === undefined
+        ? {}
+        : { riscvSoftFloatModule: softFloatModule.data }),
       ...(target.format === "dos-mz" ? { dosMz: true } : {}),
       ...(target.format === "dos-com" ? { dosCom: true } : {}),
       ...(target.format === "raw-binary"

@@ -60,6 +60,22 @@ describe("bounded Ghidra RISC-V profile", () => {
     },
   );
 
+  it.each([0, 1])(
+    "pins RV32 soft-float flags %s to a distinct integer-only convention",
+    (flags) => {
+      const value = target({ elfClass: 32, flags });
+      expect(ghidraRiscvUnsupportedReason(value)).toBeNull();
+      expect(ghidraRiscvLanguageOverride(value)).toEqual({
+        languageId: "RISCV:LE:32:REA-ilp32",
+        compilerSpecId: "rea-ilp32",
+      });
+      expect(ghidraRiscvProfileParameters(value)).toMatchObject({
+        riscv_elf: { float_abi_double: false, flags },
+        riscv_support_lane: "elf32-exec-le-soft-float-private-ilp32-v1",
+      });
+    },
+  );
+
   it("preserves compressed-ABI absence without assuming another ISA", () => {
     const value = target({ flags: 4 });
     expect(ghidraRiscvUnsupportedReason(value)).toBeNull();
@@ -72,15 +88,50 @@ describe("bounded Ghidra RISC-V profile", () => {
     );
   });
 
+  it("retains partial table facts while refusing the unqualified private import", () => {
+    const attributes: NonNullable<RiscvElfMetadata["attributes"]> = {
+      status: "partial",
+      representation: { capacityBytes: 1024, retainedChargeBytes: 128 },
+      tables: [
+        {
+          kind: "section",
+          fileOffset: 1024,
+          entryBytes: 40,
+          declared: 4,
+          examined: 2,
+          extendedNumbering: false,
+        },
+      ],
+      sources: [],
+      limitations: ["Section table is only partially examined."],
+    };
+    const soft = target({ elfClass: 32, flags: 0, attributes });
+    expect(ghidraRiscvUnsupportedReason(soft)).toContain(
+      "complete examined ELF header-table coverage",
+    );
+    expect(ghidraRiscvLanguageOverride(soft)).toBeUndefined();
+    expect(ghidraRiscvProfileParameters(soft)).toMatchObject({
+      riscv_isa_attributes: attributes,
+    });
+    expect(ghidraRiscvProfileParameters(soft)).not.toHaveProperty(
+      "riscv_support_lane",
+    );
+    // This qualification guard belongs to the new private lane, not ELF parsing
+    // or previously qualified stock double-float import behavior.
+    expect(
+      ghidraRiscvUnsupportedReason(target({ elfClass: 32, attributes })),
+    ).toBeNull();
+  });
+
   it.each([
     [{ byteOrder: "big" }, "little-endian"],
     [{ type: 1 }, "e_type 1"],
     [{ type: 3 }, "e_type 3"],
     [{ type: 0xff00 }, "e_type 65280"],
-    [{ elfClass: 32, flags: 0 }, "FLOAT_ABI_DOUBLE"],
-    [{ flags: 0 }, "FLOAT_ABI_DOUBLE"],
-    [{ flags: 2 }, "FLOAT_ABI_DOUBLE"],
-    [{ flags: 6 }, "FLOAT_ABI_DOUBLE"],
+
+    [{ flags: 0 }, "RV64 soft-"],
+    [{ flags: 2 }, "single-"],
+    [{ flags: 6 }, "quad-float"],
     [{ flags: 0x0c }, "EF_RISCV_RVE"],
     [{ flags: 0x14 }, "EF_RISCV_TSO"],
     [{ flags: 0x24 }, "0x20"],

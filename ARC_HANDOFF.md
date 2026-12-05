@@ -1,4 +1,4 @@
-# Arc / REA+ handoff — updated 2026-12-04
+# Arc / REA+ handoff — updated 2026-12-05
 
 ## Start here
 
@@ -27,6 +27,54 @@ Do not depend on worker chat memory.
 URLs, use accounts/profiles, submit requests to its services, or collect live
 UI/runtime behavior.** Owned source fixtures were compiled/analyzed and, where explicitly stated,
 replayed inside the bounded emulator; they were never launched as host programs. The earlier HeyClicky UI permission does not authorize Arc execution.
+
+## Latest RISC-V attribute / RV32 ILP32 qualification (completed 2026-12-05)
+
+This bounded block is qualified. Continue the next item 62 slice described below.
+Read `field-tests/upstream-riscv-attributes-2026-12-04.md` and the study directory.
+The immutable 43-fixture producer receipt is
+`974b5131e4ce00490a4a451c201c4c55c8bd9ad5d94f2b682ee9ab0159caed37`.
+The final plan is `matrix-attempt04.plan.json`, using runtime
+`rea-local/.cache/upstream-riscv-attributes-runtime-2026-12-05-attempt02`
+(1,976 files; parent `7898fcba92816e2caf3043a693eab5ab5a620d38`).
+
+Final MCP: 186 calls, 124 Evidence, 26 refusals, 17 admitted fixtures; independent
+byte/source/semantic checks pass. CLI: 12 whole Evidence pairs and 26 complete
+shared error/attribute-diagnostic pairs pass. Public snapshot: 23 Evidence,
+one actual primitive-cache entry, zero workflow entries; replay is observed.
+All final owned lineages are verified empty. Source/boundary: 236 pass / one
+Windows skip. Shipping/runtime comparison matches all 1,976 frozen files.
+Historical checks preserve eight RISC-V observations, 28 whole PowerPC and
+15 whole DOL Evidence records, and Arc's complete 2,518-instruction reducer.
+RISC-V changes only measured attribute metadata / exact limitation text and
+its dependent digests. Arc changes only checkpoint source cold-to-hit and its
+dependent digests; the packed source hash is verified. Package gate passes:
+209 tools, six prompts, complete disposable-workspace cleanup. Docs, type/lint,
+format, knip, architecture and discovery checks pass. The final UTF-8 snapshot
+manifest seals the sources, docs and full captures; target binaries remain
+outside the committed set.
+
+The reader preserves SHT/PT sources, unknowns, duplicates, malformed bytes and
+partial table/source/capacity coverage. The private `RISCV:LE:32:REA-ilp32` /
+`rea-ilp32` module uses source-bound stock12.1.4 resources; installed files are
+unchanged. Compiler storage proof `softfloat-proof/attempt05` passes using
+separate Program contexts. `__stdcall` is the model's prototype name, not full
+original ABI recovery. Automatic wide-return inference still yields void in
+some cases; complete instructions and raw provider text remain intact.
+
+Three confirmed fixes: opaque foreign-vendor framing; mode0400 private decoder
+(to prevent absent-source recompilation); new-private-lane refusal for incomplete
+ELF header tables after Ghidra's observed ElfSymbolTable division-by-zero crash.
+The latter refines initial 19/24 policy expectations to qualified 17/26 in a
+separate receipt; source byte oracles are not rewritten. Prior attempts retain
+recorder errors, the real loader crash and sandbox socket/process restrictions.
+Do not overwrite earlier captures or turn unavailable lineage into an empty
+claim. Disk space is restored (about 2.5 GiB during serial qualification);
+no evidence, research or frozen runtime was removed.
+
+After this bounded block, continue expanded MIPS and remaining processor /
+inspector/workflow gaps in item 62. Full Arc persistence/features and Client
+unknown revision 3 remain open. Preserve the offline authority boundary above.
 
 ## Latest explicit DOL integration (completed 2026-12-04)
 
@@ -63,8 +111,8 @@ fresh-output run passes. DOL caller and double-store C return prototypes remain
 unknown; raw provider text equals the normalized text, so no projection bug is
 established. Source labels are oracle labels, not recovered DOL symbols.
 
-Continue item 62 with **RISC-V ISA declarations/RV32 soft-float qualification**,
-then the remaining advanced processor and inspector/workflow gaps. Full Arc
+RISC-V attributes/RV32 soft-float are now qualified above. Continue item 62 with
+expanded MIPS and the remaining processor and inspector/workflow gaps. Full Arc
 persistence/features and Client unknown revision 3 remain open. Preserve the
 offline Arc authority boundary above.
 
@@ -142,9 +190,9 @@ catalog copies; every path and content hash was retained, recovering about
 1.7 GB. Failed sandbox tests and the CLI verifier's initial nonexistent-command
 attempt are retained alongside their qualified repeats.
 
-PowerPC32 BE pinning and the separate DOL profile are now recorded above. RISC-V ISA/soft-float and expanded
-MIPS lanes remain independent follow-ups. Full Arc persistence/features and
-Client unknown revision 3 remain open.
+PowerPC32 BE, DOL and bounded RISC-V attribute/ILP32 profiles are now recorded
+above. Expanded MIPS and advanced RISC-V modes remain independent follow-ups.
+Full Arc persistence/features and Client unknown revision 3 remain open.
 
 ## Latest explicit raw CPU integration (completed 2026-12-03)
 

@@ -1,0 +1,144 @@
+
+> rea-agents@6.4.0 test:focused
+> node scripts/run-development-tests.mjs focused src/domain/riscvAttributes.test.ts src/ghidra/GhidraRiscvSoftFloat.test.ts src/ghidra/GhidraRiscvProfile.test.ts src/ghidra/GhidraRiscvIntegration.test.ts tests/boundary/filesystem/riscvAttributes.test.ts
+
+Focused tests: src/domain/riscvAttributes.test.ts, src/ghidra/GhidraRiscvSoftFloat.test.ts, src/ghidra/GhidraRiscvProfile.test.ts, src/ghidra/GhidraRiscvIntegration.test.ts, tests/boundary/filesystem/riscvAttributes.test.ts
+
+   • turbo 2.11.7
+   • Running artifacts:skills
+   • Remote caching disabled
+
+metadata:check: cache hit, replaying logs 91e3209952bf5323
+metadata:check: 
+metadata:check: > rea-agents@6.4.0 metadata:check
+metadata:check: > node scripts/generate-package-metadata.mjs --check
+metadata:check: 
+compile: cache miss, executing f15b51fd703a1a0c
+compile: 
+compile: > rea-agents@6.4.0 compile
+compile: > node scripts/clean-build-output.mjs && tsc -p tsconfig.build.json
+compile: 
+artifacts:skills: cache miss, executing b77be43ad686f6e6
+artifacts:skills: 
+artifacts:skills: > rea-agents@6.4.0 artifacts:skills
+artifacts:skills: > node scripts/generate-skill-metadata.mjs
+artifacts:skills: 
+
+ Tasks:    3 successful, 3 total
+Cached:    1 cached, 3 total
+  Time:    7.759s 
+
+
+ RUN  v5.0.3 /Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/rea-local
+
+ ❯ |adapters| src/ghidra/GhidraRiscvProfile.test.ts (17 tests | 4 failed) 14ms
+   ❯ bounded Ghidra RISC-V profile (17)
+     ✓ pins the stock ELF32 double-float language with explicit unknowns 2ms
+     ✓ pins the stock ELF64 double-float language with explicit unknowns 0ms
+     ✓ preserves compressed-ABI absence without assuming another ISA 1ms
+     ✓ refuses unsupported declarations before selecting a language: {"byteOrder":"big"} 1ms
+     ✓ refuses unsupported declarations before selecting a language: {"type":1} 0ms
+     ✓ refuses unsupported declarations before selecting a language: {"type":3} 0ms
+     ✓ refuses unsupported declarations before selecting a language: {"type":65280} 0ms
+     × refuses unsupported declarations before selecting a language: {"elfClass":32,"flags":0} 3ms
+     × refuses unsupported declarations before selecting a language: {"flags":0} 3ms
+     × refuses unsupported declarations before selecting a language: {"flags":2} 1ms
+     × refuses unsupported declarations before selecting a language: {"flags":6} 1ms
+     ✓ refuses unsupported declarations before selecting a language: {"flags":12} 0ms
+     ✓ refuses unsupported declarations before selecting a language: {"flags":20} 0ms
+     ✓ refuses unsupported declarations before selecting a language: {"flags":36} 0ms
+     ✓ refuses unsupported declarations before selecting a language: {"flags":68} 0ms
+     ✓ refuses unsupported declarations before selecting a language: {"flags":2147483652} 0ms
+     ✓ leaves unrelated targets outside RISC-V policy 0ms
+ ✓ |adapters| src/ghidra/GhidraRiscvSoftFloat.test.ts (5 tests) 5ms
+ ✓ |boundary| tests/boundary/filesystem/riscvAttributes.test.ts (11 tests) 38ms
+ ✓ |domain| src/domain/riscvAttributes.test.ts (12 tests) 18ms
+ ❯ |adapters| src/ghidra/GhidraRiscvIntegration.test.ts (22 tests | 1 failed) 39ms
+   ❯ RISC-V target admission and profile identity (7)
+     ✓ binds the ELF32 declaration and effective language to every observation 12ms
+     ✓ binds the ELF64 declaration and effective language to every observation 2ms
+     ✓ keeps CPU class and the RVC declaration in profile identity 1ms
+     ✓ preserves the processor-specific refusal through provider admission {"byteOrder":"big"} 1ms
+     ✓ preserves the processor-specific refusal through provider admission {"type":3} 1ms
+     × preserves the processor-specific refusal through provider admission {"flags":1} 6ms
+     ✓ preserves the processor-specific refusal through provider admission {"flags":13} 1ms
+   ✓ RISC-V unqualified configuration and provider routes (8)
+     ✓ refuses every caller language override without replacing it: {"REA_GHIDRA_LANGUAGE_ID":"RISCV:LE:32:default"} 1ms
+     ✓ refuses every caller language override without replacing it: {"REA_GHIDRA_LANGUAGE_ID":"RISCV:LE:32:default","REA_GHIDRA_COMPILER_SPEC_ID":"gcc"} 1ms
+     ✓ refuses every caller language override without replacing it: {"REA_GHIDRA_LANGUAGE_ID":"RISCV:LE:32:AndeStar_v5"} 1ms
+     ✓ refuses every caller language override without replacing it: {"REA_GHIDRA_LANGUAGE_ID":"RISCV:LE:64:default"} 0ms
+     ✓ refuses unqualified project, checkpoint and extension modes before reading them: {"REA_GHIDRA_PROJECT_PATH":"/unopened/project.gpr"} 2ms
+     ✓ refuses unqualified project, checkpoint and extension modes before reading them: {"REA_GHIDRA_CHECKPOINT_DIR":"/unopened/checkpoints"} 1ms
+     ✓ refuses unqualified project, checkpoint and extension modes before reading them: {"REA_GHIDRA_NATIVEAOT_JAR":"/unopened/nativeaot.jar"} 1ms
+     ✓ keeps recognized RISC-V outside other adapters and Windows P0 1ms
+   ✓ RISC-V committed profile integrity (7)
+     ✓ rejects a validly digested profile with incompatible RISC-V commitments: {"language_selection":"configured-v1"} 1ms
+     ✓ rejects a validly digested profile with incompatible RISC-V commitments: {"language_id":"RISCV:LE:32:AndeStar_v5"} 1ms
+     ✓ rejects a validly digested profile with incompatible RISC-V commitments: {"compiler_spec_id":"default"} 1ms
+     ✓ rejects a validly digested profile with incompatible RISC-V commitments: {"riscv_support_lane":"elf64-exec-le-double-float-generic-v1"} 1ms
+     ✓ rejects a validly digested profile with incompatible RISC-V commitments: {"riscv_isa_attributes":"complete"} 1ms
+     ✓ rejects a validly digested profile with incompatible RISC-V commitments: {"riscv_elf":{"elf_class":32,"byte_order":"little","type":2,"flags":4,"float_abi_double":true,"rvc_declared":false,"rve_declared":false,"tso_declared":false}} 1ms
+     ✓ rejects a caller override introduced after profile resolution before constructing the client 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |adapters| src/ghidra/GhidraRiscvIntegration.test.ts > RISC-V target admission and profile identity > preserves the processor-specific refusal through provider admission {"flags":1}
+AssertionError: expected { status: 'supported', …(3) } to match object { status: 'unsupported', …(1) }
+(9 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "reason": StringContaining "EF_RISCV_FLOAT_ABI_DOUBLE",
+-   "status": "unsupported",
++   "reason": null,
++   "status": "supported",
+  }
+
+ ❯ src/ghidra/GhidraRiscvIntegration.test.ts:211:50
+    209|       const ghidra = new GhidraProvider(configured(), silentLogger, {}…
+    210|       const value = target(change);
+    211|       expect(ghidra.inspectTargetSupport(value)).toMatchObject({
+       |                                                  ^
+    212|         status: "unsupported",
+    213|         reason: expect.stringContaining(reason),
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  |adapters| src/ghidra/GhidraRiscvProfile.test.ts > bounded Ghidra RISC-V profile > refuses unsupported declarations before selecting a language: {"elfClass":32,"flags":0}
+AssertionError: the given combination of arguments (null and string) is invalid for this assertion. You can use an array, a map, an object, a set, a string, or a weakset instead of a string
+ ❯ src/ghidra/GhidraRiscvProfile.test.ts:93:51
+     91|     (change: Partial<RiscvElfMetadata>, reason) => {
+     92|       const value = target(change);
+     93|       expect(ghidraRiscvUnsupportedReason(value)).toContain(reason);
+       |                                                   ^
+     94|       expect(ghidraRiscvLanguageOverride(value)).toBeUndefined();
+     95|       const parameters = ghidraRiscvProfileParameters(value);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  |adapters| src/ghidra/GhidraRiscvProfile.test.ts > bounded Ghidra RISC-V profile > refuses unsupported declarations before selecting a language: {"flags":0}
+ FAIL  |adapters| src/ghidra/GhidraRiscvProfile.test.ts > bounded Ghidra RISC-V profile > refuses unsupported declarations before selecting a language: {"flags":2}
+ FAIL  |adapters| src/ghidra/GhidraRiscvProfile.test.ts > bounded Ghidra RISC-V profile > refuses unsupported declarations before selecting a language: {"flags":6}
+AssertionError: expected 'This Ghidra RISC-V lane admits the do…' to contain 'FLOAT_ABI_DOUBLE'
+
+Expected: "FLOAT_ABI_DOUBLE"
+Received: "This Ghidra RISC-V lane admits the double-float ABI or RV32 soft-float ILP32 only; RV64 soft-, single- and quad-float ABIs require separate calling-convention verification."
+
+ ❯ src/ghidra/GhidraRiscvProfile.test.ts:93:51
+     91|     (change: Partial<RiscvElfMetadata>, reason) => {
+     92|       const value = target(change);
+     93|       expect(ghidraRiscvUnsupportedReason(value)).toContain(reason);
+       |                                                   ^
+     94|       expect(ghidraRiscvLanguageOverride(value)).toBeUndefined();
+     95|       const parameters = ghidraRiscvProfileParameters(value);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+
+ Test Files  2 failed | 3 passed (5)
+      Tests  5 failed | 62 passed (67)
+   Start at  10:12:18
+   Duration  2.93s (transform 64%, import 30%, tests 4%, worker 3%)
+

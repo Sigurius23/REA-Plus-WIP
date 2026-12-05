@@ -7,6 +7,8 @@ export const ghidraJavaLaunch = async (options: {
   readonly platform: NodeJS.Platform;
   readonly analyzeHeadlessPath: string;
   readonly javaHome: string;
+  /** One source-verified data-only module owned by this private runtime. */
+  readonly externalModulePath?: string;
   readonly homeRoot: string;
   readonly tempRoot: string;
   readonly arguments: readonly string[];
@@ -83,6 +85,9 @@ export const ghidraJavaLaunch = async (options: {
       "-XX:CICompilerCount=2",
       "-Djava.awt.headless=true",
       ...isolatedProperties,
+      ...(options.externalModulePath === undefined
+        ? []
+        : [`-Dghidra.external.modules=${options.externalModulePath}`]),
       "-showversion",
       "-cp",
       join(installRoot, "Ghidra", "Framework", "Utility", "lib", "Utility.jar"),

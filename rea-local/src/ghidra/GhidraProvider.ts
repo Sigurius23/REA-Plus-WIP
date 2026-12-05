@@ -175,6 +175,11 @@ export class GhidraProvider implements AnalysisProviderCandidate {
       target_kind: target.kind,
       target_format: target.format,
       architecture: target.architecture ?? null,
+      ...(target.kind === "executable" &&
+      target.architecture === "riscv" &&
+      target.riscv.attributes !== undefined
+        ? { riscv_attributes: target.riscv.attributes }
+        : {}),
       available_architectures:
         target.kind === "executable"
           ? [...target.availableArchitectures]

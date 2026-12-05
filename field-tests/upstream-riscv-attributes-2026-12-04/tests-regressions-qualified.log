@@ -1,0 +1,86 @@
+
+> rea-agents@6.4.0 test:focused
+> node scripts/run-development-tests.mjs focused src/ghidra/GhidraPowerPcIntegration.test.ts src/ghidra/GhidraPowerPcProfile.test.ts src/ghidra/GhidraDolIntegration.test.ts src/ghidra/GhidraMipsProfile.test.ts src/ghidra/GhidraLanguageOverride.test.ts src/ghidra/GhidraSnapshotCache.test.ts tests/boundary/providers/ghidra/ghidraLauncher.test.ts tests/boundary/providers/ghidra/ghidraClient.test.ts tests/boundary/providers/ghidra/ghidraTransport.test.ts tests/boundary/mcp/compactInputSchemaMcp.test.ts tests/boundary/mcp/outputSchemaSemanticConstraints.test.ts tests/boundary/mcp/toolSchemaValidity.test.ts
+
+Focused tests: src/ghidra/GhidraPowerPcIntegration.test.ts, src/ghidra/GhidraPowerPcProfile.test.ts, src/ghidra/GhidraDolIntegration.test.ts, src/ghidra/GhidraMipsProfile.test.ts, src/ghidra/GhidraLanguageOverride.test.ts, src/ghidra/GhidraSnapshotCache.test.ts, tests/boundary/providers/ghidra/ghidraLauncher.test.ts, tests/boundary/providers/ghidra/ghidraClient.test.ts, tests/boundary/providers/ghidra/ghidraTransport.test.ts, tests/boundary/mcp/compactInputSchemaMcp.test.ts, tests/boundary/mcp/outputSchemaSemanticConstraints.test.ts, tests/boundary/mcp/toolSchemaValidity.test.ts
+
+   • turbo 2.11.7
+   • Running artifacts:skills, artifacts:mcp-catalog
+   • Remote caching disabled
+
+metadata:check: cache hit, replaying logs 4c63875e2e597247
+metadata:check: 
+metadata:check: > rea-agents@6.4.0 metadata:check
+metadata:check: > node scripts/generate-package-metadata.mjs --check
+metadata:check: 
+compile: cache hit, replaying logs 26ac1a6b26b6f93a
+compile: 
+compile: > rea-agents@6.4.0 compile
+compile: > node scripts/clean-build-output.mjs && tsc -p tsconfig.build.json
+compile: 
+artifacts:skills: cache hit, replaying logs ea73001d50f03b19
+artifacts:skills: 
+artifacts:mcp-catalog: cache hit, replaying logs f9157af15000f9f6
+artifacts:skills: > rea-agents@6.4.0 artifacts:skills
+artifacts:skills: > node scripts/generate-skill-metadata.mjs
+artifacts:skills: 
+artifacts:mcp-catalog: 
+artifacts:mcp-catalog: > rea-agents@6.4.0 artifacts:mcp-catalog
+artifacts:mcp-catalog: > node scripts/generate-mcp-tool-catalog.mjs
+artifacts:mcp-catalog: 
+
+ Tasks:    4 successful, 4 total
+Cached:    4 cached, 4 total
+  Time:    594ms >>> FULL TURBO
+
+
+ RUN  v5.0.3 /Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/rea-local
+
+ ✓ |adapters| src/ghidra/GhidraLanguageOverride.test.ts (18 tests) 55ms
+ ✓ |adapters| src/ghidra/GhidraSnapshotCache.test.ts (5 tests) 91ms
+ ✓ |adapters| src/ghidra/GhidraDolIntegration.test.ts (10 tests) 33ms
+ ✓ |adapters| src/ghidra/GhidraMipsProfile.test.ts (19 tests) 10ms
+ ✓ |adapters| src/ghidra/GhidraPowerPcIntegration.test.ts (23 tests) 23ms
+ ✓ |adapters| src/ghidra/GhidraPowerPcProfile.test.ts (11 tests) 5ms
+ ✓ |boundary| tests/boundary/providers/ghidra/ghidraTransport.test.ts (5 tests) 23ms
+ ✓ |boundary| tests/boundary/providers/ghidra/ghidraLauncher.test.ts (17 tests | 1 skipped) 11ms
+ ✓ |mcp-boundary| tests/boundary/mcp/compactInputSchemaMcp.test.ts (7 tests) 4417ms
+   ✓ MCP compact input schema profile (5)
+     ✓ advertises every tool input schema within the provider budget 811ms
+     ✓ keeps output schemas and tool descriptions identical to the default profile 1382ms
+     ✓ keeps compact schemas valid and accepting canonical examples 1623ms
+     ✓ retains parameter types and avoids client-side reference expansion 470ms
+ ✓ |mcp-boundary| tests/boundary/mcp/toolSchemaValidity.test.ts (8 tests) 3373ms
+   ✓ MCP JSON Schema validity (2)
+     ✓ advertises valid input and output schemas for every canonical tool 1231ms
+   ✓ MCP root input schemas (1)
+     ✓ advertises object roots while enforcing union requirements at runtime 1388ms
+   ✓ MCP process input JSON Schema (1)
+     ✓ advertises process strings without weakening terminal input 380ms
+ ✓ |mcp-boundary| tests/boundary/mcp/outputSchemaSemanticConstraints.test.ts (1 test) 92ms
+ ✓ |boundary| tests/boundary/providers/ghidra/ghidraClient.test.ts (35 tests) 17564ms
+   ✓ GhidraClient (11)
+     ✓ accepts an owned-socket result above the former 64 MiB ceiling 389ms
+     ✓ projects malformed startup as protocol 617ms
+     ✓ projects contradictory startup as protocol 573ms
+     ✓ projects future_id startup as protocol 749ms
+   ✓ GhidraClient startup lifecycle (2)
+     ✓ applies one startup deadline and removes the private runtime 486ms
+     ✓ cancels startup promptly and leaves no project or process 545ms
+   ✓ serves an explicitly bounded stable partial Program and retains the exact budget 414ms
+   ✓ GhidraClient established requests (2)
+     ✓ cancels queued work and stops active provider work on cancellation 677ms
+   ✓ GhidraClient cleanup and diagnostics (4)
+     ✓ bounds long-lived launcher diagnostics without interrupting the session 333ms
+   ✓ Ghidra launcher rollback ownership (2)
+     ✓ retains the original process and runtime roots after ownership manifest write failure until cleanup succeeds 1369ms
+     ✓ retains the original process and runtime roots after cancellation after process creation until cleanup succeeds 1342ms
+   ✓ retains spawned rollback-discovered foreign detached processes and runtime roots across later closes 5017ms
+   ✓ retains injected rollback-discovered foreign detached processes and runtime roots across later closes 2273ms
+   ✓ rejects results from a restarted run instead of attributing the earlier analysis state 450ms
+
+ Test Files  12 passed (12)
+      Tests  158 passed | 1 skipped (159)
+   Start at  11:19:57
+   Duration  22.86s (tests 71%, transform 16%, import 12%)
+
