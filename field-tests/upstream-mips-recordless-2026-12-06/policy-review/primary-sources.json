@@ -1,0 +1,41 @@
+{
+  "review_date": "2026-12-06",
+  "scope": "Primary-source reading only; mutable web sources are labeled, and no content hash is invented for browser output.",
+  "sources": [
+    {
+      "url": "https://sourceware.org/binutils/docs/as/MIPS-FP-ABI-Variants.html",
+      "pin": "Official GNU as current manual, retrieved 2026-12-06, section9.28.9.2",
+      "supports": "FP0 has no floating ABI impact; FP1 paired-register behavior for32-bit ABIs; FP3 uses GPR floating data; FP5 permits32/64-bit FPRs and requires minimumMIPSII."
+    },
+    {
+      "url": "https://sourceware.org/binutils/docs/as/MIPS-Options.html",
+      "pin": "Official GNU as current manual, retrieved 2026-12-06, assembler options -mfpxx/-mgp32/-mfp32",
+      "supports": "FPXX is available only with MIPSII and above; ISA, GPR width and FPR width declarations are distinct."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/llvm/llvm-project/llvmorg-20.1.8/llvm/include/llvm/BinaryFormat/ELF.h",
+      "pin": "llvmorg-20.1.8, MIPS-specific e_flags definitions",
+      "supports": "ISA arch1=0,arch32=0x50000000,arch32r2=0x70000000; ABI2=N32;32BITMODE denotes32-bit mode on64-bit machine; explicitABI mask0xf000. Installed LLVM23.1.6 header separately SHA-pinned in source-pins.json."
+    },
+    {
+      "url": "https://sourceware.org/pipermail/glibc-cvs/2023q3/083164.html",
+      "pin": "glibc commitc07ae7cca4fcfa37508e048f9b437d3b3d0c4130",
+      "supports": "Primary definitions for ABI_ON32,32BITMODE,ABI mask,o32/o64/EABI declarations and machine/ASE masks."
+    },
+    {
+      "url": "https://gnu.googlesource.com/binutils-gdb/+/f31b12c215571ee2348d20cd0cbc065ea631a765/gold/mips.cc",
+      "pin": "commitf31b12c215571ee2348d20cd0cbc065ea631a765, blob465cfc66b87ce6da4c87d9413b65dab9a2918354, do_adjust_elf_header",
+      "supports": "Gold sets EI_ABIVERSION3 for FPABI64/64A and1 for a specific CPIC executable case. Therefore EI_ABIVERSION is an additional declaration channel; version3 cannot be silently ignored when qualifying recordless absence."
+    },
+    {
+      "url": "https://ecos.sourceware.org/ml/libc-alpha/2014-10/msg00056.html",
+      "pin": "GNU libc-alpha2014-10 message00056; indexed primary text retrieved; full-page open unavailable",
+      "supports": "Original FPXX/PT_MIPS_ABIFLAGS design discussion identifies ABIVERSION3 as the FP64/FP64A marker; corroborated by the directly opened gold producer source."
+    },
+    {
+      "url": "https://www.renesas.com/en/document/mas/idt-assembler-software-reference-guide-vol-2",
+      "pin": "Primary IDT/Renesas assembler reference, indexed sectionA2.1.1DelayedLoads",
+      "supports": "MIPSI delayed loads differ from MIPSII and later interlocked behavior. Used only as a semantic-limit reminder; no hardware execution proof."
+    }
+  ]
+}

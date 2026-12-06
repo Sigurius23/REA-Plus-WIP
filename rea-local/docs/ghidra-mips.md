@@ -92,6 +92,38 @@ snapshots and primitive-cache replay are separately verified. See the
 [soft-float qualification](../../field-tests/upstream-mips-soft-float-2026-12-06.md)
 for exact inputs, public results and limitations.
 
+## Older recordless executable headers
+
+The separate legacy profile covers ELF32 LE/BE ET_EXEC headers with the ABI
+field unspecified, ISA MIPS-I, MIPS32 or MIPS32r2, and only optional NOREORDER
+beyond that ISA field. EI_OSABI and EI_ABIVERSION must both be captured zero;
+other or unobserved identification declarations remain unqualified. Numeric
+ABI/GNU declaration tables must be completely examined, with inspected absence
+of modern ABI records and no unresolved coverage limitations. PIC/CPIC, ABI2,
+ABI_ON32, 32BITMODE, FP64/NAN2008, machine/ASE, other ISA, relocatable and shared
+modes remain separate qualifications. Older headers that explicitly declare o32
+are outside this legacy assumption profile.
+
+GNU FP absent,0 (no floating-point) or1 (double) are accepted source facts; FP5
+(FPXX) is accepted only for MIPS32/r2. FPXX requires at least MIPS II, so a MIPS-I
+header plus FP5 is refused. GNU3 soft-float and other incompatible or unknown
+values remain unqualified. See [GNU FP ABI variants](https://sourceware.org/binutils/docs/as/MIPS-FP-ABI-Variants.html).
+
+REA+ pins the stock endian-matched MIPS32/default analysis convention and records
+`mips_abi_basis: inferred-o32-elf32-exec-assumption-v1`, with distinct selection
+`mips-legacy-elf-assumption-v1`. **The header does not declare o32.** The model is
+an analysis assumption, not recovered source ABI, original compiler identity,
+FPR width, full prototypes or proof of ISA/hardware conformance. Absent or FP0
+GNU declarations cannot become hard-float evidence. Raw identification/header
+facts and every GNU source remain committed; no modern record is manufactured.
+The generic decoder is a superset, so decoded instructions are not an ISA audit.
+MIPS-I load-delay discipline is not tested by executing the target.
+
+Caller overrides, extensions, existing projects, packed-Program checkpoints and
+Windows remain outside this new profile. Public result snapshots and primitive
+cache replay are separate. See the [recordless qualification](../../field-tests/upstream-mips-recordless-2026-12-06.md)
+for real-provider scope and remaining unknowns.
+
 ## GNU-backed recordless images
 
 A separate bounded profile covers ELF32 LE/BE `ET_EXEC`, explicit o32 and

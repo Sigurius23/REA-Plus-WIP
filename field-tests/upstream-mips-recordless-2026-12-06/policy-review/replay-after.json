@@ -1,0 +1,223 @@
+{
+  "status": "passed",
+  "scope": "Compiled fixed-provider preconstruction refusal only; no native start or target read",
+  "cases": [
+    {
+      "label": "raw",
+      "source_target": {
+        "path": "/inert/raw.bin",
+        "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "kind": "executable",
+        "format": "raw-binary",
+        "architecture": "x86_64",
+        "availableArchitectures": [
+          "x86_64"
+        ],
+        "rawBinary": {
+          "architecture": "x86_64",
+          "loadAddress": "0x1000",
+          "loadAddressSource": "0x1000",
+          "entryPoint": "0x1000",
+          "entryPointSource": "0x1000",
+          "fileBytes": 16
+        }
+      },
+      "replayed_target": {
+        "path": "/inert/x86.elf",
+        "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "kind": "executable",
+        "format": "elf",
+        "architecture": "x86_64",
+        "availableArchitectures": [
+          "x86_64"
+        ]
+      },
+      "profile": {
+        "provider": {
+          "id": "ghidra",
+          "name": "Ghidra",
+          "version": "12.1.4"
+        },
+        "parameters": {
+          "target_kind": "executable",
+          "target_format": "raw-binary",
+          "architecture": "x86_64",
+          "available_architectures": [
+            "x86_64"
+          ],
+          "import_mode": "ephemeral-source-immutable",
+          "annotation_policy": "atomic-function-entry-metadata-v1",
+          "load_image_observations": "source-mappings-entry-context-permissions-v3",
+          "raw_binary": {
+            "architecture": "x86_64",
+            "loadAddress": "0x1000",
+            "loadAddressSource": "0x1000",
+            "entryPoint": "0x1000",
+            "entryPointSource": "0x1000",
+            "fileBytes": 16
+          },
+          "raw_import": "explicit-base-entry-v1",
+          "load_image_evidence": "independent-raw-mapping-context-v1",
+          "raw_byte_order": "little",
+          "raw_compiler_convention": "analysis-convention-not-producer-identity",
+          "raw_mode": "fixed-language-default",
+          "function_body_evidence": "complete-inclusive-ranges-v1",
+          "function_references": "complete-body-and-entry-reference-manager-v2",
+          "string_inventory_evidence": "defined-data-coverage-v1",
+          "location_resolution": "explicit-address-exact-entry-symbol-first-v3",
+          "instruction_flow_evidence": "decoded-return-pcode-v1",
+          "instruction_references": "exact-address-incoming-v1",
+          "function_boundary_observations": "ghidra-terminal-call-limitations-v1",
+          "no_return_repair": "returning-imports-decoded-return-v2",
+          "process_launch": "inspected-jvm-launch-support-v1",
+          "jump_table_evidence": "typed-case-default-blocks-v1",
+          "decompiler_jump_loads": true,
+          "loader": "BinaryLoader",
+          "language_id": "x86:LE:64:default",
+          "compiler_spec_id": "gcc",
+          "analyzer_preset": "ghidra-default"
+        },
+        "digest": "fd4bc954da3e65d75d98ef4368144d4e852a4a65055f63d817606fc268924047"
+      },
+      "constructed_clients": 0,
+      "native_starts": 0,
+      "refusal": {
+        "name": "Error",
+        "message": "Provider ghidra adapter failed during open_binary",
+        "diagnostics": {
+          "reason": "The committed raw mapping/language differs from the admitted target; reopen to establish a new profile."
+        }
+      }
+    },
+    {
+      "label": "dol",
+      "source_target": {
+        "path": "/inert/game.dol",
+        "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "kind": "executable",
+        "format": "gamecube-dol",
+        "architecture": "powerpc",
+        "availableArchitectures": [
+          "powerpc"
+        ],
+        "gamecubeDol": {
+          "architecture": "powerpc",
+          "fileBytes": 260,
+          "entryPoint": "0x80003100",
+          "entryPointSource": "dol-header",
+          "header": {
+            "rawHeaderHex": "00000100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000080003100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000004000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000008000310000000000000000000000000000000000000000000000000000000000",
+            "sections": [
+              {
+                "kind": "text",
+                "index": 0,
+                "fileOffset": 256,
+                "address": 2147496192,
+                "size": 4
+              }
+            ],
+            "bss": {
+              "address": 0,
+              "size": 0
+            },
+            "bssGaps": [],
+            "bssOverlaps": [],
+            "entryPoint": 2147496192
+          }
+        }
+      },
+      "replayed_target": {
+        "path": "/inert/x86.elf",
+        "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "kind": "executable",
+        "format": "elf",
+        "architecture": "x86_64",
+        "availableArchitectures": [
+          "x86_64"
+        ]
+      },
+      "profile": {
+        "provider": {
+          "id": "ghidra",
+          "name": "Ghidra",
+          "version": "12.1.4"
+        },
+        "parameters": {
+          "target_kind": "executable",
+          "target_format": "gamecube-dol",
+          "architecture": "powerpc",
+          "available_architectures": [
+            "powerpc"
+          ],
+          "import_mode": "ephemeral-source-immutable",
+          "annotation_policy": "atomic-function-entry-metadata-v1",
+          "load_image_observations": "source-mappings-entry-context-permissions-v3",
+          "function_body_evidence": "complete-inclusive-ranges-v1",
+          "function_references": "complete-body-and-entry-reference-manager-v2",
+          "string_inventory_evidence": "defined-data-coverage-v1",
+          "location_resolution": "explicit-address-exact-entry-symbol-first-v3",
+          "instruction_flow_evidence": "decoded-return-pcode-v1",
+          "instruction_references": "exact-address-incoming-v1",
+          "function_boundary_observations": "ghidra-terminal-call-limitations-v1",
+          "no_return_repair": "returning-imports-decoded-return-v2",
+          "process_launch": "inspected-jvm-launch-support-v1",
+          "jump_table_evidence": "typed-case-default-blocks-v1",
+          "decompiler_jump_loads": true,
+          "loader": "BinaryLoader",
+          "language_id": "PowerPC:BE:32:default",
+          "compiler_spec_id": "default",
+          "analyzer_preset": "ghidra-default",
+          "gamecube_dol": {
+            "architecture": "powerpc",
+            "fileBytes": 260,
+            "entryPoint": "0x80003100",
+            "entryPointSource": "dol-header",
+            "header": {
+              "rawHeaderHex": "00000100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000080003100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000004000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000008000310000000000000000000000000000000000000000000000000000000000",
+              "sections": [
+                {
+                  "kind": "text",
+                  "index": 0,
+                  "fileOffset": 256,
+                  "address": 2147496192,
+                  "size": 4
+                }
+              ],
+              "bss": {
+                "address": 0,
+                "size": 0
+              },
+              "bssGaps": [],
+              "bssOverlaps": [],
+              "entryPoint": 2147496192
+            }
+          },
+          "dol_import": "explicit-source-header-sections-bss-v1",
+          "dol_section_plan": "source-header-checked-v3",
+          "dol_byte_order": "big",
+          "dol_memory_window": {
+            "start": "0x80000000",
+            "end_exclusive": "0x81800000"
+          },
+          "dol_section_permissions": "analysis-convention-text-rx-data-bss-rw",
+          "dol_compiler_convention": "analysis-convention-not-producer-identity",
+          "language_selection": "dol-header-map-v1"
+        },
+        "digest": "492a7e96a6a3b5f1ac198a130ac520bb8807ff058175f3bfae6cb0fd3b97a619"
+      },
+      "constructed_clients": 0,
+      "native_starts": 0,
+      "refusal": {
+        "name": "Error",
+        "message": "Provider ghidra adapter failed during open_binary",
+        "diagnostics": {
+          "reason": "The committed DOL header/caller declaration, language or configuration differs from the admitted profile; reopen the selected file."
+        }
+      }
+    }
+  ],
+  "constructed_clients": 0,
+  "native_starts": 0,
+  "source_guard_sha256": "f064a86d1efa521fc02e8e1728e89c68611724895df5b6e6acff5e6639c8449a",
+  "compiled_client_sha256": "30505df47ff32971e9031bb24bccdc2a23c15986ffab8e1e4f3fd055eb4d153c"
+}

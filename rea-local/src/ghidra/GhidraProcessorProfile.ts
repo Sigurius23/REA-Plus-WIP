@@ -10,6 +10,9 @@ import {
   ghidraMipsGnuLanguage,
   ghidraMipsGnuLimitations,
   ghidraMipsProfileParameters,
+  isGhidraMipsLegacyTarget,
+  ghidraMipsLegacyLanguage,
+  ghidraMipsLegacyLimitations,
 } from "./GhidraMipsProfile.js";
 import {
   ghidraPspUnsupportedReason,
@@ -49,14 +52,24 @@ export const isGhidraHeaderPinnedElfTarget = (target: BinaryTarget): boolean =>
   (target.architecture === "riscv" ||
     target.architecture === "powerpc" ||
     isGhidraMipsGnuTarget(target) ||
+    isGhidraMipsLegacyTarget(target) ||
     isGhidraMipsSoftFloatTarget(target));
 
+const HEADER_PINNED_SELECTIONS = [
+  "riscv-elf-header-v1",
+  "powerpc-elf-header-v1",
+  "mips-gnu-elf-declarations-v1",
+  "mips-legacy-elf-assumption-v1",
+  "mips-soft-float-elf-declarations-v1",
+] as const;
+
+/** A committed pin still needs validation when its current target is not pinned. */
+export const isGhidraHeaderPinnedElfSelection = (
+  value: JsonValue | undefined,
+): boolean => HEADER_PINNED_SELECTIONS.some((selection) => selection === value);
+
 interface GhidraHeaderPinnedElfProfile {
-  readonly languageSelection:
-    | "riscv-elf-header-v1"
-    | "powerpc-elf-header-v1"
-    | "mips-gnu-elf-declarations-v1"
-    | "mips-soft-float-elf-declarations-v1";
+  readonly languageSelection: (typeof HEADER_PINNED_SELECTIONS)[number];
   readonly language: Readonly<Required<GhidraLanguageOverride>>;
   readonly parameters: Readonly<Record<string, JsonValue>>;
   readonly limitations: readonly string[];
@@ -67,6 +80,17 @@ export const ghidraHeaderPinnedElfProfile = (
   target: BinaryTarget,
 ): GhidraHeaderPinnedElfProfile | undefined => {
   if (target.kind !== "executable" || target.format !== "elf") return undefined;
+  if (isGhidraMipsLegacyTarget(target)) {
+    const language = ghidraMipsLegacyLanguage(target);
+    return language === undefined
+      ? undefined
+      : {
+          languageSelection: "mips-legacy-elf-assumption-v1",
+          language,
+          parameters: ghidraMipsProfileParameters(target),
+          limitations: ghidraMipsLegacyLimitations(target),
+        };
+  }
   if (isGhidraMipsSoftFloatTarget(target)) {
     const language = ghidraMipsSoftLanguage(target);
     return language === undefined

@@ -4,6 +4,23 @@ Open work on `main` following PR #1 and the field tests.
 
 ## Status
 
+- **Recordless legacy MIPS integrated (2026-12-06, item 62 partial / #77):**
+  MIPS-I/MIPS32/MIPS32r2 ELF32 LE/BE executables can use the stock32 convention
+  with explicitly inferred o32, captured OS/ABI identification0/0, completely
+  examined declarations and inspected absence of modern records. No source ABI
+  is manufactured. MIPS-I/FPXX and unqualified ABI/loader modes remain refused.
+  Fixed shared import-profile replay guards for pinned ELF, raw and DOL modes;
+  before/after constructor probes and matching-source controls retain their scope.
+  Final real matrix:177 MCP calls /123 Evidence /28 refusals;12 whole CLI pairs
+  and all28 shared error pairs agree. Actual cache replay and277 tests pass
+  /one Windows skip. Representative GNU/modern soft MIPS, RISC-V, PowerPC, DOL,
+  raw and Arc regressions preserve48 whole Evidence records and one whole DOL
+  refusal. Arc's2518-instruction reducer and Evidence ID are unchanged.
+  All relevant source/docs/package gates pass (209 tools/six prompts), with
+  verified empty native lineages and1982 matching frozen/live runtime files.
+  Remaining MIPS relocatable/PIC/shared/recordless soft and broader Arc work are
+  open. See [qualification](field-tests/upstream-mips-recordless-2026-12-06.md).
+
 - **Modern-record MIPS soft-float integrated (2026-12-06, item 62 partial):**
   An owned preanalysis LE/BE compiler module selects the integer-register
   convention from pinned stock Ghidra12.1.4 resources. Complete declaration
@@ -2190,7 +2207,15 @@ numbered defect was reproduced, and full Arc feature recovery remains open.
             Public matrix: 332 MCP calls / 274 Evidence / 26 expected refusals,
             56 authored-type pseudocode controls and actual primitive-cache replay.
             See [qualification](field-tests/upstream-mips-soft-float-2026-12-06.md).
-      - [ ] Remaining MIPS inferred-o32 legacy/MIPS1/r1, recordless soft-float, relocatable,
+      - [x] Bounded older recordless MIPS-I/MIPS32/MIPS32r2 LE/BE inferred-o32
+            convention (2026-12-06): raw identification, full source coverage,
+            explicit assumption and source-preserving stock32 pin.177 MCP calls,
+            123 Evidence,12 whole CLI pairs,28 full shared error pairs, actual
+            cache replay and277 tests/one Windows skip. Shared profile replay
+            dispatch is fixed as item77; selected existing import/Arc results and
+            the installed-package gate are preserved. See
+            [qualification](field-tests/upstream-mips-recordless-2026-12-06.md).
+      - [ ] Remaining MIPS older explicit-ABI, recordless soft-float, relocatable,
             PIC and MIPS16 shared-image lanes; full original prototypes and ISA
             conformance remain unqualified. Existing carved modern-MIPS partial
             declarations remain deliberately supported. The stripped leaf control
@@ -2809,3 +2834,20 @@ production defect or helper-global typed domain is claimed.
     header/payload coordinates; it never skips it in favor of a PT alias. Carved
     modern-MIPS partial tables are still deliberately supported. See
     `field-tests/upstream-mips-legacy-2026-12-05/policy-review/`.
+
+77. **Validate retained import-profile applicability from both sides.**
+    Fixed in the recordless MIPS integration (2026-12-06). Provider validation
+    dispatched only from the current target. Constructor-only reproductions show
+    retained raw/DOL profiles reaching client construction on ordinary ELF
+    targets; native starts stay zero. The same guard structure left pinned ELF
+    commitments unchecked on supported targets outside the pinned families.
+    Raw/DOL markers and the shared pinned-ELF selection owner now dispatch
+    validation from either the target or the committed interpretation. Metadata,
+    mapping/language and configuration must agree before construction. Six
+    replay regressions include original GNU/raw/DOL profiles, two supported
+    unpinned receivers and matching-source positive controls. Compiled after
+    probes confirm zero foreign constructions/starts; original before captures
+    are pinned. Legacy identification, assumptions and mutation checks have
+    separate coverage. See [qualification](field-tests/upstream-mips-recordless-2026-12-06.md)
+    and its `policy-review/` receipts. Real import/package completion checks are
+    recorded with that integration rather than inferred from the constructor probes.

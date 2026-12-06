@@ -131,15 +131,36 @@ const softFloatUnsupportedReason = (
   return null;
 };
 
+/** Recordless ELF32 headers do not declare o32; admission records that assumption. */
+export const isGhidraMipsLegacyTarget = (target: BinaryTarget): boolean =>
+  target.kind === "executable" &&
+  target.format === "elf" &&
+  target.architecture === "mips" &&
+  target.mips.elfClass === 32 &&
+  target.mips.type === 2 &&
+  target.mips.abiFlags === null &&
+  (target.mips.flags & 0x0000f060) === 0 &&
+  [0, 0x50000000, 0x70000000].includes(target.mips.flags & 0xf0000000);
+
 /** Shape only: compatibility is checked before any language is selected. */
 export const isGhidraMipsGnuTarget = (target: BinaryTarget): boolean =>
   target.kind === "executable" &&
   target.format === "elf" &&
   target.architecture === "mips" &&
   target.mips.abiFlags === null &&
-  (target.mips.flags & 0x00ff0000) === 0;
+  (target.mips.flags & 0x00ff0000) === 0 &&
+  !isGhidraMipsLegacyTarget(target);
 
-const recordlessReason = (metadata: MipsElfMetadata): string | null => {
+const recordlessReason = (
+  metadata: MipsElfMetadata,
+  basis: "declared-o32" | "assumed-o32",
+): string | null => {
+  if (
+    basis === "assumed-o32" &&
+    (metadata.identification?.osAbi !== 0 ||
+      metadata.identification.abiVersion !== 0)
+  )
+    return "The recordless legacy convention requires captured EI_OSABI and EI_ABIVERSION bytes both zero; omitted or other ABI-identification declarations remain unqualified.";
   const inspection = metadata.gnuAttributes;
   if (inspection === undefined)
     return "The recordless MIPS lane requires an inspected ABI record or explicit inspected GNU file attributes; an uninspected source is not an absent declaration.";
@@ -148,6 +169,7 @@ const recordlessReason = (metadata: MipsElfMetadata): string | null => {
     inspection.tables.some(
       (table) => table.declared === null || table.examined !== table.declared,
     ) ||
+    (basis === "assumed-o32" && inspection.limitations.length > 0) ||
     (metadata.limitations?.length ?? 0) > 0
   )
     return [
@@ -155,13 +177,23 @@ const recordlessReason = (metadata: MipsElfMetadata): string | null => {
       ...(metadata.limitations ?? []),
       ...inspection.limitations,
     ].join(" ");
-  // The new lane qualifies only NOREORDER in addition to the explicit ISA/o32
-  // declarations. PIC/load/unknown flag combinations need their own fixtures.
-  const extraFlags = (metadata.flags & ~0x70001001) >>> 0;
+  // Only NOREORDER is qualified in addition to the selected header shape.
+  const mask = basis === "assumed-o32" ? 0x70000001 : 0x70001001;
+  const extraFlags = (metadata.flags & ~mask) >>> 0;
   if (extraFlags !== 0)
     return `The recordless MIPS lane has unqualified additional header flags 0x${extraFlags.toString(16)}.`;
   const declarations = gnuDeclarations(metadata);
   if (!declarations.ok) return declarations.error;
+  if (
+    basis === "assumed-o32" &&
+    (metadata.flags & 0xf0000000) === 0 &&
+    declarations.value.fpAbi === "5"
+  )
+    return "GNU FPXX requires at least MIPS II; the MIPS-I header and FPXX declaration are incompatible with this qualified analysis convention.";
+  if (basis === "assumed-o32")
+    return [null, "0", "1", "5"].includes(declarations.value.fpAbi)
+      ? null
+      : "The recordless legacy analysis convention accepts only absent, no-floating-point, double or FPXX GNU declarations; soft-float and other modes require separate qualification.";
   if (declarations.value.fpAbi !== "1" && declarations.value.fpAbi !== "5")
     return "Without an inspected ABI-flags record, this MIPS lane requires explicit GNU double-precision (1) or FPXX (5) declarations; absent, any, soft-float and other FP modes are not inferred.";
   return null;
@@ -184,10 +216,11 @@ export const ghidraMipsUnsupportedReason = (
     return "MIPS16, microMIPS and other ASE encodings are outside this standard-instruction MIPS lane.";
   if ((metadata.flags & 0x00ff0000) !== 0)
     return "Machine-specific MIPS variants, including PSP Allegrex, need a separately supported processor profile.";
-  if ((metadata.flags & 0xf0000000) !== 0x70000000)
+  const legacy = isGhidraMipsLegacyTarget(target);
+  if ((metadata.flags & 0xf0000000) !== 0x70000000 && !legacy)
     return "This Ghidra MIPS lane requires EF_MIPS_ARCH_32R2; other ISA revisions need separate verification.";
   if (
-    (metadata.flags & 0x0000f000) !== 0x00001000 ||
+    ((metadata.flags & 0x0000f000) !== 0x00001000 && !legacy) ||
     (metadata.flags & 0x20) !== 0
   )
     return "This Ghidra MIPS lane requires an explicit o32 ABI; unspecified, n32 and EABI targets remain unsupported.";
@@ -198,7 +231,8 @@ export const ghidraMipsUnsupportedReason = (
   const gnuReason = ghidraMipsGnuUnsupportedReason(metadata);
   if (gnuReason !== null) return gnuReason;
   const abi = metadata.abiFlags;
-  if (abi === null) return recordlessReason(metadata);
+  if (abi === null)
+    return recordlessReason(metadata, legacy ? "assumed-o32" : "declared-o32");
   if (abi === undefined)
     return [
       "This Ghidra MIPS lane requires an inspected ABI flags record; header flags alone do not establish the floating-point ABI.",
@@ -238,6 +272,17 @@ export const ghidraMipsProfileParameters = (
       byte_order: target.mips.byteOrder,
       type: target.mips.type,
       flags: target.mips.flags,
+      ...(isGhidraMipsLegacyTarget(target)
+        ? {
+            identification:
+              target.mips.identification === undefined
+                ? "not-inspected"
+                : {
+                    os_abi: target.mips.identification.osAbi,
+                    abi_version: target.mips.identification.abiVersion,
+                  },
+          }
+        : {}),
       ...(target.mips.limitations === undefined
         ? {}
         : { abi_flags_limitations: [...target.mips.limitations] }),
@@ -259,19 +304,49 @@ export const ghidraMipsProfileParameters = (
             },
     },
     mips_gnu_attributes: target.mips.gnuAttributes ?? "not-inspected",
-    mips_support_lane: isGhidraMipsSoftFloatTarget(target)
-      ? "elf32-exec-o32-arch32r2-soft-private-v1"
-      : isGhidraMipsGnuTarget(target)
-        ? "elf32-exec-o32-arch32r2-gnu-hard-float-v1"
-        : "elf32-exec-o32-arch32r2-standard-v3",
+    mips_support_lane: isGhidraMipsLegacyTarget(target)
+      ? "elf32-exec-legacy-assumed-o32-v1"
+      : isGhidraMipsSoftFloatTarget(target)
+        ? "elf32-exec-o32-arch32r2-soft-private-v1"
+        : isGhidraMipsGnuTarget(target)
+          ? "elf32-exec-o32-arch32r2-gnu-hard-float-v1"
+          : "elf32-exec-o32-arch32r2-standard-v3",
     ...(isGhidraMipsSoftFloatTarget(target)
       ? { mips_abi_basis: "explicit-o32-abi-flags-soft-v1" }
+      : {}),
+    ...(isGhidraMipsLegacyTarget(target)
+      ? { mips_abi_basis: "inferred-o32-elf32-exec-assumption-v1" }
       : {}),
     ...(isGhidraMipsGnuTarget(target)
       ? { mips_abi_basis: "explicit-o32-gnu-file-fp-v1" }
       : {}),
   };
 };
+
+/** Pin an analysis convention without inventing absent source ABI declarations. */
+export const ghidraMipsLegacyLanguage = (
+  target: BinaryTarget,
+): Readonly<Required<GhidraLanguageOverride>> | undefined =>
+  isGhidraMipsLegacyTarget(target) &&
+  target.architecture === "mips" &&
+  ghidraMipsUnsupportedReason(target) === null
+    ? {
+        languageId: `MIPS:${target.mips.byteOrder === "little" ? "LE" : "BE"}:32:default`,
+        compilerSpecId: "default",
+      }
+    : undefined;
+
+export const ghidraMipsLegacyLimitations = (
+  target: BinaryTarget,
+): readonly string[] =>
+  !isGhidraMipsLegacyTarget(target)
+    ? []
+    : [
+        "The recordless legacy ELF32 ET_EXEC header does not declare an ABI. REA+ assumes o32 solely to select the pinned endian-matched generic MIPS32/default analysis convention; this is not a recovered or declared source ABI. No modern ABI-flags record is manufactured.",
+        "Only captured EI_OSABI/EI_ABIVERSION zero is qualified for this legacy convention. Absent or no-floating-point GNU declarations do not establish the original floating-point calling convention or register width. GNU double/FPXX declarations constrain that source fact only; FPXX still permits 32- or 64-bit FPRs. The stock pin does not recover original compiler identity or complete prototypes, or prove ISA/hardware conformance.",
+        "ET_EXEC alone does not establish static linkage. Dynamic dependencies, GP/T9 runtime state, external callees, boot behavior and devices remain uninspected; no target code is executed.",
+        ...ghidraMipsGnuLimitations(target),
+      ];
 
 /** The GNU-backed lane chooses a deterministic stock analysis convention. */
 export const ghidraMipsGnuLanguage = (

@@ -246,7 +246,13 @@ const parseElf = (
           format: "elf",
           architecture,
           availableArchitectures: [architecture],
-          mips: metadata,
+          mips: {
+            ...metadata,
+            identification: {
+              osAbi: bytes.readUInt8(7),
+              abiVersion: bytes.readUInt8(8),
+            },
+          },
         });
   }
   return ok({

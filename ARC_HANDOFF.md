@@ -28,6 +28,49 @@ URLs, use accounts/profiles, submit requests to its services, or collect live
 UI/runtime behavior.** Owned source fixtures were compiled/analyzed and, where explicitly stated,
 replayed inside the bounded emulator; they were never launched as host programs. The earlier HeyClicky UI permission does not authorize Arc execution.
 
+## Latest recordless legacy MIPS (completed 2026-12-06)
+
+Read `field-tests/upstream-mips-recordless-2026-12-06.md` and the final receipts.
+Frozen40-input receipt SHA:
+`917719f4c53e44106abcf5e3a09a24aa80ad431ea13432c486e86b1e841fe856`.
+Final runtime: `rea-local/.cache/upstream-mips-recordless-runtime-2026-12-06-attempt02`,
+1982 files; source parent `28c1d223d1465c3c29155253913df32aae51b4bd`.
+Attempt01 is preserved; all123 whole Evidence records/IDs equal final attempt02.
+
+New lane: ELF32 LE/BE ET_EXEC, MIPS-I/MIPS32/r2, header ABI0, optional NOREORDER,
+captured EI_OSABI/EI_ABIVERSION0/0, fully examined sources, no modern ABI record.
+GNU absent/0/1 accepts; GNU5 accepts onlyMIPS32/r2 (minimumMIPSII); GNU3/other
+modes refuse. Pin stock32/default as explicitly inferred o32. Source compiler
+ABI and authored carrier declarations are separate; no record is manufactured.
+Original ABI/FPR width/prototypes and full ISA/hardware/runtime remain unknown.
+
+Item77 fixes an observed constructor-boundary gap: committed pinned-ELF/raw/DOL
+modes now dispatch validation even when the current target has another mode.
+Before raw/DOL→ELF probes reach client construction with zero native starts;
+fixed probes refuse before construction. Six replay/matching controls and17
+legacy tests pass. No successful misattributed native session is claimed.
+
+Final public:177 MCP calls/123 Evidence/28 refusals,12 whole CLI pairs/all28
+shared error pairs, snapshot21 Evidence/one actual primitive-cache entry/zero
+workflow entries.277 focused tests pass/one Windows skip. All relevant source,
+docs, unused-code, architecture/discovery and package gates pass (209tools/six
+prompts). Live built runtime equals1982 frozen files; test-only stale soft-float
+assertion correction happens separately from the native freeze.
+
+Representative affected-mode regressions:86 additional MCP calls including raw
+before/current controls.48 whole Evidence records and one complete DOL BSS-offset
+refusal are unchanged. Arc keeps its whole Evidence ID and all2518 instructions.
+Twelve independent source readbacks pass; two deleted raw files are rematerialized
+from exact hex at fresh owned paths, compared using the immediately preceding
+runtime on those same paths. Every final native lineage is verified empty.
+The final UTF-8 snapshot seals sources/docs/captures; local binaries/caches and
+three intentional exclusions remain outside Git. Existing evidence is preserved.
+
+Continue item62 with relocatable/PIC/shared MIPS or the next inspector/workflow
+slice. Older explicit-ABI and recordless soft-float remain unqualified. Full Arc
+persistence/features and Client unknown revision3 remain open. Keep offline
+Arc authority above; do not launch the app/helpers or use profiles/services.
+
 ## Latest MIPS soft-float slice (completed 2026-12-06)
 
 Read `field-tests/upstream-mips-soft-float-2026-12-06.md` and the final receipts.
@@ -65,7 +108,8 @@ outside Git. Live compiled runtime matches all1982 frozen files. A test-fixture
 Apache attribution header amendment is separately recorded; compiler XML bytes
 and production modules are unchanged.
 
-After this block continue item62 with older/inferred-o32, recordless soft-float,
+The soft-float checkpoint left inferred-o32, now qualified above. Continue
+item62 with older explicit-ABI, recordless soft-float,
 relocatable/PIC/MIPS16 shared modes or the next inspector/workflow gap. Full Arc
 persistence/features and Client unknown revision3 remain open. Keep the offline
 authority boundary above.

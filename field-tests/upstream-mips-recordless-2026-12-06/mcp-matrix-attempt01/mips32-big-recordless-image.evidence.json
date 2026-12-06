@@ -1,0 +1,554 @@
+{
+  "evidence_id": "ev_d6ea16b6ddf1d55c9e82eebd2252999b75e8b67dcbe7829dedb6aec2932db03e",
+  "subject": {
+    "name": "mips32-big-recordless.elf",
+    "digest": {
+      "sha256": "f4b42a44c86d01fd47b4c5af0c170f7246900f56c05ef007a7630acc78ea3914"
+    },
+    "format": "elf",
+    "architecture": "mips",
+    "local_path": "/private/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-mips-recordless-oracles-tpvix82c/mips32-big-recordless.elf"
+  },
+  "provider": {
+    "id": "ghidra",
+    "name": "Ghidra",
+    "version": "12.1.4"
+  },
+  "analysis_profile": {
+    "provider": {
+      "id": "ghidra",
+      "name": "Ghidra",
+      "version": "12.1.4"
+    },
+    "parameters": {
+      "target_kind": "executable",
+      "target_format": "elf",
+      "architecture": "mips",
+      "available_architectures": [
+        "mips"
+      ],
+      "import_mode": "ephemeral-source-immutable",
+      "annotation_policy": "atomic-function-entry-metadata-v1",
+      "load_image_observations": "source-mappings-entry-context-permissions-v3",
+      "function_body_evidence": "complete-inclusive-ranges-v1",
+      "function_references": "complete-body-and-entry-reference-manager-v2",
+      "string_inventory_evidence": "defined-data-coverage-v1",
+      "location_resolution": "explicit-address-exact-entry-symbol-first-v3",
+      "instruction_flow_evidence": "decoded-return-pcode-v1",
+      "instruction_references": "exact-address-incoming-v1",
+      "function_boundary_observations": "ghidra-terminal-call-limitations-v1",
+      "no_return_repair": "returning-imports-decoded-return-v2",
+      "process_launch": "inspected-jvm-launch-support-v1",
+      "jump_table_evidence": "typed-case-default-blocks-v1",
+      "decompiler_jump_loads": true,
+      "loader": "auto-from-header",
+      "language_id": "MIPS:BE:32:default",
+      "compiler_spec_id": "default",
+      "language_selection": "mips-legacy-elf-assumption-v1",
+      "analyzer_preset": "ghidra-default",
+      "mips_elf": {
+        "elf_class": 32,
+        "byte_order": "big",
+        "type": 2,
+        "flags": 1342177281,
+        "identification": {
+          "os_abi": 0,
+          "abi_version": 0
+        },
+        "abi_flags": null
+      },
+      "mips_gnu_attributes": {
+        "status": "complete",
+        "representation": {
+          "capacityBytes": 10485760,
+          "retainedChargeBytes": 0
+        },
+        "tables": [
+          {
+            "kind": "section",
+            "fileOffset": 12720,
+            "entryBytes": 40,
+            "declared": 7,
+            "examined": 7,
+            "extendedNumbering": false
+          },
+          {
+            "kind": "program",
+            "fileOffset": 52,
+            "entryBytes": 32,
+            "declared": 2,
+            "examined": 2,
+            "extendedNumbering": false
+          }
+        ],
+        "sources": [],
+        "limitations": []
+      },
+      "mips_support_lane": "elf32-exec-legacy-assumed-o32-v1",
+      "mips_abi_basis": "inferred-o32-elf32-exec-assumption-v1"
+    },
+    "digest": "403020601379289441c6ae5c86d4be693904d198a05bb215d504b8405382e50b"
+  },
+  "predicate_type": "rea.analysis",
+  "operation": "inspect_native_load_image",
+  "parameters": {},
+  "raw_result": {
+    "executable_format": "Executable and Linking Format (ELF)",
+    "language_id": "MIPS:BE:32:default",
+    "compiler_spec_id": "default",
+    "image_base": "0x10000",
+    "default_address_space": "ram",
+    "source_files": [
+      {
+        "name": "target-f4b42a44c86d.elf",
+        "size": 13000,
+        "original_sha256": "f4b42a44c86d01fd47b4c5af0c170f7246900f56c05ef007a7630acc78ea3914",
+        "modified_sha256": "f4b42a44c86d01fd47b4c5af0c170f7246900f56c05ef007a7630acc78ea3914"
+      }
+    ],
+    "mappings": [
+      {
+        "block": "segment_0.1",
+        "start": "0x10000",
+        "end": "0x10fff",
+        "address_space": "ram",
+        "initialized": true,
+        "loaded": true,
+        "overlay": false,
+        "readable": true,
+        "writable": false,
+        "executable": false,
+        "length": 4096,
+        "source_file_index": 0,
+        "file_offset": 0,
+        "sha256": "ac81a2770963749bbfc23151bae4f4cb9fcee8681e51bfc657cc0ccd6a90d79b"
+      },
+      {
+        "block": ".text",
+        "start": "0x11000",
+        "end": "0x1103f",
+        "address_space": "ram",
+        "initialized": true,
+        "loaded": true,
+        "overlay": false,
+        "readable": true,
+        "writable": false,
+        "executable": true,
+        "length": 64,
+        "source_file_index": 0,
+        "file_offset": 4096,
+        "sha256": "cada907acbc541a7b85f903787a6617ce059e17470786735e869d8fc65e005c0"
+      },
+      {
+        "block": "segment_0.3",
+        "start": "0x11040",
+        "end": "0x11fff",
+        "address_space": "ram",
+        "initialized": true,
+        "loaded": true,
+        "overlay": false,
+        "readable": true,
+        "writable": false,
+        "executable": false,
+        "length": 4032,
+        "source_file_index": 0,
+        "file_offset": 4160,
+        "sha256": "782972264d2f448a7741cb6afbc10275ffde7e1d3f5f9005fd45543a7c2b81b5"
+      },
+      {
+        "block": ".text.call",
+        "start": "0x12000",
+        "end": "0x1202b",
+        "address_space": "ram",
+        "initialized": true,
+        "loaded": true,
+        "overlay": false,
+        "readable": true,
+        "writable": false,
+        "executable": true,
+        "length": 44,
+        "source_file_index": 0,
+        "file_offset": 8192,
+        "sha256": "6680709b135a57a73e97c0894731c912cba1d60da77fe0ec8ca7cd7c3268c031"
+      },
+      {
+        "block": "segment_0.5",
+        "start": "0x1202c",
+        "end": "0x12fff",
+        "address_space": "ram",
+        "initialized": true,
+        "loaded": true,
+        "overlay": false,
+        "readable": true,
+        "writable": false,
+        "executable": false,
+        "length": 4052,
+        "source_file_index": 0,
+        "file_offset": 8236,
+        "sha256": "ceeafa57281ea3a03b7727334d29880b1d0ea817e2a3cf1e9fbc24dca6b72240"
+      },
+      {
+        "block": ".reginfo",
+        "start": "0x13000",
+        "end": "0x13017",
+        "address_space": "ram",
+        "initialized": true,
+        "loaded": true,
+        "overlay": false,
+        "readable": true,
+        "writable": false,
+        "executable": false,
+        "length": 24,
+        "source_file_index": 0,
+        "file_offset": 12288,
+        "sha256": "0712ac9bd4a73b271f63ed778df0736fa1331dabad15eab2ef374ed8517e17ed"
+      },
+      {
+        "block": ".shstrtab",
+        "start": ".shstrtab:0x0",
+        "end": ".shstrtab:0x34",
+        "address_space": ".shstrtab",
+        "initialized": true,
+        "loaded": false,
+        "overlay": true,
+        "readable": false,
+        "writable": false,
+        "executable": false,
+        "length": 53,
+        "source_file_index": 0,
+        "file_offset": 12664,
+        "sha256": "a82877ac47d71b0dc537d17decd7d14b9db96298e4b22e54fcaa45db5080a9ec"
+      },
+      {
+        "block": ".strtab",
+        "start": ".strtab:0x0",
+        "end": ".strtab:0xbf",
+        "address_space": ".strtab",
+        "initialized": true,
+        "loaded": false,
+        "overlay": true,
+        "readable": false,
+        "writable": false,
+        "executable": false,
+        "length": 192,
+        "source_file_index": 0,
+        "file_offset": 12472,
+        "sha256": "001599c17f823272b2e616435e3e64adda369b6fe97dbce9f196df86a27fb506"
+      },
+      {
+        "block": ".symtab",
+        "start": ".symtab:0x0",
+        "end": ".symtab:0x9f",
+        "address_space": ".symtab",
+        "initialized": true,
+        "loaded": false,
+        "overlay": true,
+        "readable": false,
+        "writable": false,
+        "executable": false,
+        "length": 160,
+        "source_file_index": 0,
+        "file_offset": 12312,
+        "sha256": "6b793fd0a0beb4bacf5d833e1c59f2bd6970f9c1c13d9556d01311b6dc21b829"
+      },
+      {
+        "block": "_elfSectionHeaders",
+        "start": "_elfSectionHeaders:0x0",
+        "end": "_elfSectionHeaders:0x117",
+        "address_space": "_elfSectionHeaders",
+        "initialized": true,
+        "loaded": false,
+        "overlay": true,
+        "readable": false,
+        "writable": false,
+        "executable": false,
+        "length": 280,
+        "source_file_index": 0,
+        "file_offset": 12720,
+        "sha256": "ebd0eb5c80bf48a0a9baa5540a8c3d263b164d2edcdd4162389c7817a0b50034"
+      }
+    ],
+    "relocations": [],
+    "entry_points": [
+      "0x11000",
+      "0x11008",
+      "0x11010",
+      "0x11020",
+      "0x11030",
+      "0x12000",
+      "0x12020"
+    ],
+    "entry_context": [
+      {
+        "address": "0x11000",
+        "registers": []
+      },
+      {
+        "address": "0x11008",
+        "registers": []
+      },
+      {
+        "address": "0x11010",
+        "registers": []
+      },
+      {
+        "address": "0x11020",
+        "registers": []
+      },
+      {
+        "address": "0x11030",
+        "registers": []
+      },
+      {
+        "address": "0x12000",
+        "registers": []
+      },
+      {
+        "address": "0x12020",
+        "registers": []
+      }
+    ]
+  },
+  "normalized_result": {
+    "status": "unsupported",
+    "reason": "Independent load-image verification supports qualified DOS, raw and DOL mappings; this target format is not verified.",
+    "observations": {
+      "executable_format": "Executable and Linking Format (ELF)",
+      "language_id": "MIPS:BE:32:default",
+      "compiler_spec_id": "default",
+      "image_base": "0x10000",
+      "default_address_space": "ram",
+      "source_files": [
+        {
+          "name": "target-f4b42a44c86d.elf",
+          "size": 13000,
+          "original_sha256": "f4b42a44c86d01fd47b4c5af0c170f7246900f56c05ef007a7630acc78ea3914",
+          "modified_sha256": "f4b42a44c86d01fd47b4c5af0c170f7246900f56c05ef007a7630acc78ea3914"
+        }
+      ],
+      "mappings": [
+        {
+          "block": "segment_0.1",
+          "start": "0x10000",
+          "end": "0x10fff",
+          "address_space": "ram",
+          "readable": true,
+          "writable": false,
+          "executable": false,
+          "initialized": true,
+          "loaded": true,
+          "overlay": false,
+          "length": 4096,
+          "source_file_index": 0,
+          "file_offset": 0,
+          "sha256": "ac81a2770963749bbfc23151bae4f4cb9fcee8681e51bfc657cc0ccd6a90d79b"
+        },
+        {
+          "block": ".text",
+          "start": "0x11000",
+          "end": "0x1103f",
+          "address_space": "ram",
+          "readable": true,
+          "writable": false,
+          "executable": true,
+          "initialized": true,
+          "loaded": true,
+          "overlay": false,
+          "length": 64,
+          "source_file_index": 0,
+          "file_offset": 4096,
+          "sha256": "cada907acbc541a7b85f903787a6617ce059e17470786735e869d8fc65e005c0"
+        },
+        {
+          "block": "segment_0.3",
+          "start": "0x11040",
+          "end": "0x11fff",
+          "address_space": "ram",
+          "readable": true,
+          "writable": false,
+          "executable": false,
+          "initialized": true,
+          "loaded": true,
+          "overlay": false,
+          "length": 4032,
+          "source_file_index": 0,
+          "file_offset": 4160,
+          "sha256": "782972264d2f448a7741cb6afbc10275ffde7e1d3f5f9005fd45543a7c2b81b5"
+        },
+        {
+          "block": ".text.call",
+          "start": "0x12000",
+          "end": "0x1202b",
+          "address_space": "ram",
+          "readable": true,
+          "writable": false,
+          "executable": true,
+          "initialized": true,
+          "loaded": true,
+          "overlay": false,
+          "length": 44,
+          "source_file_index": 0,
+          "file_offset": 8192,
+          "sha256": "6680709b135a57a73e97c0894731c912cba1d60da77fe0ec8ca7cd7c3268c031"
+        },
+        {
+          "block": "segment_0.5",
+          "start": "0x1202c",
+          "end": "0x12fff",
+          "address_space": "ram",
+          "readable": true,
+          "writable": false,
+          "executable": false,
+          "initialized": true,
+          "loaded": true,
+          "overlay": false,
+          "length": 4052,
+          "source_file_index": 0,
+          "file_offset": 8236,
+          "sha256": "ceeafa57281ea3a03b7727334d29880b1d0ea817e2a3cf1e9fbc24dca6b72240"
+        },
+        {
+          "block": ".reginfo",
+          "start": "0x13000",
+          "end": "0x13017",
+          "address_space": "ram",
+          "readable": true,
+          "writable": false,
+          "executable": false,
+          "initialized": true,
+          "loaded": true,
+          "overlay": false,
+          "length": 24,
+          "source_file_index": 0,
+          "file_offset": 12288,
+          "sha256": "0712ac9bd4a73b271f63ed778df0736fa1331dabad15eab2ef374ed8517e17ed"
+        },
+        {
+          "block": ".shstrtab",
+          "start": ".shstrtab:0x0",
+          "end": ".shstrtab:0x34",
+          "address_space": ".shstrtab",
+          "readable": false,
+          "writable": false,
+          "executable": false,
+          "initialized": true,
+          "loaded": false,
+          "overlay": true,
+          "length": 53,
+          "source_file_index": 0,
+          "file_offset": 12664,
+          "sha256": "a82877ac47d71b0dc537d17decd7d14b9db96298e4b22e54fcaa45db5080a9ec"
+        },
+        {
+          "block": ".strtab",
+          "start": ".strtab:0x0",
+          "end": ".strtab:0xbf",
+          "address_space": ".strtab",
+          "readable": false,
+          "writable": false,
+          "executable": false,
+          "initialized": true,
+          "loaded": false,
+          "overlay": true,
+          "length": 192,
+          "source_file_index": 0,
+          "file_offset": 12472,
+          "sha256": "001599c17f823272b2e616435e3e64adda369b6fe97dbce9f196df86a27fb506"
+        },
+        {
+          "block": ".symtab",
+          "start": ".symtab:0x0",
+          "end": ".symtab:0x9f",
+          "address_space": ".symtab",
+          "readable": false,
+          "writable": false,
+          "executable": false,
+          "initialized": true,
+          "loaded": false,
+          "overlay": true,
+          "length": 160,
+          "source_file_index": 0,
+          "file_offset": 12312,
+          "sha256": "6b793fd0a0beb4bacf5d833e1c59f2bd6970f9c1c13d9556d01311b6dc21b829"
+        },
+        {
+          "block": "_elfSectionHeaders",
+          "start": "_elfSectionHeaders:0x0",
+          "end": "_elfSectionHeaders:0x117",
+          "address_space": "_elfSectionHeaders",
+          "readable": false,
+          "writable": false,
+          "executable": false,
+          "initialized": true,
+          "loaded": false,
+          "overlay": true,
+          "length": 280,
+          "source_file_index": 0,
+          "file_offset": 12720,
+          "sha256": "ebd0eb5c80bf48a0a9baa5540a8c3d263b164d2edcdd4162389c7817a0b50034"
+        }
+      ],
+      "relocations": [],
+      "entry_points": [
+        "0x11000",
+        "0x11008",
+        "0x11010",
+        "0x11020",
+        "0x11030",
+        "0x12000",
+        "0x12020"
+      ],
+      "entry_context": [
+        {
+          "address": "0x11000",
+          "registers": []
+        },
+        {
+          "address": "0x11008",
+          "registers": []
+        },
+        {
+          "address": "0x11010",
+          "registers": []
+        },
+        {
+          "address": "0x11020",
+          "registers": []
+        },
+        {
+          "address": "0x11030",
+          "registers": []
+        },
+        {
+          "address": "0x12000",
+          "registers": []
+        },
+        {
+          "address": "0x12020",
+          "registers": []
+        }
+      ]
+    },
+    "limitations": [
+      "Other formats expose measured mappings and source identities; no format-specific verification was performed."
+    ]
+  },
+  "confidence": "observed",
+  "authority": "shipped-artifact",
+  "environment": null,
+  "limitations": [
+    "The default profile requires Ghidra to report default auto-analysis complete; an explicitly bounded profile can admit a stable partial Program after its configured deadline. Every observation reports the measured analysis outcome.",
+    "The imported Program and temporary project are ephemeral and deleted on close. Annotation operations edit session database metadata; original executable bytes are never written.",
+    "Cancelling an active Ghidra request terminates its ephemeral database and discards session annotations. The selected target remains open; the next provider query imports the original artifact again.",
+    "Default-space addresses use lowercase 0x-prefixed hexadecimal; other address spaces use <percent-encoded-space>:0x<hex>.",
+    "Independent verification supports DOS MZ and explicitly selected COM, including measured COM entry context. Measured source mappings use inclusive end addresses and complete region digests; no target execution or project mutation occurs.",
+    "Ghidra auto-analysis state: analysis_complete=true; analysis_timed_out=false.",
+    "macOS sessions require a matching executable Ghidra native decompiler; REA+ checks for it but does not build native components or change Gatekeeper quarantine state.",
+    "The recordless legacy ELF32 ET_EXEC header does not declare an ABI. REA+ assumes o32 solely to select the pinned endian-matched generic MIPS32/default analysis convention; this is not a recovered or declared source ABI. No modern ABI-flags record is manufactured.",
+    "Only captured EI_OSABI/EI_ABIVERSION zero is qualified for this legacy convention. Absent or no-floating-point GNU declarations do not establish the original floating-point calling convention or register width. GNU double/FPXX declarations constrain that source fact only; FPXX still permits 32- or 64-bit FPRs. The stock pin does not recover original compiler identity or complete prototypes, or prove ISA/hardware conformance.",
+    "ET_EXEC alone does not establish static linkage. Dynamic dependencies, GP/T9 runtime state, external callees, boot behavior and devices remain uninspected; no target code is executed.",
+    "Typed GNU attribute sources preserve exact bytes, unknowns, duplicates and measured table/source coverage. GNU comprehension is not inferred from RISC-V mandatory-tag rules; opaque or conflicting declared compatibility remains unqualified."
+  ],
+  "locations": [],
+  "evidence_links": []
+}

@@ -272,12 +272,12 @@ const unsupported: [string, (bytes: Buffer) => void, RegExp][] = [
     /MIPS32r2/u,
   ],
   [
-    "soft-float",
+    "soft-float with uninspected GNU declarations",
     (b) => {
       b[abiOffset + 5] = 0;
       b[abiOffset + 7] = 3;
     },
-    /register modes/u,
+    /complete examined ABI\/GNU declaration-table coverage/u,
   ],
   [
     "unspecified FP ABI",

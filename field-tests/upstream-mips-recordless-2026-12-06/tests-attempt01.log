@@ -1,0 +1,136 @@
+
+> rea-agents@6.4.0 test:focused
+> node scripts/run-development-tests.mjs focused src/domain/binaryTarget.mips.test.ts src/ghidra/GhidraMipsProfile.test.ts src/ghidra/GhidraMipsGnuProfile.test.ts src/ghidra/GhidraMipsSoftProfile.test.ts src/ghidra/GhidraMipsLegacyProfile.test.ts src/ghidra/GhidraProfileReplay.test.ts src/ghidra/GhidraRiscvIntegration.test.ts src/ghidra/GhidraPowerPcIntegration.test.ts src/ghidra/GhidraDolIntegration.test.ts src/ghidra/GhidraProvider.behavior.test.ts tests/boundary/filesystem/mipsAbiFlags.test.ts tests/boundary/filesystem/mipsGnuAttributes.test.ts tests/boundary/providers/ghidra/ghidraLauncher.test.ts tests/boundary/providers/ghidra/ghidraClient.test.ts
+
+Focused tests: src/domain/binaryTarget.mips.test.ts, src/ghidra/GhidraMipsProfile.test.ts, src/ghidra/GhidraMipsGnuProfile.test.ts, src/ghidra/GhidraMipsSoftProfile.test.ts, src/ghidra/GhidraMipsLegacyProfile.test.ts, src/ghidra/GhidraProfileReplay.test.ts, src/ghidra/GhidraRiscvIntegration.test.ts, src/ghidra/GhidraPowerPcIntegration.test.ts, src/ghidra/GhidraDolIntegration.test.ts, src/ghidra/GhidraProvider.behavior.test.ts, tests/boundary/filesystem/mipsAbiFlags.test.ts, tests/boundary/filesystem/mipsGnuAttributes.test.ts, tests/boundary/providers/ghidra/ghidraLauncher.test.ts, tests/boundary/providers/ghidra/ghidraClient.test.ts
+
+   • turbo 2.11.7
+   • Running artifacts:skills
+   • Remote caching disabled
+
+metadata:check: cache hit, replaying logs bce3da819c11ce53
+metadata:check: 
+metadata:check: > rea-agents@6.4.0 metadata:check
+metadata:check: > node scripts/generate-package-metadata.mjs --check
+metadata:check: 
+compile: cache hit, replaying logs 4ea137e630f5612f
+compile: 
+compile: > rea-agents@6.4.0 compile
+compile: > node scripts/clean-build-output.mjs && tsc -p tsconfig.build.json
+compile: 
+artifacts:skills: cache hit, replaying logs ae7dc1802201e40c
+artifacts:skills: 
+artifacts:skills: > rea-agents@6.4.0 artifacts:skills
+artifacts:skills: > node scripts/generate-skill-metadata.mjs
+artifacts:skills: 
+
+ Tasks:    3 successful, 3 total
+Cached:    3 cached, 3 total
+  Time:    477ms >>> FULL TURBO
+
+
+ RUN  v5.0.3 /Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/rea-local
+
+ ✓ |adapters| src/ghidra/GhidraProfileReplay.test.ts (6 tests) 26ms
+ ✓ |adapters| src/ghidra/GhidraProvider.behavior.test.ts (44 tests) 241ms
+ ✓ |adapters| src/ghidra/GhidraMipsGnuProfile.test.ts (9 tests) 26ms
+ ✓ |adapters| src/ghidra/GhidraRiscvIntegration.test.ts (22 tests) 35ms
+ ✓ |adapters| src/ghidra/GhidraPowerPcIntegration.test.ts (23 tests) 43ms
+ ✓ |adapters| src/ghidra/GhidraDolIntegration.test.ts (10 tests) 20ms
+ ✓ |adapters| src/ghidra/GhidraMipsLegacyProfile.test.ts (17 tests) 28ms
+ ✓ |adapters| src/ghidra/GhidraMipsSoftProfile.test.ts (15 tests) 4ms
+ ✓ |adapters| src/ghidra/GhidraMipsProfile.test.ts (19 tests) 9ms
+ ❯ |boundary| tests/boundary/filesystem/mipsAbiFlags.test.ts (43 tests | 1 failed) 241ms
+   ✓ reads a remote ABI record through both ELF tables (LE) 21ms
+   ✓ reads a remote ABI record through both ELF tables (BE) 4ms
+   ✓ supports stripped section tables using PT_MIPS_ABIFLAGS 6ms
+   ✓ resolves a carved LE ELF with 0 captured section-table bytes 9ms
+   ✓ resolves a carved LE ELF with 7 captured section-table bytes 3ms
+   ✓ resolves a carved LE ELF with 47 captured section-table bytes 6ms
+   ✓ resolves a carved BE ELF with 0 captured section-table bytes 5ms
+   ✓ resolves a carved BE ELF with 7 captured section-table bytes 5ms
+   ✓ resolves a carved BE ELF with 47 captured section-table bytes 7ms
+   ✓ keeps declarations in uncaptured section headers unknown when program ABI data is absent 3ms
+   ✓ retains conflicting ABI errors in a partly captured section table 5ms
+   ✓ retains outside ABI errors in a partly captured section table 2ms
+   ✓ retains duplicate ABI errors in a partly captured section table 4ms
+   ✓ supports a section-only ABI record without assuming its name 2ms
+   ✓ keeps absent ABI declarations unknown and refuses provider admission 3ms
+   ✓ rejects contradictory program and section ABI declarations 3ms
+   ✓ rejects duplicate ABI declarations in one table 2ms
+   ✓ rejects record outside file instead of using a guessed ABI 3ms
+   ✓ rejects table outside file instead of using a guessed ABI 7ms
+   ✓ rejects short record instead of using a guessed ABI 4ms
+   ✓ rejects oversized record instead of using a guessed ABI 2ms
+   ✓ rejects invalid table stride instead of using a guessed ABI 3ms
+   ✓ rejects extended program count instead of using a guessed ABI 6ms
+   ✓ rejects extended section count instead of using a guessed ABI 12ms
+   ✓ rejects changed identity instead of using a guessed ABI 10ms
+   ✓ rejects invalid ELF version instead of using a guessed ABI 3ms
+   ✓ retains new record version while rejecting its unverified provider interpretation 2ms
+   ✓ retains conflicting ISA while rejecting its unverified provider interpretation 3ms
+   × retains soft-float while rejecting its unverified provider interpretation 5ms
+   ✓ retains unspecified FP ABI while rejecting its unverified provider interpretation 4ms
+   ✓ retains ISA extension while rejecting its unverified provider interpretation 3ms
+   ✓ retains ASE while rejecting its unverified provider interpretation 4ms
+   ✓ retains reserved flags while rejecting its unverified provider interpretation 5ms
+   ✓ preserves the caller's cancellation error during table inspection 5ms
+   ✓ resolves full-file MIPS ABI identity before provider selection (LE) 4ms
+   ✓ resolves full-file MIPS ABI identity before provider selection (BE) 13ms
+   ✓ keeps missing ABI data unknown through the public target resolver 11ms
+   ✓ projects a malformed out-of-probe ABI record as a target error 4ms
+   ✓ preserves cancellation instead of turning it into malformed target data 2ms
+   ✓ refuses a compressed SHT ABI declaration with plain-looking payload (LE, PT=true) 4ms
+   ✓ refuses a compressed SHT ABI declaration with plain-looking payload (LE, PT=false) 3ms
+   ✓ refuses a compressed SHT ABI declaration with plain-looking payload (BE, PT=true) 15ms
+   ✓ refuses a compressed SHT ABI declaration with plain-looking payload (BE, PT=false) 10ms
+ ✓ |boundary| tests/boundary/filesystem/mipsGnuAttributes.test.ts (11 tests) 50ms
+ ✓ |boundary| tests/boundary/providers/ghidra/ghidraLauncher.test.ts (17 tests | 1 skipped) 10ms
+ ✓ |domain| src/domain/binaryTarget.mips.test.ts (7 tests) 3ms
+ ✓ |boundary| tests/boundary/providers/ghidra/ghidraClient.test.ts (35 tests) 14336ms
+   ✓ GhidraClient (11)
+     ✓ accepts an owned-socket result above the former 64 MiB ceiling 949ms
+     ✓ projects malformed startup as protocol 561ms
+     ✓ projects contradictory startup as protocol 561ms
+     ✓ projects future_id startup as protocol 558ms
+   ✓ GhidraClient startup lifecycle (2)
+     ✓ applies one startup deadline and removes the private runtime 466ms
+     ✓ cancels startup promptly and leaves no project or process 505ms
+   ✓ GhidraClient established requests (2)
+     ✓ cancels queued work and stops active provider work on cancellation 611ms
+   ✓ Ghidra launcher rollback ownership (2)
+     ✓ retains the original process and runtime roots after ownership manifest write failure until cleanup succeeds 1824ms
+     ✓ retains the original process and runtime roots after cancellation after process creation until cleanup succeeds 1227ms
+   ✓ retains spawned rollback-discovered foreign detached processes and runtime roots across later closes 3712ms
+   ✓ retains injected rollback-discovered foreign detached processes and runtime roots across later closes 1358ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |boundary| tests/boundary/filesystem/mipsAbiFlags.test.ts > retains soft-float while rejecting its unverified provider interpretation
+AssertionError: The input did not match the regular expression /register modes/u. Input:
+
+'The private MIPS soft-float lane requires complete examined ABI/GNU declaration-table coverage; partial facts remain retained and do not establish an absent conflicting declaration.'
+
+
+- Expected:
+/register modes/u
+
++ Received:
+"The private MIPS soft-float lane requires complete examined ABI/GNU declaration-table coverage; partial facts remain retained and do not establish an absent conflicting declaration."
+
+ ❯ tests/boundary/filesystem/mipsAbiFlags.test.ts:304:12
+    302|     assert.ok(result.ok);
+    303|     assert.ok(result.value !== null);
+    304|     assert.match(
+       |            ^
+    305|       ghidraMipsUnsupportedReason(
+    306|         target({ ...metadata(), abiFlags: result.value }),
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 13 passed (14)
+      Tests  1 failed | 276 passed | 1 skipped (278)
+   Start at  10:29:41
+   Duration  19.08s (tests 62%, transform 22%, import 16%, worker 1%)
+

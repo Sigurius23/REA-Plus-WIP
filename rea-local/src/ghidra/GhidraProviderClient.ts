@@ -19,6 +19,7 @@ import { gamecubeDolAdmissionSchema } from "../domain/gamecubeDolAdmission.js";
 import {
   ghidraHeaderPinnedElfProfile,
   isGhidraHeaderPinnedElfTarget,
+  isGhidraHeaderPinnedElfSelection,
 } from "./GhidraProcessorProfile.js";
 import { createAnalysisProfile } from "../domain/analysisProfile.js";
 import { ghidraCheckpointSelectionSchema } from "./GhidraCheckpoint.js";
@@ -543,9 +544,15 @@ export const createGhidraProviderClient = (input: {
       }),
     );
 
-  if (target.format === "gamecube-dol") {
+  if (
+    target.format === "gamecube-dol" ||
+    committedProfile.parameters.target_format === "gamecube-dol" ||
+    committedProfile.parameters.gamecube_dol !== undefined ||
+    committedProfile.parameters.language_selection === "dol-header-map-v1"
+  ) {
     const admission = gamecubeDolAdmissionSchema.safeParse(target.gamecubeDol);
     if (
+      target.format !== "gamecube-dol" ||
       !admission.success ||
       config.ghidraLanguageOverride !== undefined ||
       config.ghidraCheckpointDir !== undefined ||
@@ -571,9 +578,18 @@ export const createGhidraProviderClient = (input: {
         }),
       );
   }
-  if (target.format === "raw-binary") {
-    const language = ghidraRawBinaryLanguage(target.architecture);
+  if (
+    target.format === "raw-binary" ||
+    committedProfile.parameters.target_format === "raw-binary" ||
+    committedProfile.parameters.raw_binary !== undefined
+  ) {
+    const language =
+      target.format === "raw-binary"
+        ? ghidraRawBinaryLanguage(target.architecture)
+        : undefined;
     if (
+      target.format !== "raw-binary" ||
+      language === undefined ||
       !isDeepStrictEqual(
         committedProfile.parameters.raw_binary,
         target.rawBinary,
@@ -592,7 +608,12 @@ export const createGhidraProviderClient = (input: {
       );
   }
   const headerProfile = ghidraHeaderPinnedElfProfile(target);
-  if (isGhidraHeaderPinnedElfTarget(target)) {
+  if (
+    isGhidraHeaderPinnedElfTarget(target) ||
+    isGhidraHeaderPinnedElfSelection(
+      committedProfile.parameters.language_selection,
+    )
+  ) {
     if (
       headerProfile === undefined ||
       config.ghidraLanguageOverride !== undefined ||

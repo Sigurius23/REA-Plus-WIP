@@ -63,7 +63,9 @@ explicit path or endpoint and do not need it.
   Thumb and alternate-endian variants need separate support.
 - MIPS ELF: use ordinary `open_binary` with Ghidra for the qualified modern
   ABI-record lane, the bounded modern-record integer-register soft-float profile,
-  or explicit-o32/MIPS32r2 GNU double/FPXX lane. Preserve GNU source coverage,
+  or explicit-o32/MIPS32r2 GNU double/FPXX lane. The bounded older recordless
+  ELF32 ET_EXEC profile records inferred o32 as an analysis assumption, never a
+  source declaration. Preserve GNU source coverage,
   private-module commitments and FPXX register-width uncertainty. Encoded sections
   need qualified decoding; unspecified ABI, recordless soft-float and alternate
   loader modes remain separate qualifications. See the MIPS guide.

@@ -1,0 +1,2299 @@
+{
+  "runtime_root": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/rea-local/.cache/upstream-mips-recordless-runtime-2026-12-06-attempt01",
+  "output_dir": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/field-tests/upstream-mips-recordless-2026-12-06/mcp-matrix-attempt01",
+  "environment": {
+    "GHIDRA_INSTALL_DIR": "/opt/homebrew/Cellar/ghidra/12.1.4/libexec",
+    "JAVA_HOME": "/opt/homebrew/Cellar/openjdk/27/libexec/openjdk.jdk/Contents/Home",
+    "REA_GHIDRA_STARTUP_TIMEOUT_MS": "330000",
+    "REA_MCP_MAX_RESPONSE_BYTES": "10485760"
+  },
+  "timeout_ms": 390000,
+  "steps": [
+    {
+      "label": "mips1-little-recordless-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-mips-recordless-oracles-tpvix82c/mips1-little-recordless.elf",
+        "provider_id": "ghidra"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "open",
+        "fixture": "mips1-little-recordless"
+      }
+    },
+    {
+      "label": "mips1-little-recordless-return42-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x11000"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "mips1-little-recordless",
+        "function": "return42"
+      }
+    },
+    {
+      "label": "mips1-little-recordless-return42-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x11000"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "pseudo",
+        "fixture": "mips1-little-recordless",
+        "function": "return42"
+      }
+    },
+    {
+      "label": "mips1-little-recordless-add3-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x11008"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "mips1-little-recordless",
+        "function": "add3"
+      }
+    },
+    {
+      "label": "mips1-little-recordless-add3-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x11008"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "pseudo",
+        "fixture": "mips1-little-recordless",
+        "function": "add3"
+      }
+    },
+    {
+      "label": "mips1-little-recordless-abs_value-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x11010"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "mips1-little-recordless",
+        "function": "abs_value"
+      }
+    },
+    {
+      "label": "mips1-little-recordless-abs_value-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x11010"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "pseudo",
+        "fixture": "mips1-little-recordless",
+        "function": "abs_value"
+      }
+    },
+    {
+      "label": "mips1-little-recordless-memory_add7-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x11020"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "mips1-little-recordless",
+        "function": "memory_add7"
+      }
+    },
+    {
+      "label": "mips1-little-recordless-memory_add7-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x11020"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "pseudo",
+        "fixture": "mips1-little-recordless",
+        "function": "memory_add7"
+      }
+    },
+    {
+      "label": "mips1-little-recordless-stack_pair-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x11034"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "mips1-little-recordless",
+        "function": "stack_pair"
+      }
+    },
+    {
+      "label": "mips1-little-recordless-stack_pair-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x11034"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "pseudo",
+        "fixture": "mips1-little-recordless",
+        "function": "stack_pair"
+      }
+    },
+    {
+      "label": "mips1-little-recordless-call_add3-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x12000"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "mips1-little-recordless",
+        "function": "call_add3"
+      }
+    },
+    {
+      "label": "mips1-little-recordless-call_add3-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x12000"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "pseudo",
+        "fixture": "mips1-little-recordless",
+        "function": "call_add3"
+      }
+    },
+    {
+      "label": "mips1-little-recordless-add3_asm-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x12020"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "mips1-little-recordless",
+        "function": "add3_asm"
+      }
+    },
+    {
+      "label": "mips1-little-recordless-add3_asm-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x12020"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "pseudo",
+        "fixture": "mips1-little-recordless",
+        "function": "add3_asm"
+      }
+    },
+    {
+      "label": "mips1-little-recordless-image",
+      "name": "inspect_native_load_image",
+      "arguments": {},
+      "expect_success": true,
+      "oracle": {
+        "category": "image",
+        "fixture": "mips1-little-recordless"
+      }
+    },
+    {
+      "label": "mips1-little-recordless-code0-bytes",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x11000",
+        "length": 8
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "bytes",
+        "fixture": "mips1-little-recordless",
+        "function": "return42"
+      }
+    },
+    {
+      "label": "mips1-little-recordless-code0-last-offset",
+      "name": "address_to_file_offset",
+      "arguments": {
+        "address": "0x11007"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "offset",
+        "fixture": "mips1-little-recordless",
+        "function": "return42",
+        "expected_offset": 4103
+      }
+    },
+    {
+      "label": "mips1-little-recordless-code1-bytes",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x12000",
+        "length": 32
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "bytes",
+        "fixture": "mips1-little-recordless",
+        "function": "call_add3"
+      }
+    },
+    {
+      "label": "mips1-little-recordless-code1-last-offset",
+      "name": "address_to_file_offset",
+      "arguments": {
+        "address": "0x1201f"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "offset",
+        "fixture": "mips1-little-recordless",
+        "function": "call_add3",
+        "expected_offset": 8223
+      }
+    },
+    {
+      "label": "mips1-little-recordless-close",
+      "name": "close_binary",
+      "arguments": {},
+      "expect_success": true,
+      "oracle": {
+        "category": "close",
+        "fixture": "mips1-little-recordless"
+      }
+    },
+    {
+      "label": "mips32-little-recordless-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-mips-recordless-oracles-tpvix82c/mips32-little-recordless.elf",
+        "provider_id": "ghidra"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "open",
+        "fixture": "mips32-little-recordless"
+      }
+    },
+    {
+      "label": "mips32-little-recordless-return42-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x11000"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "mips32-little-recordless",
+        "function": "return42"
+      }
+    },
+    {
+      "label": "mips32-little-recordless-return42-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x11000"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "pseudo",
+        "fixture": "mips32-little-recordless",
+        "function": "return42"
+      }
+    },
+    {
+      "label": "mips32-little-recordless-add3-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x11008"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "mips32-little-recordless",
+        "function": "add3"
+      }
+    },
+    {
+      "label": "mips32-little-recordless-add3-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x11008"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "pseudo",
+        "fixture": "mips32-little-recordless",
+        "function": "add3"
+      }
+    },
+    {
+      "label": "mips32-little-recordless-abs_value-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x11010"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "mips32-little-recordless",
+        "function": "abs_value"
+      }
+    },
+    {
+      "label": "mips32-little-recordless-abs_value-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x11010"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "pseudo",
+        "fixture": "mips32-little-recordless",
+        "function": "abs_value"
+      }
+    },
+    {
+      "label": "mips32-little-recordless-memory_add7-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x11020"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "mips32-little-recordless",
+        "function": "memory_add7"
+      }
+    },
+    {
+      "label": "mips32-little-recordless-memory_add7-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x11020"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "pseudo",
+        "fixture": "mips32-little-recordless",
+        "function": "memory_add7"
+      }
+    },
+    {
+      "label": "mips32-little-recordless-stack_pair-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x11030"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "mips32-little-recordless",
+        "function": "stack_pair"
+      }
+    },
+    {
+      "label": "mips32-little-recordless-stack_pair-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x11030"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "pseudo",
+        "fixture": "mips32-little-recordless",
+        "function": "stack_pair"
+      }
+    },
+    {
+      "label": "mips32-little-recordless-call_add3-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x12000"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "mips32-little-recordless",
+        "function": "call_add3"
+      }
+    },
+    {
+      "label": "mips32-little-recordless-call_add3-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x12000"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "pseudo",
+        "fixture": "mips32-little-recordless",
+        "function": "call_add3"
+      }
+    },
+    {
+      "label": "mips32-little-recordless-add3_asm-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x12020"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "mips32-little-recordless",
+        "function": "add3_asm"
+      }
+    },
+    {
+      "label": "mips32-little-recordless-add3_asm-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x12020"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "pseudo",
+        "fixture": "mips32-little-recordless",
+        "function": "add3_asm"
+      }
+    },
+    {
+      "label": "mips32-little-recordless-image",
+      "name": "inspect_native_load_image",
+      "arguments": {},
+      "expect_success": true,
+      "oracle": {
+        "category": "image",
+        "fixture": "mips32-little-recordless"
+      }
+    },
+    {
+      "label": "mips32-little-recordless-code0-bytes",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x11000",
+        "length": 8
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "bytes",
+        "fixture": "mips32-little-recordless",
+        "function": "return42"
+      }
+    },
+    {
+      "label": "mips32-little-recordless-code0-last-offset",
+      "name": "address_to_file_offset",
+      "arguments": {
+        "address": "0x11007"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "offset",
+        "fixture": "mips32-little-recordless",
+        "function": "return42",
+        "expected_offset": 4103
+      }
+    },
+    {
+      "label": "mips32-little-recordless-code1-bytes",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x12000",
+        "length": 32
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "bytes",
+        "fixture": "mips32-little-recordless",
+        "function": "call_add3"
+      }
+    },
+    {
+      "label": "mips32-little-recordless-code1-last-offset",
+      "name": "address_to_file_offset",
+      "arguments": {
+        "address": "0x1201f"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "offset",
+        "fixture": "mips32-little-recordless",
+        "function": "call_add3",
+        "expected_offset": 8223
+      }
+    },
+    {
+      "label": "mips32-little-recordless-documents",
+      "name": "list_documents",
+      "arguments": {},
+      "expect_success": true,
+      "oracle": {
+        "category": "documents",
+        "fixture": "mips32-little-recordless"
+      }
+    },
+    {
+      "label": "mips32-little-recordless-cache-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x11000",
+        "document": {
+          "$json_file": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/field-tests/upstream-mips-recordless-2026-12-06/mcp-matrix-attempt01/mips32-little-recordless-documents.evidence.json",
+          "select": [
+            "normalized_result",
+            0
+          ]
+        }
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "mips32-little-recordless",
+        "function": "return42"
+      }
+    },
+    {
+      "label": "mips32-little-recordless-close",
+      "name": "close_binary",
+      "arguments": {
+        "snapshot_path": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/field-tests/upstream-mips-recordless-2026-12-06/recordless-attempt01.snapshot.json"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "close",
+        "fixture": "mips32-little-recordless"
+      }
+    },
+    {
+      "label": "mips32r2-little-recordless-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-mips-recordless-oracles-tpvix82c/mips32r2-little-recordless.elf",
+        "provider_id": "ghidra"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "open",
+        "fixture": "mips32r2-little-recordless"
+      }
+    },
+    {
+      "label": "mips32r2-little-recordless-return42-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x11000"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "mips32r2-little-recordless",
+        "function": "return42"
+      }
+    },
+    {
+      "label": "mips32r2-little-recordless-return42-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x11000"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "pseudo",
+        "fixture": "mips32r2-little-recordless",
+        "function": "return42"
+      }
+    },
+    {
+      "label": "mips32r2-little-recordless-add3-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x11008"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "mips32r2-little-recordless",
+        "function": "add3"
+      }
+    },
+    {
+      "label": "mips32r2-little-recordless-add3-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x11008"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "pseudo",
+        "fixture": "mips32r2-little-recordless",
+        "function": "add3"
+      }
+    },
+    {
+      "label": "mips32r2-little-recordless-abs_value-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x11010"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "mips32r2-little-recordless",
+        "function": "abs_value"
+      }
+    },
+    {
+      "label": "mips32r2-little-recordless-abs_value-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x11010"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "pseudo",
+        "fixture": "mips32r2-little-recordless",
+        "function": "abs_value"
+      }
+    },
+    {
+      "label": "mips32r2-little-recordless-memory_add7-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x11020"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "mips32r2-little-recordless",
+        "function": "memory_add7"
+      }
+    },
+    {
+      "label": "mips32r2-little-recordless-memory_add7-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x11020"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "pseudo",
+        "fixture": "mips32r2-little-recordless",
+        "function": "memory_add7"
+      }
+    },
+    {
+      "label": "mips32r2-little-recordless-stack_pair-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x11030"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "mips32r2-little-recordless",
+        "function": "stack_pair"
+      }
+    },
+    {
+      "label": "mips32r2-little-recordless-stack_pair-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x11030"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "pseudo",
+        "fixture": "mips32r2-little-recordless",
+        "function": "stack_pair"
+      }
+    },
+    {
+      "label": "mips32r2-little-recordless-call_add3-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x12000"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "mips32r2-little-recordless",
+        "function": "call_add3"
+      }
+    },
+    {
+      "label": "mips32r2-little-recordless-call_add3-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x12000"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "pseudo",
+        "fixture": "mips32r2-little-recordless",
+        "function": "call_add3"
+      }
+    },
+    {
+      "label": "mips32r2-little-recordless-add3_asm-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x12020"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "mips32r2-little-recordless",
+        "function": "add3_asm"
+      }
+    },
+    {
+      "label": "mips32r2-little-recordless-add3_asm-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x12020"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "pseudo",
+        "fixture": "mips32r2-little-recordless",
+        "function": "add3_asm"
+      }
+    },
+    {
+      "label": "mips32r2-little-recordless-image",
+      "name": "inspect_native_load_image",
+      "arguments": {},
+      "expect_success": true,
+      "oracle": {
+        "category": "image",
+        "fixture": "mips32r2-little-recordless"
+      }
+    },
+    {
+      "label": "mips32r2-little-recordless-code0-bytes",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x11000",
+        "length": 8
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "bytes",
+        "fixture": "mips32r2-little-recordless",
+        "function": "return42"
+      }
+    },
+    {
+      "label": "mips32r2-little-recordless-code0-last-offset",
+      "name": "address_to_file_offset",
+      "arguments": {
+        "address": "0x11007"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "offset",
+        "fixture": "mips32r2-little-recordless",
+        "function": "return42",
+        "expected_offset": 4103
+      }
+    },
+    {
+      "label": "mips32r2-little-recordless-code1-bytes",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x12000",
+        "length": 32
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "bytes",
+        "fixture": "mips32r2-little-recordless",
+        "function": "call_add3"
+      }
+    },
+    {
+      "label": "mips32r2-little-recordless-code1-last-offset",
+      "name": "address_to_file_offset",
+      "arguments": {
+        "address": "0x1201f"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "offset",
+        "fixture": "mips32r2-little-recordless",
+        "function": "call_add3",
+        "expected_offset": 8223
+      }
+    },
+    {
+      "label": "mips32r2-little-recordless-close",
+      "name": "close_binary",
+      "arguments": {},
+      "expect_success": true,
+      "oracle": {
+        "category": "close",
+        "fixture": "mips32r2-little-recordless"
+      }
+    },
+    {
+      "label": "mips1-big-recordless-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-mips-recordless-oracles-tpvix82c/mips1-big-recordless.elf",
+        "provider_id": "ghidra"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "open",
+        "fixture": "mips1-big-recordless"
+      }
+    },
+    {
+      "label": "mips1-big-recordless-return42-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x11000"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "mips1-big-recordless",
+        "function": "return42"
+      }
+    },
+    {
+      "label": "mips1-big-recordless-return42-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x11000"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "pseudo",
+        "fixture": "mips1-big-recordless",
+        "function": "return42"
+      }
+    },
+    {
+      "label": "mips1-big-recordless-add3-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x11008"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "mips1-big-recordless",
+        "function": "add3"
+      }
+    },
+    {
+      "label": "mips1-big-recordless-add3-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x11008"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "pseudo",
+        "fixture": "mips1-big-recordless",
+        "function": "add3"
+      }
+    },
+    {
+      "label": "mips1-big-recordless-abs_value-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x11010"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "mips1-big-recordless",
+        "function": "abs_value"
+      }
+    },
+    {
+      "label": "mips1-big-recordless-abs_value-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x11010"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "pseudo",
+        "fixture": "mips1-big-recordless",
+        "function": "abs_value"
+      }
+    },
+    {
+      "label": "mips1-big-recordless-memory_add7-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x11020"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "mips1-big-recordless",
+        "function": "memory_add7"
+      }
+    },
+    {
+      "label": "mips1-big-recordless-memory_add7-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x11020"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "pseudo",
+        "fixture": "mips1-big-recordless",
+        "function": "memory_add7"
+      }
+    },
+    {
+      "label": "mips1-big-recordless-stack_pair-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x11034"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "mips1-big-recordless",
+        "function": "stack_pair"
+      }
+    },
+    {
+      "label": "mips1-big-recordless-stack_pair-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x11034"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "pseudo",
+        "fixture": "mips1-big-recordless",
+        "function": "stack_pair"
+      }
+    },
+    {
+      "label": "mips1-big-recordless-call_add3-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x12000"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "mips1-big-recordless",
+        "function": "call_add3"
+      }
+    },
+    {
+      "label": "mips1-big-recordless-call_add3-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x12000"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "pseudo",
+        "fixture": "mips1-big-recordless",
+        "function": "call_add3"
+      }
+    },
+    {
+      "label": "mips1-big-recordless-add3_asm-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x12020"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "mips1-big-recordless",
+        "function": "add3_asm"
+      }
+    },
+    {
+      "label": "mips1-big-recordless-add3_asm-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x12020"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "pseudo",
+        "fixture": "mips1-big-recordless",
+        "function": "add3_asm"
+      }
+    },
+    {
+      "label": "mips1-big-recordless-image",
+      "name": "inspect_native_load_image",
+      "arguments": {},
+      "expect_success": true,
+      "oracle": {
+        "category": "image",
+        "fixture": "mips1-big-recordless"
+      }
+    },
+    {
+      "label": "mips1-big-recordless-code0-bytes",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x11000",
+        "length": 8
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "bytes",
+        "fixture": "mips1-big-recordless",
+        "function": "return42"
+      }
+    },
+    {
+      "label": "mips1-big-recordless-code0-last-offset",
+      "name": "address_to_file_offset",
+      "arguments": {
+        "address": "0x11007"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "offset",
+        "fixture": "mips1-big-recordless",
+        "function": "return42",
+        "expected_offset": 4103
+      }
+    },
+    {
+      "label": "mips1-big-recordless-code1-bytes",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x12000",
+        "length": 32
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "bytes",
+        "fixture": "mips1-big-recordless",
+        "function": "call_add3"
+      }
+    },
+    {
+      "label": "mips1-big-recordless-code1-last-offset",
+      "name": "address_to_file_offset",
+      "arguments": {
+        "address": "0x1201f"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "offset",
+        "fixture": "mips1-big-recordless",
+        "function": "call_add3",
+        "expected_offset": 8223
+      }
+    },
+    {
+      "label": "mips1-big-recordless-close",
+      "name": "close_binary",
+      "arguments": {},
+      "expect_success": true,
+      "oracle": {
+        "category": "close",
+        "fixture": "mips1-big-recordless"
+      }
+    },
+    {
+      "label": "mips32-big-recordless-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-mips-recordless-oracles-tpvix82c/mips32-big-recordless.elf",
+        "provider_id": "ghidra"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "open",
+        "fixture": "mips32-big-recordless"
+      }
+    },
+    {
+      "label": "mips32-big-recordless-return42-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x11000"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "mips32-big-recordless",
+        "function": "return42"
+      }
+    },
+    {
+      "label": "mips32-big-recordless-return42-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x11000"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "pseudo",
+        "fixture": "mips32-big-recordless",
+        "function": "return42"
+      }
+    },
+    {
+      "label": "mips32-big-recordless-add3-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x11008"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "mips32-big-recordless",
+        "function": "add3"
+      }
+    },
+    {
+      "label": "mips32-big-recordless-add3-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x11008"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "pseudo",
+        "fixture": "mips32-big-recordless",
+        "function": "add3"
+      }
+    },
+    {
+      "label": "mips32-big-recordless-abs_value-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x11010"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "mips32-big-recordless",
+        "function": "abs_value"
+      }
+    },
+    {
+      "label": "mips32-big-recordless-abs_value-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x11010"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "pseudo",
+        "fixture": "mips32-big-recordless",
+        "function": "abs_value"
+      }
+    },
+    {
+      "label": "mips32-big-recordless-memory_add7-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x11020"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "mips32-big-recordless",
+        "function": "memory_add7"
+      }
+    },
+    {
+      "label": "mips32-big-recordless-memory_add7-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x11020"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "pseudo",
+        "fixture": "mips32-big-recordless",
+        "function": "memory_add7"
+      }
+    },
+    {
+      "label": "mips32-big-recordless-stack_pair-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x11030"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "mips32-big-recordless",
+        "function": "stack_pair"
+      }
+    },
+    {
+      "label": "mips32-big-recordless-stack_pair-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x11030"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "pseudo",
+        "fixture": "mips32-big-recordless",
+        "function": "stack_pair"
+      }
+    },
+    {
+      "label": "mips32-big-recordless-call_add3-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x12000"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "mips32-big-recordless",
+        "function": "call_add3"
+      }
+    },
+    {
+      "label": "mips32-big-recordless-call_add3-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x12000"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "pseudo",
+        "fixture": "mips32-big-recordless",
+        "function": "call_add3"
+      }
+    },
+    {
+      "label": "mips32-big-recordless-add3_asm-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x12020"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "mips32-big-recordless",
+        "function": "add3_asm"
+      }
+    },
+    {
+      "label": "mips32-big-recordless-add3_asm-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x12020"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "pseudo",
+        "fixture": "mips32-big-recordless",
+        "function": "add3_asm"
+      }
+    },
+    {
+      "label": "mips32-big-recordless-image",
+      "name": "inspect_native_load_image",
+      "arguments": {},
+      "expect_success": true,
+      "oracle": {
+        "category": "image",
+        "fixture": "mips32-big-recordless"
+      }
+    },
+    {
+      "label": "mips32-big-recordless-code0-bytes",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x11000",
+        "length": 8
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "bytes",
+        "fixture": "mips32-big-recordless",
+        "function": "return42"
+      }
+    },
+    {
+      "label": "mips32-big-recordless-code0-last-offset",
+      "name": "address_to_file_offset",
+      "arguments": {
+        "address": "0x11007"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "offset",
+        "fixture": "mips32-big-recordless",
+        "function": "return42",
+        "expected_offset": 4103
+      }
+    },
+    {
+      "label": "mips32-big-recordless-code1-bytes",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x12000",
+        "length": 32
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "bytes",
+        "fixture": "mips32-big-recordless",
+        "function": "call_add3"
+      }
+    },
+    {
+      "label": "mips32-big-recordless-code1-last-offset",
+      "name": "address_to_file_offset",
+      "arguments": {
+        "address": "0x1201f"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "offset",
+        "fixture": "mips32-big-recordless",
+        "function": "call_add3",
+        "expected_offset": 8223
+      }
+    },
+    {
+      "label": "mips32-big-recordless-close",
+      "name": "close_binary",
+      "arguments": {},
+      "expect_success": true,
+      "oracle": {
+        "category": "close",
+        "fixture": "mips32-big-recordless"
+      }
+    },
+    {
+      "label": "mips32r2-big-recordless-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-mips-recordless-oracles-tpvix82c/mips32r2-big-recordless.elf",
+        "provider_id": "ghidra"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "open",
+        "fixture": "mips32r2-big-recordless"
+      }
+    },
+    {
+      "label": "mips32r2-big-recordless-return42-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x11000"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "mips32r2-big-recordless",
+        "function": "return42"
+      }
+    },
+    {
+      "label": "mips32r2-big-recordless-return42-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x11000"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "pseudo",
+        "fixture": "mips32r2-big-recordless",
+        "function": "return42"
+      }
+    },
+    {
+      "label": "mips32r2-big-recordless-add3-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x11008"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "mips32r2-big-recordless",
+        "function": "add3"
+      }
+    },
+    {
+      "label": "mips32r2-big-recordless-add3-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x11008"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "pseudo",
+        "fixture": "mips32r2-big-recordless",
+        "function": "add3"
+      }
+    },
+    {
+      "label": "mips32r2-big-recordless-abs_value-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x11010"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "mips32r2-big-recordless",
+        "function": "abs_value"
+      }
+    },
+    {
+      "label": "mips32r2-big-recordless-abs_value-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x11010"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "pseudo",
+        "fixture": "mips32r2-big-recordless",
+        "function": "abs_value"
+      }
+    },
+    {
+      "label": "mips32r2-big-recordless-memory_add7-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x11020"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "mips32r2-big-recordless",
+        "function": "memory_add7"
+      }
+    },
+    {
+      "label": "mips32r2-big-recordless-memory_add7-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x11020"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "pseudo",
+        "fixture": "mips32r2-big-recordless",
+        "function": "memory_add7"
+      }
+    },
+    {
+      "label": "mips32r2-big-recordless-stack_pair-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x11030"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "mips32r2-big-recordless",
+        "function": "stack_pair"
+      }
+    },
+    {
+      "label": "mips32r2-big-recordless-stack_pair-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x11030"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "pseudo",
+        "fixture": "mips32r2-big-recordless",
+        "function": "stack_pair"
+      }
+    },
+    {
+      "label": "mips32r2-big-recordless-call_add3-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x12000"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "mips32r2-big-recordless",
+        "function": "call_add3"
+      }
+    },
+    {
+      "label": "mips32r2-big-recordless-call_add3-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x12000"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "pseudo",
+        "fixture": "mips32r2-big-recordless",
+        "function": "call_add3"
+      }
+    },
+    {
+      "label": "mips32r2-big-recordless-add3_asm-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x12020"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "mips32r2-big-recordless",
+        "function": "add3_asm"
+      }
+    },
+    {
+      "label": "mips32r2-big-recordless-add3_asm-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x12020"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "pseudo",
+        "fixture": "mips32r2-big-recordless",
+        "function": "add3_asm"
+      }
+    },
+    {
+      "label": "mips32r2-big-recordless-image",
+      "name": "inspect_native_load_image",
+      "arguments": {},
+      "expect_success": true,
+      "oracle": {
+        "category": "image",
+        "fixture": "mips32r2-big-recordless"
+      }
+    },
+    {
+      "label": "mips32r2-big-recordless-code0-bytes",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x11000",
+        "length": 8
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "bytes",
+        "fixture": "mips32r2-big-recordless",
+        "function": "return42"
+      }
+    },
+    {
+      "label": "mips32r2-big-recordless-code0-last-offset",
+      "name": "address_to_file_offset",
+      "arguments": {
+        "address": "0x11007"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "offset",
+        "fixture": "mips32r2-big-recordless",
+        "function": "return42",
+        "expected_offset": 4103
+      }
+    },
+    {
+      "label": "mips32r2-big-recordless-code1-bytes",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x12000",
+        "length": 32
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "bytes",
+        "fixture": "mips32r2-big-recordless",
+        "function": "call_add3"
+      }
+    },
+    {
+      "label": "mips32r2-big-recordless-code1-last-offset",
+      "name": "address_to_file_offset",
+      "arguments": {
+        "address": "0x1201f"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "offset",
+        "fixture": "mips32r2-big-recordless",
+        "function": "call_add3",
+        "expected_offset": 8223
+      }
+    },
+    {
+      "label": "mips32r2-big-recordless-close",
+      "name": "close_binary",
+      "arguments": {},
+      "expect_success": true,
+      "oracle": {
+        "category": "close",
+        "fixture": "mips32r2-big-recordless"
+      }
+    },
+    {
+      "label": "mips32r2-little-recordless-gnu-0-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-mips-recordless-oracles-tpvix82c/mips32r2-little-recordless-gnu-0.elf",
+        "provider_id": "ghidra"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "open",
+        "fixture": "mips32r2-little-recordless-gnu-0"
+      }
+    },
+    {
+      "label": "mips32r2-little-recordless-gnu-0-return42-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x11000"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "mips32r2-little-recordless-gnu-0",
+        "function": "return42"
+      }
+    },
+    {
+      "label": "mips32r2-little-recordless-gnu-0-close",
+      "name": "close_binary",
+      "arguments": {},
+      "expect_success": true,
+      "oracle": {
+        "category": "close",
+        "fixture": "mips32r2-little-recordless-gnu-0"
+      }
+    },
+    {
+      "label": "mips32r2-little-recordless-gnu-1-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-mips-recordless-oracles-tpvix82c/mips32r2-little-recordless-gnu-1.elf",
+        "provider_id": "ghidra"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "open",
+        "fixture": "mips32r2-little-recordless-gnu-1"
+      }
+    },
+    {
+      "label": "mips32r2-little-recordless-gnu-1-return42-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x11000"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "mips32r2-little-recordless-gnu-1",
+        "function": "return42"
+      }
+    },
+    {
+      "label": "mips32r2-little-recordless-gnu-1-close",
+      "name": "close_binary",
+      "arguments": {},
+      "expect_success": true,
+      "oracle": {
+        "category": "close",
+        "fixture": "mips32r2-little-recordless-gnu-1"
+      }
+    },
+    {
+      "label": "mips32r2-little-recordless-gnu-5-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-mips-recordless-oracles-tpvix82c/mips32r2-little-recordless-gnu-5.elf",
+        "provider_id": "ghidra"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "open",
+        "fixture": "mips32r2-little-recordless-gnu-5"
+      }
+    },
+    {
+      "label": "mips32r2-little-recordless-gnu-5-return42-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x11000"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "mips32r2-little-recordless-gnu-5",
+        "function": "return42"
+      }
+    },
+    {
+      "label": "mips32r2-little-recordless-gnu-5-close",
+      "name": "close_binary",
+      "arguments": {},
+      "expect_success": true,
+      "oracle": {
+        "category": "close",
+        "fixture": "mips32r2-little-recordless-gnu-5"
+      }
+    },
+    {
+      "label": "mips32r2-little-recordless-gnu-3-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-mips-recordless-oracles-tpvix82c/mips32r2-little-recordless-gnu-3.elf",
+        "provider_id": "ghidra"
+      },
+      "expect_success": false,
+      "oracle": {
+        "category": "refusal",
+        "fixture": "mips32r2-little-recordless-gnu-3"
+      }
+    },
+    {
+      "label": "mips32r2-little-recordless-gnu-2-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-mips-recordless-oracles-tpvix82c/mips32r2-little-recordless-gnu-2.elf",
+        "provider_id": "ghidra"
+      },
+      "expect_success": false,
+      "oracle": {
+        "category": "refusal",
+        "fixture": "mips32r2-little-recordless-gnu-2"
+      }
+    },
+    {
+      "label": "mips32r2-little-recordless-gnu-6-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-mips-recordless-oracles-tpvix82c/mips32r2-little-recordless-gnu-6.elf",
+        "provider_id": "ghidra"
+      },
+      "expect_success": false,
+      "oracle": {
+        "category": "refusal",
+        "fixture": "mips32r2-little-recordless-gnu-6"
+      }
+    },
+    {
+      "label": "mips1-little-recordless-gnu-5-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-mips-recordless-oracles-tpvix82c/mips1-little-recordless-gnu-5.elf",
+        "provider_id": "ghidra"
+      },
+      "expect_success": false,
+      "oracle": {
+        "category": "refusal",
+        "fixture": "mips1-little-recordless-gnu-5"
+      }
+    },
+    {
+      "label": "mips32-little-recordless-gnu-5-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-mips-recordless-oracles-tpvix82c/mips32-little-recordless-gnu-5.elf",
+        "provider_id": "ghidra"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "open",
+        "fixture": "mips32-little-recordless-gnu-5"
+      }
+    },
+    {
+      "label": "mips32-little-recordless-gnu-5-return42-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x11000"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "mips32-little-recordless-gnu-5",
+        "function": "return42"
+      }
+    },
+    {
+      "label": "mips32-little-recordless-gnu-5-close",
+      "name": "close_binary",
+      "arguments": {},
+      "expect_success": true,
+      "oracle": {
+        "category": "close",
+        "fixture": "mips32-little-recordless-gnu-5"
+      }
+    },
+    {
+      "label": "mips32r2-little-recordless-gnu-unknown-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-mips-recordless-oracles-tpvix82c/mips32r2-little-recordless-gnu-unknown.elf",
+        "provider_id": "ghidra"
+      },
+      "expect_success": false,
+      "oracle": {
+        "category": "refusal",
+        "fixture": "mips32r2-little-recordless-gnu-unknown"
+      }
+    },
+    {
+      "label": "mips1-little-recordless-noreorder-zero-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-mips-recordless-oracles-tpvix82c/mips1-little-recordless-noreorder-zero.elf",
+        "provider_id": "ghidra"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "open",
+        "fixture": "mips1-little-recordless-noreorder-zero"
+      }
+    },
+    {
+      "label": "mips1-little-recordless-noreorder-zero-return42-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x11000"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "mips1-little-recordless-noreorder-zero",
+        "function": "return42"
+      }
+    },
+    {
+      "label": "mips1-little-recordless-noreorder-zero-close",
+      "name": "close_binary",
+      "arguments": {},
+      "expect_success": true,
+      "oracle": {
+        "category": "close",
+        "fixture": "mips1-little-recordless-noreorder-zero"
+      }
+    },
+    {
+      "label": "mips32r2-little-recordless-noreorder-zero-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-mips-recordless-oracles-tpvix82c/mips32r2-little-recordless-noreorder-zero.elf",
+        "provider_id": "ghidra"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "open",
+        "fixture": "mips32r2-little-recordless-noreorder-zero"
+      }
+    },
+    {
+      "label": "mips32r2-little-recordless-noreorder-zero-return42-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x11000"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "mips32r2-little-recordless-noreorder-zero",
+        "function": "return42"
+      }
+    },
+    {
+      "label": "mips32r2-little-recordless-noreorder-zero-close",
+      "name": "close_binary",
+      "arguments": {},
+      "expect_success": true,
+      "oracle": {
+        "category": "close",
+        "fixture": "mips32r2-little-recordless-noreorder-zero"
+      }
+    },
+    {
+      "label": "mips32r2-little-recordless-abi-on32-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-mips-recordless-oracles-tpvix82c/mips32r2-little-recordless-abi-on32.elf",
+        "provider_id": "ghidra"
+      },
+      "expect_success": false,
+      "oracle": {
+        "category": "refusal",
+        "fixture": "mips32r2-little-recordless-abi-on32"
+      }
+    },
+    {
+      "label": "mips32r2-little-recordless-32bitmode-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-mips-recordless-oracles-tpvix82c/mips32r2-little-recordless-32bitmode.elf",
+        "provider_id": "ghidra"
+      },
+      "expect_success": false,
+      "oracle": {
+        "category": "refusal",
+        "fixture": "mips32r2-little-recordless-32bitmode"
+      }
+    },
+    {
+      "label": "mips32r2-little-recordless-pic-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-mips-recordless-oracles-tpvix82c/mips32r2-little-recordless-pic.elf",
+        "provider_id": "ghidra"
+      },
+      "expect_success": false,
+      "oracle": {
+        "category": "refusal",
+        "fixture": "mips32r2-little-recordless-pic"
+      }
+    },
+    {
+      "label": "mips32r2-little-recordless-cpic-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-mips-recordless-oracles-tpvix82c/mips32r2-little-recordless-cpic.elf",
+        "provider_id": "ghidra"
+      },
+      "expect_success": false,
+      "oracle": {
+        "category": "refusal",
+        "fixture": "mips32r2-little-recordless-cpic"
+      }
+    },
+    {
+      "label": "mips32r2-little-recordless-eabi32-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-mips-recordless-oracles-tpvix82c/mips32r2-little-recordless-eabi32.elf",
+        "provider_id": "ghidra"
+      },
+      "expect_success": false,
+      "oracle": {
+        "category": "refusal",
+        "fixture": "mips32r2-little-recordless-eabi32"
+      }
+    },
+    {
+      "label": "mips32r2-little-recordless-eabi64-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-mips-recordless-oracles-tpvix82c/mips32r2-little-recordless-eabi64.elf",
+        "provider_id": "ghidra"
+      },
+      "expect_success": false,
+      "oracle": {
+        "category": "refusal",
+        "fixture": "mips32r2-little-recordless-eabi64"
+      }
+    },
+    {
+      "label": "mips32r2-little-recordless-fp64-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-mips-recordless-oracles-tpvix82c/mips32r2-little-recordless-fp64.elf",
+        "provider_id": "ghidra"
+      },
+      "expect_success": false,
+      "oracle": {
+        "category": "refusal",
+        "fixture": "mips32r2-little-recordless-fp64"
+      }
+    },
+    {
+      "label": "mips32r2-little-recordless-nan2008-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-mips-recordless-oracles-tpvix82c/mips32r2-little-recordless-nan2008.elf",
+        "provider_id": "ghidra"
+      },
+      "expect_success": false,
+      "oracle": {
+        "category": "refusal",
+        "fixture": "mips32r2-little-recordless-nan2008"
+      }
+    },
+    {
+      "label": "mips32r2-little-recordless-mips16-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-mips-recordless-oracles-tpvix82c/mips32r2-little-recordless-mips16.elf",
+        "provider_id": "ghidra"
+      },
+      "expect_success": false,
+      "oracle": {
+        "category": "refusal",
+        "fixture": "mips32r2-little-recordless-mips16"
+      }
+    },
+    {
+      "label": "mips32r2-little-recordless-micromips-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-mips-recordless-oracles-tpvix82c/mips32r2-little-recordless-micromips.elf",
+        "provider_id": "ghidra"
+      },
+      "expect_success": false,
+      "oracle": {
+        "category": "refusal",
+        "fixture": "mips32r2-little-recordless-micromips"
+      }
+    },
+    {
+      "label": "mips32r2-little-recordless-mdmx-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-mips-recordless-oracles-tpvix82c/mips32r2-little-recordless-mdmx.elf",
+        "provider_id": "ghidra"
+      },
+      "expect_success": false,
+      "oracle": {
+        "category": "refusal",
+        "fixture": "mips32r2-little-recordless-mdmx"
+      }
+    },
+    {
+      "label": "mips32r2-little-recordless-machine-4010-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-mips-recordless-oracles-tpvix82c/mips32r2-little-recordless-machine-4010.elf",
+        "provider_id": "ghidra"
+      },
+      "expect_success": false,
+      "oracle": {
+        "category": "refusal",
+        "fixture": "mips32r2-little-recordless-machine-4010"
+      }
+    },
+    {
+      "label": "mips32r2-little-recordless-unknown-low-bit-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-mips-recordless-oracles-tpvix82c/mips32r2-little-recordless-unknown-low-bit.elf",
+        "provider_id": "ghidra"
+      },
+      "expect_success": false,
+      "oracle": {
+        "category": "refusal",
+        "fixture": "mips32r2-little-recordless-unknown-low-bit"
+      }
+    },
+    {
+      "label": "mips32r2-little-recordless-other-isa-mips2-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-mips-recordless-oracles-tpvix82c/mips32r2-little-recordless-other-isa-mips2.elf",
+        "provider_id": "ghidra"
+      },
+      "expect_success": false,
+      "oracle": {
+        "category": "refusal",
+        "fixture": "mips32r2-little-recordless-other-isa-mips2"
+      }
+    },
+    {
+      "label": "mips32r2-little-recordless-other-isa-mips64-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-mips-recordless-oracles-tpvix82c/mips32r2-little-recordless-other-isa-mips64.elf",
+        "provider_id": "ghidra"
+      },
+      "expect_success": false,
+      "oracle": {
+        "category": "refusal",
+        "fixture": "mips32r2-little-recordless-other-isa-mips64"
+      }
+    },
+    {
+      "label": "mips32r2-little-recordless-et-rel-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-mips-recordless-oracles-tpvix82c/mips32r2-little-recordless-et-rel.elf",
+        "provider_id": "ghidra"
+      },
+      "expect_success": false,
+      "oracle": {
+        "category": "refusal",
+        "fixture": "mips32r2-little-recordless-et-rel"
+      }
+    },
+    {
+      "label": "mips32r2-little-recordless-et-dyn-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-mips-recordless-oracles-tpvix82c/mips32r2-little-recordless-et-dyn.elf",
+        "provider_id": "ghidra"
+      },
+      "expect_success": false,
+      "oracle": {
+        "category": "refusal",
+        "fixture": "mips32r2-little-recordless-et-dyn"
+      }
+    },
+    {
+      "label": "mips32r2-little-recordless-osabi-3-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-mips-recordless-oracles-tpvix82c/mips32r2-little-recordless-osabi-3.elf",
+        "provider_id": "ghidra"
+      },
+      "expect_success": false,
+      "oracle": {
+        "category": "refusal",
+        "fixture": "mips32r2-little-recordless-osabi-3"
+      }
+    },
+    {
+      "label": "mips32r2-little-recordless-abi-version-1-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-mips-recordless-oracles-tpvix82c/mips32r2-little-recordless-abi-version-1.elf",
+        "provider_id": "ghidra"
+      },
+      "expect_success": false,
+      "oracle": {
+        "category": "refusal",
+        "fixture": "mips32r2-little-recordless-abi-version-1"
+      }
+    },
+    {
+      "label": "mips32r2-little-recordless-abi-version-3-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-mips-recordless-oracles-tpvix82c/mips32r2-little-recordless-abi-version-3.elf",
+        "provider_id": "ghidra"
+      },
+      "expect_success": false,
+      "oracle": {
+        "category": "refusal",
+        "fixture": "mips32r2-little-recordless-abi-version-3"
+      }
+    },
+    {
+      "label": "mips32r2-little-recordless-partial-section-table-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-mips-recordless-oracles-tpvix82c/mips32r2-little-recordless-partial-section-table.elf",
+        "provider_id": "ghidra"
+      },
+      "expect_success": false,
+      "oracle": {
+        "category": "refusal",
+        "fixture": "mips32r2-little-recordless-partial-section-table"
+      }
+    },
+    {
+      "label": "mips32r2-little-recordless-partial-program-table-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-mips-recordless-oracles-tpvix82c/mips32r2-little-recordless-partial-program-table.elf",
+        "provider_id": "ghidra"
+      },
+      "expect_success": false,
+      "oracle": {
+        "category": "refusal",
+        "fixture": "mips32r2-little-recordless-partial-program-table"
+      }
+    },
+    {
+      "label": "mips32r2-little-header-zero-modern-record-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-mips-recordless-oracles-tpvix82c/mips32r2-little-header-zero-modern-record.elf",
+        "provider_id": "ghidra"
+      },
+      "expect_success": false,
+      "oracle": {
+        "category": "refusal",
+        "fixture": "mips32r2-little-header-zero-modern-record"
+      }
+    },
+    {
+      "label": "replay-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-mips-recordless-oracles-tpvix82c/mips32-little-recordless.elf",
+        "provider_id": "ghidra",
+        "snapshot_path": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/field-tests/upstream-mips-recordless-2026-12-06/recordless-attempt01.snapshot.json"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "replay-open",
+        "fixture": "mips32-little-recordless"
+      }
+    },
+    {
+      "label": "replay-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x11000",
+        "document": {
+          "$json_file": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/field-tests/upstream-mips-recordless-2026-12-06/mcp-matrix-attempt01/mips32-little-recordless-documents.evidence.json",
+          "select": [
+            "normalized_result",
+            0
+          ]
+        }
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "replay-instructions",
+        "fixture": "mips32-little-recordless",
+        "function": "return42"
+      }
+    },
+    {
+      "label": "replay-close",
+      "name": "close_binary",
+      "arguments": {},
+      "expect_success": true,
+      "oracle": {
+        "category": "close",
+        "fixture": "mips32-little-recordless"
+      }
+    }
+  ],
+  "oracle_receipt": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/field-tests/upstream-mips-recordless-2026-12-06/fixture-oracles.json",
+  "oracle_receipt_sha256": "917719f4c53e44106abcf5e3a09a24aa80ad431ea13432c486e86b1e841fe856",
+  "snapshot": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/field-tests/upstream-mips-recordless-2026-12-06/recordless-attempt01.snapshot.json",
+  "target_executed": false
+}

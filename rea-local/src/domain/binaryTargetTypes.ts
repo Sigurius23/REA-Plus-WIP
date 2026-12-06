@@ -38,6 +38,11 @@ export interface ElfFamilyMetadata {
 
 /** MIPS declaration sources supplement the raw header without implying support. */
 export interface MipsElfMetadata extends ElfFamilyMetadata {
+  /** Raw EI_OSABI/EI_ABIVERSION bytes; omission means they were not captured. */
+  readonly identification?: {
+    readonly osAbi: number;
+    readonly abiVersion: number;
+  };
   /** Undefined for a header-only observation; partial coverage never proves absence. */
   readonly gnuAttributes?: MipsGnuAttributesInspection;
   /** Undefined until inspected; null means no ABI record was observed. */

@@ -31,10 +31,23 @@ describe("MIPS ELF header boundaries", () => {
           byteOrder: little ? "little" : "big",
           type: 2,
           flags: 0x70001001,
+          identification: { osAbi: 0, abiVersion: 0 },
         },
       });
     },
   );
+
+  it("preserves identification bytes without interpreting them as a source ABI", () => {
+    const bytes = header(false, 64);
+    bytes[7] = 3;
+    bytes[8] = 255;
+    const parsed = parseExecutableHeader(bytes, "x64");
+    if (!parsed.ok) throw new Error(parsed.error);
+    expect(parsed.value).toMatchObject({
+      architecture: "mips",
+      mips: { identification: { osAbi: 3, abiVersion: 255 } },
+    });
+  });
 
   it("reads ELF64 flags at their own offset without claiming o32 support", () => {
     const bytes = header(false, 64);
