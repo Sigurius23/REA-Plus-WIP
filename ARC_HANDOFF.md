@@ -127,7 +127,8 @@ Modern-record ELF32 o32/MIPS32r2 soft-float selects an owned preanalysis private
 LE/BE integer-register compiler convention on stock Ghidra12.1.4. Exact source
 and generated resources bind Evidence; installed files remain unchanged.
 Complete declaration coverage is required. Recordless soft-float, partial soft
-tables, PIC/relocations/shared modes and other Ghidra releases remain unqualified.
+tables, PIC/shared, other relocation forms and other Ghidra releases remain
+unqualified. Bounded ET_REL support is now qualified above.
 The upstream postanalysis bridge is not copied. The private model removes the
 float-only variadic consume-general rule too; keeping it would spill doubles
 incorrectly despite free argument registers.
@@ -154,7 +155,7 @@ and production modules are unchanged.
 
 The soft-float checkpoint left inferred-o32, now qualified above. Continue
 item62 with older explicit-ABI, recordless soft-float,
-relocatable/PIC/MIPS16 shared modes or the next inspector/workflow gap. Full Arc
+unqualified relocation forms, PIC/MIPS16 shared modes or the next inspector/workflow gap. Full Arc
 persistence/features and Client unknown revision3 remain open. Keep the offline
 authority boundary above.
 

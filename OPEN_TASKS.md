@@ -37,8 +37,8 @@ Open work on `main` following PR #1 and the field tests.
   refusal. Arc's2518-instruction reducer and Evidence ID are unchanged.
   All relevant source/docs/package gates pass (209 tools/six prompts), with
   verified empty native lineages and1982 matching frozen/live runtime files.
-  Remaining MIPS relocatable/PIC/shared/recordless soft and broader Arc work are
-  open. See [qualification](field-tests/upstream-mips-recordless-2026-12-06.md).
+  Bounded relocatable support is now qualified above. PIC/shared, recordless
+  soft, other relocation forms and broader Arc work remain open. See [qualification](field-tests/upstream-mips-recordless-2026-12-06.md).
 
 - **Modern-record MIPS soft-float integrated (2026-12-06, item 62 partial):**
   An owned preanalysis LE/BE compiler module selects the integer-register
@@ -54,7 +54,7 @@ Open work on `main` following PR #1 and the field tests.
   RISC-V124, PowerPC28 and DOL15 whole Evidence records remain identical. Arc's
   complete 2,518-instruction reducer is preserved, with only measured checkpoint
   source/dependent digest changes. Native cleanup lineages are empty. Recordless
-  soft-float, older/inferred-o32 and relocatable/PIC/shared modes remain open,
+  soft-float, older explicit-ABI, PIC/shared and other relocation forms remain open,
   along with broader Arc work. See
   [qualification](field-tests/upstream-mips-soft-float-2026-12-06.md).
 
