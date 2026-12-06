@@ -13,11 +13,12 @@ retains class, byte order, `e_type`, raw `e_flags`, and inspected ABI declaratio
 Recognition does not mean every provider or MIPS variant is supported. Existing
 PE, managed and Mach-O architecture sets are unchanged.
 
-The modern-record Ghidra lane admits ELF32 `ET_EXEC`, little or big endian, with
+The executable modern-record Ghidra lane admits ELF32 `ET_EXEC`, little or big endian, with
 explicit o32 and `EF_MIPS_ARCH_32R2` flags and no machine-specific or ASE encoding flags.
 These are header declarations, not proof that every instruction conforms to
 that ISA. ELF64, n32/n64, unspecified ABI, MIPS16/microMIPS, machine-specific
-variants, shared/relocatable objects and PSP PRX are not covered by this lane.
+variants, shared objects and PSP PRX are not covered by this executable lane.
+A separate bounded relocatable-object profile is described below.
 Their family may be identified, but provider selection returns the specific
 unsupported constraint rather than guessing a compatible profile.
 
@@ -52,6 +53,45 @@ interpretation changes invalidate profile-bound snapshots. The support-lane
 identity is versioned independently of file identity. Evidence, lifecycle
 outputs and saved snapshots preserve the `mips` family. Hopper and IDA adapters
 do not implicitly gain MIPS support. Windows Ghidra P0 remains PE x86/x86-64 only.
+
+## Relocatable object analysis
+
+A separate profile covers ELF32 LE/BE `ET_REL` with explicit o32/MIPS32r2, modern
+ABI record version0, GPR32, no CPR2 and no ISA extension/ASE. Hard double/FPXX
+requires CPR1 size1 and FP ABI1/5; soft requires no CPR1 and FP ABI3. Header
+flags permit only NOREORDER in addition to o32/MIPS32r2. Identification must be
+captured EI_OSABI/EI_ABIVERSION0/0, and every ABI/GNU declaration table fully
+examined. Recordless, PIC/CPIC, shared, other ABI/ISA and partial sources retain
+separate refusals. Compatible/neutral GNU declarations preserve their exact
+sources; they cannot replace the modern record for this profile.
+
+Use ordinary `open_binary` / CLI native operations with Ghidra. Hard/FPXX pins
+stock MIPS32/default; soft uses the existing preanalysis private integer-register
+module. Distinct selection `mips-relocatable-elf-declarations-v1` commits original
+header/type/identification, ABI/GNU facts, the model and analysis coordinate policy.
+Caller overrides, extensions, existing projects, packed-Program checkpoints and
+Windows remain outside this new profile. Public result snapshots/cache replay
+are independent of packed Programs.
+
+Ghidra assigns section addresses and applies relocations in its private Program.
+Returned addresses are **analysis coordinates**, and EXTERNAL/GOT/GP state can
+be synthetic. Undefined external definitions and runtime bindings remain unknown.
+Original disk bytes stay unchanged. `inspect_native_load_image` preserves original
+and modified FileBytes hashes, mapped memory, relocation statuses and available
+original/current relocation bytes; some entries have null byte observations.
+ELF independent load-image status remains `unsupported`, rather than falsely
+claiming a verified runtime loader.
+
+A `PARTIAL` HI16 can be deferred or unresolved. Ghidra can leave that table status
+after logging a dangling-pair error, so status alone does not establish a correct
+link. Inspect source addends and loaded words. Qualified checks independently
+recompute R_MIPS_32, R_MIPS_26 and HI16/LO16, including full jump destination,
+alignment, signed-low carry, multiple-HI/one-LO and shared-HI/multiple-LO patterns.
+Unsupported/failed forms remain provider observations. Complete original
+prototypes, decompiler semantic equivalence, arbitrary relocations, hardware
+behavior and runtime external services are not established by those controls.
+See the [object qualification](../../field-tests/upstream-mips-relocatable-2026-12-06.md)
+for exact source/compiler and real-provider coverage.
 
 ## Integer-register soft-float convention
 

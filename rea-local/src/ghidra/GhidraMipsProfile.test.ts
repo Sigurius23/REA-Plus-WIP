@@ -102,7 +102,7 @@ describe("bounded Ghidra MIPS admission", () => {
 
   it.each([
     [{ elfClass: 64 }, "ELF32"],
-    [{ type: 1 }, "ET_EXEC"],
+    [{ type: 3 }, "shared images"],
     [{ type: 3 }, "ET_EXEC"],
     [{ type: 0xffa0 }, "ET_EXEC"],
     [{ flags: 0x10a23001 }, "separate MIPS ABI flags"],

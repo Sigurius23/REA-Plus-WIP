@@ -108,6 +108,43 @@ export const isGhidraMipsSoftFloatTarget = (target: BinaryTarget): boolean =>
   target.mips.elfClass === 32 &&
   target.mips.abiFlags?.fpAbi === 3;
 
+/** Shape only; modern ABI/source compatibility is required before import. */
+export const isGhidraMipsRelocatableTarget = (target: BinaryTarget): boolean =>
+  target.kind === "executable" &&
+  target.format === "elf" &&
+  target.architecture === "mips" &&
+  target.mips.elfClass === 32 &&
+  target.mips.type === 1;
+
+const relocatableUnsupportedReason = (
+  metadata: MipsElfMetadata,
+): string | null => {
+  if (
+    metadata.identification?.osAbi !== 0 ||
+    metadata.identification.abiVersion !== 0
+  )
+    return "The MIPS relocatable convention requires captured EI_OSABI/EI_ABIVERSION zero; omitted or other ABI-identification declarations remain unqualified.";
+  const extraFlags = (metadata.flags & ~0x70001001) >>> 0;
+  if (extraFlags !== 0)
+    return `The MIPS relocatable convention has unqualified additional header flags 0x${extraFlags.toString(16)}; PIC/CPIC and other loader modes need separate qualification.`;
+  const inspection = metadata.gnuAttributes;
+  if (
+    inspection === undefined ||
+    inspection.status !== "complete" ||
+    inspection.limitations.length > 0 ||
+    inspection.tables.some(
+      (table) => table.declared === null || table.examined !== table.declared,
+    ) ||
+    (metadata.limitations?.length ?? 0) > 0
+  )
+    return [
+      "The MIPS relocatable convention requires complete examined ABI/GNU declaration-table coverage; partial sources cannot establish an absent conflicting declaration.",
+      ...(metadata.limitations ?? []),
+      ...(inspection?.limitations ?? []),
+    ].join(" ");
+  return null;
+};
+
 const softFloatUnsupportedReason = (
   metadata: MipsElfMetadata,
 ): string | null => {
@@ -149,6 +186,7 @@ export const isGhidraMipsGnuTarget = (target: BinaryTarget): boolean =>
   target.architecture === "mips" &&
   target.mips.abiFlags === null &&
   (target.mips.flags & 0x00ff0000) === 0 &&
+  !isGhidraMipsRelocatableTarget(target) &&
   !isGhidraMipsLegacyTarget(target);
 
 const recordlessReason = (
@@ -210,8 +248,8 @@ export const ghidraMipsUnsupportedReason = (
     return "MIPS analysis requires ELF header metadata; a family name alone does not select an ISA or ABI.";
   if (metadata.elfClass !== 32)
     return "This Ghidra MIPS lane supports ELF32 only; MIPS64 and n64 remain unsupported.";
-  if (metadata.type !== 2)
-    return "This Ghidra MIPS lane supports ET_EXEC only; relocatable objects, shared images and PSP PRX need separate load verification.";
+  if (metadata.type !== 2 && metadata.type !== 1)
+    return "This Ghidra MIPS lane supports ET_EXEC and bounded modern-record ET_REL; shared images and PSP PRX need separate load verification.";
   if ((metadata.flags & 0x0f000000) !== 0)
     return "MIPS16, microMIPS and other ASE encodings are outside this standard-instruction MIPS lane.";
   if ((metadata.flags & 0x00ff0000) !== 0)
@@ -231,6 +269,8 @@ export const ghidraMipsUnsupportedReason = (
   const gnuReason = ghidraMipsGnuUnsupportedReason(metadata);
   if (gnuReason !== null) return gnuReason;
   const abi = metadata.abiFlags;
+  if (metadata.type === 1 && (abi === null || abi === undefined))
+    return "MIPS ET_REL requires an inspected modern ABI-flags record; GNU declarations or an absent/uninspected record do not supply a relocatable ABI convention.";
   if (abi === null)
     return recordlessReason(metadata, legacy ? "assumed-o32" : "declared-o32");
   if (abi === undefined)
@@ -252,6 +292,10 @@ export const ghidraMipsUnsupportedReason = (
     return "MIPS ABI flags declare an ISA extension or ASE outside this standard-instruction lane.";
   if ((abi.flags1 & ~1) !== 0 || abi.flags2 !== 0)
     return "MIPS ABI flags contain unsupported general flags.";
+  if (metadata.type === 1) {
+    const reason = relocatableUnsupportedReason(metadata);
+    if (reason !== null) return reason;
+  }
   return softFloat ? softFloatUnsupportedReason(metadata) : null;
 };
 
@@ -272,7 +316,8 @@ export const ghidraMipsProfileParameters = (
       byte_order: target.mips.byteOrder,
       type: target.mips.type,
       flags: target.mips.flags,
-      ...(isGhidraMipsLegacyTarget(target)
+      ...(isGhidraMipsLegacyTarget(target) ||
+      isGhidraMipsRelocatableTarget(target)
         ? {
             identification:
               target.mips.identification === undefined
@@ -304,14 +349,19 @@ export const ghidraMipsProfileParameters = (
             },
     },
     mips_gnu_attributes: target.mips.gnuAttributes ?? "not-inspected",
-    mips_support_lane: isGhidraMipsLegacyTarget(target)
-      ? "elf32-exec-legacy-assumed-o32-v1"
-      : isGhidraMipsSoftFloatTarget(target)
-        ? "elf32-exec-o32-arch32r2-soft-private-v1"
-        : isGhidraMipsGnuTarget(target)
-          ? "elf32-exec-o32-arch32r2-gnu-hard-float-v1"
-          : "elf32-exec-o32-arch32r2-standard-v3",
-    ...(isGhidraMipsSoftFloatTarget(target)
+    mips_support_lane: isGhidraMipsRelocatableTarget(target)
+      ? isGhidraMipsSoftFloatTarget(target)
+        ? "elf32-rel-o32-arch32r2-soft-private-v1"
+        : "elf32-rel-o32-arch32r2-standard-v1"
+      : isGhidraMipsLegacyTarget(target)
+        ? "elf32-exec-legacy-assumed-o32-v1"
+        : isGhidraMipsSoftFloatTarget(target)
+          ? "elf32-exec-o32-arch32r2-soft-private-v1"
+          : isGhidraMipsGnuTarget(target)
+            ? "elf32-exec-o32-arch32r2-gnu-hard-float-v1"
+            : "elf32-exec-o32-arch32r2-standard-v3",
+    ...(isGhidraMipsSoftFloatTarget(target) &&
+    !isGhidraMipsRelocatableTarget(target)
       ? { mips_abi_basis: "explicit-o32-abi-flags-soft-v1" }
       : {}),
     ...(isGhidraMipsLegacyTarget(target)
@@ -320,8 +370,44 @@ export const ghidraMipsProfileParameters = (
     ...(isGhidraMipsGnuTarget(target)
       ? { mips_abi_basis: "explicit-o32-gnu-file-fp-v1" }
       : {}),
+    ...(isGhidraMipsRelocatableTarget(target)
+      ? {
+          mips_abi_basis: "explicit-o32-abi-flags-relocatable-v1",
+          mips_relocation_addresses:
+            "provider-assigned-analysis-coordinates-v1",
+        }
+      : {}),
   };
 };
+
+/** Both hard/FPXX and private soft conventions bind to the ET_REL declarations. */
+export const ghidraMipsRelocatableLanguage = (
+  target: BinaryTarget,
+): Readonly<Required<GhidraLanguageOverride>> | undefined =>
+  isGhidraMipsRelocatableTarget(target) &&
+  target.architecture === "mips" &&
+  ghidraMipsUnsupportedReason(target) === null
+    ? isGhidraMipsSoftFloatTarget(target)
+      ? ghidraMipsSoftFloatLanguage(target.mips.byteOrder)
+      : {
+          languageId: `MIPS:${target.mips.byteOrder === "little" ? "LE" : "BE"}:32:default`,
+          compilerSpecId: "default",
+        }
+    : undefined;
+
+export const ghidraMipsRelocatableLimitations = (
+  target: BinaryTarget,
+): readonly string[] =>
+  !isGhidraMipsRelocatableTarget(target)
+    ? []
+    : [
+        "Relocatable MIPS ELF: Ghidra places sections and applies relocations in a private analysis program. Returned addresses are provider-assigned analysis coordinates, not runtime addresses or a recovered linker/kernel load layout. Original source file bytes remain unchanged on disk; relocated memory and modified FileBytes observations are separate.",
+        "Undefined external code/data symbols use analysis placeholders, not resolved runtime bindings. inspect_native_load_image retains original and loaded relocation bytes and provider status. A PARTIAL HI16 can be deferred or unresolved and does not prove a matching LO16 applied; table status alone does not establish relocation success. Unsupported, failed and unresolved relocations require inspection of the original addends, loaded words and loader diagnostics. Synthetic GOT/GP state is an analysis artifact.",
+        "The compiler model does not recover original compiler identity, complete prototypes or hardware/ISA conformance. FPXX permits 32- or 64-bit FPRs; source declarations are not measurements of hardware state. No object code, external function, boot path or device is executed.",
+        ...(isGhidraMipsSoftFloatTarget(target)
+          ? ghidraMipsSoftLimitations(target)
+          : ghidraMipsGnuLimitations(target)),
+      ];
 
 /** Pin an analysis convention without inventing absent source ABI declarations. */
 export const ghidraMipsLegacyLanguage = (
@@ -405,6 +491,8 @@ export const ghidraMipsSoftLimitations = (
     : [
         "MIPS soft-float o32 uses a private data-only module with source-bound stock decoder/processor resources and an integer-register compiler model before analysis. Its generated compiler specification removes floating-only storage entries and rules while retaining stock integer, endian and stack conventions. Installed Ghidra files are unchanged.",
         "The soft-float ABI record declares no CPR1 register usage. The selected model is an analysis convention, not recovered original compiler identity, complete source prototypes or proof of instruction/hardware conformance. Untyped input can remain untyped.",
-        "ET_EXEC alone does not establish static linkage. Dynamic dependencies, GP/T9 runtime state, external callees, boot behavior and devices remain uninspected; no target code is executed.",
+        isGhidraMipsRelocatableTarget(target)
+          ? "ET_REL imports preserve unknown runtime placement, external definitions and GP/T9 state; the analysis convention does not execute target code or bind runtime services."
+          : "ET_EXEC alone does not establish static linkage. Dynamic dependencies, GP/T9 runtime state, external callees, boot behavior and devices remain uninspected; no target code is executed.",
         ...ghidraMipsGnuLimitations(target),
       ];

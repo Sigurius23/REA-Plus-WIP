@@ -1,0 +1,288 @@
+{
+  "evidence_id": "ev_27e4710c13e3ffa1f2a953fb33b8cb5c927a06900ffae8e6e7e1fb0a17df3bfe",
+  "subject": {
+    "name": "mips32r2-little-hard-rel.o",
+    "digest": {
+      "sha256": "c9537e4d37e300b17e9d800c2b856f8244241b5882b025c9d9a5ff734e4e7a00"
+    },
+    "format": "elf",
+    "architecture": "mips",
+    "local_path": "/private/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-mips-relocatable-oracles-h8w4sa4h/mips32r2-little-hard-rel.o"
+  },
+  "provider": {
+    "id": "ghidra",
+    "name": "Ghidra",
+    "version": "12.1.4"
+  },
+  "analysis_profile": {
+    "provider": {
+      "id": "ghidra",
+      "name": "Ghidra",
+      "version": "12.1.4"
+    },
+    "parameters": {
+      "target_kind": "executable",
+      "target_format": "elf",
+      "architecture": "mips",
+      "available_architectures": [
+        "mips"
+      ],
+      "import_mode": "ephemeral-source-immutable",
+      "annotation_policy": "atomic-function-entry-metadata-v1",
+      "load_image_observations": "source-mappings-entry-context-permissions-v3",
+      "function_body_evidence": "complete-inclusive-ranges-v1",
+      "function_references": "complete-body-and-entry-reference-manager-v2",
+      "string_inventory_evidence": "defined-data-coverage-v1",
+      "location_resolution": "explicit-address-exact-entry-symbol-first-v3",
+      "instruction_flow_evidence": "decoded-return-pcode-v1",
+      "instruction_references": "exact-address-incoming-v1",
+      "function_boundary_observations": "ghidra-terminal-call-limitations-v1",
+      "no_return_repair": "returning-imports-decoded-return-v2",
+      "process_launch": "inspected-jvm-launch-support-v1",
+      "jump_table_evidence": "typed-case-default-blocks-v1",
+      "decompiler_jump_loads": true,
+      "loader": "auto-from-header",
+      "language_id": "MIPS:LE:32:default",
+      "compiler_spec_id": "default",
+      "language_selection": "mips-relocatable-elf-declarations-v1",
+      "analyzer_preset": "ghidra-default",
+      "mips_elf": {
+        "elf_class": 32,
+        "byte_order": "little",
+        "type": 1,
+        "flags": 1879052289,
+        "identification": {
+          "os_abi": 0,
+          "abi_version": 0
+        },
+        "abi_flags": {
+          "version": 0,
+          "isa_level": 32,
+          "isa_revision": 2,
+          "gpr_size": 1,
+          "cpr1_size": 1,
+          "cpr2_size": 0,
+          "fp_abi": 1,
+          "isa_extension": 0,
+          "ases": 0,
+          "flags1": 1,
+          "flags2": 0
+        }
+      },
+      "mips_gnu_attributes": {
+        "status": "complete",
+        "representation": {
+          "capacityBytes": 10485760,
+          "retainedChargeBytes": 0
+        },
+        "tables": [
+          {
+            "kind": "section",
+            "fileOffset": 34640,
+            "entryBytes": 40,
+            "declared": 19,
+            "examined": 19,
+            "extendedNumbering": false
+          },
+          {
+            "kind": "program",
+            "fileOffset": 0,
+            "entryBytes": 32,
+            "declared": 0,
+            "examined": 0,
+            "extendedNumbering": false
+          }
+        ],
+        "sources": [],
+        "limitations": []
+      },
+      "mips_support_lane": "elf32-rel-o32-arch32r2-standard-v1",
+      "mips_abi_basis": "explicit-o32-abi-flags-relocatable-v1",
+      "mips_relocation_addresses": "provider-assigned-analysis-coordinates-v1"
+    },
+    "digest": "7bac2312430d04bf1212bb1a6bea813aca219c8073d465a40281fa49a8ed4431"
+  },
+  "predicate_type": "rea.analysis",
+  "operation": "read_function_instructions",
+  "parameters": {
+    "procedure": "0x100cc"
+  },
+  "raw_result": {
+    "value": {
+      "procedure": {
+        "address": "0x100cc",
+        "name": "rel_entry",
+        "classification": {
+          "external": false,
+          "thunk": false,
+          "thunk_target": null,
+          "provenance": "ghidra-function-manager"
+        },
+        "body": {
+          "available": true,
+          "provenance": "ghidra-function-body-address-set",
+          "ranges": [
+            {
+              "start": "0x100cc",
+              "end": "0x10183"
+            }
+          ],
+          "total_bytes": 184,
+          "span_bytes": 184,
+          "non_contiguous": false,
+          "contains_entry": true
+        }
+      },
+      "instructions": [
+        "0x100cc: addiu sp, sp, -0x28",
+        "0x100d0: sw ra, 0x24(sp)",
+        "0x100d4: sw s3, 0x20(sp)",
+        "0x100d8: sw s2, 0x1c(sp)",
+        "0x100dc: sw s1, 0x18(sp)",
+        "0x100e0: sw s0, 0x14(sp)",
+        "0x100e4: or s0, a0, zero",
+        "0x100e8: lui at, 0x2",
+        "0x100ec: addiu at, at, -0x7e30",
+        "0x100f0: andi v0, a0, 0x3",
+        "0x100f4: sll v0, v0, 0x2",
+        "0x100f8: addu at, at, v0",
+        "0x100fc: sw a0, 0x0(at)",
+        "0x10100: lui at, 0x2",
+        "0x10104: addiu at, at, -0x7e40",
+        "0x10108: andi v0, a0, 0x1",
+        "0x1010c: sll v0, v0, 0x2",
+        "0x10110: jal 0x00010038",
+        "0x10114: _addu s2, at, v0",
+        "0x10118: or s1, v0, zero",
+        "0x1011c: lw s2, 0x0(s2)",
+        "0x10120: jal 0x0001005c",
+        "0x10124: _or a0, s0, zero",
+        "0x10128: lui s3, 0x2",
+        "0x1012c: addu s1, v0, s1",
+        "0x10130: jal 0x00019008",
+        "0x10134: _or a0, s0, zero",
+        "0x10138: addu at, s1, v0",
+        "0x1013c: lw v0, -0x6ffc(s3)",
+        "0x10140: addu s1, at, v0",
+        "0x10144: or t9, s2, zero",
+        "0x10148: jalr t9",
+        "0x1014c: _or a0, s0, zero",
+        "0x10150: addu s1, s1, v0",
+        "0x10154: jal 0x00010090",
+        "0x10158: _or a0, s0, zero",
+        "0x1015c: jal 0x00010014",
+        "0x10160: _addu s0, s1, v0",
+        "0x10164: addu v0, s0, v0",
+        "0x10168: lw s0, 0x14(sp)",
+        "0x1016c: lw s1, 0x18(sp)",
+        "0x10170: lw s2, 0x1c(sp)",
+        "0x10174: lw s3, 0x20(sp)",
+        "0x10178: lw ra, 0x24(sp)",
+        "0x1017c: jr ra",
+        "0x10180: _addiu sp, sp, 0x28"
+      ],
+      "limitations": [
+        "Instruction text and ordering are Ghidra-specific representations.",
+        "The fast path does not invoke the decompiler or scan whole-program names and strings."
+      ]
+    },
+    "limitations": []
+  },
+  "normalized_result": {
+    "procedure": {
+      "address": "0x100cc",
+      "name": "rel_entry",
+      "classification": {
+        "external": false,
+        "thunk": false,
+        "thunk_target": null,
+        "provenance": "ghidra-function-manager"
+      },
+      "body": {
+        "available": true,
+        "provenance": "ghidra-function-body-address-set",
+        "ranges": [
+          {
+            "start": "0x100cc",
+            "end": "0x10183"
+          }
+        ],
+        "total_bytes": 184,
+        "span_bytes": 184,
+        "non_contiguous": false,
+        "contains_entry": true
+      }
+    },
+    "instructions": [
+      "0x100cc: addiu sp, sp, -0x28",
+      "0x100d0: sw ra, 0x24(sp)",
+      "0x100d4: sw s3, 0x20(sp)",
+      "0x100d8: sw s2, 0x1c(sp)",
+      "0x100dc: sw s1, 0x18(sp)",
+      "0x100e0: sw s0, 0x14(sp)",
+      "0x100e4: or s0, a0, zero",
+      "0x100e8: lui at, 0x2",
+      "0x100ec: addiu at, at, -0x7e30",
+      "0x100f0: andi v0, a0, 0x3",
+      "0x100f4: sll v0, v0, 0x2",
+      "0x100f8: addu at, at, v0",
+      "0x100fc: sw a0, 0x0(at)",
+      "0x10100: lui at, 0x2",
+      "0x10104: addiu at, at, -0x7e40",
+      "0x10108: andi v0, a0, 0x1",
+      "0x1010c: sll v0, v0, 0x2",
+      "0x10110: jal 0x00010038",
+      "0x10114: _addu s2, at, v0",
+      "0x10118: or s1, v0, zero",
+      "0x1011c: lw s2, 0x0(s2)",
+      "0x10120: jal 0x0001005c",
+      "0x10124: _or a0, s0, zero",
+      "0x10128: lui s3, 0x2",
+      "0x1012c: addu s1, v0, s1",
+      "0x10130: jal 0x00019008",
+      "0x10134: _or a0, s0, zero",
+      "0x10138: addu at, s1, v0",
+      "0x1013c: lw v0, -0x6ffc(s3)",
+      "0x10140: addu s1, at, v0",
+      "0x10144: or t9, s2, zero",
+      "0x10148: jalr t9",
+      "0x1014c: _or a0, s0, zero",
+      "0x10150: addu s1, s1, v0",
+      "0x10154: jal 0x00010090",
+      "0x10158: _or a0, s0, zero",
+      "0x1015c: jal 0x00010014",
+      "0x10160: _addu s0, s1, v0",
+      "0x10164: addu v0, s0, v0",
+      "0x10168: lw s0, 0x14(sp)",
+      "0x1016c: lw s1, 0x18(sp)",
+      "0x10170: lw s2, 0x1c(sp)",
+      "0x10174: lw s3, 0x20(sp)",
+      "0x10178: lw ra, 0x24(sp)",
+      "0x1017c: jr ra",
+      "0x10180: _addiu sp, sp, 0x28"
+    ],
+    "limitations": [
+      "Instruction text and ordering are Ghidra-specific representations.",
+      "The fast path does not invoke the decompiler or scan whole-program names and strings."
+    ]
+  },
+  "confidence": "observed",
+  "authority": "shipped-artifact",
+  "environment": null,
+  "limitations": [
+    "The default profile requires Ghidra to report default auto-analysis complete; an explicitly bounded profile can admit a stable partial Program after its configured deadline. Every observation reports the measured analysis outcome.",
+    "The imported Program and temporary project are ephemeral and deleted on close. Annotation operations edit session database metadata; original executable bytes are never written.",
+    "Cancelling an active Ghidra request terminates its ephemeral database and discards session annotations. The selected target remains open; the next provider query imports the original artifact again.",
+    "Default-space addresses use lowercase 0x-prefixed hexadecimal; other address spaces use <percent-encoded-space>:0x<hex>.",
+    "This fast path reads only the requested function and does not invoke the decompiler or whole-program string/name inventories.",
+    "Instruction text is Ghidra-specific and does not claim textual equivalence with Hopper output.",
+    "Ghidra auto-analysis state: analysis_complete=true; analysis_timed_out=false.",
+    "macOS sessions require a matching executable Ghidra native decompiler; REA+ checks for it but does not build native components or change Gatekeeper quarantine state.",
+    "Relocatable MIPS ELF: Ghidra places sections and applies relocations in a private analysis program. Returned addresses are provider-assigned analysis coordinates, not runtime addresses or a recovered linker/kernel load layout. Original source file bytes remain unchanged on disk; relocated memory and modified FileBytes observations are separate.",
+    "Undefined external code/data symbols use analysis placeholders, not resolved runtime bindings. inspect_native_load_image retains original and loaded relocation bytes and provider status. A PARTIAL HI16 can be deferred or unresolved and does not prove a matching LO16 applied; table status alone does not establish relocation success. Unsupported, failed and unresolved relocations require inspection of the original addends, loaded words and loader diagnostics. Synthetic GOT/GP state is an analysis artifact.",
+    "The compiler model does not recover original compiler identity, complete prototypes or hardware/ISA conformance. FPXX permits 32- or 64-bit FPRs; source declarations are not measurements of hardware state. No object code, external function, boot path or device is executed.",
+    "Typed GNU attribute sources preserve exact bytes, unknowns, duplicates and measured table/source coverage. GNU comprehension is not inferred from RISC-V mandatory-tag rules; opaque or conflicting declared compatibility remains unqualified."
+  ],
+  "locations": [],
+  "evidence_links": []
+}

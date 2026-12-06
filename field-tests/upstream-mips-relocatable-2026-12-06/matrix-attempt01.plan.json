@@ -1,0 +1,6876 @@
+{
+  "runtime_root": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/rea-local/.cache/upstream-mips-relocatable-runtime-2026-12-06-attempt01",
+  "output_dir": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/field-tests/upstream-mips-relocatable-2026-12-06/mcp-matrix-attempt01",
+  "environment": {
+    "GHIDRA_INSTALL_DIR": "/opt/homebrew/Cellar/ghidra/12.1.4/libexec",
+    "JAVA_HOME": "/opt/homebrew/Cellar/openjdk/27/libexec/openjdk.jdk/Contents/Home",
+    "REA_GHIDRA_STARTUP_TIMEOUT_MS": "330000",
+    "REA_MCP_MAX_RESPONSE_BYTES": "10485760"
+  },
+  "timeout_ms": 390000,
+  "oracle_receipt": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/field-tests/upstream-mips-relocatable-2026-12-06/fixture-oracles.json",
+  "oracle_receipt_sha256": "5493efcf654915ea9565067d0e01088f70d74c5a56e3d178babccfa19f583b3c",
+  "snapshot": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/field-tests/upstream-mips-relocatable-2026-12-06/rel-soft-attempt01.snapshot.json",
+  "steps": [
+    {
+      "label": "mips32r2-little-hard-rel-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-mips-relocatable-oracles-h8w4sa4h/mips32r2-little-hard-rel.o",
+        "provider_id": "ghidra"
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-hard-rel",
+        "category": "open"
+      }
+    },
+    {
+      "label": "mips32r2-little-hard-rel-image",
+      "name": "inspect_native_load_image",
+      "arguments": {},
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-hard-rel",
+        "category": "image"
+      }
+    },
+    {
+      "label": "mips32r2-little-hard-rel-segments",
+      "name": "list_segments",
+      "arguments": {},
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-hard-rel",
+        "category": "segments"
+      }
+    },
+    {
+      "label": "mips32r2-little-hard-rel-names",
+      "name": "list_names",
+      "arguments": {},
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-hard-rel",
+        "category": "names"
+      }
+    },
+    {
+      "label": "mips32r2-little-hard-rel-rel_multi_hi-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x10000"
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-hard-rel",
+        "category": "instructions",
+        "function": "rel_multi_hi"
+      }
+    },
+    {
+      "label": "mips32r2-little-hard-rel-rel_multi_hi-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x10000"
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-hard-rel",
+        "category": "pseudo",
+        "function": "rel_multi_hi"
+      }
+    },
+    {
+      "label": "mips32r2-little-hard-rel-rel_multi_hi-bytes",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x10000",
+        "length": 20
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-hard-rel",
+        "category": "function-bytes",
+        "function": "rel_multi_hi"
+      }
+    },
+    {
+      "label": "mips32r2-little-hard-rel-rel_shared_lo-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x10014"
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-hard-rel",
+        "category": "instructions",
+        "function": "rel_shared_lo"
+      }
+    },
+    {
+      "label": "mips32r2-little-hard-rel-rel_shared_lo-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x10014"
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-hard-rel",
+        "category": "pseudo",
+        "function": "rel_shared_lo"
+      }
+    },
+    {
+      "label": "mips32r2-little-hard-rel-rel_shared_lo-bytes",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x10014",
+        "length": 20
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-hard-rel",
+        "category": "function-bytes",
+        "function": "rel_shared_lo"
+      }
+    },
+    {
+      "label": "mips32r2-little-hard-rel-rel_carry_probe-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x10028"
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-hard-rel",
+        "category": "instructions",
+        "function": "rel_carry_probe"
+      }
+    },
+    {
+      "label": "mips32r2-little-hard-rel-rel_carry_probe-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x10028"
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-hard-rel",
+        "category": "pseudo",
+        "function": "rel_carry_probe"
+      }
+    },
+    {
+      "label": "mips32r2-little-hard-rel-rel_carry_probe-bytes",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x10028",
+        "length": 16
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-hard-rel",
+        "category": "function-bytes",
+        "function": "rel_carry_probe"
+      }
+    },
+    {
+      "label": "mips32r2-little-hard-rel-rel_leaf-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x10038"
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-hard-rel",
+        "category": "instructions",
+        "function": "rel_leaf"
+      }
+    },
+    {
+      "label": "mips32r2-little-hard-rel-rel_leaf-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x10038"
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-hard-rel",
+        "category": "pseudo",
+        "function": "rel_leaf"
+      }
+    },
+    {
+      "label": "mips32r2-little-hard-rel-rel_leaf-bytes",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x10038",
+        "length": 36
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-hard-rel",
+        "category": "function-bytes",
+        "function": "rel_leaf"
+      }
+    },
+    {
+      "label": "mips32r2-little-hard-rel-rel_far-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x1005c"
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-hard-rel",
+        "category": "instructions",
+        "function": "rel_far"
+      }
+    },
+    {
+      "label": "mips32r2-little-hard-rel-rel_far-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x1005c"
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-hard-rel",
+        "category": "pseudo",
+        "function": "rel_far"
+      }
+    },
+    {
+      "label": "mips32r2-little-hard-rel-rel_far-bytes",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x1005c",
+        "length": 52
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-hard-rel",
+        "category": "function-bytes",
+        "function": "rel_far"
+      }
+    },
+    {
+      "label": "mips32r2-little-hard-rel-rel_pow_bits-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x10090"
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-hard-rel",
+        "category": "instructions",
+        "function": "rel_pow_bits"
+      }
+    },
+    {
+      "label": "mips32r2-little-hard-rel-rel_pow_bits-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x10090"
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-hard-rel",
+        "category": "pseudo",
+        "function": "rel_pow_bits"
+      }
+    },
+    {
+      "label": "mips32r2-little-hard-rel-rel_pow_bits-bytes",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x10090",
+        "length": 60
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-hard-rel",
+        "category": "function-bytes",
+        "function": "rel_pow_bits"
+      }
+    },
+    {
+      "label": "mips32r2-little-hard-rel-rel_entry-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x100cc"
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-hard-rel",
+        "category": "instructions",
+        "function": "rel_entry"
+      }
+    },
+    {
+      "label": "mips32r2-little-hard-rel-rel_entry-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x100cc"
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-hard-rel",
+        "category": "pseudo",
+        "function": "rel_entry"
+      }
+    },
+    {
+      "label": "mips32r2-little-hard-rel-rel_entry-bytes",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x100cc",
+        "length": 184
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-hard-rel",
+        "category": "function-bytes",
+        "function": "rel_entry"
+      }
+    },
+    {
+      "label": "mips32r2-little-hard-rel-relocation-0",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x10000",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-hard-rel",
+        "category": "relocation-word",
+        "relocation_id": 0
+      }
+    },
+    {
+      "label": "mips32r2-little-hard-rel-relocation-1",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x10004",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-hard-rel",
+        "category": "relocation-word",
+        "relocation_id": 1
+      }
+    },
+    {
+      "label": "mips32r2-little-hard-rel-relocation-2",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x10008",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-hard-rel",
+        "category": "relocation-word",
+        "relocation_id": 2
+      }
+    },
+    {
+      "label": "mips32r2-little-hard-rel-relocation-3",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x10014",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-hard-rel",
+        "category": "relocation-word",
+        "relocation_id": 3
+      }
+    },
+    {
+      "label": "mips32r2-little-hard-rel-relocation-4",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x10018",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-hard-rel",
+        "category": "relocation-word",
+        "relocation_id": 4
+      }
+    },
+    {
+      "label": "mips32r2-little-hard-rel-relocation-5",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x1001c",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-hard-rel",
+        "category": "relocation-word",
+        "relocation_id": 5
+      }
+    },
+    {
+      "label": "mips32r2-little-hard-rel-relocation-6",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x10028",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-hard-rel",
+        "category": "relocation-word",
+        "relocation_id": 6
+      }
+    },
+    {
+      "label": "mips32r2-little-hard-rel-relocation-7",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x1002c",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-hard-rel",
+        "category": "relocation-word",
+        "relocation_id": 7
+      }
+    },
+    {
+      "label": "mips32r2-little-hard-rel-relocation-8",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x10040",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-hard-rel",
+        "category": "relocation-word",
+        "relocation_id": 8
+      }
+    },
+    {
+      "label": "mips32r2-little-hard-rel-relocation-9",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x10044",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-hard-rel",
+        "category": "relocation-word",
+        "relocation_id": 9
+      }
+    },
+    {
+      "label": "mips32r2-little-hard-rel-relocation-10",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x1004c",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-hard-rel",
+        "category": "relocation-word",
+        "relocation_id": 10
+      }
+    },
+    {
+      "label": "mips32r2-little-hard-rel-relocation-11",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x1005c",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-hard-rel",
+        "category": "relocation-word",
+        "relocation_id": 11
+      }
+    },
+    {
+      "label": "mips32r2-little-hard-rel-relocation-12",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x10060",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-hard-rel",
+        "category": "relocation-word",
+        "relocation_id": 12
+      }
+    },
+    {
+      "label": "mips32r2-little-hard-rel-relocation-13",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x10068",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-hard-rel",
+        "category": "relocation-word",
+        "relocation_id": 13
+      }
+    },
+    {
+      "label": "mips32r2-little-hard-rel-relocation-14",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x1006c",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-hard-rel",
+        "category": "relocation-word",
+        "relocation_id": 14
+      }
+    },
+    {
+      "label": "mips32r2-little-hard-rel-relocation-15",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x10078",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-hard-rel",
+        "category": "relocation-word",
+        "relocation_id": 15
+      }
+    },
+    {
+      "label": "mips32r2-little-hard-rel-relocation-16",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x1007c",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-hard-rel",
+        "category": "relocation-word",
+        "relocation_id": 16
+      }
+    },
+    {
+      "label": "mips32r2-little-hard-rel-relocation-17",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x1009c",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-hard-rel",
+        "category": "relocation-word",
+        "relocation_id": 17
+      }
+    },
+    {
+      "label": "mips32r2-little-hard-rel-relocation-18",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x100a0",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-hard-rel",
+        "category": "relocation-word",
+        "relocation_id": 18
+      }
+    },
+    {
+      "label": "mips32r2-little-hard-rel-relocation-19",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x100a4",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-hard-rel",
+        "category": "relocation-word",
+        "relocation_id": 19
+      }
+    },
+    {
+      "label": "mips32r2-little-hard-rel-relocation-20",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x100a8",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-hard-rel",
+        "category": "relocation-word",
+        "relocation_id": 20
+      }
+    },
+    {
+      "label": "mips32r2-little-hard-rel-relocation-21",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x100ac",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-hard-rel",
+        "category": "relocation-word",
+        "relocation_id": 21
+      }
+    },
+    {
+      "label": "mips32r2-little-hard-rel-relocation-22",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x100e8",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-hard-rel",
+        "category": "relocation-word",
+        "relocation_id": 22
+      }
+    },
+    {
+      "label": "mips32r2-little-hard-rel-relocation-23",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x100ec",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-hard-rel",
+        "category": "relocation-word",
+        "relocation_id": 23
+      }
+    },
+    {
+      "label": "mips32r2-little-hard-rel-relocation-24",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x10100",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-hard-rel",
+        "category": "relocation-word",
+        "relocation_id": 24
+      }
+    },
+    {
+      "label": "mips32r2-little-hard-rel-relocation-25",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x10104",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-hard-rel",
+        "category": "relocation-word",
+        "relocation_id": 25
+      }
+    },
+    {
+      "label": "mips32r2-little-hard-rel-relocation-26",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x10110",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-hard-rel",
+        "category": "relocation-word",
+        "relocation_id": 26
+      }
+    },
+    {
+      "label": "mips32r2-little-hard-rel-relocation-27",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x10120",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-hard-rel",
+        "category": "relocation-word",
+        "relocation_id": 27
+      }
+    },
+    {
+      "label": "mips32r2-little-hard-rel-relocation-28",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x10130",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-hard-rel",
+        "category": "relocation-word",
+        "relocation_id": 28
+      }
+    },
+    {
+      "label": "mips32r2-little-hard-rel-relocation-29",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x10128",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-hard-rel",
+        "category": "relocation-word",
+        "relocation_id": 29
+      }
+    },
+    {
+      "label": "mips32r2-little-hard-rel-relocation-30",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x1013c",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-hard-rel",
+        "category": "relocation-word",
+        "relocation_id": 30
+      }
+    },
+    {
+      "label": "mips32r2-little-hard-rel-relocation-31",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x10154",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-hard-rel",
+        "category": "relocation-word",
+        "relocation_id": 31
+      }
+    },
+    {
+      "label": "mips32r2-little-hard-rel-relocation-32",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x1015c",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-hard-rel",
+        "category": "relocation-word",
+        "relocation_id": 32
+      }
+    },
+    {
+      "label": "mips32r2-little-hard-rel-relocation-37",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x181a4",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-hard-rel",
+        "category": "relocation-word",
+        "relocation_id": 37
+      }
+    },
+    {
+      "label": "mips32r2-little-hard-rel-relocation-38",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x181c0",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-hard-rel",
+        "category": "relocation-word",
+        "relocation_id": 38
+      }
+    },
+    {
+      "label": "mips32r2-little-hard-rel-relocation-39",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x181c4",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-hard-rel",
+        "category": "relocation-word",
+        "relocation_id": 39
+      }
+    },
+    {
+      "label": "mips32r2-little-hard-rel-relocation-40",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x181c8",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-hard-rel",
+        "category": "relocation-word",
+        "relocation_id": 40
+      }
+    },
+    {
+      "label": "mips32r2-little-hard-rel-entry-callees",
+      "name": "procedure_callees",
+      "arguments": {
+        "procedure": "0x100cc"
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-hard-rel",
+        "category": "callees"
+      }
+    },
+    {
+      "label": "mips32r2-little-hard-rel-first-relocation-offset",
+      "name": "address_to_file_offset",
+      "arguments": {
+        "address": "0x10000"
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-hard-rel",
+        "category": "offset",
+        "expected_offset": 64
+      }
+    },
+    {
+      "label": "mips32r2-little-hard-rel-close",
+      "name": "close_binary",
+      "arguments": {},
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-hard-rel",
+        "category": "close"
+      }
+    },
+    {
+      "label": "mips32r2-little-soft-rel-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-mips-relocatable-oracles-h8w4sa4h/mips32r2-little-soft-rel.o",
+        "provider_id": "ghidra"
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-soft-rel",
+        "category": "open"
+      }
+    },
+    {
+      "label": "mips32r2-little-soft-rel-image",
+      "name": "inspect_native_load_image",
+      "arguments": {},
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-soft-rel",
+        "category": "image"
+      }
+    },
+    {
+      "label": "mips32r2-little-soft-rel-segments",
+      "name": "list_segments",
+      "arguments": {},
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-soft-rel",
+        "category": "segments"
+      }
+    },
+    {
+      "label": "mips32r2-little-soft-rel-names",
+      "name": "list_names",
+      "arguments": {},
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-soft-rel",
+        "category": "names"
+      }
+    },
+    {
+      "label": "mips32r2-little-soft-rel-rel_multi_hi-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x10000"
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-soft-rel",
+        "category": "instructions",
+        "function": "rel_multi_hi"
+      }
+    },
+    {
+      "label": "mips32r2-little-soft-rel-rel_multi_hi-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x10000"
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-soft-rel",
+        "category": "pseudo",
+        "function": "rel_multi_hi"
+      }
+    },
+    {
+      "label": "mips32r2-little-soft-rel-rel_multi_hi-bytes",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x10000",
+        "length": 20
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-soft-rel",
+        "category": "function-bytes",
+        "function": "rel_multi_hi"
+      }
+    },
+    {
+      "label": "mips32r2-little-soft-rel-rel_shared_lo-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x10014"
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-soft-rel",
+        "category": "instructions",
+        "function": "rel_shared_lo"
+      }
+    },
+    {
+      "label": "mips32r2-little-soft-rel-rel_shared_lo-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x10014"
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-soft-rel",
+        "category": "pseudo",
+        "function": "rel_shared_lo"
+      }
+    },
+    {
+      "label": "mips32r2-little-soft-rel-rel_shared_lo-bytes",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x10014",
+        "length": 20
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-soft-rel",
+        "category": "function-bytes",
+        "function": "rel_shared_lo"
+      }
+    },
+    {
+      "label": "mips32r2-little-soft-rel-rel_carry_probe-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x10028"
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-soft-rel",
+        "category": "instructions",
+        "function": "rel_carry_probe"
+      }
+    },
+    {
+      "label": "mips32r2-little-soft-rel-rel_carry_probe-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x10028"
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-soft-rel",
+        "category": "pseudo",
+        "function": "rel_carry_probe"
+      }
+    },
+    {
+      "label": "mips32r2-little-soft-rel-rel_carry_probe-bytes",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x10028",
+        "length": 16
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-soft-rel",
+        "category": "function-bytes",
+        "function": "rel_carry_probe"
+      }
+    },
+    {
+      "label": "mips32r2-little-soft-rel-rel_leaf-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x10038"
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-soft-rel",
+        "category": "instructions",
+        "function": "rel_leaf"
+      }
+    },
+    {
+      "label": "mips32r2-little-soft-rel-rel_leaf-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x10038"
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-soft-rel",
+        "category": "pseudo",
+        "function": "rel_leaf"
+      }
+    },
+    {
+      "label": "mips32r2-little-soft-rel-rel_leaf-bytes",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x10038",
+        "length": 36
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-soft-rel",
+        "category": "function-bytes",
+        "function": "rel_leaf"
+      }
+    },
+    {
+      "label": "mips32r2-little-soft-rel-rel_far-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x1005c"
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-soft-rel",
+        "category": "instructions",
+        "function": "rel_far"
+      }
+    },
+    {
+      "label": "mips32r2-little-soft-rel-rel_far-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x1005c"
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-soft-rel",
+        "category": "pseudo",
+        "function": "rel_far"
+      }
+    },
+    {
+      "label": "mips32r2-little-soft-rel-rel_far-bytes",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x1005c",
+        "length": 52
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-soft-rel",
+        "category": "function-bytes",
+        "function": "rel_far"
+      }
+    },
+    {
+      "label": "mips32r2-little-soft-rel-rel_pow_bits-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x10090"
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-soft-rel",
+        "category": "instructions",
+        "function": "rel_pow_bits"
+      }
+    },
+    {
+      "label": "mips32r2-little-soft-rel-rel_pow_bits-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x10090"
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-soft-rel",
+        "category": "pseudo",
+        "function": "rel_pow_bits"
+      }
+    },
+    {
+      "label": "mips32r2-little-soft-rel-rel_pow_bits-bytes",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x10090",
+        "length": 48
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-soft-rel",
+        "category": "function-bytes",
+        "function": "rel_pow_bits"
+      }
+    },
+    {
+      "label": "mips32r2-little-soft-rel-rel_entry-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x100c0"
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-soft-rel",
+        "category": "instructions",
+        "function": "rel_entry"
+      }
+    },
+    {
+      "label": "mips32r2-little-soft-rel-rel_entry-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x100c0"
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-soft-rel",
+        "category": "pseudo",
+        "function": "rel_entry"
+      }
+    },
+    {
+      "label": "mips32r2-little-soft-rel-rel_entry-bytes",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x100c0",
+        "length": 184
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-soft-rel",
+        "category": "function-bytes",
+        "function": "rel_entry"
+      }
+    },
+    {
+      "label": "mips32r2-little-soft-rel-relocation-0",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x10000",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-soft-rel",
+        "category": "relocation-word",
+        "relocation_id": 0
+      }
+    },
+    {
+      "label": "mips32r2-little-soft-rel-relocation-1",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x10004",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-soft-rel",
+        "category": "relocation-word",
+        "relocation_id": 1
+      }
+    },
+    {
+      "label": "mips32r2-little-soft-rel-relocation-2",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x10008",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-soft-rel",
+        "category": "relocation-word",
+        "relocation_id": 2
+      }
+    },
+    {
+      "label": "mips32r2-little-soft-rel-relocation-3",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x10014",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-soft-rel",
+        "category": "relocation-word",
+        "relocation_id": 3
+      }
+    },
+    {
+      "label": "mips32r2-little-soft-rel-relocation-4",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x10018",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-soft-rel",
+        "category": "relocation-word",
+        "relocation_id": 4
+      }
+    },
+    {
+      "label": "mips32r2-little-soft-rel-relocation-5",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x1001c",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-soft-rel",
+        "category": "relocation-word",
+        "relocation_id": 5
+      }
+    },
+    {
+      "label": "mips32r2-little-soft-rel-relocation-6",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x10028",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-soft-rel",
+        "category": "relocation-word",
+        "relocation_id": 6
+      }
+    },
+    {
+      "label": "mips32r2-little-soft-rel-relocation-7",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x1002c",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-soft-rel",
+        "category": "relocation-word",
+        "relocation_id": 7
+      }
+    },
+    {
+      "label": "mips32r2-little-soft-rel-relocation-8",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x10040",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-soft-rel",
+        "category": "relocation-word",
+        "relocation_id": 8
+      }
+    },
+    {
+      "label": "mips32r2-little-soft-rel-relocation-9",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x10044",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-soft-rel",
+        "category": "relocation-word",
+        "relocation_id": 9
+      }
+    },
+    {
+      "label": "mips32r2-little-soft-rel-relocation-10",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x1004c",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-soft-rel",
+        "category": "relocation-word",
+        "relocation_id": 10
+      }
+    },
+    {
+      "label": "mips32r2-little-soft-rel-relocation-11",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x1005c",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-soft-rel",
+        "category": "relocation-word",
+        "relocation_id": 11
+      }
+    },
+    {
+      "label": "mips32r2-little-soft-rel-relocation-12",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x10060",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-soft-rel",
+        "category": "relocation-word",
+        "relocation_id": 12
+      }
+    },
+    {
+      "label": "mips32r2-little-soft-rel-relocation-13",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x10068",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-soft-rel",
+        "category": "relocation-word",
+        "relocation_id": 13
+      }
+    },
+    {
+      "label": "mips32r2-little-soft-rel-relocation-14",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x1006c",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-soft-rel",
+        "category": "relocation-word",
+        "relocation_id": 14
+      }
+    },
+    {
+      "label": "mips32r2-little-soft-rel-relocation-15",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x10078",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-soft-rel",
+        "category": "relocation-word",
+        "relocation_id": 15
+      }
+    },
+    {
+      "label": "mips32r2-little-soft-rel-relocation-16",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x1007c",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-soft-rel",
+        "category": "relocation-word",
+        "relocation_id": 16
+      }
+    },
+    {
+      "label": "mips32r2-little-soft-rel-relocation-17",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x100a4",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-soft-rel",
+        "category": "relocation-word",
+        "relocation_id": 17
+      }
+    },
+    {
+      "label": "mips32r2-little-soft-rel-relocation-18",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x100dc",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-soft-rel",
+        "category": "relocation-word",
+        "relocation_id": 18
+      }
+    },
+    {
+      "label": "mips32r2-little-soft-rel-relocation-19",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x100e0",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-soft-rel",
+        "category": "relocation-word",
+        "relocation_id": 19
+      }
+    },
+    {
+      "label": "mips32r2-little-soft-rel-relocation-20",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x100f4",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-soft-rel",
+        "category": "relocation-word",
+        "relocation_id": 20
+      }
+    },
+    {
+      "label": "mips32r2-little-soft-rel-relocation-21",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x100f8",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-soft-rel",
+        "category": "relocation-word",
+        "relocation_id": 21
+      }
+    },
+    {
+      "label": "mips32r2-little-soft-rel-relocation-22",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x10104",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-soft-rel",
+        "category": "relocation-word",
+        "relocation_id": 22
+      }
+    },
+    {
+      "label": "mips32r2-little-soft-rel-relocation-23",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x10114",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-soft-rel",
+        "category": "relocation-word",
+        "relocation_id": 23
+      }
+    },
+    {
+      "label": "mips32r2-little-soft-rel-relocation-24",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x10124",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-soft-rel",
+        "category": "relocation-word",
+        "relocation_id": 24
+      }
+    },
+    {
+      "label": "mips32r2-little-soft-rel-relocation-25",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x1011c",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-soft-rel",
+        "category": "relocation-word",
+        "relocation_id": 25
+      }
+    },
+    {
+      "label": "mips32r2-little-soft-rel-relocation-26",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x10130",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-soft-rel",
+        "category": "relocation-word",
+        "relocation_id": 26
+      }
+    },
+    {
+      "label": "mips32r2-little-soft-rel-relocation-27",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x10148",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-soft-rel",
+        "category": "relocation-word",
+        "relocation_id": 27
+      }
+    },
+    {
+      "label": "mips32r2-little-soft-rel-relocation-28",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x10150",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-soft-rel",
+        "category": "relocation-word",
+        "relocation_id": 28
+      }
+    },
+    {
+      "label": "mips32r2-little-soft-rel-relocation-33",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x18194",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-soft-rel",
+        "category": "relocation-word",
+        "relocation_id": 33
+      }
+    },
+    {
+      "label": "mips32r2-little-soft-rel-relocation-34",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x181b0",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-soft-rel",
+        "category": "relocation-word",
+        "relocation_id": 34
+      }
+    },
+    {
+      "label": "mips32r2-little-soft-rel-relocation-35",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x181b4",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-soft-rel",
+        "category": "relocation-word",
+        "relocation_id": 35
+      }
+    },
+    {
+      "label": "mips32r2-little-soft-rel-relocation-36",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x181b8",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-soft-rel",
+        "category": "relocation-word",
+        "relocation_id": 36
+      }
+    },
+    {
+      "label": "mips32r2-little-soft-rel-entry-callees",
+      "name": "procedure_callees",
+      "arguments": {
+        "procedure": "0x100c0"
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-soft-rel",
+        "category": "callees"
+      }
+    },
+    {
+      "label": "mips32r2-little-soft-rel-first-relocation-offset",
+      "name": "address_to_file_offset",
+      "arguments": {
+        "address": "0x10000"
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-soft-rel",
+        "category": "offset",
+        "expected_offset": 64
+      }
+    },
+    {
+      "label": "mips32r2-little-soft-rel-documents",
+      "name": "list_documents",
+      "arguments": {},
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-soft-rel",
+        "category": "documents"
+      }
+    },
+    {
+      "label": "mips32r2-little-soft-rel-cache-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "rel_entry",
+        "document": "target-7ad94e5f1530.o"
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-soft-rel",
+        "category": "cache-instructions"
+      }
+    },
+    {
+      "label": "mips32r2-little-soft-rel-close",
+      "name": "close_binary",
+      "arguments": {
+        "snapshot_path": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/field-tests/upstream-mips-relocatable-2026-12-06/rel-soft-attempt01.snapshot.json"
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-soft-rel",
+        "category": "close"
+      }
+    },
+    {
+      "label": "mips32r2-little-fpxx-rel-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-mips-relocatable-oracles-h8w4sa4h/mips32r2-little-fpxx-rel.o",
+        "provider_id": "ghidra"
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-fpxx-rel",
+        "category": "open"
+      }
+    },
+    {
+      "label": "mips32r2-little-fpxx-rel-image",
+      "name": "inspect_native_load_image",
+      "arguments": {},
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-fpxx-rel",
+        "category": "image"
+      }
+    },
+    {
+      "label": "mips32r2-little-fpxx-rel-segments",
+      "name": "list_segments",
+      "arguments": {},
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-fpxx-rel",
+        "category": "segments"
+      }
+    },
+    {
+      "label": "mips32r2-little-fpxx-rel-names",
+      "name": "list_names",
+      "arguments": {},
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-fpxx-rel",
+        "category": "names"
+      }
+    },
+    {
+      "label": "mips32r2-little-fpxx-rel-rel_multi_hi-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x10000"
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-fpxx-rel",
+        "category": "instructions",
+        "function": "rel_multi_hi"
+      }
+    },
+    {
+      "label": "mips32r2-little-fpxx-rel-rel_multi_hi-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x10000"
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-fpxx-rel",
+        "category": "pseudo",
+        "function": "rel_multi_hi"
+      }
+    },
+    {
+      "label": "mips32r2-little-fpxx-rel-rel_multi_hi-bytes",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x10000",
+        "length": 20
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-fpxx-rel",
+        "category": "function-bytes",
+        "function": "rel_multi_hi"
+      }
+    },
+    {
+      "label": "mips32r2-little-fpxx-rel-rel_shared_lo-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x10014"
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-fpxx-rel",
+        "category": "instructions",
+        "function": "rel_shared_lo"
+      }
+    },
+    {
+      "label": "mips32r2-little-fpxx-rel-rel_shared_lo-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x10014"
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-fpxx-rel",
+        "category": "pseudo",
+        "function": "rel_shared_lo"
+      }
+    },
+    {
+      "label": "mips32r2-little-fpxx-rel-rel_shared_lo-bytes",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x10014",
+        "length": 20
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-fpxx-rel",
+        "category": "function-bytes",
+        "function": "rel_shared_lo"
+      }
+    },
+    {
+      "label": "mips32r2-little-fpxx-rel-rel_carry_probe-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x10028"
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-fpxx-rel",
+        "category": "instructions",
+        "function": "rel_carry_probe"
+      }
+    },
+    {
+      "label": "mips32r2-little-fpxx-rel-rel_carry_probe-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x10028"
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-fpxx-rel",
+        "category": "pseudo",
+        "function": "rel_carry_probe"
+      }
+    },
+    {
+      "label": "mips32r2-little-fpxx-rel-rel_carry_probe-bytes",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x10028",
+        "length": 16
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-fpxx-rel",
+        "category": "function-bytes",
+        "function": "rel_carry_probe"
+      }
+    },
+    {
+      "label": "mips32r2-little-fpxx-rel-rel_leaf-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x10038"
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-fpxx-rel",
+        "category": "instructions",
+        "function": "rel_leaf"
+      }
+    },
+    {
+      "label": "mips32r2-little-fpxx-rel-rel_leaf-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x10038"
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-fpxx-rel",
+        "category": "pseudo",
+        "function": "rel_leaf"
+      }
+    },
+    {
+      "label": "mips32r2-little-fpxx-rel-rel_leaf-bytes",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x10038",
+        "length": 36
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-fpxx-rel",
+        "category": "function-bytes",
+        "function": "rel_leaf"
+      }
+    },
+    {
+      "label": "mips32r2-little-fpxx-rel-rel_far-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x1005c"
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-fpxx-rel",
+        "category": "instructions",
+        "function": "rel_far"
+      }
+    },
+    {
+      "label": "mips32r2-little-fpxx-rel-rel_far-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x1005c"
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-fpxx-rel",
+        "category": "pseudo",
+        "function": "rel_far"
+      }
+    },
+    {
+      "label": "mips32r2-little-fpxx-rel-rel_far-bytes",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x1005c",
+        "length": 52
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-fpxx-rel",
+        "category": "function-bytes",
+        "function": "rel_far"
+      }
+    },
+    {
+      "label": "mips32r2-little-fpxx-rel-rel_pow_bits-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x10090"
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-fpxx-rel",
+        "category": "instructions",
+        "function": "rel_pow_bits"
+      }
+    },
+    {
+      "label": "mips32r2-little-fpxx-rel-rel_pow_bits-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x10090"
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-fpxx-rel",
+        "category": "pseudo",
+        "function": "rel_pow_bits"
+      }
+    },
+    {
+      "label": "mips32r2-little-fpxx-rel-rel_pow_bits-bytes",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x10090",
+        "length": 60
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-fpxx-rel",
+        "category": "function-bytes",
+        "function": "rel_pow_bits"
+      }
+    },
+    {
+      "label": "mips32r2-little-fpxx-rel-rel_entry-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x100cc"
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-fpxx-rel",
+        "category": "instructions",
+        "function": "rel_entry"
+      }
+    },
+    {
+      "label": "mips32r2-little-fpxx-rel-rel_entry-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x100cc"
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-fpxx-rel",
+        "category": "pseudo",
+        "function": "rel_entry"
+      }
+    },
+    {
+      "label": "mips32r2-little-fpxx-rel-rel_entry-bytes",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x100cc",
+        "length": 184
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-fpxx-rel",
+        "category": "function-bytes",
+        "function": "rel_entry"
+      }
+    },
+    {
+      "label": "mips32r2-little-fpxx-rel-relocation-0",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x10000",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-fpxx-rel",
+        "category": "relocation-word",
+        "relocation_id": 0
+      }
+    },
+    {
+      "label": "mips32r2-little-fpxx-rel-relocation-1",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x10004",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-fpxx-rel",
+        "category": "relocation-word",
+        "relocation_id": 1
+      }
+    },
+    {
+      "label": "mips32r2-little-fpxx-rel-relocation-2",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x10008",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-fpxx-rel",
+        "category": "relocation-word",
+        "relocation_id": 2
+      }
+    },
+    {
+      "label": "mips32r2-little-fpxx-rel-relocation-3",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x10014",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-fpxx-rel",
+        "category": "relocation-word",
+        "relocation_id": 3
+      }
+    },
+    {
+      "label": "mips32r2-little-fpxx-rel-relocation-4",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x10018",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-fpxx-rel",
+        "category": "relocation-word",
+        "relocation_id": 4
+      }
+    },
+    {
+      "label": "mips32r2-little-fpxx-rel-relocation-5",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x1001c",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-fpxx-rel",
+        "category": "relocation-word",
+        "relocation_id": 5
+      }
+    },
+    {
+      "label": "mips32r2-little-fpxx-rel-relocation-6",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x10028",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-fpxx-rel",
+        "category": "relocation-word",
+        "relocation_id": 6
+      }
+    },
+    {
+      "label": "mips32r2-little-fpxx-rel-relocation-7",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x1002c",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-fpxx-rel",
+        "category": "relocation-word",
+        "relocation_id": 7
+      }
+    },
+    {
+      "label": "mips32r2-little-fpxx-rel-relocation-8",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x10040",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-fpxx-rel",
+        "category": "relocation-word",
+        "relocation_id": 8
+      }
+    },
+    {
+      "label": "mips32r2-little-fpxx-rel-relocation-9",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x10044",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-fpxx-rel",
+        "category": "relocation-word",
+        "relocation_id": 9
+      }
+    },
+    {
+      "label": "mips32r2-little-fpxx-rel-relocation-10",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x1004c",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-fpxx-rel",
+        "category": "relocation-word",
+        "relocation_id": 10
+      }
+    },
+    {
+      "label": "mips32r2-little-fpxx-rel-relocation-11",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x1005c",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-fpxx-rel",
+        "category": "relocation-word",
+        "relocation_id": 11
+      }
+    },
+    {
+      "label": "mips32r2-little-fpxx-rel-relocation-12",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x10060",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-fpxx-rel",
+        "category": "relocation-word",
+        "relocation_id": 12
+      }
+    },
+    {
+      "label": "mips32r2-little-fpxx-rel-relocation-13",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x10068",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-fpxx-rel",
+        "category": "relocation-word",
+        "relocation_id": 13
+      }
+    },
+    {
+      "label": "mips32r2-little-fpxx-rel-relocation-14",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x1006c",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-fpxx-rel",
+        "category": "relocation-word",
+        "relocation_id": 14
+      }
+    },
+    {
+      "label": "mips32r2-little-fpxx-rel-relocation-15",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x10078",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-fpxx-rel",
+        "category": "relocation-word",
+        "relocation_id": 15
+      }
+    },
+    {
+      "label": "mips32r2-little-fpxx-rel-relocation-16",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x1007c",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-fpxx-rel",
+        "category": "relocation-word",
+        "relocation_id": 16
+      }
+    },
+    {
+      "label": "mips32r2-little-fpxx-rel-relocation-17",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x1009c",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-fpxx-rel",
+        "category": "relocation-word",
+        "relocation_id": 17
+      }
+    },
+    {
+      "label": "mips32r2-little-fpxx-rel-relocation-18",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x100a0",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-fpxx-rel",
+        "category": "relocation-word",
+        "relocation_id": 18
+      }
+    },
+    {
+      "label": "mips32r2-little-fpxx-rel-relocation-19",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x100a4",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-fpxx-rel",
+        "category": "relocation-word",
+        "relocation_id": 19
+      }
+    },
+    {
+      "label": "mips32r2-little-fpxx-rel-relocation-20",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x100a8",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-fpxx-rel",
+        "category": "relocation-word",
+        "relocation_id": 20
+      }
+    },
+    {
+      "label": "mips32r2-little-fpxx-rel-relocation-21",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x100ac",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-fpxx-rel",
+        "category": "relocation-word",
+        "relocation_id": 21
+      }
+    },
+    {
+      "label": "mips32r2-little-fpxx-rel-relocation-22",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x100e8",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-fpxx-rel",
+        "category": "relocation-word",
+        "relocation_id": 22
+      }
+    },
+    {
+      "label": "mips32r2-little-fpxx-rel-relocation-23",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x100ec",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-fpxx-rel",
+        "category": "relocation-word",
+        "relocation_id": 23
+      }
+    },
+    {
+      "label": "mips32r2-little-fpxx-rel-relocation-24",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x10100",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-fpxx-rel",
+        "category": "relocation-word",
+        "relocation_id": 24
+      }
+    },
+    {
+      "label": "mips32r2-little-fpxx-rel-relocation-25",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x10104",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-fpxx-rel",
+        "category": "relocation-word",
+        "relocation_id": 25
+      }
+    },
+    {
+      "label": "mips32r2-little-fpxx-rel-relocation-26",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x10110",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-fpxx-rel",
+        "category": "relocation-word",
+        "relocation_id": 26
+      }
+    },
+    {
+      "label": "mips32r2-little-fpxx-rel-relocation-27",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x10120",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-fpxx-rel",
+        "category": "relocation-word",
+        "relocation_id": 27
+      }
+    },
+    {
+      "label": "mips32r2-little-fpxx-rel-relocation-28",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x10130",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-fpxx-rel",
+        "category": "relocation-word",
+        "relocation_id": 28
+      }
+    },
+    {
+      "label": "mips32r2-little-fpxx-rel-relocation-29",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x10128",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-fpxx-rel",
+        "category": "relocation-word",
+        "relocation_id": 29
+      }
+    },
+    {
+      "label": "mips32r2-little-fpxx-rel-relocation-30",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x1013c",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-fpxx-rel",
+        "category": "relocation-word",
+        "relocation_id": 30
+      }
+    },
+    {
+      "label": "mips32r2-little-fpxx-rel-relocation-31",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x10154",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-fpxx-rel",
+        "category": "relocation-word",
+        "relocation_id": 31
+      }
+    },
+    {
+      "label": "mips32r2-little-fpxx-rel-relocation-32",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x1015c",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-fpxx-rel",
+        "category": "relocation-word",
+        "relocation_id": 32
+      }
+    },
+    {
+      "label": "mips32r2-little-fpxx-rel-relocation-37",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x181a4",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-fpxx-rel",
+        "category": "relocation-word",
+        "relocation_id": 37
+      }
+    },
+    {
+      "label": "mips32r2-little-fpxx-rel-relocation-38",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x181c0",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-fpxx-rel",
+        "category": "relocation-word",
+        "relocation_id": 38
+      }
+    },
+    {
+      "label": "mips32r2-little-fpxx-rel-relocation-39",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x181c4",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-fpxx-rel",
+        "category": "relocation-word",
+        "relocation_id": 39
+      }
+    },
+    {
+      "label": "mips32r2-little-fpxx-rel-relocation-40",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x181c8",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-fpxx-rel",
+        "category": "relocation-word",
+        "relocation_id": 40
+      }
+    },
+    {
+      "label": "mips32r2-little-fpxx-rel-entry-callees",
+      "name": "procedure_callees",
+      "arguments": {
+        "procedure": "0x100cc"
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-fpxx-rel",
+        "category": "callees"
+      }
+    },
+    {
+      "label": "mips32r2-little-fpxx-rel-first-relocation-offset",
+      "name": "address_to_file_offset",
+      "arguments": {
+        "address": "0x10000"
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-fpxx-rel",
+        "category": "offset",
+        "expected_offset": 64
+      }
+    },
+    {
+      "label": "mips32r2-little-fpxx-rel-close",
+      "name": "close_binary",
+      "arguments": {},
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-fpxx-rel",
+        "category": "close"
+      }
+    },
+    {
+      "label": "mips32r2-big-hard-rel-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-mips-relocatable-oracles-h8w4sa4h/mips32r2-big-hard-rel.o",
+        "provider_id": "ghidra"
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-big-hard-rel",
+        "category": "open"
+      }
+    },
+    {
+      "label": "mips32r2-big-hard-rel-image",
+      "name": "inspect_native_load_image",
+      "arguments": {},
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-big-hard-rel",
+        "category": "image"
+      }
+    },
+    {
+      "label": "mips32r2-big-hard-rel-segments",
+      "name": "list_segments",
+      "arguments": {},
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-big-hard-rel",
+        "category": "segments"
+      }
+    },
+    {
+      "label": "mips32r2-big-hard-rel-names",
+      "name": "list_names",
+      "arguments": {},
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-big-hard-rel",
+        "category": "names"
+      }
+    },
+    {
+      "label": "mips32r2-big-hard-rel-rel_multi_hi-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x10000"
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-big-hard-rel",
+        "category": "instructions",
+        "function": "rel_multi_hi"
+      }
+    },
+    {
+      "label": "mips32r2-big-hard-rel-rel_multi_hi-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x10000"
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-big-hard-rel",
+        "category": "pseudo",
+        "function": "rel_multi_hi"
+      }
+    },
+    {
+      "label": "mips32r2-big-hard-rel-rel_multi_hi-bytes",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x10000",
+        "length": 20
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-big-hard-rel",
+        "category": "function-bytes",
+        "function": "rel_multi_hi"
+      }
+    },
+    {
+      "label": "mips32r2-big-hard-rel-rel_shared_lo-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x10014"
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-big-hard-rel",
+        "category": "instructions",
+        "function": "rel_shared_lo"
+      }
+    },
+    {
+      "label": "mips32r2-big-hard-rel-rel_shared_lo-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x10014"
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-big-hard-rel",
+        "category": "pseudo",
+        "function": "rel_shared_lo"
+      }
+    },
+    {
+      "label": "mips32r2-big-hard-rel-rel_shared_lo-bytes",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x10014",
+        "length": 20
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-big-hard-rel",
+        "category": "function-bytes",
+        "function": "rel_shared_lo"
+      }
+    },
+    {
+      "label": "mips32r2-big-hard-rel-rel_carry_probe-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x10028"
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-big-hard-rel",
+        "category": "instructions",
+        "function": "rel_carry_probe"
+      }
+    },
+    {
+      "label": "mips32r2-big-hard-rel-rel_carry_probe-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x10028"
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-big-hard-rel",
+        "category": "pseudo",
+        "function": "rel_carry_probe"
+      }
+    },
+    {
+      "label": "mips32r2-big-hard-rel-rel_carry_probe-bytes",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x10028",
+        "length": 16
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-big-hard-rel",
+        "category": "function-bytes",
+        "function": "rel_carry_probe"
+      }
+    },
+    {
+      "label": "mips32r2-big-hard-rel-rel_leaf-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x10038"
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-big-hard-rel",
+        "category": "instructions",
+        "function": "rel_leaf"
+      }
+    },
+    {
+      "label": "mips32r2-big-hard-rel-rel_leaf-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x10038"
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-big-hard-rel",
+        "category": "pseudo",
+        "function": "rel_leaf"
+      }
+    },
+    {
+      "label": "mips32r2-big-hard-rel-rel_leaf-bytes",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x10038",
+        "length": 36
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-big-hard-rel",
+        "category": "function-bytes",
+        "function": "rel_leaf"
+      }
+    },
+    {
+      "label": "mips32r2-big-hard-rel-rel_far-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x1005c"
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-big-hard-rel",
+        "category": "instructions",
+        "function": "rel_far"
+      }
+    },
+    {
+      "label": "mips32r2-big-hard-rel-rel_far-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x1005c"
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-big-hard-rel",
+        "category": "pseudo",
+        "function": "rel_far"
+      }
+    },
+    {
+      "label": "mips32r2-big-hard-rel-rel_far-bytes",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x1005c",
+        "length": 52
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-big-hard-rel",
+        "category": "function-bytes",
+        "function": "rel_far"
+      }
+    },
+    {
+      "label": "mips32r2-big-hard-rel-rel_pow_bits-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x10090"
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-big-hard-rel",
+        "category": "instructions",
+        "function": "rel_pow_bits"
+      }
+    },
+    {
+      "label": "mips32r2-big-hard-rel-rel_pow_bits-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x10090"
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-big-hard-rel",
+        "category": "pseudo",
+        "function": "rel_pow_bits"
+      }
+    },
+    {
+      "label": "mips32r2-big-hard-rel-rel_pow_bits-bytes",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x10090",
+        "length": 60
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-big-hard-rel",
+        "category": "function-bytes",
+        "function": "rel_pow_bits"
+      }
+    },
+    {
+      "label": "mips32r2-big-hard-rel-rel_entry-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x100cc"
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-big-hard-rel",
+        "category": "instructions",
+        "function": "rel_entry"
+      }
+    },
+    {
+      "label": "mips32r2-big-hard-rel-rel_entry-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x100cc"
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-big-hard-rel",
+        "category": "pseudo",
+        "function": "rel_entry"
+      }
+    },
+    {
+      "label": "mips32r2-big-hard-rel-rel_entry-bytes",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x100cc",
+        "length": 184
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-big-hard-rel",
+        "category": "function-bytes",
+        "function": "rel_entry"
+      }
+    },
+    {
+      "label": "mips32r2-big-hard-rel-relocation-0",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x10000",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-big-hard-rel",
+        "category": "relocation-word",
+        "relocation_id": 0
+      }
+    },
+    {
+      "label": "mips32r2-big-hard-rel-relocation-1",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x10004",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-big-hard-rel",
+        "category": "relocation-word",
+        "relocation_id": 1
+      }
+    },
+    {
+      "label": "mips32r2-big-hard-rel-relocation-2",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x10008",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-big-hard-rel",
+        "category": "relocation-word",
+        "relocation_id": 2
+      }
+    },
+    {
+      "label": "mips32r2-big-hard-rel-relocation-3",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x10014",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-big-hard-rel",
+        "category": "relocation-word",
+        "relocation_id": 3
+      }
+    },
+    {
+      "label": "mips32r2-big-hard-rel-relocation-4",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x10018",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-big-hard-rel",
+        "category": "relocation-word",
+        "relocation_id": 4
+      }
+    },
+    {
+      "label": "mips32r2-big-hard-rel-relocation-5",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x1001c",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-big-hard-rel",
+        "category": "relocation-word",
+        "relocation_id": 5
+      }
+    },
+    {
+      "label": "mips32r2-big-hard-rel-relocation-6",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x10028",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-big-hard-rel",
+        "category": "relocation-word",
+        "relocation_id": 6
+      }
+    },
+    {
+      "label": "mips32r2-big-hard-rel-relocation-7",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x1002c",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-big-hard-rel",
+        "category": "relocation-word",
+        "relocation_id": 7
+      }
+    },
+    {
+      "label": "mips32r2-big-hard-rel-relocation-8",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x10040",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-big-hard-rel",
+        "category": "relocation-word",
+        "relocation_id": 8
+      }
+    },
+    {
+      "label": "mips32r2-big-hard-rel-relocation-9",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x10044",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-big-hard-rel",
+        "category": "relocation-word",
+        "relocation_id": 9
+      }
+    },
+    {
+      "label": "mips32r2-big-hard-rel-relocation-10",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x1004c",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-big-hard-rel",
+        "category": "relocation-word",
+        "relocation_id": 10
+      }
+    },
+    {
+      "label": "mips32r2-big-hard-rel-relocation-11",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x1005c",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-big-hard-rel",
+        "category": "relocation-word",
+        "relocation_id": 11
+      }
+    },
+    {
+      "label": "mips32r2-big-hard-rel-relocation-12",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x10060",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-big-hard-rel",
+        "category": "relocation-word",
+        "relocation_id": 12
+      }
+    },
+    {
+      "label": "mips32r2-big-hard-rel-relocation-13",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x10068",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-big-hard-rel",
+        "category": "relocation-word",
+        "relocation_id": 13
+      }
+    },
+    {
+      "label": "mips32r2-big-hard-rel-relocation-14",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x1006c",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-big-hard-rel",
+        "category": "relocation-word",
+        "relocation_id": 14
+      }
+    },
+    {
+      "label": "mips32r2-big-hard-rel-relocation-15",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x10078",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-big-hard-rel",
+        "category": "relocation-word",
+        "relocation_id": 15
+      }
+    },
+    {
+      "label": "mips32r2-big-hard-rel-relocation-16",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x1007c",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-big-hard-rel",
+        "category": "relocation-word",
+        "relocation_id": 16
+      }
+    },
+    {
+      "label": "mips32r2-big-hard-rel-relocation-17",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x1009c",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-big-hard-rel",
+        "category": "relocation-word",
+        "relocation_id": 17
+      }
+    },
+    {
+      "label": "mips32r2-big-hard-rel-relocation-18",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x100a0",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-big-hard-rel",
+        "category": "relocation-word",
+        "relocation_id": 18
+      }
+    },
+    {
+      "label": "mips32r2-big-hard-rel-relocation-19",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x100a4",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-big-hard-rel",
+        "category": "relocation-word",
+        "relocation_id": 19
+      }
+    },
+    {
+      "label": "mips32r2-big-hard-rel-relocation-20",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x100a8",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-big-hard-rel",
+        "category": "relocation-word",
+        "relocation_id": 20
+      }
+    },
+    {
+      "label": "mips32r2-big-hard-rel-relocation-21",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x100ac",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-big-hard-rel",
+        "category": "relocation-word",
+        "relocation_id": 21
+      }
+    },
+    {
+      "label": "mips32r2-big-hard-rel-relocation-22",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x100e8",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-big-hard-rel",
+        "category": "relocation-word",
+        "relocation_id": 22
+      }
+    },
+    {
+      "label": "mips32r2-big-hard-rel-relocation-23",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x100ec",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-big-hard-rel",
+        "category": "relocation-word",
+        "relocation_id": 23
+      }
+    },
+    {
+      "label": "mips32r2-big-hard-rel-relocation-24",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x10100",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-big-hard-rel",
+        "category": "relocation-word",
+        "relocation_id": 24
+      }
+    },
+    {
+      "label": "mips32r2-big-hard-rel-relocation-25",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x10104",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-big-hard-rel",
+        "category": "relocation-word",
+        "relocation_id": 25
+      }
+    },
+    {
+      "label": "mips32r2-big-hard-rel-relocation-26",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x10110",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-big-hard-rel",
+        "category": "relocation-word",
+        "relocation_id": 26
+      }
+    },
+    {
+      "label": "mips32r2-big-hard-rel-relocation-27",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x10120",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-big-hard-rel",
+        "category": "relocation-word",
+        "relocation_id": 27
+      }
+    },
+    {
+      "label": "mips32r2-big-hard-rel-relocation-28",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x10130",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-big-hard-rel",
+        "category": "relocation-word",
+        "relocation_id": 28
+      }
+    },
+    {
+      "label": "mips32r2-big-hard-rel-relocation-29",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x10128",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-big-hard-rel",
+        "category": "relocation-word",
+        "relocation_id": 29
+      }
+    },
+    {
+      "label": "mips32r2-big-hard-rel-relocation-30",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x1013c",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-big-hard-rel",
+        "category": "relocation-word",
+        "relocation_id": 30
+      }
+    },
+    {
+      "label": "mips32r2-big-hard-rel-relocation-31",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x10154",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-big-hard-rel",
+        "category": "relocation-word",
+        "relocation_id": 31
+      }
+    },
+    {
+      "label": "mips32r2-big-hard-rel-relocation-32",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x1015c",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-big-hard-rel",
+        "category": "relocation-word",
+        "relocation_id": 32
+      }
+    },
+    {
+      "label": "mips32r2-big-hard-rel-relocation-37",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x181a4",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-big-hard-rel",
+        "category": "relocation-word",
+        "relocation_id": 37
+      }
+    },
+    {
+      "label": "mips32r2-big-hard-rel-relocation-38",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x181c0",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-big-hard-rel",
+        "category": "relocation-word",
+        "relocation_id": 38
+      }
+    },
+    {
+      "label": "mips32r2-big-hard-rel-relocation-39",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x181c4",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-big-hard-rel",
+        "category": "relocation-word",
+        "relocation_id": 39
+      }
+    },
+    {
+      "label": "mips32r2-big-hard-rel-relocation-40",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x181c8",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-big-hard-rel",
+        "category": "relocation-word",
+        "relocation_id": 40
+      }
+    },
+    {
+      "label": "mips32r2-big-hard-rel-entry-callees",
+      "name": "procedure_callees",
+      "arguments": {
+        "procedure": "0x100cc"
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-big-hard-rel",
+        "category": "callees"
+      }
+    },
+    {
+      "label": "mips32r2-big-hard-rel-first-relocation-offset",
+      "name": "address_to_file_offset",
+      "arguments": {
+        "address": "0x10000"
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-big-hard-rel",
+        "category": "offset",
+        "expected_offset": 64
+      }
+    },
+    {
+      "label": "mips32r2-big-hard-rel-close",
+      "name": "close_binary",
+      "arguments": {},
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-big-hard-rel",
+        "category": "close"
+      }
+    },
+    {
+      "label": "mips32r2-big-soft-rel-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-mips-relocatable-oracles-h8w4sa4h/mips32r2-big-soft-rel.o",
+        "provider_id": "ghidra"
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-big-soft-rel",
+        "category": "open"
+      }
+    },
+    {
+      "label": "mips32r2-big-soft-rel-image",
+      "name": "inspect_native_load_image",
+      "arguments": {},
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-big-soft-rel",
+        "category": "image"
+      }
+    },
+    {
+      "label": "mips32r2-big-soft-rel-segments",
+      "name": "list_segments",
+      "arguments": {},
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-big-soft-rel",
+        "category": "segments"
+      }
+    },
+    {
+      "label": "mips32r2-big-soft-rel-names",
+      "name": "list_names",
+      "arguments": {},
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-big-soft-rel",
+        "category": "names"
+      }
+    },
+    {
+      "label": "mips32r2-big-soft-rel-rel_multi_hi-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x10000"
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-big-soft-rel",
+        "category": "instructions",
+        "function": "rel_multi_hi"
+      }
+    },
+    {
+      "label": "mips32r2-big-soft-rel-rel_multi_hi-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x10000"
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-big-soft-rel",
+        "category": "pseudo",
+        "function": "rel_multi_hi"
+      }
+    },
+    {
+      "label": "mips32r2-big-soft-rel-rel_multi_hi-bytes",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x10000",
+        "length": 20
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-big-soft-rel",
+        "category": "function-bytes",
+        "function": "rel_multi_hi"
+      }
+    },
+    {
+      "label": "mips32r2-big-soft-rel-rel_shared_lo-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x10014"
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-big-soft-rel",
+        "category": "instructions",
+        "function": "rel_shared_lo"
+      }
+    },
+    {
+      "label": "mips32r2-big-soft-rel-rel_shared_lo-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x10014"
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-big-soft-rel",
+        "category": "pseudo",
+        "function": "rel_shared_lo"
+      }
+    },
+    {
+      "label": "mips32r2-big-soft-rel-rel_shared_lo-bytes",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x10014",
+        "length": 20
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-big-soft-rel",
+        "category": "function-bytes",
+        "function": "rel_shared_lo"
+      }
+    },
+    {
+      "label": "mips32r2-big-soft-rel-rel_carry_probe-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x10028"
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-big-soft-rel",
+        "category": "instructions",
+        "function": "rel_carry_probe"
+      }
+    },
+    {
+      "label": "mips32r2-big-soft-rel-rel_carry_probe-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x10028"
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-big-soft-rel",
+        "category": "pseudo",
+        "function": "rel_carry_probe"
+      }
+    },
+    {
+      "label": "mips32r2-big-soft-rel-rel_carry_probe-bytes",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x10028",
+        "length": 16
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-big-soft-rel",
+        "category": "function-bytes",
+        "function": "rel_carry_probe"
+      }
+    },
+    {
+      "label": "mips32r2-big-soft-rel-rel_leaf-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x10038"
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-big-soft-rel",
+        "category": "instructions",
+        "function": "rel_leaf"
+      }
+    },
+    {
+      "label": "mips32r2-big-soft-rel-rel_leaf-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x10038"
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-big-soft-rel",
+        "category": "pseudo",
+        "function": "rel_leaf"
+      }
+    },
+    {
+      "label": "mips32r2-big-soft-rel-rel_leaf-bytes",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x10038",
+        "length": 36
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-big-soft-rel",
+        "category": "function-bytes",
+        "function": "rel_leaf"
+      }
+    },
+    {
+      "label": "mips32r2-big-soft-rel-rel_far-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x1005c"
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-big-soft-rel",
+        "category": "instructions",
+        "function": "rel_far"
+      }
+    },
+    {
+      "label": "mips32r2-big-soft-rel-rel_far-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x1005c"
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-big-soft-rel",
+        "category": "pseudo",
+        "function": "rel_far"
+      }
+    },
+    {
+      "label": "mips32r2-big-soft-rel-rel_far-bytes",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x1005c",
+        "length": 52
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-big-soft-rel",
+        "category": "function-bytes",
+        "function": "rel_far"
+      }
+    },
+    {
+      "label": "mips32r2-big-soft-rel-rel_pow_bits-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x10090"
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-big-soft-rel",
+        "category": "instructions",
+        "function": "rel_pow_bits"
+      }
+    },
+    {
+      "label": "mips32r2-big-soft-rel-rel_pow_bits-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x10090"
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-big-soft-rel",
+        "category": "pseudo",
+        "function": "rel_pow_bits"
+      }
+    },
+    {
+      "label": "mips32r2-big-soft-rel-rel_pow_bits-bytes",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x10090",
+        "length": 48
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-big-soft-rel",
+        "category": "function-bytes",
+        "function": "rel_pow_bits"
+      }
+    },
+    {
+      "label": "mips32r2-big-soft-rel-rel_entry-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x100c0"
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-big-soft-rel",
+        "category": "instructions",
+        "function": "rel_entry"
+      }
+    },
+    {
+      "label": "mips32r2-big-soft-rel-rel_entry-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x100c0"
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-big-soft-rel",
+        "category": "pseudo",
+        "function": "rel_entry"
+      }
+    },
+    {
+      "label": "mips32r2-big-soft-rel-rel_entry-bytes",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x100c0",
+        "length": 184
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-big-soft-rel",
+        "category": "function-bytes",
+        "function": "rel_entry"
+      }
+    },
+    {
+      "label": "mips32r2-big-soft-rel-relocation-0",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x10000",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-big-soft-rel",
+        "category": "relocation-word",
+        "relocation_id": 0
+      }
+    },
+    {
+      "label": "mips32r2-big-soft-rel-relocation-1",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x10004",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-big-soft-rel",
+        "category": "relocation-word",
+        "relocation_id": 1
+      }
+    },
+    {
+      "label": "mips32r2-big-soft-rel-relocation-2",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x10008",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-big-soft-rel",
+        "category": "relocation-word",
+        "relocation_id": 2
+      }
+    },
+    {
+      "label": "mips32r2-big-soft-rel-relocation-3",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x10014",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-big-soft-rel",
+        "category": "relocation-word",
+        "relocation_id": 3
+      }
+    },
+    {
+      "label": "mips32r2-big-soft-rel-relocation-4",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x10018",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-big-soft-rel",
+        "category": "relocation-word",
+        "relocation_id": 4
+      }
+    },
+    {
+      "label": "mips32r2-big-soft-rel-relocation-5",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x1001c",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-big-soft-rel",
+        "category": "relocation-word",
+        "relocation_id": 5
+      }
+    },
+    {
+      "label": "mips32r2-big-soft-rel-relocation-6",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x10028",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-big-soft-rel",
+        "category": "relocation-word",
+        "relocation_id": 6
+      }
+    },
+    {
+      "label": "mips32r2-big-soft-rel-relocation-7",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x1002c",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-big-soft-rel",
+        "category": "relocation-word",
+        "relocation_id": 7
+      }
+    },
+    {
+      "label": "mips32r2-big-soft-rel-relocation-8",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x10040",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-big-soft-rel",
+        "category": "relocation-word",
+        "relocation_id": 8
+      }
+    },
+    {
+      "label": "mips32r2-big-soft-rel-relocation-9",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x10044",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-big-soft-rel",
+        "category": "relocation-word",
+        "relocation_id": 9
+      }
+    },
+    {
+      "label": "mips32r2-big-soft-rel-relocation-10",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x1004c",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-big-soft-rel",
+        "category": "relocation-word",
+        "relocation_id": 10
+      }
+    },
+    {
+      "label": "mips32r2-big-soft-rel-relocation-11",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x1005c",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-big-soft-rel",
+        "category": "relocation-word",
+        "relocation_id": 11
+      }
+    },
+    {
+      "label": "mips32r2-big-soft-rel-relocation-12",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x10060",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-big-soft-rel",
+        "category": "relocation-word",
+        "relocation_id": 12
+      }
+    },
+    {
+      "label": "mips32r2-big-soft-rel-relocation-13",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x10068",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-big-soft-rel",
+        "category": "relocation-word",
+        "relocation_id": 13
+      }
+    },
+    {
+      "label": "mips32r2-big-soft-rel-relocation-14",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x1006c",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-big-soft-rel",
+        "category": "relocation-word",
+        "relocation_id": 14
+      }
+    },
+    {
+      "label": "mips32r2-big-soft-rel-relocation-15",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x10078",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-big-soft-rel",
+        "category": "relocation-word",
+        "relocation_id": 15
+      }
+    },
+    {
+      "label": "mips32r2-big-soft-rel-relocation-16",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x1007c",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-big-soft-rel",
+        "category": "relocation-word",
+        "relocation_id": 16
+      }
+    },
+    {
+      "label": "mips32r2-big-soft-rel-relocation-17",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x100a4",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-big-soft-rel",
+        "category": "relocation-word",
+        "relocation_id": 17
+      }
+    },
+    {
+      "label": "mips32r2-big-soft-rel-relocation-18",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x100dc",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-big-soft-rel",
+        "category": "relocation-word",
+        "relocation_id": 18
+      }
+    },
+    {
+      "label": "mips32r2-big-soft-rel-relocation-19",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x100e0",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-big-soft-rel",
+        "category": "relocation-word",
+        "relocation_id": 19
+      }
+    },
+    {
+      "label": "mips32r2-big-soft-rel-relocation-20",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x100f4",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-big-soft-rel",
+        "category": "relocation-word",
+        "relocation_id": 20
+      }
+    },
+    {
+      "label": "mips32r2-big-soft-rel-relocation-21",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x100f8",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-big-soft-rel",
+        "category": "relocation-word",
+        "relocation_id": 21
+      }
+    },
+    {
+      "label": "mips32r2-big-soft-rel-relocation-22",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x10104",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-big-soft-rel",
+        "category": "relocation-word",
+        "relocation_id": 22
+      }
+    },
+    {
+      "label": "mips32r2-big-soft-rel-relocation-23",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x10114",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-big-soft-rel",
+        "category": "relocation-word",
+        "relocation_id": 23
+      }
+    },
+    {
+      "label": "mips32r2-big-soft-rel-relocation-24",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x10124",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-big-soft-rel",
+        "category": "relocation-word",
+        "relocation_id": 24
+      }
+    },
+    {
+      "label": "mips32r2-big-soft-rel-relocation-25",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x1011c",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-big-soft-rel",
+        "category": "relocation-word",
+        "relocation_id": 25
+      }
+    },
+    {
+      "label": "mips32r2-big-soft-rel-relocation-26",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x10130",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-big-soft-rel",
+        "category": "relocation-word",
+        "relocation_id": 26
+      }
+    },
+    {
+      "label": "mips32r2-big-soft-rel-relocation-27",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x10148",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-big-soft-rel",
+        "category": "relocation-word",
+        "relocation_id": 27
+      }
+    },
+    {
+      "label": "mips32r2-big-soft-rel-relocation-28",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x10150",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-big-soft-rel",
+        "category": "relocation-word",
+        "relocation_id": 28
+      }
+    },
+    {
+      "label": "mips32r2-big-soft-rel-relocation-33",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x18194",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-big-soft-rel",
+        "category": "relocation-word",
+        "relocation_id": 33
+      }
+    },
+    {
+      "label": "mips32r2-big-soft-rel-relocation-34",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x181b0",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-big-soft-rel",
+        "category": "relocation-word",
+        "relocation_id": 34
+      }
+    },
+    {
+      "label": "mips32r2-big-soft-rel-relocation-35",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x181b4",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-big-soft-rel",
+        "category": "relocation-word",
+        "relocation_id": 35
+      }
+    },
+    {
+      "label": "mips32r2-big-soft-rel-relocation-36",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x181b8",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-big-soft-rel",
+        "category": "relocation-word",
+        "relocation_id": 36
+      }
+    },
+    {
+      "label": "mips32r2-big-soft-rel-entry-callees",
+      "name": "procedure_callees",
+      "arguments": {
+        "procedure": "0x100c0"
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-big-soft-rel",
+        "category": "callees"
+      }
+    },
+    {
+      "label": "mips32r2-big-soft-rel-first-relocation-offset",
+      "name": "address_to_file_offset",
+      "arguments": {
+        "address": "0x10000"
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-big-soft-rel",
+        "category": "offset",
+        "expected_offset": 64
+      }
+    },
+    {
+      "label": "mips32r2-big-soft-rel-close",
+      "name": "close_binary",
+      "arguments": {},
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-big-soft-rel",
+        "category": "close"
+      }
+    },
+    {
+      "label": "mips32r2-big-fpxx-rel-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-mips-relocatable-oracles-h8w4sa4h/mips32r2-big-fpxx-rel.o",
+        "provider_id": "ghidra"
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-big-fpxx-rel",
+        "category": "open"
+      }
+    },
+    {
+      "label": "mips32r2-big-fpxx-rel-image",
+      "name": "inspect_native_load_image",
+      "arguments": {},
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-big-fpxx-rel",
+        "category": "image"
+      }
+    },
+    {
+      "label": "mips32r2-big-fpxx-rel-segments",
+      "name": "list_segments",
+      "arguments": {},
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-big-fpxx-rel",
+        "category": "segments"
+      }
+    },
+    {
+      "label": "mips32r2-big-fpxx-rel-names",
+      "name": "list_names",
+      "arguments": {},
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-big-fpxx-rel",
+        "category": "names"
+      }
+    },
+    {
+      "label": "mips32r2-big-fpxx-rel-rel_multi_hi-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x10000"
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-big-fpxx-rel",
+        "category": "instructions",
+        "function": "rel_multi_hi"
+      }
+    },
+    {
+      "label": "mips32r2-big-fpxx-rel-rel_multi_hi-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x10000"
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-big-fpxx-rel",
+        "category": "pseudo",
+        "function": "rel_multi_hi"
+      }
+    },
+    {
+      "label": "mips32r2-big-fpxx-rel-rel_multi_hi-bytes",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x10000",
+        "length": 20
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-big-fpxx-rel",
+        "category": "function-bytes",
+        "function": "rel_multi_hi"
+      }
+    },
+    {
+      "label": "mips32r2-big-fpxx-rel-rel_shared_lo-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x10014"
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-big-fpxx-rel",
+        "category": "instructions",
+        "function": "rel_shared_lo"
+      }
+    },
+    {
+      "label": "mips32r2-big-fpxx-rel-rel_shared_lo-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x10014"
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-big-fpxx-rel",
+        "category": "pseudo",
+        "function": "rel_shared_lo"
+      }
+    },
+    {
+      "label": "mips32r2-big-fpxx-rel-rel_shared_lo-bytes",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x10014",
+        "length": 20
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-big-fpxx-rel",
+        "category": "function-bytes",
+        "function": "rel_shared_lo"
+      }
+    },
+    {
+      "label": "mips32r2-big-fpxx-rel-rel_carry_probe-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x10028"
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-big-fpxx-rel",
+        "category": "instructions",
+        "function": "rel_carry_probe"
+      }
+    },
+    {
+      "label": "mips32r2-big-fpxx-rel-rel_carry_probe-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x10028"
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-big-fpxx-rel",
+        "category": "pseudo",
+        "function": "rel_carry_probe"
+      }
+    },
+    {
+      "label": "mips32r2-big-fpxx-rel-rel_carry_probe-bytes",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x10028",
+        "length": 16
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-big-fpxx-rel",
+        "category": "function-bytes",
+        "function": "rel_carry_probe"
+      }
+    },
+    {
+      "label": "mips32r2-big-fpxx-rel-rel_leaf-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x10038"
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-big-fpxx-rel",
+        "category": "instructions",
+        "function": "rel_leaf"
+      }
+    },
+    {
+      "label": "mips32r2-big-fpxx-rel-rel_leaf-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x10038"
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-big-fpxx-rel",
+        "category": "pseudo",
+        "function": "rel_leaf"
+      }
+    },
+    {
+      "label": "mips32r2-big-fpxx-rel-rel_leaf-bytes",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x10038",
+        "length": 36
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-big-fpxx-rel",
+        "category": "function-bytes",
+        "function": "rel_leaf"
+      }
+    },
+    {
+      "label": "mips32r2-big-fpxx-rel-rel_far-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x1005c"
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-big-fpxx-rel",
+        "category": "instructions",
+        "function": "rel_far"
+      }
+    },
+    {
+      "label": "mips32r2-big-fpxx-rel-rel_far-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x1005c"
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-big-fpxx-rel",
+        "category": "pseudo",
+        "function": "rel_far"
+      }
+    },
+    {
+      "label": "mips32r2-big-fpxx-rel-rel_far-bytes",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x1005c",
+        "length": 52
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-big-fpxx-rel",
+        "category": "function-bytes",
+        "function": "rel_far"
+      }
+    },
+    {
+      "label": "mips32r2-big-fpxx-rel-rel_pow_bits-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x10090"
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-big-fpxx-rel",
+        "category": "instructions",
+        "function": "rel_pow_bits"
+      }
+    },
+    {
+      "label": "mips32r2-big-fpxx-rel-rel_pow_bits-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x10090"
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-big-fpxx-rel",
+        "category": "pseudo",
+        "function": "rel_pow_bits"
+      }
+    },
+    {
+      "label": "mips32r2-big-fpxx-rel-rel_pow_bits-bytes",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x10090",
+        "length": 60
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-big-fpxx-rel",
+        "category": "function-bytes",
+        "function": "rel_pow_bits"
+      }
+    },
+    {
+      "label": "mips32r2-big-fpxx-rel-rel_entry-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x100cc"
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-big-fpxx-rel",
+        "category": "instructions",
+        "function": "rel_entry"
+      }
+    },
+    {
+      "label": "mips32r2-big-fpxx-rel-rel_entry-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x100cc"
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-big-fpxx-rel",
+        "category": "pseudo",
+        "function": "rel_entry"
+      }
+    },
+    {
+      "label": "mips32r2-big-fpxx-rel-rel_entry-bytes",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x100cc",
+        "length": 184
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-big-fpxx-rel",
+        "category": "function-bytes",
+        "function": "rel_entry"
+      }
+    },
+    {
+      "label": "mips32r2-big-fpxx-rel-relocation-0",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x10000",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-big-fpxx-rel",
+        "category": "relocation-word",
+        "relocation_id": 0
+      }
+    },
+    {
+      "label": "mips32r2-big-fpxx-rel-relocation-1",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x10004",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-big-fpxx-rel",
+        "category": "relocation-word",
+        "relocation_id": 1
+      }
+    },
+    {
+      "label": "mips32r2-big-fpxx-rel-relocation-2",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x10008",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-big-fpxx-rel",
+        "category": "relocation-word",
+        "relocation_id": 2
+      }
+    },
+    {
+      "label": "mips32r2-big-fpxx-rel-relocation-3",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x10014",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-big-fpxx-rel",
+        "category": "relocation-word",
+        "relocation_id": 3
+      }
+    },
+    {
+      "label": "mips32r2-big-fpxx-rel-relocation-4",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x10018",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-big-fpxx-rel",
+        "category": "relocation-word",
+        "relocation_id": 4
+      }
+    },
+    {
+      "label": "mips32r2-big-fpxx-rel-relocation-5",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x1001c",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-big-fpxx-rel",
+        "category": "relocation-word",
+        "relocation_id": 5
+      }
+    },
+    {
+      "label": "mips32r2-big-fpxx-rel-relocation-6",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x10028",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-big-fpxx-rel",
+        "category": "relocation-word",
+        "relocation_id": 6
+      }
+    },
+    {
+      "label": "mips32r2-big-fpxx-rel-relocation-7",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x1002c",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-big-fpxx-rel",
+        "category": "relocation-word",
+        "relocation_id": 7
+      }
+    },
+    {
+      "label": "mips32r2-big-fpxx-rel-relocation-8",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x10040",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-big-fpxx-rel",
+        "category": "relocation-word",
+        "relocation_id": 8
+      }
+    },
+    {
+      "label": "mips32r2-big-fpxx-rel-relocation-9",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x10044",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-big-fpxx-rel",
+        "category": "relocation-word",
+        "relocation_id": 9
+      }
+    },
+    {
+      "label": "mips32r2-big-fpxx-rel-relocation-10",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x1004c",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-big-fpxx-rel",
+        "category": "relocation-word",
+        "relocation_id": 10
+      }
+    },
+    {
+      "label": "mips32r2-big-fpxx-rel-relocation-11",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x1005c",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-big-fpxx-rel",
+        "category": "relocation-word",
+        "relocation_id": 11
+      }
+    },
+    {
+      "label": "mips32r2-big-fpxx-rel-relocation-12",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x10060",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-big-fpxx-rel",
+        "category": "relocation-word",
+        "relocation_id": 12
+      }
+    },
+    {
+      "label": "mips32r2-big-fpxx-rel-relocation-13",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x10068",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-big-fpxx-rel",
+        "category": "relocation-word",
+        "relocation_id": 13
+      }
+    },
+    {
+      "label": "mips32r2-big-fpxx-rel-relocation-14",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x1006c",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-big-fpxx-rel",
+        "category": "relocation-word",
+        "relocation_id": 14
+      }
+    },
+    {
+      "label": "mips32r2-big-fpxx-rel-relocation-15",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x10078",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-big-fpxx-rel",
+        "category": "relocation-word",
+        "relocation_id": 15
+      }
+    },
+    {
+      "label": "mips32r2-big-fpxx-rel-relocation-16",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x1007c",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-big-fpxx-rel",
+        "category": "relocation-word",
+        "relocation_id": 16
+      }
+    },
+    {
+      "label": "mips32r2-big-fpxx-rel-relocation-17",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x1009c",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-big-fpxx-rel",
+        "category": "relocation-word",
+        "relocation_id": 17
+      }
+    },
+    {
+      "label": "mips32r2-big-fpxx-rel-relocation-18",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x100a0",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-big-fpxx-rel",
+        "category": "relocation-word",
+        "relocation_id": 18
+      }
+    },
+    {
+      "label": "mips32r2-big-fpxx-rel-relocation-19",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x100a4",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-big-fpxx-rel",
+        "category": "relocation-word",
+        "relocation_id": 19
+      }
+    },
+    {
+      "label": "mips32r2-big-fpxx-rel-relocation-20",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x100a8",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-big-fpxx-rel",
+        "category": "relocation-word",
+        "relocation_id": 20
+      }
+    },
+    {
+      "label": "mips32r2-big-fpxx-rel-relocation-21",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x100ac",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-big-fpxx-rel",
+        "category": "relocation-word",
+        "relocation_id": 21
+      }
+    },
+    {
+      "label": "mips32r2-big-fpxx-rel-relocation-22",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x100e8",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-big-fpxx-rel",
+        "category": "relocation-word",
+        "relocation_id": 22
+      }
+    },
+    {
+      "label": "mips32r2-big-fpxx-rel-relocation-23",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x100ec",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-big-fpxx-rel",
+        "category": "relocation-word",
+        "relocation_id": 23
+      }
+    },
+    {
+      "label": "mips32r2-big-fpxx-rel-relocation-24",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x10100",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-big-fpxx-rel",
+        "category": "relocation-word",
+        "relocation_id": 24
+      }
+    },
+    {
+      "label": "mips32r2-big-fpxx-rel-relocation-25",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x10104",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-big-fpxx-rel",
+        "category": "relocation-word",
+        "relocation_id": 25
+      }
+    },
+    {
+      "label": "mips32r2-big-fpxx-rel-relocation-26",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x10110",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-big-fpxx-rel",
+        "category": "relocation-word",
+        "relocation_id": 26
+      }
+    },
+    {
+      "label": "mips32r2-big-fpxx-rel-relocation-27",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x10120",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-big-fpxx-rel",
+        "category": "relocation-word",
+        "relocation_id": 27
+      }
+    },
+    {
+      "label": "mips32r2-big-fpxx-rel-relocation-28",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x10130",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-big-fpxx-rel",
+        "category": "relocation-word",
+        "relocation_id": 28
+      }
+    },
+    {
+      "label": "mips32r2-big-fpxx-rel-relocation-29",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x10128",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-big-fpxx-rel",
+        "category": "relocation-word",
+        "relocation_id": 29
+      }
+    },
+    {
+      "label": "mips32r2-big-fpxx-rel-relocation-30",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x1013c",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-big-fpxx-rel",
+        "category": "relocation-word",
+        "relocation_id": 30
+      }
+    },
+    {
+      "label": "mips32r2-big-fpxx-rel-relocation-31",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x10154",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-big-fpxx-rel",
+        "category": "relocation-word",
+        "relocation_id": 31
+      }
+    },
+    {
+      "label": "mips32r2-big-fpxx-rel-relocation-32",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x1015c",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-big-fpxx-rel",
+        "category": "relocation-word",
+        "relocation_id": 32
+      }
+    },
+    {
+      "label": "mips32r2-big-fpxx-rel-relocation-37",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x181a4",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-big-fpxx-rel",
+        "category": "relocation-word",
+        "relocation_id": 37
+      }
+    },
+    {
+      "label": "mips32r2-big-fpxx-rel-relocation-38",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x181c0",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-big-fpxx-rel",
+        "category": "relocation-word",
+        "relocation_id": 38
+      }
+    },
+    {
+      "label": "mips32r2-big-fpxx-rel-relocation-39",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x181c4",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-big-fpxx-rel",
+        "category": "relocation-word",
+        "relocation_id": 39
+      }
+    },
+    {
+      "label": "mips32r2-big-fpxx-rel-relocation-40",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x181c8",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-big-fpxx-rel",
+        "category": "relocation-word",
+        "relocation_id": 40
+      }
+    },
+    {
+      "label": "mips32r2-big-fpxx-rel-entry-callees",
+      "name": "procedure_callees",
+      "arguments": {
+        "procedure": "0x100cc"
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-big-fpxx-rel",
+        "category": "callees"
+      }
+    },
+    {
+      "label": "mips32r2-big-fpxx-rel-first-relocation-offset",
+      "name": "address_to_file_offset",
+      "arguments": {
+        "address": "0x10000"
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-big-fpxx-rel",
+        "category": "offset",
+        "expected_offset": 64
+      }
+    },
+    {
+      "label": "mips32r2-big-fpxx-rel-close",
+      "name": "close_binary",
+      "arguments": {},
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-big-fpxx-rel",
+        "category": "close"
+      }
+    },
+    {
+      "label": "mips32r2-little-soft-longcalls-rel-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-mips-relocatable-oracles-h8w4sa4h/mips32r2-little-soft-longcalls-rel.o",
+        "provider_id": "ghidra"
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-soft-longcalls-rel",
+        "category": "open"
+      }
+    },
+    {
+      "label": "mips32r2-little-soft-longcalls-rel-image",
+      "name": "inspect_native_load_image",
+      "arguments": {},
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-soft-longcalls-rel",
+        "category": "image"
+      }
+    },
+    {
+      "label": "mips32r2-little-soft-longcalls-rel-segments",
+      "name": "list_segments",
+      "arguments": {},
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-soft-longcalls-rel",
+        "category": "segments"
+      }
+    },
+    {
+      "label": "mips32r2-little-soft-longcalls-rel-names",
+      "name": "list_names",
+      "arguments": {},
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-soft-longcalls-rel",
+        "category": "names"
+      }
+    },
+    {
+      "label": "mips32r2-little-soft-longcalls-rel-rel_multi_hi-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x10000"
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-soft-longcalls-rel",
+        "category": "instructions",
+        "function": "rel_multi_hi"
+      }
+    },
+    {
+      "label": "mips32r2-little-soft-longcalls-rel-rel_multi_hi-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x10000"
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-soft-longcalls-rel",
+        "category": "pseudo",
+        "function": "rel_multi_hi"
+      }
+    },
+    {
+      "label": "mips32r2-little-soft-longcalls-rel-rel_multi_hi-bytes",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x10000",
+        "length": 20
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-soft-longcalls-rel",
+        "category": "function-bytes",
+        "function": "rel_multi_hi"
+      }
+    },
+    {
+      "label": "mips32r2-little-soft-longcalls-rel-rel_shared_lo-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x10014"
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-soft-longcalls-rel",
+        "category": "instructions",
+        "function": "rel_shared_lo"
+      }
+    },
+    {
+      "label": "mips32r2-little-soft-longcalls-rel-rel_shared_lo-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x10014"
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-soft-longcalls-rel",
+        "category": "pseudo",
+        "function": "rel_shared_lo"
+      }
+    },
+    {
+      "label": "mips32r2-little-soft-longcalls-rel-rel_shared_lo-bytes",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x10014",
+        "length": 20
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-soft-longcalls-rel",
+        "category": "function-bytes",
+        "function": "rel_shared_lo"
+      }
+    },
+    {
+      "label": "mips32r2-little-soft-longcalls-rel-rel_carry_probe-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x10028"
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-soft-longcalls-rel",
+        "category": "instructions",
+        "function": "rel_carry_probe"
+      }
+    },
+    {
+      "label": "mips32r2-little-soft-longcalls-rel-rel_carry_probe-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x10028"
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-soft-longcalls-rel",
+        "category": "pseudo",
+        "function": "rel_carry_probe"
+      }
+    },
+    {
+      "label": "mips32r2-little-soft-longcalls-rel-rel_carry_probe-bytes",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x10028",
+        "length": 16
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-soft-longcalls-rel",
+        "category": "function-bytes",
+        "function": "rel_carry_probe"
+      }
+    },
+    {
+      "label": "mips32r2-little-soft-longcalls-rel-rel_leaf-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x10038"
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-soft-longcalls-rel",
+        "category": "instructions",
+        "function": "rel_leaf"
+      }
+    },
+    {
+      "label": "mips32r2-little-soft-longcalls-rel-rel_leaf-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x10038"
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-soft-longcalls-rel",
+        "category": "pseudo",
+        "function": "rel_leaf"
+      }
+    },
+    {
+      "label": "mips32r2-little-soft-longcalls-rel-rel_leaf-bytes",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x10038",
+        "length": 36
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-soft-longcalls-rel",
+        "category": "function-bytes",
+        "function": "rel_leaf"
+      }
+    },
+    {
+      "label": "mips32r2-little-soft-longcalls-rel-rel_far-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x1005c"
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-soft-longcalls-rel",
+        "category": "instructions",
+        "function": "rel_far"
+      }
+    },
+    {
+      "label": "mips32r2-little-soft-longcalls-rel-rel_far-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x1005c"
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-soft-longcalls-rel",
+        "category": "pseudo",
+        "function": "rel_far"
+      }
+    },
+    {
+      "label": "mips32r2-little-soft-longcalls-rel-rel_far-bytes",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x1005c",
+        "length": 52
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-soft-longcalls-rel",
+        "category": "function-bytes",
+        "function": "rel_far"
+      }
+    },
+    {
+      "label": "mips32r2-little-soft-longcalls-rel-rel_pow_bits-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x10090"
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-soft-longcalls-rel",
+        "category": "instructions",
+        "function": "rel_pow_bits"
+      }
+    },
+    {
+      "label": "mips32r2-little-soft-longcalls-rel-rel_pow_bits-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x10090"
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-soft-longcalls-rel",
+        "category": "pseudo",
+        "function": "rel_pow_bits"
+      }
+    },
+    {
+      "label": "mips32r2-little-soft-longcalls-rel-rel_pow_bits-bytes",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x10090",
+        "length": 56
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-soft-longcalls-rel",
+        "category": "function-bytes",
+        "function": "rel_pow_bits"
+      }
+    },
+    {
+      "label": "mips32r2-little-soft-longcalls-rel-rel_entry-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x100c8"
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-soft-longcalls-rel",
+        "category": "instructions",
+        "function": "rel_entry"
+      }
+    },
+    {
+      "label": "mips32r2-little-soft-longcalls-rel-rel_entry-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x100c8"
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-soft-longcalls-rel",
+        "category": "pseudo",
+        "function": "rel_entry"
+      }
+    },
+    {
+      "label": "mips32r2-little-soft-longcalls-rel-rel_entry-bytes",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x100c8",
+        "length": 248
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-soft-longcalls-rel",
+        "category": "function-bytes",
+        "function": "rel_entry"
+      }
+    },
+    {
+      "label": "mips32r2-little-soft-longcalls-rel-relocation-0",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x10000",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-soft-longcalls-rel",
+        "category": "relocation-word",
+        "relocation_id": 0
+      }
+    },
+    {
+      "label": "mips32r2-little-soft-longcalls-rel-relocation-1",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x10004",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-soft-longcalls-rel",
+        "category": "relocation-word",
+        "relocation_id": 1
+      }
+    },
+    {
+      "label": "mips32r2-little-soft-longcalls-rel-relocation-2",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x10008",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-soft-longcalls-rel",
+        "category": "relocation-word",
+        "relocation_id": 2
+      }
+    },
+    {
+      "label": "mips32r2-little-soft-longcalls-rel-relocation-3",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x10014",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-soft-longcalls-rel",
+        "category": "relocation-word",
+        "relocation_id": 3
+      }
+    },
+    {
+      "label": "mips32r2-little-soft-longcalls-rel-relocation-4",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x10018",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-soft-longcalls-rel",
+        "category": "relocation-word",
+        "relocation_id": 4
+      }
+    },
+    {
+      "label": "mips32r2-little-soft-longcalls-rel-relocation-5",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x1001c",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-soft-longcalls-rel",
+        "category": "relocation-word",
+        "relocation_id": 5
+      }
+    },
+    {
+      "label": "mips32r2-little-soft-longcalls-rel-relocation-6",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x10028",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-soft-longcalls-rel",
+        "category": "relocation-word",
+        "relocation_id": 6
+      }
+    },
+    {
+      "label": "mips32r2-little-soft-longcalls-rel-relocation-7",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x1002c",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-soft-longcalls-rel",
+        "category": "relocation-word",
+        "relocation_id": 7
+      }
+    },
+    {
+      "label": "mips32r2-little-soft-longcalls-rel-relocation-8",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x10040",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-soft-longcalls-rel",
+        "category": "relocation-word",
+        "relocation_id": 8
+      }
+    },
+    {
+      "label": "mips32r2-little-soft-longcalls-rel-relocation-9",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x10044",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-soft-longcalls-rel",
+        "category": "relocation-word",
+        "relocation_id": 9
+      }
+    },
+    {
+      "label": "mips32r2-little-soft-longcalls-rel-relocation-10",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x1004c",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-soft-longcalls-rel",
+        "category": "relocation-word",
+        "relocation_id": 10
+      }
+    },
+    {
+      "label": "mips32r2-little-soft-longcalls-rel-relocation-11",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x1005c",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-soft-longcalls-rel",
+        "category": "relocation-word",
+        "relocation_id": 11
+      }
+    },
+    {
+      "label": "mips32r2-little-soft-longcalls-rel-relocation-12",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x10060",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-soft-longcalls-rel",
+        "category": "relocation-word",
+        "relocation_id": 12
+      }
+    },
+    {
+      "label": "mips32r2-little-soft-longcalls-rel-relocation-13",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x10068",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-soft-longcalls-rel",
+        "category": "relocation-word",
+        "relocation_id": 13
+      }
+    },
+    {
+      "label": "mips32r2-little-soft-longcalls-rel-relocation-14",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x1006c",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-soft-longcalls-rel",
+        "category": "relocation-word",
+        "relocation_id": 14
+      }
+    },
+    {
+      "label": "mips32r2-little-soft-longcalls-rel-relocation-15",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x10078",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-soft-longcalls-rel",
+        "category": "relocation-word",
+        "relocation_id": 15
+      }
+    },
+    {
+      "label": "mips32r2-little-soft-longcalls-rel-relocation-16",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x1007c",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-soft-longcalls-rel",
+        "category": "relocation-word",
+        "relocation_id": 16
+      }
+    },
+    {
+      "label": "mips32r2-little-soft-longcalls-rel-relocation-17",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x100a0",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-soft-longcalls-rel",
+        "category": "relocation-word",
+        "relocation_id": 17
+      }
+    },
+    {
+      "label": "mips32r2-little-soft-longcalls-rel-relocation-18",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x100a4",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-soft-longcalls-rel",
+        "category": "relocation-word",
+        "relocation_id": 18
+      }
+    },
+    {
+      "label": "mips32r2-little-soft-longcalls-rel-relocation-19",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x100e8",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-soft-longcalls-rel",
+        "category": "relocation-word",
+        "relocation_id": 19
+      }
+    },
+    {
+      "label": "mips32r2-little-soft-longcalls-rel-relocation-20",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x100ec",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-soft-longcalls-rel",
+        "category": "relocation-word",
+        "relocation_id": 20
+      }
+    },
+    {
+      "label": "mips32r2-little-soft-longcalls-rel-relocation-21",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x10100",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-soft-longcalls-rel",
+        "category": "relocation-word",
+        "relocation_id": 21
+      }
+    },
+    {
+      "label": "mips32r2-little-soft-longcalls-rel-relocation-22",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x10104",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-soft-longcalls-rel",
+        "category": "relocation-word",
+        "relocation_id": 22
+      }
+    },
+    {
+      "label": "mips32r2-little-soft-longcalls-rel-relocation-23",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x10114",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-soft-longcalls-rel",
+        "category": "relocation-word",
+        "relocation_id": 23
+      }
+    },
+    {
+      "label": "mips32r2-little-soft-longcalls-rel-relocation-24",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x10118",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-soft-longcalls-rel",
+        "category": "relocation-word",
+        "relocation_id": 24
+      }
+    },
+    {
+      "label": "mips32r2-little-soft-longcalls-rel-relocation-25",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x10124",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-soft-longcalls-rel",
+        "category": "relocation-word",
+        "relocation_id": 25
+      }
+    },
+    {
+      "label": "mips32r2-little-soft-longcalls-rel-relocation-26",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x10128",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-soft-longcalls-rel",
+        "category": "relocation-word",
+        "relocation_id": 26
+      }
+    },
+    {
+      "label": "mips32r2-little-soft-longcalls-rel-relocation-27",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x1013c",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-soft-longcalls-rel",
+        "category": "relocation-word",
+        "relocation_id": 27
+      }
+    },
+    {
+      "label": "mips32r2-little-soft-longcalls-rel-relocation-28",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x10144",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-soft-longcalls-rel",
+        "category": "relocation-word",
+        "relocation_id": 28
+      }
+    },
+    {
+      "label": "mips32r2-little-soft-longcalls-rel-relocation-29",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x1014c",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-soft-longcalls-rel",
+        "category": "relocation-word",
+        "relocation_id": 29
+      }
+    },
+    {
+      "label": "mips32r2-little-soft-longcalls-rel-relocation-30",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x10150",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-soft-longcalls-rel",
+        "category": "relocation-word",
+        "relocation_id": 30
+      }
+    },
+    {
+      "label": "mips32r2-little-soft-longcalls-rel-relocation-31",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x10138",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-soft-longcalls-rel",
+        "category": "relocation-word",
+        "relocation_id": 31
+      }
+    },
+    {
+      "label": "mips32r2-little-soft-longcalls-rel-relocation-32",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x10154",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-soft-longcalls-rel",
+        "category": "relocation-word",
+        "relocation_id": 32
+      }
+    },
+    {
+      "label": "mips32r2-little-soft-longcalls-rel-relocation-33",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x10148",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-soft-longcalls-rel",
+        "category": "relocation-word",
+        "relocation_id": 33
+      }
+    },
+    {
+      "label": "mips32r2-little-soft-longcalls-rel-relocation-34",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x10168",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-soft-longcalls-rel",
+        "category": "relocation-word",
+        "relocation_id": 34
+      }
+    },
+    {
+      "label": "mips32r2-little-soft-longcalls-rel-relocation-39",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x181d4",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-soft-longcalls-rel",
+        "category": "relocation-word",
+        "relocation_id": 39
+      }
+    },
+    {
+      "label": "mips32r2-little-soft-longcalls-rel-relocation-40",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x181f0",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-soft-longcalls-rel",
+        "category": "relocation-word",
+        "relocation_id": 40
+      }
+    },
+    {
+      "label": "mips32r2-little-soft-longcalls-rel-relocation-41",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x181f4",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-soft-longcalls-rel",
+        "category": "relocation-word",
+        "relocation_id": 41
+      }
+    },
+    {
+      "label": "mips32r2-little-soft-longcalls-rel-relocation-42",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x181f8",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-soft-longcalls-rel",
+        "category": "relocation-word",
+        "relocation_id": 42
+      }
+    },
+    {
+      "label": "mips32r2-little-soft-longcalls-rel-entry-callees",
+      "name": "procedure_callees",
+      "arguments": {
+        "procedure": "0x100c8"
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-soft-longcalls-rel",
+        "category": "callees"
+      }
+    },
+    {
+      "label": "mips32r2-little-soft-longcalls-rel-first-relocation-offset",
+      "name": "address_to_file_offset",
+      "arguments": {
+        "address": "0x10000"
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-soft-longcalls-rel",
+        "category": "offset",
+        "expected_offset": 64
+      }
+    },
+    {
+      "label": "mips32r2-little-soft-longcalls-rel-close",
+      "name": "close_binary",
+      "arguments": {},
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-soft-longcalls-rel",
+        "category": "close"
+      }
+    },
+    {
+      "label": "mips32r2-little-hard-rel-noreorder-zero-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-mips-relocatable-oracles-h8w4sa4h/mips32r2-little-hard-rel-noreorder-zero.o",
+        "provider_id": "ghidra"
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-hard-rel-noreorder-zero",
+        "category": "open"
+      }
+    },
+    {
+      "label": "mips32r2-little-hard-rel-noreorder-zero-image",
+      "name": "inspect_native_load_image",
+      "arguments": {},
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-hard-rel-noreorder-zero",
+        "category": "image"
+      }
+    },
+    {
+      "label": "mips32r2-little-hard-rel-noreorder-zero-segments",
+      "name": "list_segments",
+      "arguments": {},
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-hard-rel-noreorder-zero",
+        "category": "segments"
+      }
+    },
+    {
+      "label": "mips32r2-little-hard-rel-noreorder-zero-names",
+      "name": "list_names",
+      "arguments": {},
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-hard-rel-noreorder-zero",
+        "category": "names"
+      }
+    },
+    {
+      "label": "mips32r2-little-hard-rel-noreorder-zero-rel_pow_bits-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x10090"
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-hard-rel-noreorder-zero",
+        "category": "instructions",
+        "function": "rel_pow_bits"
+      }
+    },
+    {
+      "label": "mips32r2-little-hard-rel-noreorder-zero-rel_pow_bits-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x10090"
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-hard-rel-noreorder-zero",
+        "category": "pseudo",
+        "function": "rel_pow_bits"
+      }
+    },
+    {
+      "label": "mips32r2-little-hard-rel-noreorder-zero-close",
+      "name": "close_binary",
+      "arguments": {},
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-hard-rel-noreorder-zero",
+        "category": "close"
+      }
+    },
+    {
+      "label": "mips32r2-little-rel-gnu-hard-matching-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-mips-relocatable-oracles-h8w4sa4h/mips32r2-little-rel-gnu-hard-matching.o",
+        "provider_id": "ghidra"
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-rel-gnu-hard-matching",
+        "category": "open"
+      }
+    },
+    {
+      "label": "mips32r2-little-rel-gnu-hard-matching-image",
+      "name": "inspect_native_load_image",
+      "arguments": {},
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-rel-gnu-hard-matching",
+        "category": "image"
+      }
+    },
+    {
+      "label": "mips32r2-little-rel-gnu-hard-matching-segments",
+      "name": "list_segments",
+      "arguments": {},
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-rel-gnu-hard-matching",
+        "category": "segments"
+      }
+    },
+    {
+      "label": "mips32r2-little-rel-gnu-hard-matching-names",
+      "name": "list_names",
+      "arguments": {},
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-rel-gnu-hard-matching",
+        "category": "names"
+      }
+    },
+    {
+      "label": "mips32r2-little-rel-gnu-hard-matching-rel_pow_bits-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x10090"
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-rel-gnu-hard-matching",
+        "category": "instructions",
+        "function": "rel_pow_bits"
+      }
+    },
+    {
+      "label": "mips32r2-little-rel-gnu-hard-matching-rel_pow_bits-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x10090"
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-rel-gnu-hard-matching",
+        "category": "pseudo",
+        "function": "rel_pow_bits"
+      }
+    },
+    {
+      "label": "mips32r2-little-rel-gnu-hard-matching-close",
+      "name": "close_binary",
+      "arguments": {},
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-rel-gnu-hard-matching",
+        "category": "close"
+      }
+    },
+    {
+      "label": "mips32r2-little-rel-gnu-soft-matching-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-mips-relocatable-oracles-h8w4sa4h/mips32r2-little-rel-gnu-soft-matching.o",
+        "provider_id": "ghidra"
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-rel-gnu-soft-matching",
+        "category": "open"
+      }
+    },
+    {
+      "label": "mips32r2-little-rel-gnu-soft-matching-image",
+      "name": "inspect_native_load_image",
+      "arguments": {},
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-rel-gnu-soft-matching",
+        "category": "image"
+      }
+    },
+    {
+      "label": "mips32r2-little-rel-gnu-soft-matching-segments",
+      "name": "list_segments",
+      "arguments": {},
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-rel-gnu-soft-matching",
+        "category": "segments"
+      }
+    },
+    {
+      "label": "mips32r2-little-rel-gnu-soft-matching-names",
+      "name": "list_names",
+      "arguments": {},
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-rel-gnu-soft-matching",
+        "category": "names"
+      }
+    },
+    {
+      "label": "mips32r2-little-rel-gnu-soft-matching-rel_pow_bits-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x10090"
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-rel-gnu-soft-matching",
+        "category": "instructions",
+        "function": "rel_pow_bits"
+      }
+    },
+    {
+      "label": "mips32r2-little-rel-gnu-soft-matching-rel_pow_bits-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x10090"
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-rel-gnu-soft-matching",
+        "category": "pseudo",
+        "function": "rel_pow_bits"
+      }
+    },
+    {
+      "label": "mips32r2-little-rel-gnu-soft-matching-close",
+      "name": "close_binary",
+      "arguments": {},
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-rel-gnu-soft-matching",
+        "category": "close"
+      }
+    },
+    {
+      "label": "mips32r2-little-rel-gnu-soft-neutral-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-mips-relocatable-oracles-h8w4sa4h/mips32r2-little-rel-gnu-soft-neutral.o",
+        "provider_id": "ghidra"
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-rel-gnu-soft-neutral",
+        "category": "open"
+      }
+    },
+    {
+      "label": "mips32r2-little-rel-gnu-soft-neutral-image",
+      "name": "inspect_native_load_image",
+      "arguments": {},
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-rel-gnu-soft-neutral",
+        "category": "image"
+      }
+    },
+    {
+      "label": "mips32r2-little-rel-gnu-soft-neutral-segments",
+      "name": "list_segments",
+      "arguments": {},
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-rel-gnu-soft-neutral",
+        "category": "segments"
+      }
+    },
+    {
+      "label": "mips32r2-little-rel-gnu-soft-neutral-names",
+      "name": "list_names",
+      "arguments": {},
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-rel-gnu-soft-neutral",
+        "category": "names"
+      }
+    },
+    {
+      "label": "mips32r2-little-rel-gnu-soft-neutral-rel_pow_bits-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x10090"
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-rel-gnu-soft-neutral",
+        "category": "instructions",
+        "function": "rel_pow_bits"
+      }
+    },
+    {
+      "label": "mips32r2-little-rel-gnu-soft-neutral-rel_pow_bits-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x10090"
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-rel-gnu-soft-neutral",
+        "category": "pseudo",
+        "function": "rel_pow_bits"
+      }
+    },
+    {
+      "label": "mips32r2-little-rel-gnu-soft-neutral-close",
+      "name": "close_binary",
+      "arguments": {},
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-rel-gnu-soft-neutral",
+        "category": "close"
+      }
+    },
+    {
+      "label": "mips32r2-little-rel-unknown-low-bit-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-mips-relocatable-oracles-h8w4sa4h/mips32r2-little-rel-unknown-low-bit.o",
+        "provider_id": "ghidra"
+      },
+      "expect_success": false,
+      "oracle": {
+        "fixture": "mips32r2-little-rel-unknown-low-bit",
+        "category": "refusal"
+      }
+    },
+    {
+      "label": "mips32r2-little-rel-pic-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-mips-relocatable-oracles-h8w4sa4h/mips32r2-little-rel-pic.o",
+        "provider_id": "ghidra"
+      },
+      "expect_success": false,
+      "oracle": {
+        "fixture": "mips32r2-little-rel-pic",
+        "category": "refusal"
+      }
+    },
+    {
+      "label": "mips32r2-little-rel-fp64-header-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-mips-relocatable-oracles-h8w4sa4h/mips32r2-little-rel-fp64-header.o",
+        "provider_id": "ghidra"
+      },
+      "expect_success": false,
+      "oracle": {
+        "fixture": "mips32r2-little-rel-fp64-header",
+        "category": "refusal"
+      }
+    },
+    {
+      "label": "mips32r2-little-rel-nan2008-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-mips-relocatable-oracles-h8w4sa4h/mips32r2-little-rel-nan2008.o",
+        "provider_id": "ghidra"
+      },
+      "expect_success": false,
+      "oracle": {
+        "fixture": "mips32r2-little-rel-nan2008",
+        "category": "refusal"
+      }
+    },
+    {
+      "label": "mips32r2-little-rel-abi-zero-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-mips-relocatable-oracles-h8w4sa4h/mips32r2-little-rel-abi-zero.o",
+        "provider_id": "ghidra"
+      },
+      "expect_success": false,
+      "oracle": {
+        "fixture": "mips32r2-little-rel-abi-zero",
+        "category": "refusal"
+      }
+    },
+    {
+      "label": "mips32r2-little-rel-other-isa-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-mips-relocatable-oracles-h8w4sa4h/mips32r2-little-rel-other-isa.o",
+        "provider_id": "ghidra"
+      },
+      "expect_success": false,
+      "oracle": {
+        "fixture": "mips32r2-little-rel-other-isa",
+        "category": "refusal"
+      }
+    },
+    {
+      "label": "mips32r2-little-rel-abi-record-version-1-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-mips-relocatable-oracles-h8w4sa4h/mips32r2-little-rel-abi-record-version-1.o",
+        "provider_id": "ghidra"
+      },
+      "expect_success": false,
+      "oracle": {
+        "fixture": "mips32r2-little-rel-abi-record-version-1",
+        "category": "refusal"
+      }
+    },
+    {
+      "label": "mips32r2-little-rel-abi-record-gpr_size-2-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-mips-relocatable-oracles-h8w4sa4h/mips32r2-little-rel-abi-record-gpr_size-2.o",
+        "provider_id": "ghidra"
+      },
+      "expect_success": false,
+      "oracle": {
+        "fixture": "mips32r2-little-rel-abi-record-gpr_size-2",
+        "category": "refusal"
+      }
+    },
+    {
+      "label": "mips32r2-little-rel-abi-record-cpr1_size-1-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-mips-relocatable-oracles-h8w4sa4h/mips32r2-little-rel-abi-record-cpr1_size-1.o",
+        "provider_id": "ghidra"
+      },
+      "expect_success": false,
+      "oracle": {
+        "fixture": "mips32r2-little-rel-abi-record-cpr1_size-1",
+        "category": "refusal"
+      }
+    },
+    {
+      "label": "mips32r2-little-rel-abi-record-cpr2_size-1-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-mips-relocatable-oracles-h8w4sa4h/mips32r2-little-rel-abi-record-cpr2_size-1.o",
+        "provider_id": "ghidra"
+      },
+      "expect_success": false,
+      "oracle": {
+        "fixture": "mips32r2-little-rel-abi-record-cpr2_size-1",
+        "category": "refusal"
+      }
+    },
+    {
+      "label": "mips32r2-little-rel-abi-record-fp_abi-6-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-mips-relocatable-oracles-h8w4sa4h/mips32r2-little-rel-abi-record-fp_abi-6.o",
+        "provider_id": "ghidra"
+      },
+      "expect_success": false,
+      "oracle": {
+        "fixture": "mips32r2-little-rel-abi-record-fp_abi-6",
+        "category": "refusal"
+      }
+    },
+    {
+      "label": "mips32r2-little-rel-abi-record-flags1-2-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-mips-relocatable-oracles-h8w4sa4h/mips32r2-little-rel-abi-record-flags1-2.o",
+        "provider_id": "ghidra"
+      },
+      "expect_success": false,
+      "oracle": {
+        "fixture": "mips32r2-little-rel-abi-record-flags1-2",
+        "category": "refusal"
+      }
+    },
+    {
+      "label": "mips32r2-little-rel-abi-record-flags2-1-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-mips-relocatable-oracles-h8w4sa4h/mips32r2-little-rel-abi-record-flags2-1.o",
+        "provider_id": "ghidra"
+      },
+      "expect_success": false,
+      "oracle": {
+        "fixture": "mips32r2-little-rel-abi-record-flags2-1",
+        "category": "refusal"
+      }
+    },
+    {
+      "label": "mips32r2-little-rel-abi-record-isa_revision-1-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-mips-relocatable-oracles-h8w4sa4h/mips32r2-little-rel-abi-record-isa_revision-1.o",
+        "provider_id": "ghidra"
+      },
+      "expect_success": false,
+      "oracle": {
+        "fixture": "mips32r2-little-rel-abi-record-isa_revision-1",
+        "category": "refusal"
+      }
+    },
+    {
+      "label": "mips32r2-little-rel-et-dyn-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-mips-relocatable-oracles-h8w4sa4h/mips32r2-little-rel-et-dyn.o",
+        "provider_id": "ghidra"
+      },
+      "expect_success": false,
+      "oracle": {
+        "fixture": "mips32r2-little-rel-et-dyn",
+        "category": "refusal"
+      }
+    },
+    {
+      "label": "mips32r2-little-rel-osabi-3-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-mips-relocatable-oracles-h8w4sa4h/mips32r2-little-rel-osabi-3.o",
+        "provider_id": "ghidra"
+      },
+      "expect_success": false,
+      "oracle": {
+        "fixture": "mips32r2-little-rel-osabi-3",
+        "category": "refusal"
+      }
+    },
+    {
+      "label": "mips32r2-little-rel-abi-version-1-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-mips-relocatable-oracles-h8w4sa4h/mips32r2-little-rel-abi-version-1.o",
+        "provider_id": "ghidra"
+      },
+      "expect_success": false,
+      "oracle": {
+        "fixture": "mips32r2-little-rel-abi-version-1",
+        "category": "refusal"
+      }
+    },
+    {
+      "label": "mips32r2-little-rel-abi-version-3-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-mips-relocatable-oracles-h8w4sa4h/mips32r2-little-rel-abi-version-3.o",
+        "provider_id": "ghidra"
+      },
+      "expect_success": false,
+      "oracle": {
+        "fixture": "mips32r2-little-rel-abi-version-3",
+        "category": "refusal"
+      }
+    },
+    {
+      "label": "mips32r2-little-rel-partial-section-table-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-mips-relocatable-oracles-h8w4sa4h/mips32r2-little-rel-partial-section-table.o",
+        "provider_id": "ghidra"
+      },
+      "expect_success": false,
+      "oracle": {
+        "fixture": "mips32r2-little-rel-partial-section-table",
+        "category": "refusal"
+      }
+    },
+    {
+      "label": "mips32r2-little-rel-no-modern-record-type-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-mips-relocatable-oracles-h8w4sa4h/mips32r2-little-rel-no-modern-record-type.o",
+        "provider_id": "ghidra"
+      },
+      "expect_success": false,
+      "oracle": {
+        "fixture": "mips32r2-little-rel-no-modern-record-type",
+        "category": "refusal"
+      }
+    },
+    {
+      "label": "mips32r2-little-rel-compressed-abi-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-mips-relocatable-oracles-h8w4sa4h/mips32r2-little-rel-compressed-abi.o",
+        "provider_id": "ghidra"
+      },
+      "expect_success": false,
+      "oracle": {
+        "fixture": "mips32r2-little-rel-compressed-abi",
+        "category": "refusal"
+      }
+    },
+    {
+      "label": "mips32r2-little-rel-gnu-conflict-hard-soft-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-mips-relocatable-oracles-h8w4sa4h/mips32r2-little-rel-gnu-conflict-hard-soft.o",
+        "provider_id": "ghidra"
+      },
+      "expect_success": false,
+      "oracle": {
+        "fixture": "mips32r2-little-rel-gnu-conflict-hard-soft",
+        "category": "refusal"
+      }
+    },
+    {
+      "label": "mips32r2-little-rel-gnu-conflict-soft-hard-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-mips-relocatable-oracles-h8w4sa4h/mips32r2-little-rel-gnu-conflict-soft-hard.o",
+        "provider_id": "ghidra"
+      },
+      "expect_success": false,
+      "oracle": {
+        "fixture": "mips32r2-little-rel-gnu-conflict-soft-hard",
+        "category": "refusal"
+      }
+    },
+    {
+      "label": "mips32r2-little-rel-gnu-unknown-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-mips-relocatable-oracles-h8w4sa4h/mips32r2-little-rel-gnu-unknown.o",
+        "provider_id": "ghidra"
+      },
+      "expect_success": false,
+      "oracle": {
+        "fixture": "mips32r2-little-rel-gnu-unknown",
+        "category": "refusal"
+      }
+    },
+    {
+      "label": "mips32r2-little-rel-partial-gnu-source-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-mips-relocatable-oracles-h8w4sa4h/mips32r2-little-rel-partial-gnu-source.o",
+        "provider_id": "ghidra"
+      },
+      "expect_success": false,
+      "oracle": {
+        "fixture": "mips32r2-little-rel-partial-gnu-source",
+        "category": "refusal"
+      }
+    },
+    {
+      "label": "mips32r2-little-rel-deferred-relocation-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-mips-relocatable-oracles-h8w4sa4h/mips32r2-little-rel-deferred-relocation.o",
+        "provider_id": "ghidra"
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-rel-deferred-relocation",
+        "category": "open"
+      }
+    },
+    {
+      "label": "mips32r2-little-rel-deferred-relocation-image",
+      "name": "inspect_native_load_image",
+      "arguments": {},
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-rel-deferred-relocation",
+        "category": "image"
+      }
+    },
+    {
+      "label": "mips32r2-little-rel-deferred-relocation-relocation-0",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x10000",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-rel-deferred-relocation",
+        "category": "relocation-word",
+        "relocation_id": 0
+      }
+    },
+    {
+      "label": "mips32r2-little-rel-deferred-relocation-relocation-1",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x10004",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-rel-deferred-relocation",
+        "category": "relocation-word",
+        "relocation_id": 1
+      }
+    },
+    {
+      "label": "mips32r2-little-rel-deferred-relocation-close",
+      "name": "close_binary",
+      "arguments": {},
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-rel-deferred-relocation",
+        "category": "close"
+      }
+    },
+    {
+      "label": "mips32r2-little-rel-unsupported-relocation-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-mips-relocatable-oracles-h8w4sa4h/mips32r2-little-rel-unsupported-relocation.o",
+        "provider_id": "ghidra"
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-rel-unsupported-relocation",
+        "category": "open"
+      }
+    },
+    {
+      "label": "mips32r2-little-rel-unsupported-relocation-image",
+      "name": "inspect_native_load_image",
+      "arguments": {},
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-rel-unsupported-relocation",
+        "category": "image"
+      }
+    },
+    {
+      "label": "mips32r2-little-rel-unsupported-relocation-relocation-37",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x181a4",
+        "length": 4
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-rel-unsupported-relocation",
+        "category": "relocation-word",
+        "relocation_id": 37
+      }
+    },
+    {
+      "label": "mips32r2-little-rel-unsupported-relocation-close",
+      "name": "close_binary",
+      "arguments": {},
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-rel-unsupported-relocation",
+        "category": "close"
+      }
+    },
+    {
+      "label": "replay-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-mips-relocatable-oracles-h8w4sa4h/mips32r2-little-soft-rel.o",
+        "provider_id": "ghidra",
+        "snapshot_path": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/field-tests/upstream-mips-relocatable-2026-12-06/rel-soft-attempt01.snapshot.json"
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-soft-rel",
+        "category": "replay-open"
+      }
+    },
+    {
+      "label": "replay-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "rel_entry",
+        "document": "target-7ad94e5f1530.o"
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-soft-rel",
+        "category": "replay-instructions"
+      }
+    },
+    {
+      "label": "replay-close",
+      "name": "close_binary",
+      "arguments": {},
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-soft-rel",
+        "category": "close"
+      }
+    }
+  ],
+  "target_executed": false
+}

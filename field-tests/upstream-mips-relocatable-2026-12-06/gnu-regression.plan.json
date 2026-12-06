@@ -1,0 +1,248 @@
+{
+  "runtime_root": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/rea-local/.cache/upstream-mips-relocatable-runtime-2026-12-06-attempt01",
+  "output_dir": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/field-tests/upstream-mips-relocatable-2026-12-06/mcp-gnu-regression",
+  "environment": {
+    "GHIDRA_INSTALL_DIR": "/opt/homebrew/Cellar/ghidra/12.1.4/libexec",
+    "JAVA_HOME": "/opt/homebrew/Cellar/openjdk/27/libexec/openjdk.jdk/Contents/Home",
+    "REA_GHIDRA_STARTUP_TIMEOUT_MS": "330000",
+    "REA_MCP_MAX_RESPONSE_BYTES": "10485760"
+  },
+  "timeout_ms": 390000,
+  "steps": [
+    {
+      "label": "mips32r2-little-modern-double-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-mips-historical-mh3zodyp/gnu/mips32r2-little-modern-double.elf",
+        "provider_id": "ghidra"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "open",
+        "fixture": "mips32r2-little-modern-double"
+      }
+    },
+    {
+      "label": "mips32r2-little-modern-double-return42-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x11000"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "mips32r2-little-modern-double",
+        "function": "return42"
+      },
+      "reference_evidence": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/field-tests/upstream-mips-recordless-2026-12-06/mcp-gnu-regression/mips32r2-little-modern-double-return42-instructions.evidence.json"
+    },
+    {
+      "label": "mips32r2-little-modern-double-return42-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x11000"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "pseudo",
+        "fixture": "mips32r2-little-modern-double",
+        "function": "return42"
+      },
+      "reference_evidence": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/field-tests/upstream-mips-recordless-2026-12-06/mcp-gnu-regression/mips32r2-little-modern-double-return42-pseudo.evidence.json"
+    },
+    {
+      "label": "mips32r2-little-modern-double-image",
+      "name": "inspect_native_load_image",
+      "arguments": {},
+      "expect_success": true,
+      "oracle": {
+        "category": "image",
+        "fixture": "mips32r2-little-modern-double"
+      },
+      "reference_evidence": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/field-tests/upstream-mips-recordless-2026-12-06/mcp-gnu-regression/mips32r2-little-modern-double-image.evidence.json"
+    },
+    {
+      "label": "mips32r2-little-modern-double-close",
+      "name": "close_binary",
+      "arguments": {},
+      "expect_success": true
+    },
+    {
+      "label": "mips32r2-big-modern-double-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-mips-historical-mh3zodyp/gnu/mips32r2-big-modern-double.elf",
+        "provider_id": "ghidra"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "open",
+        "fixture": "mips32r2-big-modern-double"
+      }
+    },
+    {
+      "label": "mips32r2-big-modern-double-return42-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x11000"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "mips32r2-big-modern-double",
+        "function": "return42"
+      },
+      "reference_evidence": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/field-tests/upstream-mips-recordless-2026-12-06/mcp-gnu-regression/mips32r2-big-modern-double-return42-instructions.evidence.json"
+    },
+    {
+      "label": "mips32r2-big-modern-double-return42-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x11000"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "pseudo",
+        "fixture": "mips32r2-big-modern-double",
+        "function": "return42"
+      },
+      "reference_evidence": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/field-tests/upstream-mips-recordless-2026-12-06/mcp-gnu-regression/mips32r2-big-modern-double-return42-pseudo.evidence.json"
+    },
+    {
+      "label": "mips32r2-big-modern-double-image",
+      "name": "inspect_native_load_image",
+      "arguments": {},
+      "expect_success": true,
+      "oracle": {
+        "category": "image",
+        "fixture": "mips32r2-big-modern-double"
+      },
+      "reference_evidence": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/field-tests/upstream-mips-recordless-2026-12-06/mcp-gnu-regression/mips32r2-big-modern-double-image.evidence.json"
+    },
+    {
+      "label": "mips32r2-big-modern-double-close",
+      "name": "close_binary",
+      "arguments": {},
+      "expect_success": true
+    },
+    {
+      "label": "mips32r2-little-gnu-double-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-mips-historical-mh3zodyp/gnu/mips32r2-little-gnu-double.elf",
+        "provider_id": "ghidra"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "open",
+        "fixture": "mips32r2-little-gnu-double"
+      }
+    },
+    {
+      "label": "mips32r2-little-gnu-double-return42-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x11000"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "mips32r2-little-gnu-double",
+        "function": "return42"
+      },
+      "reference_evidence": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/field-tests/upstream-mips-recordless-2026-12-06/mcp-gnu-regression/mips32r2-little-gnu-double-return42-instructions.evidence.json"
+    },
+    {
+      "label": "mips32r2-little-gnu-double-return42-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x11000"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "pseudo",
+        "fixture": "mips32r2-little-gnu-double",
+        "function": "return42"
+      },
+      "reference_evidence": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/field-tests/upstream-mips-recordless-2026-12-06/mcp-gnu-regression/mips32r2-little-gnu-double-return42-pseudo.evidence.json"
+    },
+    {
+      "label": "mips32r2-little-gnu-double-image",
+      "name": "inspect_native_load_image",
+      "arguments": {},
+      "expect_success": true,
+      "oracle": {
+        "category": "image",
+        "fixture": "mips32r2-little-gnu-double"
+      },
+      "reference_evidence": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/field-tests/upstream-mips-recordless-2026-12-06/mcp-gnu-regression/mips32r2-little-gnu-double-image.evidence.json"
+    },
+    {
+      "label": "mips32r2-little-gnu-double-close",
+      "name": "close_binary",
+      "arguments": {},
+      "expect_success": true
+    },
+    {
+      "label": "mips32r2-big-gnu-fpxx-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-mips-historical-mh3zodyp/gnu/mips32r2-big-gnu-fpxx.elf",
+        "provider_id": "ghidra"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "open",
+        "fixture": "mips32r2-big-gnu-fpxx"
+      }
+    },
+    {
+      "label": "mips32r2-big-gnu-fpxx-return42-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x11000"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "mips32r2-big-gnu-fpxx",
+        "function": "return42"
+      },
+      "reference_evidence": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/field-tests/upstream-mips-recordless-2026-12-06/mcp-gnu-regression/mips32r2-big-gnu-fpxx-return42-instructions.evidence.json"
+    },
+    {
+      "label": "mips32r2-big-gnu-fpxx-return42-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x11000"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "pseudo",
+        "fixture": "mips32r2-big-gnu-fpxx",
+        "function": "return42"
+      },
+      "reference_evidence": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/field-tests/upstream-mips-recordless-2026-12-06/mcp-gnu-regression/mips32r2-big-gnu-fpxx-return42-pseudo.evidence.json"
+    },
+    {
+      "label": "mips32r2-big-gnu-fpxx-image",
+      "name": "inspect_native_load_image",
+      "arguments": {},
+      "expect_success": true,
+      "oracle": {
+        "category": "image",
+        "fixture": "mips32r2-big-gnu-fpxx"
+      },
+      "reference_evidence": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/field-tests/upstream-mips-recordless-2026-12-06/mcp-gnu-regression/mips32r2-big-gnu-fpxx-image.evidence.json"
+    },
+    {
+      "label": "mips32r2-big-gnu-fpxx-close",
+      "name": "close_binary",
+      "arguments": {},
+      "expect_success": true
+    }
+  ],
+  "target_executed": false,
+  "scope": "Representative positive regression for affected committed import modes",
+  "source_plan": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/field-tests/upstream-mips-recordless-2026-12-06/gnu-regression.plan.json"
+}

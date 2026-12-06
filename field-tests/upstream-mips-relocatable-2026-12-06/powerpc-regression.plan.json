@@ -1,0 +1,63 @@
+{
+  "runtime_root": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/rea-local/.cache/upstream-mips-relocatable-runtime-2026-12-06-attempt01",
+  "output_dir": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/field-tests/upstream-mips-relocatable-2026-12-06/mcp-powerpc-regression",
+  "environment": {
+    "GHIDRA_INSTALL_DIR": "/opt/homebrew/Cellar/ghidra/12.1.4/libexec",
+    "JAVA_HOME": "/opt/homebrew/Cellar/openjdk/27/libexec/openjdk.jdk/Contents/Home",
+    "REA_GHIDRA_STARTUP_TIMEOUT_MS": "330000",
+    "REA_MCP_MAX_RESPONSE_BYTES": "10485760"
+  },
+  "timeout_ms": 390000,
+  "steps": [
+    {
+      "label": "ppc32-be-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-mips-historical-0bm243gl/powerpc/ppc32-be.elf",
+        "provider_id": "ghidra"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "open",
+        "fixture": "ppc32-be"
+      }
+    },
+    {
+      "label": "ppc32-be-return42-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x11000"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "ppc32-be",
+        "function": "return42"
+      },
+      "reference_evidence": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/field-tests/upstream-mips-recordless-2026-12-06/mcp-powerpc-regression/ppc32-be-return42-instructions.evidence.json"
+    },
+    {
+      "label": "ppc32-be-return42-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x11000"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "pseudo",
+        "fixture": "ppc32-be",
+        "function": "return42"
+      },
+      "reference_evidence": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/field-tests/upstream-mips-recordless-2026-12-06/mcp-powerpc-regression/ppc32-be-return42-pseudo.evidence.json"
+    },
+    {
+      "label": "ppc32-be-close",
+      "name": "close_binary",
+      "arguments": {},
+      "expect_success": true
+    }
+  ],
+  "target_executed": false,
+  "scope": "Representative positive regression for affected committed import modes",
+  "source_plan": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/field-tests/upstream-mips-recordless-2026-12-06/powerpc-regression.plan.json"
+}

@@ -4,6 +4,25 @@ Open work on `main` following PR #1 and the field tests.
 
 ## Status
 
+- **Bounded MIPS relocatable objects integrated (2026-12-06, item62 partial):**
+  Modern-record ELF32 o32/MIPS32r2 ET_REL supports LE/BE hard, FPXX and private
+  preanalysis soft-float models with complete declaration coverage. Coordinates,
+  synthetic linkage and original/relocated bytes remain distinct; PARTIAL status
+  is explicitly not successful-pair proof.38 independent inputs qualify516 MCP
+  calls/463 Evidence/25 refusals,12 whole CLI pairs and all25 shared error pairs.
+  Seven direct compiler objects prove253 allocated relocation words,105 high/low
+  relationships and65 signed-low carries; every modified FileBytes hash is
+  independently recomputed. Deferred/unsupported controls retain unresolved words.
+  Snapshot/cache replay passes.299 tests pass/one Windows skip; relevant
+  build/fast/docs/format/knip/architecture/discovery/package gates pass
+  (209 tools/six prompts).96 existing-import regression calls preserve54 whole
+  Evidence records and one whole DOL refusal, including Arc's2518-instruction
+  reducer and exact Evidence ID. All final native lineages are empty;1982 live
+  runtime files match the frozen qualification. PIC/shared/MIPS16, older
+  explicit-ABI, recordless soft and full original prototypes/ISA remain open,
+  alongside broader upstream/Arc work. See
+  [qualification](field-tests/upstream-mips-relocatable-2026-12-06.md).
+
 - **Recordless legacy MIPS integrated (2026-12-06, item 62 partial / #77):**
   MIPS-I/MIPS32/MIPS32r2 ELF32 LE/BE executables can use the stock32 convention
   with explicitly inferred o32, captured OS/ABI identification0/0, completely
@@ -2215,7 +2234,15 @@ numbered defect was reproduced, and full Arc feature recovery remains open.
             dispatch is fixed as item77; selected existing import/Arc results and
             the installed-package gate are preserved. See
             [qualification](field-tests/upstream-mips-recordless-2026-12-06.md).
-      - [ ] Remaining MIPS older explicit-ABI, recordless soft-float, relocatable,
+      - [x] Bounded modern-record MIPS32r2/o32 ET_REL (2026-12-06): LE/BE
+            hard/FPXX/private-soft conventions, analysis-coordinate provenance,
+            original/modified byte distinction and honest unresolved relocation
+            statuses.516 MCP calls/463 Evidence,12 whole CLI pairs,25 complete
+            shared refusals, actual cache replay and299 tests/one Windows skip.
+            Independent complete modified-file hashes, existing import/Arc results
+            and package gate pass. See
+            [qualification](field-tests/upstream-mips-relocatable-2026-12-06.md).
+      - [ ] Remaining MIPS older explicit-ABI and recordless soft-float,
             PIC and MIPS16 shared-image lanes; full original prototypes and ISA
             conformance remain unqualified. Existing carved modern-MIPS partial
             declarations remain deliberately supported. The stripped leaf control

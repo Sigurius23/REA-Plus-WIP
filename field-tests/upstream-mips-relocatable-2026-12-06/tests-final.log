@@ -1,0 +1,70 @@
+
+> rea-agents@6.4.0 test:focused
+> node scripts/run-development-tests.mjs focused src/domain/binaryTarget.mips.test.ts src/ghidra/GhidraMipsProfile.test.ts src/ghidra/GhidraMipsGnuProfile.test.ts src/ghidra/GhidraMipsSoftProfile.test.ts src/ghidra/GhidraMipsLegacyProfile.test.ts src/ghidra/GhidraMipsRelocatableProfile.test.ts src/ghidra/GhidraProfileReplay.test.ts src/ghidra/GhidraMipsSoftFloat.test.ts src/ghidra/GhidraRiscvIntegration.test.ts src/ghidra/GhidraPowerPcIntegration.test.ts src/ghidra/GhidraDolIntegration.test.ts src/ghidra/GhidraProvider.behavior.test.ts tests/boundary/filesystem/mipsAbiFlags.test.ts tests/boundary/filesystem/mipsGnuAttributes.test.ts tests/boundary/providers/ghidra/ghidraLauncher.test.ts tests/boundary/providers/ghidra/ghidraClient.test.ts
+
+Focused tests: src/domain/binaryTarget.mips.test.ts, src/ghidra/GhidraMipsProfile.test.ts, src/ghidra/GhidraMipsGnuProfile.test.ts, src/ghidra/GhidraMipsSoftProfile.test.ts, src/ghidra/GhidraMipsLegacyProfile.test.ts, src/ghidra/GhidraMipsRelocatableProfile.test.ts, src/ghidra/GhidraProfileReplay.test.ts, src/ghidra/GhidraMipsSoftFloat.test.ts, src/ghidra/GhidraRiscvIntegration.test.ts, src/ghidra/GhidraPowerPcIntegration.test.ts, src/ghidra/GhidraDolIntegration.test.ts, src/ghidra/GhidraProvider.behavior.test.ts, tests/boundary/filesystem/mipsAbiFlags.test.ts, tests/boundary/filesystem/mipsGnuAttributes.test.ts, tests/boundary/providers/ghidra/ghidraLauncher.test.ts, tests/boundary/providers/ghidra/ghidraClient.test.ts
+
+   • turbo 2.11.7
+   • Running artifacts:skills
+   • Remote caching disabled
+
+metadata:check: cache hit, replaying logs 466d51d35c1ac2cf
+metadata:check: 
+metadata:check: > rea-agents@6.4.0 metadata:check
+metadata:check: > node scripts/generate-package-metadata.mjs --check
+metadata:check: 
+compile: cache hit, replaying logs 2045ed5ccefc4fac
+compile: 
+compile: > rea-agents@6.4.0 compile
+compile: > node scripts/clean-build-output.mjs && tsc -p tsconfig.build.json
+compile: 
+artifacts:skills: cache hit, replaying logs 62817e29a1663662
+artifacts:skills: 
+artifacts:skills: > rea-agents@6.4.0 artifacts:skills
+artifacts:skills: > node scripts/generate-skill-metadata.mjs
+artifacts:skills: 
+
+ Tasks:    3 successful, 3 total
+Cached:    3 cached, 3 total
+  Time:    496ms >>> FULL TURBO
+
+
+ RUN  v5.0.3 /Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/rea-local
+
+ ✓ |adapters| src/ghidra/GhidraMipsGnuProfile.test.ts (9 tests) 22ms
+ ✓ |adapters| src/ghidra/GhidraProvider.behavior.test.ts (44 tests) 223ms
+ ✓ |adapters| src/ghidra/GhidraMipsRelocatableProfile.test.ts (13 tests) 20ms
+ ✓ |adapters| src/ghidra/GhidraMipsLegacyProfile.test.ts (17 tests) 24ms
+ ✓ |adapters| src/ghidra/GhidraProfileReplay.test.ts (6 tests) 26ms
+ ✓ |adapters| src/ghidra/GhidraDolIntegration.test.ts (10 tests) 22ms
+ ✓ |adapters| src/ghidra/GhidraMipsSoftFloat.test.ts (9 tests) 22ms
+ ✓ |adapters| src/ghidra/GhidraPowerPcIntegration.test.ts (23 tests) 32ms
+ ✓ |adapters| src/ghidra/GhidraRiscvIntegration.test.ts (22 tests) 82ms
+ ✓ |adapters| src/ghidra/GhidraMipsSoftProfile.test.ts (15 tests) 5ms
+ ✓ |adapters| src/ghidra/GhidraMipsProfile.test.ts (19 tests) 9ms
+ ✓ |boundary| tests/boundary/filesystem/mipsAbiFlags.test.ts (43 tests) 66ms
+ ✓ |boundary| tests/boundary/filesystem/mipsGnuAttributes.test.ts (11 tests) 36ms
+ ✓ |boundary| tests/boundary/providers/ghidra/ghidraLauncher.test.ts (17 tests | 1 skipped) 9ms
+ ✓ |domain| src/domain/binaryTarget.mips.test.ts (7 tests) 3ms
+ ✓ |boundary| tests/boundary/providers/ghidra/ghidraClient.test.ts (35 tests) 11851ms
+   ✓ GhidraClient (11)
+     ✓ accepts an owned-socket result above the former 64 MiB ceiling 345ms
+     ✓ projects malformed startup as protocol 564ms
+     ✓ projects contradictory startup as protocol 562ms
+     ✓ projects future_id startup as protocol 564ms
+   ✓ GhidraClient startup lifecycle (2)
+     ✓ applies one startup deadline and removes the private runtime 473ms
+     ✓ cancels startup promptly and leaves no project or process 507ms
+   ✓ GhidraClient established requests (2)
+     ✓ cancels queued work and stops active provider work on cancellation 614ms
+   ✓ Ghidra launcher rollback ownership (2)
+     ✓ retains the original process and runtime roots after ownership manifest write failure until cleanup succeeds 1682ms
+     ✓ retains the original process and runtime roots after cancellation after process creation until cleanup succeeds 1149ms
+   ✓ retains spawned rollback-discovered foreign detached processes and runtime roots across later closes 2338ms
+   ✓ retains injected rollback-discovered foreign detached processes and runtime roots across later closes 1295ms
+
+ Test Files  16 passed (16)
+      Tests  299 passed | 1 skipped (300)
+   Start at  17:03:03
+   Duration  16.23s (tests 61%, transform 20%, import 18%, worker 1%)
+

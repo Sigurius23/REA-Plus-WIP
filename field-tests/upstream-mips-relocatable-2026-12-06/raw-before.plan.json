@@ -1,0 +1,170 @@
+{
+  "runtime_root": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/rea-local/.cache/upstream-mips-recordless-runtime-2026-12-06-attempt02",
+  "output_dir": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/field-tests/upstream-mips-relocatable-2026-12-06/mcp-raw-before",
+  "environment": {
+    "GHIDRA_INSTALL_DIR": "/opt/homebrew/Cellar/ghidra/12.1.4/libexec",
+    "JAVA_HOME": "/opt/homebrew/Cellar/openjdk/27/libexec/openjdk.jdk/Contents/Home",
+    "REA_GHIDRA_STARTUP_TIMEOUT_MS": "330000",
+    "REA_MCP_MAX_RESPONSE_BYTES": "10485760"
+  },
+  "timeout_ms": 390000,
+  "steps": [
+    {
+      "label": "canonical-x86_64-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-recordless-history-7vvwkcrz/raw-x86_64.bin",
+        "format": "raw-binary",
+        "provider_id": "ghidra",
+        "architecture": "x86_64",
+        "load_address": "0x140000000",
+        "entry_point": "0x140000010"
+      },
+      "expect_success": true,
+      "expect_input_valid": true,
+      "oracle": {
+        "category": "open",
+        "fixture": "x86_64.bin",
+        "selection": {
+          "load_address": "0x140000000",
+          "entry_point": "0x140000010"
+        }
+      }
+    },
+    {
+      "label": "canonical-x86_64-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x140000010"
+      },
+      "expect_success": true,
+      "expect_input_valid": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "x86_64.bin",
+        "selection": {
+          "load_address": "0x140000000",
+          "entry_point": "0x140000010"
+        }
+      }
+    },
+    {
+      "label": "canonical-x86_64-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x140000010"
+      },
+      "expect_success": true,
+      "expect_input_valid": true,
+      "oracle": {
+        "category": "pseudo",
+        "fixture": "x86_64.bin",
+        "selection": {
+          "load_address": "0x140000000",
+          "entry_point": "0x140000010"
+        }
+      }
+    },
+    {
+      "label": "canonical-x86_64-image",
+      "name": "inspect_native_load_image",
+      "arguments": {},
+      "expect_success": true,
+      "expect_input_valid": true,
+      "oracle": {
+        "category": "image",
+        "fixture": "x86_64.bin",
+        "selection": {
+          "load_address": "0x140000000",
+          "entry_point": "0x140000010"
+        }
+      }
+    },
+    {
+      "label": "canonical-x86_64-close",
+      "name": "close_binary",
+      "arguments": {},
+      "expect_success": true
+    },
+    {
+      "label": "canonical-m68k-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-recordless-history-7vvwkcrz/raw-m68k.bin",
+        "format": "raw-binary",
+        "provider_id": "ghidra",
+        "architecture": "m68k",
+        "load_address": "0x200000",
+        "entry_point": "0x200010"
+      },
+      "expect_success": true,
+      "expect_input_valid": true,
+      "oracle": {
+        "category": "open",
+        "fixture": "m68k.bin",
+        "selection": {
+          "load_address": "0x200000",
+          "entry_point": "0x200010"
+        }
+      }
+    },
+    {
+      "label": "canonical-m68k-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x200010"
+      },
+      "expect_success": true,
+      "expect_input_valid": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "m68k.bin",
+        "selection": {
+          "load_address": "0x200000",
+          "entry_point": "0x200010"
+        }
+      }
+    },
+    {
+      "label": "canonical-m68k-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x200010"
+      },
+      "expect_success": true,
+      "expect_input_valid": true,
+      "oracle": {
+        "category": "pseudo",
+        "fixture": "m68k.bin",
+        "selection": {
+          "load_address": "0x200000",
+          "entry_point": "0x200010"
+        }
+      }
+    },
+    {
+      "label": "canonical-m68k-image",
+      "name": "inspect_native_load_image",
+      "arguments": {},
+      "expect_success": true,
+      "expect_input_valid": true,
+      "oracle": {
+        "category": "image",
+        "fixture": "m68k.bin",
+        "selection": {
+          "load_address": "0x200000",
+          "entry_point": "0x200010"
+        }
+      }
+    },
+    {
+      "label": "canonical-m68k-close",
+      "name": "close_binary",
+      "arguments": {},
+      "expect_success": true
+    }
+  ],
+  "target_executed": false,
+  "scope": "Representative positive regression for affected committed import modes",
+  "source_plan": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/field-tests/upstream-raw-images-2026-12-02/mcp-raw-final.plan.json"
+}

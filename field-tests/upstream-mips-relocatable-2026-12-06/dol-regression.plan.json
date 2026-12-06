@@ -1,0 +1,262 @@
+{
+  "runtime_root": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/rea-local/.cache/upstream-mips-relocatable-runtime-2026-12-06-attempt01",
+  "output_dir": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/field-tests/upstream-mips-relocatable-2026-12-06/mcp-dol-regression",
+  "environment": {
+    "GHIDRA_INSTALL_DIR": "/opt/homebrew/Cellar/ghidra/12.1.4/libexec",
+    "JAVA_HOME": "/opt/homebrew/Cellar/openjdk/27/libexec/openjdk.jdk/Contents/Home",
+    "REA_GHIDRA_STARTUP_TIMEOUT_MS": "330000",
+    "REA_MCP_MAX_RESPONSE_BYTES": "10485760"
+  },
+  "timeout_ms": 390000,
+  "steps": [
+    {
+      "label": "dol-sparse-bss-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-mips-historical-0bm243gl/dol/dol-sparse-bss.dol",
+        "format": "gamecube-dol",
+        "provider_id": "ghidra"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "open",
+        "fixture": "dol-sparse-bss"
+      }
+    },
+    {
+      "label": "dol-sparse-bss-image",
+      "name": "inspect_native_load_image",
+      "arguments": {},
+      "expect_success": true,
+      "oracle": {
+        "category": "image",
+        "fixture": "dol-sparse-bss"
+      },
+      "reference_evidence": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/field-tests/upstream-mips-recordless-2026-12-06/mcp-dol-regression/dol-sparse-bss-image.evidence.json"
+    },
+    {
+      "label": "dol-sparse-bss-entry-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x80003134"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "entry-instructions",
+        "fixture": "dol-sparse-bss"
+      },
+      "reference_evidence": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/field-tests/upstream-mips-recordless-2026-12-06/mcp-dol-regression/dol-sparse-bss-entry-instructions.evidence.json"
+    },
+    {
+      "label": "dol-sparse-bss-entry-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x80003134"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "entry-pseudo",
+        "fixture": "dol-sparse-bss"
+      },
+      "reference_evidence": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/field-tests/upstream-mips-recordless-2026-12-06/mcp-dol-regression/dol-sparse-bss-entry-pseudo.evidence.json"
+    },
+    {
+      "label": "dol-sparse-bss-text0-bytes",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x80003100",
+        "length": 108
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "bytes",
+        "fixture": "dol-sparse-bss",
+        "section_kind": "text",
+        "section_index": 0
+      },
+      "reference_evidence": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/field-tests/upstream-mips-recordless-2026-12-06/mcp-dol-regression/dol-sparse-bss-text0-bytes.evidence.json"
+    },
+    {
+      "label": "dol-sparse-bss-text0-first-offset",
+      "name": "address_to_file_offset",
+      "arguments": {
+        "address": "0x80003100"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "offset",
+        "fixture": "dol-sparse-bss",
+        "expected_offset": 512
+      },
+      "reference_evidence": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/field-tests/upstream-mips-recordless-2026-12-06/mcp-dol-regression/dol-sparse-bss-text0-first-offset.evidence.json"
+    },
+    {
+      "label": "dol-sparse-bss-text0-last-offset",
+      "name": "address_to_file_offset",
+      "arguments": {
+        "address": "0x8000316b"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "offset",
+        "fixture": "dol-sparse-bss",
+        "expected_offset": 619
+      },
+      "reference_evidence": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/field-tests/upstream-mips-recordless-2026-12-06/mcp-dol-regression/dol-sparse-bss-text0-last-offset.evidence.json"
+    },
+    {
+      "label": "dol-sparse-bss-text6-bytes",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x800040a0",
+        "length": 8
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "bytes",
+        "fixture": "dol-sparse-bss",
+        "section_kind": "text",
+        "section_index": 6
+      },
+      "reference_evidence": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/field-tests/upstream-mips-recordless-2026-12-06/mcp-dol-regression/dol-sparse-bss-text6-bytes.evidence.json"
+    },
+    {
+      "label": "dol-sparse-bss-text6-first-offset",
+      "name": "address_to_file_offset",
+      "arguments": {
+        "address": "0x800040a0"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "offset",
+        "fixture": "dol-sparse-bss",
+        "expected_offset": 1280
+      },
+      "reference_evidence": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/field-tests/upstream-mips-recordless-2026-12-06/mcp-dol-regression/dol-sparse-bss-text6-first-offset.evidence.json"
+    },
+    {
+      "label": "dol-sparse-bss-text6-last-offset",
+      "name": "address_to_file_offset",
+      "arguments": {
+        "address": "0x800040a7"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "offset",
+        "fixture": "dol-sparse-bss",
+        "expected_offset": 1287
+      },
+      "reference_evidence": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/field-tests/upstream-mips-recordless-2026-12-06/mcp-dol-regression/dol-sparse-bss-text6-last-offset.evidence.json"
+    },
+    {
+      "label": "dol-sparse-bss-data0-bytes",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x80005000",
+        "length": 16
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "bytes",
+        "fixture": "dol-sparse-bss",
+        "section_kind": "data",
+        "section_index": 0
+      },
+      "reference_evidence": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/field-tests/upstream-mips-recordless-2026-12-06/mcp-dol-regression/dol-sparse-bss-data0-bytes.evidence.json"
+    },
+    {
+      "label": "dol-sparse-bss-data0-first-offset",
+      "name": "address_to_file_offset",
+      "arguments": {
+        "address": "0x80005000"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "offset",
+        "fixture": "dol-sparse-bss",
+        "expected_offset": 1792
+      },
+      "reference_evidence": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/field-tests/upstream-mips-recordless-2026-12-06/mcp-dol-regression/dol-sparse-bss-data0-first-offset.evidence.json"
+    },
+    {
+      "label": "dol-sparse-bss-data0-last-offset",
+      "name": "address_to_file_offset",
+      "arguments": {
+        "address": "0x8000500f"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "offset",
+        "fixture": "dol-sparse-bss",
+        "expected_offset": 1807
+      },
+      "reference_evidence": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/field-tests/upstream-mips-recordless-2026-12-06/mcp-dol-regression/dol-sparse-bss-data0-last-offset.evidence.json"
+    },
+    {
+      "label": "dol-sparse-bss-data10-bytes",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x80005020",
+        "length": 8
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "bytes",
+        "fixture": "dol-sparse-bss",
+        "section_kind": "data",
+        "section_index": 10
+      },
+      "reference_evidence": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/field-tests/upstream-mips-recordless-2026-12-06/mcp-dol-regression/dol-sparse-bss-data10-bytes.evidence.json"
+    },
+    {
+      "label": "dol-sparse-bss-data10-first-offset",
+      "name": "address_to_file_offset",
+      "arguments": {
+        "address": "0x80005020"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "offset",
+        "fixture": "dol-sparse-bss",
+        "expected_offset": 2304
+      },
+      "reference_evidence": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/field-tests/upstream-mips-recordless-2026-12-06/mcp-dol-regression/dol-sparse-bss-data10-first-offset.evidence.json"
+    },
+    {
+      "label": "dol-sparse-bss-data10-last-offset",
+      "name": "address_to_file_offset",
+      "arguments": {
+        "address": "0x80005027"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "offset",
+        "fixture": "dol-sparse-bss",
+        "expected_offset": 2311
+      },
+      "reference_evidence": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/field-tests/upstream-mips-recordless-2026-12-06/mcp-dol-regression/dol-sparse-bss-data10-last-offset.evidence.json"
+    },
+    {
+      "label": "dol-sparse-bss-bss-offset",
+      "name": "address_to_file_offset",
+      "arguments": {
+        "address": "0x80004ff0"
+      },
+      "expect_success": false,
+      "oracle": {
+        "category": "bss-refusal",
+        "fixture": "dol-sparse-bss"
+      },
+      "reference_reply": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/field-tests/upstream-mips-recordless-2026-12-06/mcp-dol-regression/dol-sparse-bss-bss-offset.reply.json"
+    },
+    {
+      "label": "dol-sparse-bss-close",
+      "name": "close_binary",
+      "arguments": {},
+      "expect_success": true
+    }
+  ],
+  "target_executed": false,
+  "scope": "Representative positive regression for affected committed import modes",
+  "source_plan": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/field-tests/upstream-mips-recordless-2026-12-06/dol-regression.plan.json"
+}

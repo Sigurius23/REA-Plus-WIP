@@ -1,0 +1,48 @@
+{
+  "review_date": "2026-12-06",
+  "scope": "Source-only primary references; exact installed source member hashes are in source-pins.json. No native run or target execution.",
+  "sources": [
+    {
+      "url": "https://raw.githubusercontent.com/llvm/llvm-project/llvmorg-20.1.8/lld/ELF/Arch/Mips.cpp",
+      "pin": "llvmorg-20.1.8; getImplicitAddend and relocate",
+      "supports": "Ordinary32-bit in-place addend sign extension, R_MIPS_32 word write, low16 writes and0x8000 HI16 carry. This is primary linker implementation evidence, not proof Ghidra applied a particular input correctly."
+    },
+    {
+      "url": "https://gnu.googlesource.com/binutils-gdb/+/56119ffba54ea99aed55aed353725346558b2696/bfd/elfxx-mips.c",
+      "pin": "Commit56119ffba54ea99aed55aed353725346558b2696; indexed primary text retrieved, full-page open unavailable",
+      "supports": "BFD combines HI16 shifted left16 with sign-extended LO16 and scans ahead for a matching low relocation. Provider grouping is independently read from installed Ghidra source."
+    },
+    {
+      "url": "https://refspecs.linuxfoundation.org/elf/mipsabi.pdf",
+      "pin": "MIPS ABI processor supplement, indexed relocation section4-17; official full fetch blocked",
+      "limitation": "Classic normative text describes in-place ELF32 REL and strict adjacent HI16/LO16 pairing. Current producer/importer implementation rules are less strict; no universal adjacent-pair requirement is inferred from this unavailable full document."
+    },
+    {
+      "path": "/opt/homebrew/Cellar/ghidra/12.1.4/libexec/Ghidra/Processors/MIPS/lib/MIPS-src.zip",
+      "members": [
+        "ghidra/app/util/bin/format/elf/relocation/MIPS_ElfRelocationHandler.java",
+        "ghidra/app/util/bin/format/elf/relocation/MIPS_ElfRelocationContext.java"
+      ],
+      "supports": "Exact provider formulas, same-symbol pending high processing, raw result statuses, dangling high error bookmarks and fabricated section GOT/GP fallback."
+    },
+    {
+      "path": "/opt/homebrew/Cellar/ghidra/12.1.4/libexec/Ghidra/Features/Base/lib/Base-src.zip",
+      "members": [
+        "ghidra/app/util/opinion/ElfProgramBuilder.java",
+        "ghidra/app/util/bin/format/elf/relocation/AbstractElfRelocationHandler.java",
+        "ghidra/app/util/bin/format/elf/relocation/ElfRelocationHandler.java"
+      ],
+      "supports": "Aligned arbitrary section placement, artificial EXTERNAL block, source-relative relocation addresses, recorded status and separate error bookmark/log behavior."
+    },
+    {
+      "path": "/opt/homebrew/Cellar/ghidra/12.1.4/libexec/Ghidra/Framework/SoftwareModeling/lib/SoftwareModeling-src.zip",
+      "member": "ghidra/program/database/mem/FileBytes.java",
+      "supports": "Original immutable bytes and layered modified bytes are distinct private database views."
+    },
+    {
+      "path": "/opt/homebrew/Cellar/ghidra/12.1.4/libexec/Ghidra/Processors/MIPS/data/languages/mips.sinc",
+      "pin": "Abs26 constructor near line912, hash retained in source-pins.json",
+      "supports": "Decoded standard jump target uses upper address bits from instructionPC+4 plus the shifted26-bit field. Low-field relocation agreement alone is insufficient."
+    }
+  ]
+}

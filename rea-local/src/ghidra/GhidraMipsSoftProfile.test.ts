@@ -120,7 +120,7 @@ describe("private MIPS soft-float declaration policy", () => {
   it.each([
     [{ flags: 0x70001003 }, {}, "additional header flags"],
     [{ flags: 0x70001081 }, {}, "additional header flags"],
-    [{ type: 1 }, {}, "ET_EXEC"],
+    [{ type: 3 }, {}, "shared images"],
     [{ elfClass: 64 }, {}, "ELF32"],
     [
       { limitations: ["Uncaptured section headers remain unknown."] },

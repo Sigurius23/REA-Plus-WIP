@@ -28,6 +28,49 @@ URLs, use accounts/profiles, submit requests to its services, or collect live
 UI/runtime behavior.** Owned source fixtures were compiled/analyzed and, where explicitly stated,
 replayed inside the bounded emulator; they were never launched as host programs. The earlier HeyClicky UI permission does not authorize Arc execution.
 
+## Latest MIPS relocatable objects (completed 2026-12-06)
+
+Read `field-tests/upstream-mips-relocatable-2026-12-06.md` and the final receipts.
+Frozen38-input receipt SHA:
+`5493efcf654915ea9565067d0e01088f70d74c5a56e3d178babccfa19f583b3c`.
+Runtime: `rea-local/.cache/upstream-mips-relocatable-runtime-2026-12-06-attempt01`,
+1982 files; source parent `2669d44e1c87f169c9ddba6058a64d175fd1d324`.
+
+New type1 lane: ELF32 LE/BE, modern ABIv0/o32/MIPS32r2, captured identification0/0,
+complete ABI/GNU inspection and only optional NOREORDER. Hard/FPXX uses stock32;
+soft uses the existing preanalysis private convention. No Java bridge change.
+Addresses are analysis coordinates; EXTERNAL/GOT/GP can be synthetic. Original
+objects stay unchanged on disk; modified private FileBytes/memory are distinct.
+PARTIAL HI16 can remain dangling, and status alone does not establish a correct
+link. Source/readback/loader observations and unknown runtime bindings stay separate.
+
+Seven baselines are direct Clang objects (no linking, wrapper or reassembly).
+Independent readback:38 files,266 function slices,1467 relocation records,7 GNU
+sources. Main qualification:516 MCP calls/463 Evidence/25 refusals,253 allocated
+relocation words,105 high/low relationships and65 signed-low carries. All49
+function byte ranges and entire modified FileBytes hashes match independent
+relocation recomputation. Complete decoded R26 targets include region/alignment.
+Dangling/unsupported controls preserve original unresolved words; no success is
+inferred from PARTIAL. Raw relocation byte fields can be null, so explicit memory
+reads and original input bytes supply the stronger proof. Prototype inference
+can remain incomplete and raw pseudocode is preserved without semantic rewriting.
+
+CLI37calls:12 whole Evidence pairs/all25 complete shared error pairs pass.
+Snapshot61 Evidence/one actual primitive-cache entry/zero workflow entries;
+explicit observed-document replay passes.299 focused tests pass/one Windows skip;
+all relevant source/docs/package gates pass (209tools/six prompts).1982 live
+runtime files equal the frozen files.96 representative regression calls preserve
+54 whole Evidence records and one complete DOL BSS-offset refusal; Arc's whole
+Evidence ID and all2518 instructions are unchanged.14 selected-source readbacks
+pass. All final native lineages are verified empty. Source/docs/full captures
+are sealed by snapshot-manifest.json; local binary/cache/project files and three
+intentional exclusions remain outside Git. Existing evidence is preserved.
+
+Continue item62 with PIC/shared/MIPS16 or another inspector/workflow slice.
+Older explicit-ABI, recordless soft-float, full ISA/ABI/prototype recovery and
+broader upstream additions remain unqualified. Full Arc persistence/features and
+Client unknown revision3 stay open. Preserve the offline authority boundary.
+
 ## Latest recordless legacy MIPS (completed 2026-12-06)
 
 Read `field-tests/upstream-mips-recordless-2026-12-06.md` and the final receipts.
@@ -66,7 +109,8 @@ runtime on those same paths. Every final native lineage is verified empty.
 The final UTF-8 snapshot seals sources/docs/captures; local binaries/caches and
 three intentional exclusions remain outside Git. Existing evidence is preserved.
 
-Continue item62 with relocatable/PIC/shared MIPS or the next inspector/workflow
+Relocatable MIPS is now qualified above. Continue item62 with PIC/shared MIPS
+or the next inspector/workflow
 slice. Older explicit-ABI and recordless soft-float remain unqualified. Full Arc
 persistence/features and Client unknown revision3 remain open. Keep offline
 Arc authority above; do not launch the app/helpers or use profiles/services.

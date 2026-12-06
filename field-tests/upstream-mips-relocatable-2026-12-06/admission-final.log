@@ -1,0 +1,38 @@
+{"fixture":"mips32r2-little-hard-rel","expected":true,"accepts":true,"reason":null}
+{"fixture":"mips32r2-little-soft-rel","expected":true,"accepts":true,"reason":null}
+{"fixture":"mips32r2-little-fpxx-rel","expected":true,"accepts":true,"reason":null}
+{"fixture":"mips32r2-big-hard-rel","expected":true,"accepts":true,"reason":null}
+{"fixture":"mips32r2-big-soft-rel","expected":true,"accepts":true,"reason":null}
+{"fixture":"mips32r2-big-fpxx-rel","expected":true,"accepts":true,"reason":null}
+{"fixture":"mips32r2-little-soft-longcalls-rel","expected":true,"accepts":true,"reason":null}
+{"fixture":"mips32r2-little-hard-rel-noreorder-zero","expected":true,"accepts":true,"reason":null}
+{"fixture":"mips32r2-little-rel-gnu-hard-matching","expected":true,"accepts":true,"reason":null}
+{"fixture":"mips32r2-little-rel-gnu-soft-matching","expected":true,"accepts":true,"reason":null}
+{"fixture":"mips32r2-little-rel-gnu-soft-neutral","expected":true,"accepts":true,"reason":null}
+{"fixture":"mips32r2-little-rel-unknown-low-bit","expected":false,"accepts":false,"reason":"The MIPS relocatable convention has unqualified additional header flags 0x80; PIC/CPIC and other loader modes need separate qualification."}
+{"fixture":"mips32r2-little-rel-pic","expected":false,"accepts":false,"reason":"The MIPS relocatable convention has unqualified additional header flags 0x2; PIC/CPIC and other loader modes need separate qualification."}
+{"fixture":"mips32r2-little-rel-fp64-header","expected":false,"accepts":false,"reason":"EF_MIPS_FP64 requires separate verification of 64-bit floating-point register semantics in this Ghidra lane."}
+{"fixture":"mips32r2-little-rel-nan2008","expected":false,"accepts":false,"reason":"EF_MIPS_NAN2008 requires separate verification of NaN encoding semantics in this Ghidra lane."}
+{"fixture":"mips32r2-little-rel-abi-zero","expected":false,"accepts":false,"reason":"This Ghidra MIPS lane requires an explicit o32 ABI; unspecified, n32 and EABI targets remain unsupported."}
+{"fixture":"mips32r2-little-rel-other-isa","expected":false,"accepts":false,"reason":"This Ghidra MIPS lane requires EF_MIPS_ARCH_32R2; other ISA revisions need separate verification."}
+{"fixture":"mips32r2-little-rel-abi-record-version-1","expected":false,"accepts":false,"reason":"This Ghidra MIPS lane requires ABI flags version 0; newer record semantics are unsupported."}
+{"fixture":"mips32r2-little-rel-abi-record-gpr_size-2","expected":false,"accepts":false,"reason":"This Ghidra MIPS lane requires 32-bit GPRs and no CPR2; other register modes need separate verification."}
+{"fixture":"mips32r2-little-rel-abi-record-cpr1_size-1","expected":false,"accepts":false,"reason":"This Ghidra MIPS lane requires double/FPXX with 32-bit CPR1 or soft-float without CPR1; single/FP64, unspecified and conflicting register modes need separate verification."}
+{"fixture":"mips32r2-little-rel-abi-record-cpr2_size-1","expected":false,"accepts":false,"reason":"This Ghidra MIPS lane requires 32-bit GPRs and no CPR2; other register modes need separate verification."}
+{"fixture":"mips32r2-little-rel-abi-record-fp_abi-6","expected":false,"accepts":false,"reason":"This Ghidra MIPS lane requires double/FPXX with 32-bit CPR1 or soft-float without CPR1; single/FP64, unspecified and conflicting register modes need separate verification."}
+{"fixture":"mips32r2-little-rel-abi-record-flags1-2","expected":false,"accepts":false,"reason":"MIPS ABI flags contain unsupported general flags."}
+{"fixture":"mips32r2-little-rel-abi-record-flags2-1","expected":false,"accepts":false,"reason":"MIPS ABI flags contain unsupported general flags."}
+{"fixture":"mips32r2-little-rel-abi-record-isa_revision-1","expected":false,"accepts":false,"reason":"MIPS ABI flags must agree with the declared MIPS32r2 ISA."}
+{"fixture":"mips32r2-little-rel-et-dyn","expected":false,"accepts":false,"reason":"This Ghidra MIPS lane supports ET_EXEC and bounded modern-record ET_REL; shared images and PSP PRX need separate load verification."}
+{"fixture":"mips32r2-little-rel-osabi-3","expected":false,"accepts":false,"reason":"The MIPS relocatable convention requires captured EI_OSABI/EI_ABIVERSION zero; omitted or other ABI-identification declarations remain unqualified."}
+{"fixture":"mips32r2-little-rel-abi-version-1","expected":false,"accepts":false,"reason":"The MIPS relocatable convention requires captured EI_OSABI/EI_ABIVERSION zero; omitted or other ABI-identification declarations remain unqualified."}
+{"fixture":"mips32r2-little-rel-abi-version-3","expected":false,"accepts":false,"reason":"The MIPS relocatable convention requires captured EI_OSABI/EI_ABIVERSION zero; omitted or other ABI-identification declarations remain unqualified."}
+{"fixture":"mips32r2-little-rel-partial-section-table","expected":false,"accepts":false,"reason":"MIPS ET_REL requires an inspected modern ABI-flags record; GNU declarations or an absent/uninspected record do not supply a relocatable ABI convention."}
+{"fixture":"mips32r2-little-rel-no-modern-record-type","expected":false,"accepts":false,"reason":"MIPS ET_REL requires an inspected modern ABI-flags record; GNU declarations or an absent/uninspected record do not supply a relocatable ABI convention."}
+{"fixture":"mips32r2-little-rel-compressed-abi","expected":false,"accepts":false,"reason":"Cannot open artifact: MIPS ABI section header 16 at file offset 35280 declares SHF_COMPRESSED (section flags 0x802), payload offset 33448, declared size 24; decoded ABI declarations are unavailable without qualified decompression, including when a program-header ABI record is also present"}
+{"fixture":"mips32r2-little-rel-gnu-conflict-hard-soft","expected":false,"accepts":false,"reason":"GNU MIPS floating-point ABI conflicts with the separate modern ABI-flags record; both source declarations remain retained."}
+{"fixture":"mips32r2-little-rel-gnu-conflict-soft-hard","expected":false,"accepts":false,"reason":"GNU MIPS floating-point ABI conflicts with the separate modern ABI-flags record; both source declarations remain retained."}
+{"fixture":"mips32r2-little-rel-gnu-unknown","expected":false,"accepts":false,"reason":"MIPS GNU attribute source at 35400 is not qualified: Unknown GNU attribute tag is preserved; no compatibility or comprehension rule is assumed"}
+{"fixture":"mips32r2-little-rel-partial-gnu-source","expected":false,"accepts":false,"reason":"MIPS GNU attribute source at 36678 is not qualified: Declared attribute source extends beyond the captured file; digest covers sourceBytes only"}
+{"fixture":"mips32r2-little-rel-deferred-relocation","expected":true,"accepts":true,"reason":null}
+{"fixture":"mips32r2-little-rel-unsupported-relocation","expected":true,"accepts":true,"reason":null}

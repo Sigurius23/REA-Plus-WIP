@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/field-tests/upstream-mips-relocatable-2026-12-06/verify_mcp.py", line 89, in <module>
+    e=read(dest/(label+'.evidence.json'));verify_profile(e,f);r=e['normalized_result'];key=f['id']
+                                          ~~~~~~~~~~~~~~^^^^^
+  File "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/field-tests/upstream-mips-relocatable-2026-12-06/verify_mcp.py", line 81, in verify_profile
+    verify_attributes(p['mips_gnu_attributes'],f)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/field-tests/upstream-mips-relocatable-2026-12-06/verify_mcp.py", line 15, in verify_attributes
+    assert (actual['fileOffset'],actual['entryBytes'],actual['declared'],actual['examined'])==(t['offset'],framing,t['declared_entries'],t['available_complete_entries']),(f['id'],t,actual)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('mips32r2-little-hard-rel', {'kind': 'program', 'offset': 0, 'entry_bytes': 0, 'declared_entries': 0, 'available_complete_entries': 0, 'coverage': 'complete'}, {'kind': 'program', 'fileOffset': 0, 'entryBytes': 32, 'declared': 0, 'examined': 0, 'extendedNumbering': False})

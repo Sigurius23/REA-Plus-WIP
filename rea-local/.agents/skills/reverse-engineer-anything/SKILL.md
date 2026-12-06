@@ -65,7 +65,10 @@ explicit path or endpoint and do not need it.
   ABI-record lane, the bounded modern-record integer-register soft-float profile,
   or explicit-o32/MIPS32r2 GNU double/FPXX lane. The bounded older recordless
   ELF32 ET_EXEC profile records inferred o32 as an analysis assumption, never a
-  source declaration. Preserve GNU source coverage,
+  source declaration. Modern-record o32/MIPS32r2 `ET_REL` objects use a separate
+  profile: preserve analysis coordinates, synthetic externals and original versus
+  relocated bytes; PARTIAL status does not establish a resolved HI16 pair.
+  Preserve GNU source coverage,
   private-module commitments and FPXX register-width uncertainty. Encoded sections
   need qualified decoding; unspecified ABI, recordless soft-float and alternate
   loader modes remain separate qualifications. See the MIPS guide.
