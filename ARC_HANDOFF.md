@@ -28,6 +28,49 @@ URLs, use accounts/profiles, submit requests to its services, or collect live
 UI/runtime behavior.** Owned source fixtures were compiled/analyzed and, where explicitly stated,
 replayed inside the bounded emulator; they were never launched as host programs. The earlier HeyClicky UI permission does not authorize Arc execution.
 
+## Latest GNU-backed MIPS / compressed ELF fixes (completed 2026-12-05)
+
+Read `field-tests/upstream-mips-legacy-2026-12-05.md` and its final receipts.
+The immutable 63-fixture source receipt SHA is
+`ddb9e979451faaa2c9e9920878f5e14cf00c0929ed1d0ea491347fc833f45adb`.
+Frozen runtime: `rea-local/.cache/upstream-mips-legacy-runtime-2026-12-05-attempt01`,
+1,980 files, source parent `f89cfb6eb8f6c92bd3448b5a3efe07d07754b35a`.
+
+Shared ELF framing/traversal now owns lossless RISC-V/GNU sources. GNU4/8 and
+compound tag32 retain bytes, duplicates, unknowns and explicit coverage. The new
+lane requires explicit-o32/MIPS32r2 LE/BE ET_EXEC, complete declaration coverage,
+no modern ABI record and explicit GNU FP1/5; NOREORDER set/clear is qualified.
+The stock pin is a convention, and FPXX actual FPR width stays unknown. No
+inferred-o32 or soft-float/relocatable/shared mode is silently enabled.
+
+Confirmed item 76: MIPS ABI and RISC-V readers interpreted physical compressed
+SHT payloads as plain declarations. Both are fixed; encoded bytes/flags/ranges
+remain opaque or explicitly refused, and a PT alias cannot hide the SHT source.
+The old carved modern-MIPS partial-table exception is intact. The stripped leaf
+fixture has Listing instructions with `procedure:null`, no recovered function
+inventory and a measured nonexecutable segment; no CFG is fabricated.
+
+Final main plan `matrix-attempt02.plan.json`: 312 MCP calls, 230 Evidence,
+48 expected refusals (47 input admission plus one missing-function query).
+CLI 60 calls: 12 whole Evidence pairs and 48 whole shared error/diagnostic pairs.
+Public encoded-source plan 29 calls over 20 controls, plus 20 before/after reader
+proofs. Snapshot: 29 Evidence, one actual primitive-cache entry, zero workflow
+entries; explicit observed-document replay passes. 220 focused tests / 17 files
+and all relevant source/docs/package gates pass (209 tools/six prompts).
+All final native cleanup lineages are verified empty.
+
+Historical regressions preserve 124 RISC-V, 28 PowerPC, 15 DOL and one complete Arc
+reducer observation (2,518 instructions). Deleted temporary fixtures were
+rematerialized from exact immutable hex with SHA readback; only their selected
+source paths and dependent Evidence IDs change. Ordinary RISC-V profile/reader
+JSON and charges are unchanged. Arc keeps its saved input path and byte-for-byte
+reducer; its checkpoint source changes hit-to-cold after old cache removal, with
+only dependent digests changing. Base profile/key/bridge are unchanged.
+
+Continue item 62 with the remaining MIPS soft-float/relocation/legacy assumptions
+and processor/inspector/workflow gaps. Full Arc persistence/features and Client
+unknown revision 3 remain open. Keep the offline authority boundary above.
+
 ## Latest RISC-V attribute / RV32 ILP32 qualification (completed 2026-12-05)
 
 This bounded block is qualified. Continue the next item 62 slice described below.
@@ -72,7 +115,7 @@ Do not overwrite earlier captures or turn unavailable lineage into an empty
 claim. Disk space is restored (about 2.5 GiB during serial qualification);
 no evidence, research or frozen runtime was removed.
 
-After this bounded block, continue expanded MIPS and remaining processor /
+GNU-backed MIPS is now qualified above. Continue the remaining processor /
 inspector/workflow gaps in item 62. Full Arc persistence/features and Client
 unknown revision 3 remain open. Preserve the offline authority boundary above.
 
@@ -111,8 +154,8 @@ fresh-output run passes. DOL caller and double-store C return prototypes remain
 unknown; raw provider text equals the normalized text, so no projection bug is
 established. Source labels are oracle labels, not recovered DOL symbols.
 
-RISC-V attributes/RV32 soft-float are now qualified above. Continue item 62 with
-expanded MIPS and the remaining processor and inspector/workflow gaps. Full Arc
+RISC-V attributes/RV32 soft-float and GNU-backed MIPS are now qualified above.
+Continue the remaining processor and inspector/workflow gaps. Full Arc
 persistence/features and Client unknown revision 3 remain open. Preserve the
 offline Arc authority boundary above.
 

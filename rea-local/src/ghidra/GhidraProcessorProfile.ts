@@ -1,7 +1,13 @@
 import type { BinaryTarget } from "../domain/binaryTargetTypes.js";
 import type { GhidraLanguageOverride } from "../config/ghidraLanguageOverride.js";
 import type { JsonValue } from "../domain/jsonValue.js";
-import { ghidraMipsUnsupportedReason } from "./GhidraMipsProfile.js";
+import {
+  ghidraMipsUnsupportedReason,
+  isGhidraMipsGnuTarget,
+  ghidraMipsGnuLanguage,
+  ghidraMipsGnuLimitations,
+  ghidraMipsProfileParameters,
+} from "./GhidraMipsProfile.js";
 import {
   ghidraPspUnsupportedReason,
   isGhidraPspTarget,
@@ -37,10 +43,15 @@ export const ghidraProcessorUnsupportedReason = (
 export const isGhidraHeaderPinnedElfTarget = (target: BinaryTarget): boolean =>
   target.kind === "executable" &&
   target.format === "elf" &&
-  (target.architecture === "riscv" || target.architecture === "powerpc");
+  (target.architecture === "riscv" ||
+    target.architecture === "powerpc" ||
+    isGhidraMipsGnuTarget(target));
 
 interface GhidraHeaderPinnedElfProfile {
-  readonly languageSelection: "riscv-elf-header-v1" | "powerpc-elf-header-v1";
+  readonly languageSelection:
+    | "riscv-elf-header-v1"
+    | "powerpc-elf-header-v1"
+    | "mips-gnu-elf-declarations-v1";
   readonly language: Readonly<Required<GhidraLanguageOverride>>;
   readonly parameters: Readonly<Record<string, JsonValue>>;
   readonly limitations: readonly string[];
@@ -51,6 +62,17 @@ export const ghidraHeaderPinnedElfProfile = (
   target: BinaryTarget,
 ): GhidraHeaderPinnedElfProfile | undefined => {
   if (target.kind !== "executable" || target.format !== "elf") return undefined;
+  if (isGhidraMipsGnuTarget(target)) {
+    const language = ghidraMipsGnuLanguage(target);
+    return language === undefined
+      ? undefined
+      : {
+          languageSelection: "mips-gnu-elf-declarations-v1",
+          language,
+          parameters: ghidraMipsProfileParameters(target),
+          limitations: ghidraMipsGnuLimitations(target),
+        };
+  }
   if (target.architecture === "riscv") {
     const language = ghidraRiscvLanguageOverride(target);
     return language === undefined

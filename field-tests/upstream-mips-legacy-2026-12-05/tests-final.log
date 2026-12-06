@@ -1,0 +1,72 @@
+
+> rea-agents@6.4.0 test:focused
+> node scripts/run-development-tests.mjs focused src/domain/riscvAttributes.test.ts src/domain/mipsGnuAttributes.test.ts src/domain/riscvIsaDeclaration.test.ts src/domain/binaryTarget.mips.test.ts src/ghidra/GhidraMipsProfile.test.ts src/ghidra/GhidraMipsGnuProfile.test.ts src/ghidra/GhidraRiscvProfile.test.ts src/ghidra/GhidraRiscvIntegration.test.ts src/ghidra/GhidraPowerPcIntegration.test.ts src/ghidra/GhidraDolIntegration.test.ts tests/boundary/filesystem/mipsAbiFlags.test.ts tests/boundary/filesystem/mipsGnuAttributes.test.ts tests/boundary/filesystem/riscvAttributes.test.ts tests/composition/analysis-sessions/mips-identity.test.ts tests/boundary/mcp/compactInputSchemaMcp.test.ts tests/boundary/mcp/outputSchemaSemanticConstraints.test.ts tests/boundary/mcp/toolSchemaValidity.test.ts
+
+Focused tests: src/domain/riscvAttributes.test.ts, src/domain/mipsGnuAttributes.test.ts, src/domain/riscvIsaDeclaration.test.ts, src/domain/binaryTarget.mips.test.ts, src/ghidra/GhidraMipsProfile.test.ts, src/ghidra/GhidraMipsGnuProfile.test.ts, src/ghidra/GhidraRiscvProfile.test.ts, src/ghidra/GhidraRiscvIntegration.test.ts, src/ghidra/GhidraPowerPcIntegration.test.ts, src/ghidra/GhidraDolIntegration.test.ts, tests/boundary/filesystem/mipsAbiFlags.test.ts, tests/boundary/filesystem/mipsGnuAttributes.test.ts, tests/boundary/filesystem/riscvAttributes.test.ts, tests/composition/analysis-sessions/mips-identity.test.ts, tests/boundary/mcp/compactInputSchemaMcp.test.ts, tests/boundary/mcp/outputSchemaSemanticConstraints.test.ts, tests/boundary/mcp/toolSchemaValidity.test.ts
+
+   • turbo 2.11.7
+   • Running artifacts:skills, artifacts:mcp-catalog
+   • Remote caching disabled
+
+metadata:check: cache hit, replaying logs 031107553433e013
+metadata:check: 
+metadata:check: > rea-agents@6.4.0 metadata:check
+metadata:check: > node scripts/generate-package-metadata.mjs --check
+metadata:check: 
+compile: cache miss, executing 428417ed58143ae9
+compile: 
+compile: > rea-agents@6.4.0 compile
+compile: > node scripts/clean-build-output.mjs && tsc -p tsconfig.build.json
+compile: 
+artifacts:skills: cache miss, executing 375ae1fdd975ae48
+artifacts:mcp-catalog: cache miss, executing 8b835b5ab6fefbe3
+artifacts:skills: 
+artifacts:skills: > rea-agents@6.4.0 artifacts:skills
+artifacts:skills: > node scripts/generate-skill-metadata.mjs
+artifacts:skills: 
+artifacts:mcp-catalog: 
+artifacts:mcp-catalog: > rea-agents@6.4.0 artifacts:mcp-catalog
+artifacts:mcp-catalog: > node scripts/generate-mcp-tool-catalog.mjs
+artifacts:mcp-catalog: 
+
+ Tasks:    4 successful, 4 total
+Cached:    1 cached, 4 total
+  Time:    6.925s 
+
+
+ RUN  v5.0.3 /Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/rea-local
+
+ ✓ |adapters| src/ghidra/GhidraPowerPcIntegration.test.ts (23 tests) 30ms
+ ✓ |adapters| src/ghidra/GhidraRiscvIntegration.test.ts (22 tests) 33ms
+ ✓ |adapters| src/ghidra/GhidraDolIntegration.test.ts (10 tests) 25ms
+ ✓ |adapters| src/ghidra/GhidraMipsGnuProfile.test.ts (9 tests) 26ms
+ ✓ |adapters| src/ghidra/GhidraRiscvProfile.test.ts (19 tests) 6ms
+ ✓ |boundary| tests/boundary/filesystem/mipsAbiFlags.test.ts (43 tests) 83ms
+ ✓ |adapters| src/ghidra/GhidraMipsProfile.test.ts (19 tests) 10ms
+ ✓ |boundary| tests/boundary/filesystem/mipsGnuAttributes.test.ts (11 tests) 46ms
+ ✓ |boundary| tests/boundary/filesystem/riscvAttributes.test.ts (13 tests) 37ms
+ ✓ |domain| src/domain/riscvAttributes.test.ts (12 tests) 17ms
+ ✓ |domain| src/domain/mipsGnuAttributes.test.ts (7 tests) 3ms
+ ✓ |domain| src/domain/binaryTarget.mips.test.ts (6 tests) 1ms
+ ✓ |domain| src/domain/riscvIsaDeclaration.test.ts (9 tests) 1ms
+ ✓ |composition| tests/composition/analysis-sessions/mips-identity.test.ts (1 test) 12ms
+ ✓ |mcp-boundary| tests/boundary/mcp/toolSchemaValidity.test.ts (8 tests) 2365ms
+   ✓ MCP JSON Schema validity (2)
+     ✓ advertises valid input and output schemas for every canonical tool 709ms
+   ✓ MCP root input schemas (1)
+     ✓ advertises object roots while enforcing union requirements at runtime 1087ms
+   ✓ MCP process input JSON Schema (1)
+     ✓ advertises process strings without weakening terminal input 318ms
+ ✓ |mcp-boundary| tests/boundary/mcp/outputSchemaSemanticConstraints.test.ts (1 test) 85ms
+ ✓ |mcp-boundary| tests/boundary/mcp/compactInputSchemaMcp.test.ts (7 tests) 2717ms
+   ✓ MCP compact input schema profile (5)
+     ✓ advertises every tool input schema within the provider budget 528ms
+     ✓ keeps output schemas and tool descriptions identical to the default profile 883ms
+     ✓ keeps compact schemas valid and accepting canonical examples 792ms
+     ✓ retains parameter types and avoids client-side reference expansion 407ms
+
+ Test Files  17 passed (17)
+      Tests  220 passed (220)
+   Start at  19:15:30
+   Duration  7.51s (tests 40%, import 31%, transform 27%, worker 1%)
+

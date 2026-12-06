@@ -28,6 +28,11 @@ const attributeUnsupportedReason = (
   if (inspection === undefined) return null;
   const values = new Map<string, string>();
   for (const source of inspection.sources) {
+    if (
+      source.sectionFlags !== undefined &&
+      (BigInt(source.sectionFlags) & 0x800n) !== 0n
+    )
+      return `RISC-V attribute source at ${source.fileOffset} declares SHF_COMPRESSED; physical bytes are retained, but decoded declarations require separately qualified decompression.`;
     if (source.formatVersion !== null && source.formatVersion !== 0x41)
       return `RISC-V attribute format version ${source.formatVersion} is preserved but not qualified for this analysis profile.`;
     const malformed = source.issues.find((issue) => issue.kind === "malformed");

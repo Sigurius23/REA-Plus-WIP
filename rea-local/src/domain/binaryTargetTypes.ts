@@ -1,3 +1,4 @@
+import type { MipsGnuAttributesInspection } from "./mipsGnuAttributes.js";
 import type { RiscvAttributesInspection } from "./riscvAttributes.js";
 import type { RawBinaryAdmission } from "./rawBinary.js";
 import type { GamecubeDolAdmission } from "./gamecubeDolAdmission.js";
@@ -37,6 +38,8 @@ export interface ElfFamilyMetadata {
 
 /** MIPS declaration sources supplement the raw header without implying support. */
 export interface MipsElfMetadata extends ElfFamilyMetadata {
+  /** Undefined for a header-only observation; partial coverage never proves absence. */
+  readonly gnuAttributes?: MipsGnuAttributesInspection;
   /** Undefined until inspected; null means no ABI record was observed. */
   readonly abiFlags?: MipsAbiFlags | null;
   /** Unavailable declaration sources; missing records there remain unknown. */

@@ -117,7 +117,7 @@ describe("bounded Ghidra MIPS admission", () => {
     [{ flags: 0x60001001 }, "32R2"],
     [{ flags: 0x70001201 }, "EF_MIPS_FP64"],
     [{ flags: 0x70001401 }, "EF_MIPS_NAN2008"],
-    [{ abiFlags: null }, "inspected ABI"],
+    [{ abiFlags: null }, "inspected GNU"],
   ] satisfies [Partial<MipsElfMetadata>, string][])(
     "refuses an unverified MIPS interpretation %j",
     async (change, reason) => {

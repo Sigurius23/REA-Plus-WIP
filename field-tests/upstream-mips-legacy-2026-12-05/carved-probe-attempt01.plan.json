@@ -1,0 +1,62 @@
+{
+  "runtime_root": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/rea-local/.cache/upstream-mips-legacy-runtime-2026-12-05-attempt01",
+  "output_dir": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/field-tests/upstream-mips-legacy-2026-12-05/mcp-carved-probe-attempt01",
+  "environment": {
+    "GHIDRA_INSTALL_DIR": "/opt/homebrew/Cellar/ghidra/12.1.4/libexec",
+    "JAVA_HOME": "/opt/homebrew/Cellar/openjdk/27/libexec/openjdk.jdk/Contents/Home",
+    "REA_GHIDRA_STARTUP_TIMEOUT_MS": "330000",
+    "REA_MCP_MAX_RESPONSE_BYTES": "10485760"
+  },
+  "timeout_ms": 390000,
+  "steps": [
+    {
+      "label": "open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-mips-legacy-oracles-coci5ytu/mips32r2-little-modern-carved.elf",
+        "provider_id": "ghidra"
+      },
+      "expect_success": true
+    },
+    {
+      "label": "image",
+      "name": "inspect_native_load_image",
+      "arguments": {},
+      "expect_success": true
+    },
+    {
+      "label": "procedures",
+      "name": "list_procedures",
+      "arguments": {},
+      "expect_success": true
+    },
+    {
+      "label": "entry",
+      "name": "inspect_native_instruction",
+      "arguments": {
+        "address": "0x11000",
+        "decode_unlisted": true
+      },
+      "expect_success": true
+    },
+    {
+      "label": "delay",
+      "name": "inspect_native_instruction",
+      "arguments": {
+        "address": "0x11004",
+        "decode_unlisted": true
+      },
+      "expect_success": true
+    },
+    {
+      "label": "close",
+      "name": "close_binary",
+      "arguments": {},
+      "expect_success": true
+    }
+  ],
+  "oracle_receipt": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/field-tests/upstream-mips-legacy-2026-12-05/fixture-oracles.json",
+  "oracle_receipt_sha256": "ddb9e979451faaa2c9e9920878f5e14cf00c0929ed1d0ea491347fc833f45adb",
+  "snapshot": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/field-tests/upstream-mips-legacy-2026-12-05/gnu-hard-attempt01.snapshot.json",
+  "target_executed": false
+}

@@ -6,10 +6,10 @@ import { readRiscvElfAttributes } from "../../../src/application/RiscvElfAttribu
 import type { ElfFamilyMetadata } from "../../../src/domain/binaryTargetTypes.js";
 import {
   attributeInteger,
-  attributeSection,
   attributeString,
   concatenateAttributeBytes,
-} from "../../../src/domain/riscvAttributes.fixture.js";
+} from "../../../src/domain/elfAttributes.fixture.js";
+import { attributeSection } from "../../../src/domain/riscvAttributes.fixture.js";
 import { createTestTempDirectory } from "../../fixtures/temporaryDirectory.js";
 
 const digest = (bytes: Uint8Array) =>
@@ -246,3 +246,44 @@ describe("RISC-V ELF attribute file boundary", () => {
     expect(calls).toBe(30);
   });
 });
+
+it.each([true, false])(
+  "keeps encoded section bytes distinct from an uncompressed program alias, little=%s",
+  async (little) => {
+    const fixture = buildElf({ little });
+    const flagsOffset = fixture.sectionOffset + fixture.sectionSize + 8;
+    if (little) fixture.bytes.writeUInt32LE(0x800, flagsOffset);
+    else fixture.bytes.writeUInt32BE(0x800, flagsOffset);
+    const value = await inspect(fixture);
+    expect(value.status).toBe("partial");
+    expect(value.sources[0]).toMatchObject({
+      origin: { kind: "section", index: 1 },
+      sectionFlags: "2048",
+      parseStatus: "partial",
+      formatVersion: null,
+      vendors: [],
+      sha256: digest(fixture.payload),
+      capture: {
+        kind: "complete",
+        rawHex: Buffer.from(fixture.payload).toString("hex"),
+      },
+      issues: [
+        {
+          kind: "unqualified",
+          reason: expect.stringContaining("SHF_COMPRESSED"),
+        },
+      ],
+    });
+    expect(value.sources[1]).toMatchObject({
+      origin: { kind: "program", index: 0 },
+      parseStatus: "complete",
+      formatVersion: 65,
+    });
+    expect(value.sources[1]).not.toHaveProperty("sectionFlags");
+    const control = await inspect(buildElf({ little }));
+    expect(control.status).toBe("complete");
+    expect(control.sources.every((source) => !("sectionFlags" in source))).toBe(
+      true,
+    );
+  },
+);

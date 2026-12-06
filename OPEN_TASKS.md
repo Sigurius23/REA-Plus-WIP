@@ -4,6 +4,24 @@ Open work on `main` following PR #1 and the field tests.
 
 ## Status
 
+- **MIPS GNU declarations / encoded ELF source fixes integrated (2026-12-05, item 62 partial / #76):**
+  Typed GNU sources retain exact encodings, compound compatibility, unknowns,
+  duplicates and coverage. The new explicit-o32/MIPS32r2 GNU double/FPXX lane
+  pins the stock endian-matched convention while preserving unknown FPR width.
+  Fixed the confirmed MIPS/RISC-V compressed-section interpretation defects;
+  ordinary PT flags and existing carved modern-MIPS support remain distinct.
+  Independent 63-input readback and policy pass; 312 real MCP calls yield 230
+  Evidence / 48 expected refusals (47 admission, one missing-function query).
+  Twelve whole CLI/MCP Evidence pairs, all 48 complete refusal pairs, 29 public
+  encoding calls and actual primitive-cache replay pass. 220 tests / 17 files,
+  docs/fast/format/knip/architecture/discovery and the installed-package gate
+  (209 tools / six prompts) pass. 124 RISC-V, 28 PowerPC and 15 DOL observations
+  and Arc's complete 2,518-instruction reducer are preserved with only declared
+  temporary-path/checkpoint provenance changes. Final native lineages are empty.
+  Full prototype/ISA recovery, inferred-o32 legacy, soft-float and alternate
+  MIPS loader modes remain open. See
+  [qualification](field-tests/upstream-mips-legacy-2026-12-05.md).
+
 - **RISC-V attributes / RV32 soft-float integrated (2026-12-05, item 62 partial):**
   Typed section/program sources retain exact bytes/ULEBs, duplicates and partial
   coverage. An owned data-only module pins stock Ghidra12.1.4 resources for
@@ -2139,11 +2157,20 @@ numbered defect was reproduced, and full Arc feature recovery remains open.
             outside the qualified profiles. Original ABI and complete caller return
             typing remain unresolved; the observed prototype inference is not
             established as an REA+ projection bug.
-      - [ ] Expanded MIPS legacy/attribute, soft-float, relocatable and MIPS16
-            shared-image lanes. Existing qualified carved-MIPS partial declarations
-            remain explicit and supported; the suspected coverage bug was reviewed
-            and was intentional documented behavior, so no tightening was applied.
-            Upstream raw ARM remains A32; Cortex-M/Thumb is not established.
+      - [x] Typed GNU MIPS declarations and explicit-o32/MIPS32r2 recordless
+            double/FPXX lane (2026-12-05): raw sources/coverage, compound
+            compatibility, conflicts and stock convention pin; 312 MCP calls /
+            230 Evidence, 12 whole CLI pairs and actual cache replay. Shared
+            framing preserves prior ordinary RISC-V results. Confirmed compressed
+            MIPS/RISC-V source defects are fixed as item 76. See
+            [qualification](field-tests/upstream-mips-legacy-2026-12-05.md).
+      - [ ] Remaining MIPS inferred-o32 legacy/MIPS1/r1, soft-float, relocatable,
+            PIC and MIPS16 shared-image lanes; full original prototypes and ISA
+            conformance remain unqualified. Existing carved modern-MIPS partial
+            declarations remain deliberately supported. The stripped leaf control
+            has readable Listing instructions with no recovered function; this
+            is preserved rather than supplied as a fabricated CFG. Upstream raw
+            ARM remains A32; Cortex-M/Thumb is not established.
     - [ ] Review native diagnostics, APK signing/JNI/R8, standalone packages,
           language/data inspectors and network/browser/Electron additions against
           overlapping local tools.
@@ -2736,3 +2763,23 @@ production defect or helper-global typed domain is claimed.
     preparation, the local restore worker and a restart-helper request. Actual
     UI action installation, script contents, active Client and I/O outcomes
     remain Arc investigation work. See [the report](field-tests/arc-restore-ui-2026-11-24.md).
+
+76. **Do not decode ELF sections marked compressed as plain ABI attributes.**
+    Fixed and verified (2026-12-05). Public encoding checks pass 29 MCP calls
+    over 20 independent cases, and the 63-input MIPS qualification retains all
+    four modern compressed-SHT refusals. 220 source/boundary tests and the
+    installed-package gate pass; see
+    [qualification](field-tests/upstream-mips-legacy-2026-12-05.md).
+    The MIPS ABI reader ignored `SHT_MIPS_ABIFLAGS.sh_flags`; a source marked
+    `SHF_COMPRESSED` was read as an ordinary 24-byte record even when it aliased a
+    valid program-header declaration. The RISC-V reader had the same producing
+    defect and reported decoded attributes from physical encoded bytes. Eight
+    independent compressed-SHT controls reproduce both defects against the frozen
+    prior runtime; 12 ordinary/PT-flag controls distinguish section compression
+    from unrelated program flags. The shared source reader now retains physical
+    bytes/hash/range/section flags without inventing decoded declarations, and
+    provider admission explicitly refuses the unqualified interpretation. The
+    legacy MIPS fixed-record reader refuses the encoded declaration with exact
+    header/payload coordinates; it never skips it in favor of a PT alias. Carved
+    modern-MIPS partial tables are still deliberately supported. See
+    `field-tests/upstream-mips-legacy-2026-12-05/policy-review/`.

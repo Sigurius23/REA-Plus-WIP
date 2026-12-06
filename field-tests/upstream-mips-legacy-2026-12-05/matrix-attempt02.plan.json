@@ -1,0 +1,4042 @@
+{
+  "runtime_root": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/rea-local/.cache/upstream-mips-legacy-runtime-2026-12-05-attempt01",
+  "output_dir": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/field-tests/upstream-mips-legacy-2026-12-05/mcp-matrix-attempt02",
+  "environment": {
+    "GHIDRA_INSTALL_DIR": "/opt/homebrew/Cellar/ghidra/12.1.4/libexec",
+    "JAVA_HOME": "/opt/homebrew/Cellar/openjdk/27/libexec/openjdk.jdk/Contents/Home",
+    "REA_GHIDRA_STARTUP_TIMEOUT_MS": "330000",
+    "REA_MCP_MAX_RESPONSE_BYTES": "10485760"
+  },
+  "timeout_ms": 390000,
+  "steps": [
+    {
+      "label": "mips32r2-little-modern-double-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-mips-legacy-oracles-coci5ytu/mips32r2-little-modern-double.elf",
+        "provider_id": "ghidra"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "open",
+        "fixture": "mips32r2-little-modern-double"
+      }
+    },
+    {
+      "label": "mips32r2-little-modern-double-return42-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x11000"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "mips32r2-little-modern-double",
+        "function": "return42"
+      }
+    },
+    {
+      "label": "mips32r2-little-modern-double-return42-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x11000"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "pseudo",
+        "fixture": "mips32r2-little-modern-double",
+        "function": "return42"
+      }
+    },
+    {
+      "label": "mips32r2-little-modern-double-add3-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x11008"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "mips32r2-little-modern-double",
+        "function": "add3"
+      }
+    },
+    {
+      "label": "mips32r2-little-modern-double-add3-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x11008"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "pseudo",
+        "fixture": "mips32r2-little-modern-double",
+        "function": "add3"
+      }
+    },
+    {
+      "label": "mips32r2-little-modern-double-abs_value-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x11010"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "mips32r2-little-modern-double",
+        "function": "abs_value"
+      }
+    },
+    {
+      "label": "mips32r2-little-modern-double-abs_value-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x11010"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "pseudo",
+        "fixture": "mips32r2-little-modern-double",
+        "function": "abs_value"
+      }
+    },
+    {
+      "label": "mips32r2-little-modern-double-memory_add7-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x11020"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "mips32r2-little-modern-double",
+        "function": "memory_add7"
+      }
+    },
+    {
+      "label": "mips32r2-little-modern-double-memory_add7-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x11020"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "pseudo",
+        "fixture": "mips32r2-little-modern-double",
+        "function": "memory_add7"
+      }
+    },
+    {
+      "label": "mips32r2-little-modern-double-add_u64-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x11030"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "mips32r2-little-modern-double",
+        "function": "add_u64"
+      }
+    },
+    {
+      "label": "mips32r2-little-modern-double-add_u64-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x11030"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "pseudo",
+        "fixture": "mips32r2-little-modern-double",
+        "function": "add_u64"
+      }
+    },
+    {
+      "label": "mips32r2-little-modern-double-stack_pair-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x11044"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "mips32r2-little-modern-double",
+        "function": "stack_pair"
+      }
+    },
+    {
+      "label": "mips32r2-little-modern-double-stack_pair-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x11044"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "pseudo",
+        "fixture": "mips32r2-little-modern-double",
+        "function": "stack_pair"
+      }
+    },
+    {
+      "label": "mips32r2-little-modern-double-choose_double-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x11054"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "mips32r2-little-modern-double",
+        "function": "choose_double"
+      }
+    },
+    {
+      "label": "mips32r2-little-modern-double-choose_double-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x11054"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "pseudo",
+        "fixture": "mips32r2-little-modern-double",
+        "function": "choose_double"
+      }
+    },
+    {
+      "label": "mips32r2-little-modern-double-store_double-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x11064"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "mips32r2-little-modern-double",
+        "function": "store_double"
+      }
+    },
+    {
+      "label": "mips32r2-little-modern-double-store_double-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x11064"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "pseudo",
+        "fixture": "mips32r2-little-modern-double",
+        "function": "store_double"
+      }
+    },
+    {
+      "label": "mips32r2-little-modern-double-add_double-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x11074"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "mips32r2-little-modern-double",
+        "function": "add_double"
+      }
+    },
+    {
+      "label": "mips32r2-little-modern-double-add_double-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x11074"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "pseudo",
+        "fixture": "mips32r2-little-modern-double",
+        "function": "add_double"
+      }
+    },
+    {
+      "label": "mips32r2-little-modern-double-call_add3-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x12000"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "mips32r2-little-modern-double",
+        "function": "call_add3"
+      }
+    },
+    {
+      "label": "mips32r2-little-modern-double-call_add3-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x12000"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "pseudo",
+        "fixture": "mips32r2-little-modern-double",
+        "function": "call_add3"
+      }
+    },
+    {
+      "label": "mips32r2-little-modern-double-add3_asm-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x12020"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "mips32r2-little-modern-double",
+        "function": "add3_asm"
+      }
+    },
+    {
+      "label": "mips32r2-little-modern-double-add3_asm-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x12020"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "pseudo",
+        "fixture": "mips32r2-little-modern-double",
+        "function": "add3_asm"
+      }
+    },
+    {
+      "label": "mips32r2-little-modern-double-image",
+      "name": "inspect_native_load_image",
+      "arguments": {},
+      "expect_success": true,
+      "oracle": {
+        "category": "image",
+        "fixture": "mips32r2-little-modern-double"
+      }
+    },
+    {
+      "label": "mips32r2-little-modern-double-code0-bytes",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x11000",
+        "length": 8
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "bytes",
+        "fixture": "mips32r2-little-modern-double",
+        "function": "return42"
+      }
+    },
+    {
+      "label": "mips32r2-little-modern-double-code0-last-offset",
+      "name": "address_to_file_offset",
+      "arguments": {
+        "address": "0x11007"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "offset",
+        "fixture": "mips32r2-little-modern-double",
+        "function": "return42",
+        "expected_offset": 4103
+      }
+    },
+    {
+      "label": "mips32r2-little-modern-double-code1-bytes",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x12000",
+        "length": 28
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "bytes",
+        "fixture": "mips32r2-little-modern-double",
+        "function": "call_add3"
+      }
+    },
+    {
+      "label": "mips32r2-little-modern-double-code1-last-offset",
+      "name": "address_to_file_offset",
+      "arguments": {
+        "address": "0x1201b"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "offset",
+        "fixture": "mips32r2-little-modern-double",
+        "function": "call_add3",
+        "expected_offset": 8219
+      }
+    },
+    {
+      "label": "mips32r2-little-modern-double-close",
+      "name": "close_binary",
+      "arguments": {},
+      "expect_success": true,
+      "oracle": {
+        "category": "close",
+        "fixture": "mips32r2-little-modern-double"
+      }
+    },
+    {
+      "label": "mips32r2-little-gnu-double-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-mips-legacy-oracles-coci5ytu/mips32r2-little-gnu-double.elf",
+        "provider_id": "ghidra"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "open",
+        "fixture": "mips32r2-little-gnu-double"
+      }
+    },
+    {
+      "label": "mips32r2-little-gnu-double-return42-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x11000"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "mips32r2-little-gnu-double",
+        "function": "return42"
+      }
+    },
+    {
+      "label": "mips32r2-little-gnu-double-return42-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x11000"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "pseudo",
+        "fixture": "mips32r2-little-gnu-double",
+        "function": "return42"
+      }
+    },
+    {
+      "label": "mips32r2-little-gnu-double-add3-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x11008"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "mips32r2-little-gnu-double",
+        "function": "add3"
+      }
+    },
+    {
+      "label": "mips32r2-little-gnu-double-add3-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x11008"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "pseudo",
+        "fixture": "mips32r2-little-gnu-double",
+        "function": "add3"
+      }
+    },
+    {
+      "label": "mips32r2-little-gnu-double-abs_value-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x11010"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "mips32r2-little-gnu-double",
+        "function": "abs_value"
+      }
+    },
+    {
+      "label": "mips32r2-little-gnu-double-abs_value-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x11010"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "pseudo",
+        "fixture": "mips32r2-little-gnu-double",
+        "function": "abs_value"
+      }
+    },
+    {
+      "label": "mips32r2-little-gnu-double-memory_add7-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x11020"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "mips32r2-little-gnu-double",
+        "function": "memory_add7"
+      }
+    },
+    {
+      "label": "mips32r2-little-gnu-double-memory_add7-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x11020"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "pseudo",
+        "fixture": "mips32r2-little-gnu-double",
+        "function": "memory_add7"
+      }
+    },
+    {
+      "label": "mips32r2-little-gnu-double-add_u64-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x11030"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "mips32r2-little-gnu-double",
+        "function": "add_u64"
+      }
+    },
+    {
+      "label": "mips32r2-little-gnu-double-add_u64-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x11030"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "pseudo",
+        "fixture": "mips32r2-little-gnu-double",
+        "function": "add_u64"
+      }
+    },
+    {
+      "label": "mips32r2-little-gnu-double-stack_pair-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x11044"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "mips32r2-little-gnu-double",
+        "function": "stack_pair"
+      }
+    },
+    {
+      "label": "mips32r2-little-gnu-double-stack_pair-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x11044"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "pseudo",
+        "fixture": "mips32r2-little-gnu-double",
+        "function": "stack_pair"
+      }
+    },
+    {
+      "label": "mips32r2-little-gnu-double-choose_double-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x11054"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "mips32r2-little-gnu-double",
+        "function": "choose_double"
+      }
+    },
+    {
+      "label": "mips32r2-little-gnu-double-choose_double-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x11054"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "pseudo",
+        "fixture": "mips32r2-little-gnu-double",
+        "function": "choose_double"
+      }
+    },
+    {
+      "label": "mips32r2-little-gnu-double-store_double-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x11064"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "mips32r2-little-gnu-double",
+        "function": "store_double"
+      }
+    },
+    {
+      "label": "mips32r2-little-gnu-double-store_double-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x11064"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "pseudo",
+        "fixture": "mips32r2-little-gnu-double",
+        "function": "store_double"
+      }
+    },
+    {
+      "label": "mips32r2-little-gnu-double-add_double-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x11074"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "mips32r2-little-gnu-double",
+        "function": "add_double"
+      }
+    },
+    {
+      "label": "mips32r2-little-gnu-double-add_double-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x11074"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "pseudo",
+        "fixture": "mips32r2-little-gnu-double",
+        "function": "add_double"
+      }
+    },
+    {
+      "label": "mips32r2-little-gnu-double-call_add3-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x12000"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "mips32r2-little-gnu-double",
+        "function": "call_add3"
+      }
+    },
+    {
+      "label": "mips32r2-little-gnu-double-call_add3-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x12000"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "pseudo",
+        "fixture": "mips32r2-little-gnu-double",
+        "function": "call_add3"
+      }
+    },
+    {
+      "label": "mips32r2-little-gnu-double-add3_asm-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x12020"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "mips32r2-little-gnu-double",
+        "function": "add3_asm"
+      }
+    },
+    {
+      "label": "mips32r2-little-gnu-double-add3_asm-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x12020"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "pseudo",
+        "fixture": "mips32r2-little-gnu-double",
+        "function": "add3_asm"
+      }
+    },
+    {
+      "label": "mips32r2-little-gnu-double-image",
+      "name": "inspect_native_load_image",
+      "arguments": {},
+      "expect_success": true,
+      "oracle": {
+        "category": "image",
+        "fixture": "mips32r2-little-gnu-double"
+      }
+    },
+    {
+      "label": "mips32r2-little-gnu-double-code0-bytes",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x11000",
+        "length": 8
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "bytes",
+        "fixture": "mips32r2-little-gnu-double",
+        "function": "return42"
+      }
+    },
+    {
+      "label": "mips32r2-little-gnu-double-code0-last-offset",
+      "name": "address_to_file_offset",
+      "arguments": {
+        "address": "0x11007"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "offset",
+        "fixture": "mips32r2-little-gnu-double",
+        "function": "return42",
+        "expected_offset": 4103
+      }
+    },
+    {
+      "label": "mips32r2-little-gnu-double-code1-bytes",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x12000",
+        "length": 28
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "bytes",
+        "fixture": "mips32r2-little-gnu-double",
+        "function": "call_add3"
+      }
+    },
+    {
+      "label": "mips32r2-little-gnu-double-code1-last-offset",
+      "name": "address_to_file_offset",
+      "arguments": {
+        "address": "0x1201b"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "offset",
+        "fixture": "mips32r2-little-gnu-double",
+        "function": "call_add3",
+        "expected_offset": 8219
+      }
+    },
+    {
+      "label": "mips32r2-little-gnu-double-documents",
+      "name": "list_documents",
+      "arguments": {},
+      "expect_success": true,
+      "oracle": {
+        "category": "documents",
+        "fixture": "mips32r2-little-gnu-double"
+      }
+    },
+    {
+      "label": "mips32r2-little-gnu-double-cache-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x11000",
+        "document": {
+          "$json_file": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/field-tests/upstream-mips-legacy-2026-12-05/mcp-matrix-attempt02/mips32r2-little-gnu-double-documents.evidence.json",
+          "select": [
+            "normalized_result",
+            0
+          ]
+        }
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "mips32r2-little-gnu-double",
+        "function": "return42"
+      }
+    },
+    {
+      "label": "mips32r2-little-gnu-double-close",
+      "name": "close_binary",
+      "arguments": {
+        "snapshot_path": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/field-tests/upstream-mips-legacy-2026-12-05/gnu-hard-attempt02.snapshot.json"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "close",
+        "fixture": "mips32r2-little-gnu-double"
+      }
+    },
+    {
+      "label": "mips32r2-little-modern-fpxx-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-mips-legacy-oracles-coci5ytu/mips32r2-little-modern-fpxx.elf",
+        "provider_id": "ghidra"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "open",
+        "fixture": "mips32r2-little-modern-fpxx"
+      }
+    },
+    {
+      "label": "mips32r2-little-modern-fpxx-return42-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x11000"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "mips32r2-little-modern-fpxx",
+        "function": "return42"
+      }
+    },
+    {
+      "label": "mips32r2-little-modern-fpxx-return42-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x11000"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "pseudo",
+        "fixture": "mips32r2-little-modern-fpxx",
+        "function": "return42"
+      }
+    },
+    {
+      "label": "mips32r2-little-modern-fpxx-add3-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x11008"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "mips32r2-little-modern-fpxx",
+        "function": "add3"
+      }
+    },
+    {
+      "label": "mips32r2-little-modern-fpxx-add3-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x11008"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "pseudo",
+        "fixture": "mips32r2-little-modern-fpxx",
+        "function": "add3"
+      }
+    },
+    {
+      "label": "mips32r2-little-modern-fpxx-abs_value-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x11010"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "mips32r2-little-modern-fpxx",
+        "function": "abs_value"
+      }
+    },
+    {
+      "label": "mips32r2-little-modern-fpxx-abs_value-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x11010"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "pseudo",
+        "fixture": "mips32r2-little-modern-fpxx",
+        "function": "abs_value"
+      }
+    },
+    {
+      "label": "mips32r2-little-modern-fpxx-memory_add7-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x11020"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "mips32r2-little-modern-fpxx",
+        "function": "memory_add7"
+      }
+    },
+    {
+      "label": "mips32r2-little-modern-fpxx-memory_add7-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x11020"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "pseudo",
+        "fixture": "mips32r2-little-modern-fpxx",
+        "function": "memory_add7"
+      }
+    },
+    {
+      "label": "mips32r2-little-modern-fpxx-add_u64-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x11030"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "mips32r2-little-modern-fpxx",
+        "function": "add_u64"
+      }
+    },
+    {
+      "label": "mips32r2-little-modern-fpxx-add_u64-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x11030"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "pseudo",
+        "fixture": "mips32r2-little-modern-fpxx",
+        "function": "add_u64"
+      }
+    },
+    {
+      "label": "mips32r2-little-modern-fpxx-stack_pair-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x11044"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "mips32r2-little-modern-fpxx",
+        "function": "stack_pair"
+      }
+    },
+    {
+      "label": "mips32r2-little-modern-fpxx-stack_pair-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x11044"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "pseudo",
+        "fixture": "mips32r2-little-modern-fpxx",
+        "function": "stack_pair"
+      }
+    },
+    {
+      "label": "mips32r2-little-modern-fpxx-choose_double-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x11054"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "mips32r2-little-modern-fpxx",
+        "function": "choose_double"
+      }
+    },
+    {
+      "label": "mips32r2-little-modern-fpxx-choose_double-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x11054"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "pseudo",
+        "fixture": "mips32r2-little-modern-fpxx",
+        "function": "choose_double"
+      }
+    },
+    {
+      "label": "mips32r2-little-modern-fpxx-store_double-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x11064"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "mips32r2-little-modern-fpxx",
+        "function": "store_double"
+      }
+    },
+    {
+      "label": "mips32r2-little-modern-fpxx-store_double-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x11064"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "pseudo",
+        "fixture": "mips32r2-little-modern-fpxx",
+        "function": "store_double"
+      }
+    },
+    {
+      "label": "mips32r2-little-modern-fpxx-add_double-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x11074"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "mips32r2-little-modern-fpxx",
+        "function": "add_double"
+      }
+    },
+    {
+      "label": "mips32r2-little-modern-fpxx-add_double-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x11074"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "pseudo",
+        "fixture": "mips32r2-little-modern-fpxx",
+        "function": "add_double"
+      }
+    },
+    {
+      "label": "mips32r2-little-modern-fpxx-call_add3-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x12000"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "mips32r2-little-modern-fpxx",
+        "function": "call_add3"
+      }
+    },
+    {
+      "label": "mips32r2-little-modern-fpxx-call_add3-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x12000"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "pseudo",
+        "fixture": "mips32r2-little-modern-fpxx",
+        "function": "call_add3"
+      }
+    },
+    {
+      "label": "mips32r2-little-modern-fpxx-add3_asm-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x12020"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "mips32r2-little-modern-fpxx",
+        "function": "add3_asm"
+      }
+    },
+    {
+      "label": "mips32r2-little-modern-fpxx-add3_asm-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x12020"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "pseudo",
+        "fixture": "mips32r2-little-modern-fpxx",
+        "function": "add3_asm"
+      }
+    },
+    {
+      "label": "mips32r2-little-modern-fpxx-image",
+      "name": "inspect_native_load_image",
+      "arguments": {},
+      "expect_success": true,
+      "oracle": {
+        "category": "image",
+        "fixture": "mips32r2-little-modern-fpxx"
+      }
+    },
+    {
+      "label": "mips32r2-little-modern-fpxx-code0-bytes",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x11000",
+        "length": 8
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "bytes",
+        "fixture": "mips32r2-little-modern-fpxx",
+        "function": "return42"
+      }
+    },
+    {
+      "label": "mips32r2-little-modern-fpxx-code0-last-offset",
+      "name": "address_to_file_offset",
+      "arguments": {
+        "address": "0x11007"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "offset",
+        "fixture": "mips32r2-little-modern-fpxx",
+        "function": "return42",
+        "expected_offset": 4103
+      }
+    },
+    {
+      "label": "mips32r2-little-modern-fpxx-code1-bytes",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x12000",
+        "length": 28
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "bytes",
+        "fixture": "mips32r2-little-modern-fpxx",
+        "function": "call_add3"
+      }
+    },
+    {
+      "label": "mips32r2-little-modern-fpxx-code1-last-offset",
+      "name": "address_to_file_offset",
+      "arguments": {
+        "address": "0x1201b"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "offset",
+        "fixture": "mips32r2-little-modern-fpxx",
+        "function": "call_add3",
+        "expected_offset": 8219
+      }
+    },
+    {
+      "label": "mips32r2-little-modern-fpxx-close",
+      "name": "close_binary",
+      "arguments": {},
+      "expect_success": true,
+      "oracle": {
+        "category": "close",
+        "fixture": "mips32r2-little-modern-fpxx"
+      }
+    },
+    {
+      "label": "mips32r2-little-gnu-fpxx-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-mips-legacy-oracles-coci5ytu/mips32r2-little-gnu-fpxx.elf",
+        "provider_id": "ghidra"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "open",
+        "fixture": "mips32r2-little-gnu-fpxx"
+      }
+    },
+    {
+      "label": "mips32r2-little-gnu-fpxx-return42-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x11000"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "mips32r2-little-gnu-fpxx",
+        "function": "return42"
+      }
+    },
+    {
+      "label": "mips32r2-little-gnu-fpxx-return42-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x11000"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "pseudo",
+        "fixture": "mips32r2-little-gnu-fpxx",
+        "function": "return42"
+      }
+    },
+    {
+      "label": "mips32r2-little-gnu-fpxx-add3-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x11008"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "mips32r2-little-gnu-fpxx",
+        "function": "add3"
+      }
+    },
+    {
+      "label": "mips32r2-little-gnu-fpxx-add3-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x11008"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "pseudo",
+        "fixture": "mips32r2-little-gnu-fpxx",
+        "function": "add3"
+      }
+    },
+    {
+      "label": "mips32r2-little-gnu-fpxx-abs_value-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x11010"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "mips32r2-little-gnu-fpxx",
+        "function": "abs_value"
+      }
+    },
+    {
+      "label": "mips32r2-little-gnu-fpxx-abs_value-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x11010"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "pseudo",
+        "fixture": "mips32r2-little-gnu-fpxx",
+        "function": "abs_value"
+      }
+    },
+    {
+      "label": "mips32r2-little-gnu-fpxx-memory_add7-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x11020"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "mips32r2-little-gnu-fpxx",
+        "function": "memory_add7"
+      }
+    },
+    {
+      "label": "mips32r2-little-gnu-fpxx-memory_add7-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x11020"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "pseudo",
+        "fixture": "mips32r2-little-gnu-fpxx",
+        "function": "memory_add7"
+      }
+    },
+    {
+      "label": "mips32r2-little-gnu-fpxx-add_u64-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x11030"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "mips32r2-little-gnu-fpxx",
+        "function": "add_u64"
+      }
+    },
+    {
+      "label": "mips32r2-little-gnu-fpxx-add_u64-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x11030"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "pseudo",
+        "fixture": "mips32r2-little-gnu-fpxx",
+        "function": "add_u64"
+      }
+    },
+    {
+      "label": "mips32r2-little-gnu-fpxx-stack_pair-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x11044"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "mips32r2-little-gnu-fpxx",
+        "function": "stack_pair"
+      }
+    },
+    {
+      "label": "mips32r2-little-gnu-fpxx-stack_pair-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x11044"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "pseudo",
+        "fixture": "mips32r2-little-gnu-fpxx",
+        "function": "stack_pair"
+      }
+    },
+    {
+      "label": "mips32r2-little-gnu-fpxx-choose_double-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x11054"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "mips32r2-little-gnu-fpxx",
+        "function": "choose_double"
+      }
+    },
+    {
+      "label": "mips32r2-little-gnu-fpxx-choose_double-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x11054"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "pseudo",
+        "fixture": "mips32r2-little-gnu-fpxx",
+        "function": "choose_double"
+      }
+    },
+    {
+      "label": "mips32r2-little-gnu-fpxx-store_double-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x11064"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "mips32r2-little-gnu-fpxx",
+        "function": "store_double"
+      }
+    },
+    {
+      "label": "mips32r2-little-gnu-fpxx-store_double-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x11064"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "pseudo",
+        "fixture": "mips32r2-little-gnu-fpxx",
+        "function": "store_double"
+      }
+    },
+    {
+      "label": "mips32r2-little-gnu-fpxx-add_double-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x11074"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "mips32r2-little-gnu-fpxx",
+        "function": "add_double"
+      }
+    },
+    {
+      "label": "mips32r2-little-gnu-fpxx-add_double-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x11074"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "pseudo",
+        "fixture": "mips32r2-little-gnu-fpxx",
+        "function": "add_double"
+      }
+    },
+    {
+      "label": "mips32r2-little-gnu-fpxx-call_add3-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x12000"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "mips32r2-little-gnu-fpxx",
+        "function": "call_add3"
+      }
+    },
+    {
+      "label": "mips32r2-little-gnu-fpxx-call_add3-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x12000"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "pseudo",
+        "fixture": "mips32r2-little-gnu-fpxx",
+        "function": "call_add3"
+      }
+    },
+    {
+      "label": "mips32r2-little-gnu-fpxx-add3_asm-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x12020"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "mips32r2-little-gnu-fpxx",
+        "function": "add3_asm"
+      }
+    },
+    {
+      "label": "mips32r2-little-gnu-fpxx-add3_asm-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x12020"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "pseudo",
+        "fixture": "mips32r2-little-gnu-fpxx",
+        "function": "add3_asm"
+      }
+    },
+    {
+      "label": "mips32r2-little-gnu-fpxx-image",
+      "name": "inspect_native_load_image",
+      "arguments": {},
+      "expect_success": true,
+      "oracle": {
+        "category": "image",
+        "fixture": "mips32r2-little-gnu-fpxx"
+      }
+    },
+    {
+      "label": "mips32r2-little-gnu-fpxx-code0-bytes",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x11000",
+        "length": 8
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "bytes",
+        "fixture": "mips32r2-little-gnu-fpxx",
+        "function": "return42"
+      }
+    },
+    {
+      "label": "mips32r2-little-gnu-fpxx-code0-last-offset",
+      "name": "address_to_file_offset",
+      "arguments": {
+        "address": "0x11007"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "offset",
+        "fixture": "mips32r2-little-gnu-fpxx",
+        "function": "return42",
+        "expected_offset": 4103
+      }
+    },
+    {
+      "label": "mips32r2-little-gnu-fpxx-code1-bytes",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x12000",
+        "length": 28
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "bytes",
+        "fixture": "mips32r2-little-gnu-fpxx",
+        "function": "call_add3"
+      }
+    },
+    {
+      "label": "mips32r2-little-gnu-fpxx-code1-last-offset",
+      "name": "address_to_file_offset",
+      "arguments": {
+        "address": "0x1201b"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "offset",
+        "fixture": "mips32r2-little-gnu-fpxx",
+        "function": "call_add3",
+        "expected_offset": 8219
+      }
+    },
+    {
+      "label": "mips32r2-little-gnu-fpxx-close",
+      "name": "close_binary",
+      "arguments": {},
+      "expect_success": true,
+      "oracle": {
+        "category": "close",
+        "fixture": "mips32r2-little-gnu-fpxx"
+      }
+    },
+    {
+      "label": "mips32r2-big-modern-double-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-mips-legacy-oracles-coci5ytu/mips32r2-big-modern-double.elf",
+        "provider_id": "ghidra"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "open",
+        "fixture": "mips32r2-big-modern-double"
+      }
+    },
+    {
+      "label": "mips32r2-big-modern-double-return42-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x11000"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "mips32r2-big-modern-double",
+        "function": "return42"
+      }
+    },
+    {
+      "label": "mips32r2-big-modern-double-return42-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x11000"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "pseudo",
+        "fixture": "mips32r2-big-modern-double",
+        "function": "return42"
+      }
+    },
+    {
+      "label": "mips32r2-big-modern-double-add3-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x11008"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "mips32r2-big-modern-double",
+        "function": "add3"
+      }
+    },
+    {
+      "label": "mips32r2-big-modern-double-add3-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x11008"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "pseudo",
+        "fixture": "mips32r2-big-modern-double",
+        "function": "add3"
+      }
+    },
+    {
+      "label": "mips32r2-big-modern-double-abs_value-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x11010"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "mips32r2-big-modern-double",
+        "function": "abs_value"
+      }
+    },
+    {
+      "label": "mips32r2-big-modern-double-abs_value-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x11010"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "pseudo",
+        "fixture": "mips32r2-big-modern-double",
+        "function": "abs_value"
+      }
+    },
+    {
+      "label": "mips32r2-big-modern-double-memory_add7-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x11020"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "mips32r2-big-modern-double",
+        "function": "memory_add7"
+      }
+    },
+    {
+      "label": "mips32r2-big-modern-double-memory_add7-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x11020"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "pseudo",
+        "fixture": "mips32r2-big-modern-double",
+        "function": "memory_add7"
+      }
+    },
+    {
+      "label": "mips32r2-big-modern-double-add_u64-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x11030"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "mips32r2-big-modern-double",
+        "function": "add_u64"
+      }
+    },
+    {
+      "label": "mips32r2-big-modern-double-add_u64-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x11030"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "pseudo",
+        "fixture": "mips32r2-big-modern-double",
+        "function": "add_u64"
+      }
+    },
+    {
+      "label": "mips32r2-big-modern-double-stack_pair-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x11044"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "mips32r2-big-modern-double",
+        "function": "stack_pair"
+      }
+    },
+    {
+      "label": "mips32r2-big-modern-double-stack_pair-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x11044"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "pseudo",
+        "fixture": "mips32r2-big-modern-double",
+        "function": "stack_pair"
+      }
+    },
+    {
+      "label": "mips32r2-big-modern-double-choose_double-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x11054"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "mips32r2-big-modern-double",
+        "function": "choose_double"
+      }
+    },
+    {
+      "label": "mips32r2-big-modern-double-choose_double-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x11054"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "pseudo",
+        "fixture": "mips32r2-big-modern-double",
+        "function": "choose_double"
+      }
+    },
+    {
+      "label": "mips32r2-big-modern-double-store_double-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x11064"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "mips32r2-big-modern-double",
+        "function": "store_double"
+      }
+    },
+    {
+      "label": "mips32r2-big-modern-double-store_double-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x11064"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "pseudo",
+        "fixture": "mips32r2-big-modern-double",
+        "function": "store_double"
+      }
+    },
+    {
+      "label": "mips32r2-big-modern-double-add_double-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x11074"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "mips32r2-big-modern-double",
+        "function": "add_double"
+      }
+    },
+    {
+      "label": "mips32r2-big-modern-double-add_double-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x11074"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "pseudo",
+        "fixture": "mips32r2-big-modern-double",
+        "function": "add_double"
+      }
+    },
+    {
+      "label": "mips32r2-big-modern-double-call_add3-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x12000"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "mips32r2-big-modern-double",
+        "function": "call_add3"
+      }
+    },
+    {
+      "label": "mips32r2-big-modern-double-call_add3-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x12000"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "pseudo",
+        "fixture": "mips32r2-big-modern-double",
+        "function": "call_add3"
+      }
+    },
+    {
+      "label": "mips32r2-big-modern-double-add3_asm-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x12020"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "mips32r2-big-modern-double",
+        "function": "add3_asm"
+      }
+    },
+    {
+      "label": "mips32r2-big-modern-double-add3_asm-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x12020"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "pseudo",
+        "fixture": "mips32r2-big-modern-double",
+        "function": "add3_asm"
+      }
+    },
+    {
+      "label": "mips32r2-big-modern-double-image",
+      "name": "inspect_native_load_image",
+      "arguments": {},
+      "expect_success": true,
+      "oracle": {
+        "category": "image",
+        "fixture": "mips32r2-big-modern-double"
+      }
+    },
+    {
+      "label": "mips32r2-big-modern-double-code0-bytes",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x11000",
+        "length": 8
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "bytes",
+        "fixture": "mips32r2-big-modern-double",
+        "function": "return42"
+      }
+    },
+    {
+      "label": "mips32r2-big-modern-double-code0-last-offset",
+      "name": "address_to_file_offset",
+      "arguments": {
+        "address": "0x11007"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "offset",
+        "fixture": "mips32r2-big-modern-double",
+        "function": "return42",
+        "expected_offset": 4103
+      }
+    },
+    {
+      "label": "mips32r2-big-modern-double-code1-bytes",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x12000",
+        "length": 28
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "bytes",
+        "fixture": "mips32r2-big-modern-double",
+        "function": "call_add3"
+      }
+    },
+    {
+      "label": "mips32r2-big-modern-double-code1-last-offset",
+      "name": "address_to_file_offset",
+      "arguments": {
+        "address": "0x1201b"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "offset",
+        "fixture": "mips32r2-big-modern-double",
+        "function": "call_add3",
+        "expected_offset": 8219
+      }
+    },
+    {
+      "label": "mips32r2-big-modern-double-close",
+      "name": "close_binary",
+      "arguments": {},
+      "expect_success": true,
+      "oracle": {
+        "category": "close",
+        "fixture": "mips32r2-big-modern-double"
+      }
+    },
+    {
+      "label": "mips32r2-big-gnu-double-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-mips-legacy-oracles-coci5ytu/mips32r2-big-gnu-double.elf",
+        "provider_id": "ghidra"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "open",
+        "fixture": "mips32r2-big-gnu-double"
+      }
+    },
+    {
+      "label": "mips32r2-big-gnu-double-return42-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x11000"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "mips32r2-big-gnu-double",
+        "function": "return42"
+      }
+    },
+    {
+      "label": "mips32r2-big-gnu-double-return42-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x11000"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "pseudo",
+        "fixture": "mips32r2-big-gnu-double",
+        "function": "return42"
+      }
+    },
+    {
+      "label": "mips32r2-big-gnu-double-add3-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x11008"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "mips32r2-big-gnu-double",
+        "function": "add3"
+      }
+    },
+    {
+      "label": "mips32r2-big-gnu-double-add3-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x11008"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "pseudo",
+        "fixture": "mips32r2-big-gnu-double",
+        "function": "add3"
+      }
+    },
+    {
+      "label": "mips32r2-big-gnu-double-abs_value-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x11010"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "mips32r2-big-gnu-double",
+        "function": "abs_value"
+      }
+    },
+    {
+      "label": "mips32r2-big-gnu-double-abs_value-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x11010"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "pseudo",
+        "fixture": "mips32r2-big-gnu-double",
+        "function": "abs_value"
+      }
+    },
+    {
+      "label": "mips32r2-big-gnu-double-memory_add7-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x11020"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "mips32r2-big-gnu-double",
+        "function": "memory_add7"
+      }
+    },
+    {
+      "label": "mips32r2-big-gnu-double-memory_add7-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x11020"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "pseudo",
+        "fixture": "mips32r2-big-gnu-double",
+        "function": "memory_add7"
+      }
+    },
+    {
+      "label": "mips32r2-big-gnu-double-add_u64-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x11030"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "mips32r2-big-gnu-double",
+        "function": "add_u64"
+      }
+    },
+    {
+      "label": "mips32r2-big-gnu-double-add_u64-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x11030"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "pseudo",
+        "fixture": "mips32r2-big-gnu-double",
+        "function": "add_u64"
+      }
+    },
+    {
+      "label": "mips32r2-big-gnu-double-stack_pair-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x11044"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "mips32r2-big-gnu-double",
+        "function": "stack_pair"
+      }
+    },
+    {
+      "label": "mips32r2-big-gnu-double-stack_pair-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x11044"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "pseudo",
+        "fixture": "mips32r2-big-gnu-double",
+        "function": "stack_pair"
+      }
+    },
+    {
+      "label": "mips32r2-big-gnu-double-choose_double-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x11054"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "mips32r2-big-gnu-double",
+        "function": "choose_double"
+      }
+    },
+    {
+      "label": "mips32r2-big-gnu-double-choose_double-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x11054"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "pseudo",
+        "fixture": "mips32r2-big-gnu-double",
+        "function": "choose_double"
+      }
+    },
+    {
+      "label": "mips32r2-big-gnu-double-store_double-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x11064"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "mips32r2-big-gnu-double",
+        "function": "store_double"
+      }
+    },
+    {
+      "label": "mips32r2-big-gnu-double-store_double-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x11064"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "pseudo",
+        "fixture": "mips32r2-big-gnu-double",
+        "function": "store_double"
+      }
+    },
+    {
+      "label": "mips32r2-big-gnu-double-add_double-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x11074"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "mips32r2-big-gnu-double",
+        "function": "add_double"
+      }
+    },
+    {
+      "label": "mips32r2-big-gnu-double-add_double-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x11074"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "pseudo",
+        "fixture": "mips32r2-big-gnu-double",
+        "function": "add_double"
+      }
+    },
+    {
+      "label": "mips32r2-big-gnu-double-call_add3-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x12000"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "mips32r2-big-gnu-double",
+        "function": "call_add3"
+      }
+    },
+    {
+      "label": "mips32r2-big-gnu-double-call_add3-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x12000"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "pseudo",
+        "fixture": "mips32r2-big-gnu-double",
+        "function": "call_add3"
+      }
+    },
+    {
+      "label": "mips32r2-big-gnu-double-add3_asm-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x12020"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "mips32r2-big-gnu-double",
+        "function": "add3_asm"
+      }
+    },
+    {
+      "label": "mips32r2-big-gnu-double-add3_asm-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x12020"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "pseudo",
+        "fixture": "mips32r2-big-gnu-double",
+        "function": "add3_asm"
+      }
+    },
+    {
+      "label": "mips32r2-big-gnu-double-image",
+      "name": "inspect_native_load_image",
+      "arguments": {},
+      "expect_success": true,
+      "oracle": {
+        "category": "image",
+        "fixture": "mips32r2-big-gnu-double"
+      }
+    },
+    {
+      "label": "mips32r2-big-gnu-double-code0-bytes",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x11000",
+        "length": 8
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "bytes",
+        "fixture": "mips32r2-big-gnu-double",
+        "function": "return42"
+      }
+    },
+    {
+      "label": "mips32r2-big-gnu-double-code0-last-offset",
+      "name": "address_to_file_offset",
+      "arguments": {
+        "address": "0x11007"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "offset",
+        "fixture": "mips32r2-big-gnu-double",
+        "function": "return42",
+        "expected_offset": 4103
+      }
+    },
+    {
+      "label": "mips32r2-big-gnu-double-code1-bytes",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x12000",
+        "length": 28
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "bytes",
+        "fixture": "mips32r2-big-gnu-double",
+        "function": "call_add3"
+      }
+    },
+    {
+      "label": "mips32r2-big-gnu-double-code1-last-offset",
+      "name": "address_to_file_offset",
+      "arguments": {
+        "address": "0x1201b"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "offset",
+        "fixture": "mips32r2-big-gnu-double",
+        "function": "call_add3",
+        "expected_offset": 8219
+      }
+    },
+    {
+      "label": "mips32r2-big-gnu-double-close",
+      "name": "close_binary",
+      "arguments": {},
+      "expect_success": true,
+      "oracle": {
+        "category": "close",
+        "fixture": "mips32r2-big-gnu-double"
+      }
+    },
+    {
+      "label": "mips32r2-big-modern-fpxx-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-mips-legacy-oracles-coci5ytu/mips32r2-big-modern-fpxx.elf",
+        "provider_id": "ghidra"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "open",
+        "fixture": "mips32r2-big-modern-fpxx"
+      }
+    },
+    {
+      "label": "mips32r2-big-modern-fpxx-return42-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x11000"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "mips32r2-big-modern-fpxx",
+        "function": "return42"
+      }
+    },
+    {
+      "label": "mips32r2-big-modern-fpxx-return42-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x11000"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "pseudo",
+        "fixture": "mips32r2-big-modern-fpxx",
+        "function": "return42"
+      }
+    },
+    {
+      "label": "mips32r2-big-modern-fpxx-add3-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x11008"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "mips32r2-big-modern-fpxx",
+        "function": "add3"
+      }
+    },
+    {
+      "label": "mips32r2-big-modern-fpxx-add3-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x11008"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "pseudo",
+        "fixture": "mips32r2-big-modern-fpxx",
+        "function": "add3"
+      }
+    },
+    {
+      "label": "mips32r2-big-modern-fpxx-abs_value-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x11010"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "mips32r2-big-modern-fpxx",
+        "function": "abs_value"
+      }
+    },
+    {
+      "label": "mips32r2-big-modern-fpxx-abs_value-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x11010"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "pseudo",
+        "fixture": "mips32r2-big-modern-fpxx",
+        "function": "abs_value"
+      }
+    },
+    {
+      "label": "mips32r2-big-modern-fpxx-memory_add7-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x11020"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "mips32r2-big-modern-fpxx",
+        "function": "memory_add7"
+      }
+    },
+    {
+      "label": "mips32r2-big-modern-fpxx-memory_add7-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x11020"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "pseudo",
+        "fixture": "mips32r2-big-modern-fpxx",
+        "function": "memory_add7"
+      }
+    },
+    {
+      "label": "mips32r2-big-modern-fpxx-add_u64-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x11030"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "mips32r2-big-modern-fpxx",
+        "function": "add_u64"
+      }
+    },
+    {
+      "label": "mips32r2-big-modern-fpxx-add_u64-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x11030"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "pseudo",
+        "fixture": "mips32r2-big-modern-fpxx",
+        "function": "add_u64"
+      }
+    },
+    {
+      "label": "mips32r2-big-modern-fpxx-stack_pair-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x11044"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "mips32r2-big-modern-fpxx",
+        "function": "stack_pair"
+      }
+    },
+    {
+      "label": "mips32r2-big-modern-fpxx-stack_pair-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x11044"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "pseudo",
+        "fixture": "mips32r2-big-modern-fpxx",
+        "function": "stack_pair"
+      }
+    },
+    {
+      "label": "mips32r2-big-modern-fpxx-choose_double-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x11054"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "mips32r2-big-modern-fpxx",
+        "function": "choose_double"
+      }
+    },
+    {
+      "label": "mips32r2-big-modern-fpxx-choose_double-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x11054"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "pseudo",
+        "fixture": "mips32r2-big-modern-fpxx",
+        "function": "choose_double"
+      }
+    },
+    {
+      "label": "mips32r2-big-modern-fpxx-store_double-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x11064"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "mips32r2-big-modern-fpxx",
+        "function": "store_double"
+      }
+    },
+    {
+      "label": "mips32r2-big-modern-fpxx-store_double-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x11064"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "pseudo",
+        "fixture": "mips32r2-big-modern-fpxx",
+        "function": "store_double"
+      }
+    },
+    {
+      "label": "mips32r2-big-modern-fpxx-add_double-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x11074"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "mips32r2-big-modern-fpxx",
+        "function": "add_double"
+      }
+    },
+    {
+      "label": "mips32r2-big-modern-fpxx-add_double-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x11074"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "pseudo",
+        "fixture": "mips32r2-big-modern-fpxx",
+        "function": "add_double"
+      }
+    },
+    {
+      "label": "mips32r2-big-modern-fpxx-call_add3-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x12000"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "mips32r2-big-modern-fpxx",
+        "function": "call_add3"
+      }
+    },
+    {
+      "label": "mips32r2-big-modern-fpxx-call_add3-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x12000"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "pseudo",
+        "fixture": "mips32r2-big-modern-fpxx",
+        "function": "call_add3"
+      }
+    },
+    {
+      "label": "mips32r2-big-modern-fpxx-add3_asm-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x12020"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "mips32r2-big-modern-fpxx",
+        "function": "add3_asm"
+      }
+    },
+    {
+      "label": "mips32r2-big-modern-fpxx-add3_asm-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x12020"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "pseudo",
+        "fixture": "mips32r2-big-modern-fpxx",
+        "function": "add3_asm"
+      }
+    },
+    {
+      "label": "mips32r2-big-modern-fpxx-image",
+      "name": "inspect_native_load_image",
+      "arguments": {},
+      "expect_success": true,
+      "oracle": {
+        "category": "image",
+        "fixture": "mips32r2-big-modern-fpxx"
+      }
+    },
+    {
+      "label": "mips32r2-big-modern-fpxx-code0-bytes",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x11000",
+        "length": 8
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "bytes",
+        "fixture": "mips32r2-big-modern-fpxx",
+        "function": "return42"
+      }
+    },
+    {
+      "label": "mips32r2-big-modern-fpxx-code0-last-offset",
+      "name": "address_to_file_offset",
+      "arguments": {
+        "address": "0x11007"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "offset",
+        "fixture": "mips32r2-big-modern-fpxx",
+        "function": "return42",
+        "expected_offset": 4103
+      }
+    },
+    {
+      "label": "mips32r2-big-modern-fpxx-code1-bytes",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x12000",
+        "length": 28
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "bytes",
+        "fixture": "mips32r2-big-modern-fpxx",
+        "function": "call_add3"
+      }
+    },
+    {
+      "label": "mips32r2-big-modern-fpxx-code1-last-offset",
+      "name": "address_to_file_offset",
+      "arguments": {
+        "address": "0x1201b"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "offset",
+        "fixture": "mips32r2-big-modern-fpxx",
+        "function": "call_add3",
+        "expected_offset": 8219
+      }
+    },
+    {
+      "label": "mips32r2-big-modern-fpxx-close",
+      "name": "close_binary",
+      "arguments": {},
+      "expect_success": true,
+      "oracle": {
+        "category": "close",
+        "fixture": "mips32r2-big-modern-fpxx"
+      }
+    },
+    {
+      "label": "mips32r2-big-gnu-fpxx-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-mips-legacy-oracles-coci5ytu/mips32r2-big-gnu-fpxx.elf",
+        "provider_id": "ghidra"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "open",
+        "fixture": "mips32r2-big-gnu-fpxx"
+      }
+    },
+    {
+      "label": "mips32r2-big-gnu-fpxx-return42-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x11000"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "mips32r2-big-gnu-fpxx",
+        "function": "return42"
+      }
+    },
+    {
+      "label": "mips32r2-big-gnu-fpxx-return42-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x11000"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "pseudo",
+        "fixture": "mips32r2-big-gnu-fpxx",
+        "function": "return42"
+      }
+    },
+    {
+      "label": "mips32r2-big-gnu-fpxx-add3-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x11008"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "mips32r2-big-gnu-fpxx",
+        "function": "add3"
+      }
+    },
+    {
+      "label": "mips32r2-big-gnu-fpxx-add3-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x11008"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "pseudo",
+        "fixture": "mips32r2-big-gnu-fpxx",
+        "function": "add3"
+      }
+    },
+    {
+      "label": "mips32r2-big-gnu-fpxx-abs_value-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x11010"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "mips32r2-big-gnu-fpxx",
+        "function": "abs_value"
+      }
+    },
+    {
+      "label": "mips32r2-big-gnu-fpxx-abs_value-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x11010"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "pseudo",
+        "fixture": "mips32r2-big-gnu-fpxx",
+        "function": "abs_value"
+      }
+    },
+    {
+      "label": "mips32r2-big-gnu-fpxx-memory_add7-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x11020"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "mips32r2-big-gnu-fpxx",
+        "function": "memory_add7"
+      }
+    },
+    {
+      "label": "mips32r2-big-gnu-fpxx-memory_add7-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x11020"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "pseudo",
+        "fixture": "mips32r2-big-gnu-fpxx",
+        "function": "memory_add7"
+      }
+    },
+    {
+      "label": "mips32r2-big-gnu-fpxx-add_u64-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x11030"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "mips32r2-big-gnu-fpxx",
+        "function": "add_u64"
+      }
+    },
+    {
+      "label": "mips32r2-big-gnu-fpxx-add_u64-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x11030"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "pseudo",
+        "fixture": "mips32r2-big-gnu-fpxx",
+        "function": "add_u64"
+      }
+    },
+    {
+      "label": "mips32r2-big-gnu-fpxx-stack_pair-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x11044"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "mips32r2-big-gnu-fpxx",
+        "function": "stack_pair"
+      }
+    },
+    {
+      "label": "mips32r2-big-gnu-fpxx-stack_pair-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x11044"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "pseudo",
+        "fixture": "mips32r2-big-gnu-fpxx",
+        "function": "stack_pair"
+      }
+    },
+    {
+      "label": "mips32r2-big-gnu-fpxx-choose_double-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x11054"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "mips32r2-big-gnu-fpxx",
+        "function": "choose_double"
+      }
+    },
+    {
+      "label": "mips32r2-big-gnu-fpxx-choose_double-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x11054"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "pseudo",
+        "fixture": "mips32r2-big-gnu-fpxx",
+        "function": "choose_double"
+      }
+    },
+    {
+      "label": "mips32r2-big-gnu-fpxx-store_double-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x11064"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "mips32r2-big-gnu-fpxx",
+        "function": "store_double"
+      }
+    },
+    {
+      "label": "mips32r2-big-gnu-fpxx-store_double-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x11064"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "pseudo",
+        "fixture": "mips32r2-big-gnu-fpxx",
+        "function": "store_double"
+      }
+    },
+    {
+      "label": "mips32r2-big-gnu-fpxx-add_double-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x11074"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "mips32r2-big-gnu-fpxx",
+        "function": "add_double"
+      }
+    },
+    {
+      "label": "mips32r2-big-gnu-fpxx-add_double-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x11074"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "pseudo",
+        "fixture": "mips32r2-big-gnu-fpxx",
+        "function": "add_double"
+      }
+    },
+    {
+      "label": "mips32r2-big-gnu-fpxx-call_add3-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x12000"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "mips32r2-big-gnu-fpxx",
+        "function": "call_add3"
+      }
+    },
+    {
+      "label": "mips32r2-big-gnu-fpxx-call_add3-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x12000"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "pseudo",
+        "fixture": "mips32r2-big-gnu-fpxx",
+        "function": "call_add3"
+      }
+    },
+    {
+      "label": "mips32r2-big-gnu-fpxx-add3_asm-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x12020"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "mips32r2-big-gnu-fpxx",
+        "function": "add3_asm"
+      }
+    },
+    {
+      "label": "mips32r2-big-gnu-fpxx-add3_asm-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x12020"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "pseudo",
+        "fixture": "mips32r2-big-gnu-fpxx",
+        "function": "add3_asm"
+      }
+    },
+    {
+      "label": "mips32r2-big-gnu-fpxx-image",
+      "name": "inspect_native_load_image",
+      "arguments": {},
+      "expect_success": true,
+      "oracle": {
+        "category": "image",
+        "fixture": "mips32r2-big-gnu-fpxx"
+      }
+    },
+    {
+      "label": "mips32r2-big-gnu-fpxx-code0-bytes",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x11000",
+        "length": 8
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "bytes",
+        "fixture": "mips32r2-big-gnu-fpxx",
+        "function": "return42"
+      }
+    },
+    {
+      "label": "mips32r2-big-gnu-fpxx-code0-last-offset",
+      "name": "address_to_file_offset",
+      "arguments": {
+        "address": "0x11007"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "offset",
+        "fixture": "mips32r2-big-gnu-fpxx",
+        "function": "return42",
+        "expected_offset": 4103
+      }
+    },
+    {
+      "label": "mips32r2-big-gnu-fpxx-code1-bytes",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x12000",
+        "length": 28
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "bytes",
+        "fixture": "mips32r2-big-gnu-fpxx",
+        "function": "call_add3"
+      }
+    },
+    {
+      "label": "mips32r2-big-gnu-fpxx-code1-last-offset",
+      "name": "address_to_file_offset",
+      "arguments": {
+        "address": "0x1201b"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "offset",
+        "fixture": "mips32r2-big-gnu-fpxx",
+        "function": "call_add3",
+        "expected_offset": 8219
+      }
+    },
+    {
+      "label": "mips32r2-big-gnu-fpxx-close",
+      "name": "close_binary",
+      "arguments": {},
+      "expect_success": true,
+      "oracle": {
+        "category": "close",
+        "fixture": "mips32r2-big-gnu-fpxx"
+      }
+    },
+    {
+      "label": "mips32r2-little-modern-gnu-matching-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-mips-legacy-oracles-coci5ytu/mips32r2-little-modern-gnu-matching.elf",
+        "provider_id": "ghidra"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "open",
+        "fixture": "mips32r2-little-modern-gnu-matching"
+      }
+    },
+    {
+      "label": "mips32r2-little-modern-gnu-matching-return42-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x11000"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "mips32r2-little-modern-gnu-matching",
+        "function": "return42"
+      }
+    },
+    {
+      "label": "mips32r2-little-modern-gnu-matching-close",
+      "name": "close_binary",
+      "arguments": {},
+      "expect_success": true,
+      "oracle": {
+        "category": "close",
+        "fixture": "mips32r2-little-modern-gnu-matching"
+      }
+    },
+    {
+      "label": "mips32r2-little-modern-gnu-conflicting-soft-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-mips-legacy-oracles-coci5ytu/mips32r2-little-modern-gnu-conflicting-soft.elf",
+        "provider_id": "ghidra"
+      },
+      "expect_success": false,
+      "oracle": {
+        "category": "refusal",
+        "fixture": "mips32r2-little-modern-gnu-conflicting-soft"
+      }
+    },
+    {
+      "label": "mips32r2-little-modern-gnu-conflicting-fpxx-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-mips-legacy-oracles-coci5ytu/mips32r2-little-modern-gnu-conflicting-fpxx.elf",
+        "provider_id": "ghidra"
+      },
+      "expect_success": false,
+      "oracle": {
+        "category": "refusal",
+        "fixture": "mips32r2-little-modern-gnu-conflicting-fpxx"
+      }
+    },
+    {
+      "label": "mips32r2-little-modern-gnu-unknown-tag-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-mips-legacy-oracles-coci5ytu/mips32r2-little-modern-gnu-unknown-tag.elf",
+        "provider_id": "ghidra"
+      },
+      "expect_success": false,
+      "oracle": {
+        "category": "refusal",
+        "fixture": "mips32r2-little-modern-gnu-unknown-tag"
+      }
+    },
+    {
+      "label": "mips32r2-little-gnu-duplicate-equal-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-mips-legacy-oracles-coci5ytu/mips32r2-little-gnu-duplicate-equal.elf",
+        "provider_id": "ghidra"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "open",
+        "fixture": "mips32r2-little-gnu-duplicate-equal"
+      }
+    },
+    {
+      "label": "mips32r2-little-gnu-duplicate-equal-return42-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x11000"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "mips32r2-little-gnu-duplicate-equal",
+        "function": "return42"
+      }
+    },
+    {
+      "label": "mips32r2-little-gnu-duplicate-equal-close",
+      "name": "close_binary",
+      "arguments": {},
+      "expect_success": true,
+      "oracle": {
+        "category": "close",
+        "fixture": "mips32r2-little-gnu-duplicate-equal"
+      }
+    },
+    {
+      "label": "mips32r2-little-gnu-duplicate-conflict-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-mips-legacy-oracles-coci5ytu/mips32r2-little-gnu-duplicate-conflict.elf",
+        "provider_id": "ghidra"
+      },
+      "expect_success": false,
+      "oracle": {
+        "category": "refusal",
+        "fixture": "mips32r2-little-gnu-duplicate-conflict"
+      }
+    },
+    {
+      "label": "mips32r2-little-gnu-msa-zero-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-mips-legacy-oracles-coci5ytu/mips32r2-little-gnu-msa-zero.elf",
+        "provider_id": "ghidra"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "open",
+        "fixture": "mips32r2-little-gnu-msa-zero"
+      }
+    },
+    {
+      "label": "mips32r2-little-gnu-msa-zero-return42-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x11000"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "mips32r2-little-gnu-msa-zero",
+        "function": "return42"
+      }
+    },
+    {
+      "label": "mips32r2-little-gnu-msa-zero-close",
+      "name": "close_binary",
+      "arguments": {},
+      "expect_success": true,
+      "oracle": {
+        "category": "close",
+        "fixture": "mips32r2-little-gnu-msa-zero"
+      }
+    },
+    {
+      "label": "mips32r2-little-gnu-msa-one-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-mips-legacy-oracles-coci5ytu/mips32r2-little-gnu-msa-one.elf",
+        "provider_id": "ghidra"
+      },
+      "expect_success": false,
+      "oracle": {
+        "category": "refusal",
+        "fixture": "mips32r2-little-gnu-msa-one"
+      }
+    },
+    {
+      "label": "mips32r2-little-gnu-compat-zero-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-mips-legacy-oracles-coci5ytu/mips32r2-little-gnu-compat-zero.elf",
+        "provider_id": "ghidra"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "open",
+        "fixture": "mips32r2-little-gnu-compat-zero"
+      }
+    },
+    {
+      "label": "mips32r2-little-gnu-compat-zero-return42-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x11000"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "mips32r2-little-gnu-compat-zero",
+        "function": "return42"
+      }
+    },
+    {
+      "label": "mips32r2-little-gnu-compat-zero-close",
+      "name": "close_binary",
+      "arguments": {},
+      "expect_success": true,
+      "oracle": {
+        "category": "close",
+        "fixture": "mips32r2-little-gnu-compat-zero"
+      }
+    },
+    {
+      "label": "mips32r2-little-gnu-compat-one-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-mips-legacy-oracles-coci5ytu/mips32r2-little-gnu-compat-one.elf",
+        "provider_id": "ghidra"
+      },
+      "expect_success": false,
+      "oracle": {
+        "category": "refusal",
+        "fixture": "mips32r2-little-gnu-compat-one"
+      }
+    },
+    {
+      "label": "mips32r2-little-gnu-unknown-integer-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-mips-legacy-oracles-coci5ytu/mips32r2-little-gnu-unknown-integer.elf",
+        "provider_id": "ghidra"
+      },
+      "expect_success": false,
+      "oracle": {
+        "category": "refusal",
+        "fixture": "mips32r2-little-gnu-unknown-integer"
+      }
+    },
+    {
+      "label": "mips32r2-little-gnu-unknown-string-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-mips-legacy-oracles-coci5ytu/mips32r2-little-gnu-unknown-string.elf",
+        "provider_id": "ghidra"
+      },
+      "expect_success": false,
+      "oracle": {
+        "category": "refusal",
+        "fixture": "mips32r2-little-gnu-unknown-string"
+      }
+    },
+    {
+      "label": "mips32r2-little-gnu-wide-integer-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-mips-legacy-oracles-coci5ytu/mips32r2-little-gnu-wide-integer.elf",
+        "provider_id": "ghidra"
+      },
+      "expect_success": false,
+      "oracle": {
+        "category": "refusal",
+        "fixture": "mips32r2-little-gnu-wide-integer"
+      }
+    },
+    {
+      "label": "mips32r2-little-gnu-overflow-integer-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-mips-legacy-oracles-coci5ytu/mips32r2-little-gnu-overflow-integer.elf",
+        "provider_id": "ghidra"
+      },
+      "expect_success": false,
+      "oracle": {
+        "category": "refusal",
+        "fixture": "mips32r2-little-gnu-overflow-integer"
+      }
+    },
+    {
+      "label": "mips32r2-little-gnu-overflow-tag-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-mips-legacy-oracles-coci5ytu/mips32r2-little-gnu-overflow-tag.elf",
+        "provider_id": "ghidra"
+      },
+      "expect_success": false,
+      "oracle": {
+        "category": "refusal",
+        "fixture": "mips32r2-little-gnu-overflow-tag"
+      }
+    },
+    {
+      "label": "mips32r2-little-gnu-noncanonical-uleb-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-mips-legacy-oracles-coci5ytu/mips32r2-little-gnu-noncanonical-uleb.elf",
+        "provider_id": "ghidra"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "open",
+        "fixture": "mips32r2-little-gnu-noncanonical-uleb"
+      }
+    },
+    {
+      "label": "mips32r2-little-gnu-noncanonical-uleb-return42-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x11000"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "mips32r2-little-gnu-noncanonical-uleb",
+        "function": "return42"
+      }
+    },
+    {
+      "label": "mips32r2-little-gnu-noncanonical-uleb-close",
+      "name": "close_binary",
+      "arguments": {},
+      "expect_success": true,
+      "oracle": {
+        "category": "close",
+        "fixture": "mips32r2-little-gnu-noncanonical-uleb"
+      }
+    },
+    {
+      "label": "mips32r2-little-gnu-large-string-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-mips-legacy-oracles-coci5ytu/mips32r2-little-gnu-large-string.elf",
+        "provider_id": "ghidra"
+      },
+      "expect_success": false,
+      "oracle": {
+        "category": "refusal",
+        "fixture": "mips32r2-little-gnu-large-string"
+      }
+    },
+    {
+      "label": "mips32r2-little-gnu-long-uleb-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-mips-legacy-oracles-coci5ytu/mips32r2-little-gnu-long-uleb.elf",
+        "provider_id": "ghidra"
+      },
+      "expect_success": false,
+      "oracle": {
+        "category": "refusal",
+        "fixture": "mips32r2-little-gnu-long-uleb"
+      }
+    },
+    {
+      "label": "mips32r2-little-gnu-soft-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-mips-legacy-oracles-coci5ytu/mips32r2-little-gnu-soft.elf",
+        "provider_id": "ghidra"
+      },
+      "expect_success": false,
+      "oracle": {
+        "category": "refusal",
+        "fixture": "mips32r2-little-gnu-soft"
+      }
+    },
+    {
+      "label": "mips32r2-little-gnu-single-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-mips-legacy-oracles-coci5ytu/mips32r2-little-gnu-single.elf",
+        "provider_id": "ghidra"
+      },
+      "expect_success": false,
+      "oracle": {
+        "category": "refusal",
+        "fixture": "mips32r2-little-gnu-single"
+      }
+    },
+    {
+      "label": "mips32r2-little-gnu-fp64-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-mips-legacy-oracles-coci5ytu/mips32r2-little-gnu-fp64.elf",
+        "provider_id": "ghidra"
+      },
+      "expect_success": false,
+      "oracle": {
+        "category": "refusal",
+        "fixture": "mips32r2-little-gnu-fp64"
+      }
+    },
+    {
+      "label": "mips32r2-little-gnu-fp-zero-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-mips-legacy-oracles-coci5ytu/mips32r2-little-gnu-fp-zero.elf",
+        "provider_id": "ghidra"
+      },
+      "expect_success": false,
+      "oracle": {
+        "category": "refusal",
+        "fixture": "mips32r2-little-gnu-fp-zero"
+      }
+    },
+    {
+      "label": "mips32r2-little-gnu-fp-missing-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-mips-legacy-oracles-coci5ytu/mips32r2-little-gnu-fp-missing.elf",
+        "provider_id": "ghidra"
+      },
+      "expect_success": false,
+      "oracle": {
+        "category": "refusal",
+        "fixture": "mips32r2-little-gnu-fp-missing"
+      }
+    },
+    {
+      "label": "mips32r2-little-gnu-absent-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-mips-legacy-oracles-coci5ytu/mips32r2-little-gnu-absent.elf",
+        "provider_id": "ghidra"
+      },
+      "expect_success": false,
+      "oracle": {
+        "category": "refusal",
+        "fixture": "mips32r2-little-gnu-absent"
+      }
+    },
+    {
+      "label": "mips32r2-little-gnu-foreign-plus-gnu-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-mips-legacy-oracles-coci5ytu/mips32r2-little-gnu-foreign-plus-gnu.elf",
+        "provider_id": "ghidra"
+      },
+      "expect_success": false,
+      "oracle": {
+        "category": "refusal",
+        "fixture": "mips32r2-little-gnu-foreign-plus-gnu"
+      }
+    },
+    {
+      "label": "mips32r2-little-gnu-unknown-scope-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-mips-legacy-oracles-coci5ytu/mips32r2-little-gnu-unknown-scope.elf",
+        "provider_id": "ghidra"
+      },
+      "expect_success": false,
+      "oracle": {
+        "category": "refusal",
+        "fixture": "mips32r2-little-gnu-unknown-scope"
+      }
+    },
+    {
+      "label": "mips32r2-little-gnu-future-version-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-mips-legacy-oracles-coci5ytu/mips32r2-little-gnu-future-version.elf",
+        "provider_id": "ghidra"
+      },
+      "expect_success": false,
+      "oracle": {
+        "category": "refusal",
+        "fixture": "mips32r2-little-gnu-future-version"
+      }
+    },
+    {
+      "label": "mips32r2-little-gnu-sections-equal-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-mips-legacy-oracles-coci5ytu/mips32r2-little-gnu-sections-equal.elf",
+        "provider_id": "ghidra"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "open",
+        "fixture": "mips32r2-little-gnu-sections-equal"
+      }
+    },
+    {
+      "label": "mips32r2-little-gnu-sections-equal-return42-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x11000"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "mips32r2-little-gnu-sections-equal",
+        "function": "return42"
+      }
+    },
+    {
+      "label": "mips32r2-little-gnu-sections-equal-close",
+      "name": "close_binary",
+      "arguments": {},
+      "expect_success": true,
+      "oracle": {
+        "category": "close",
+        "fixture": "mips32r2-little-gnu-sections-equal"
+      }
+    },
+    {
+      "label": "mips32r2-little-gnu-sections-conflict-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-mips-legacy-oracles-coci5ytu/mips32r2-little-gnu-sections-conflict.elf",
+        "provider_id": "ghidra"
+      },
+      "expect_success": false,
+      "oracle": {
+        "category": "refusal",
+        "fixture": "mips32r2-little-gnu-sections-conflict"
+      }
+    },
+    {
+      "label": "mips32r2-little-gnu-compressed-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-mips-legacy-oracles-coci5ytu/mips32r2-little-gnu-compressed.elf",
+        "provider_id": "ghidra"
+      },
+      "expect_success": false,
+      "oracle": {
+        "category": "refusal",
+        "fixture": "mips32r2-little-gnu-compressed"
+      }
+    },
+    {
+      "label": "mips32r2-little-gnu-empty-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-mips-legacy-oracles-coci5ytu/mips32r2-little-gnu-empty.elf",
+        "provider_id": "ghidra"
+      },
+      "expect_success": false,
+      "oracle": {
+        "category": "refusal",
+        "fixture": "mips32r2-little-gnu-empty"
+      }
+    },
+    {
+      "label": "mips32r2-little-gnu-short-vendor-length-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-mips-legacy-oracles-coci5ytu/mips32r2-little-gnu-short-vendor-length.elf",
+        "provider_id": "ghidra"
+      },
+      "expect_success": false,
+      "oracle": {
+        "category": "refusal",
+        "fixture": "mips32r2-little-gnu-short-vendor-length"
+      }
+    },
+    {
+      "label": "mips32r2-little-gnu-vendor-zero-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-mips-legacy-oracles-coci5ytu/mips32r2-little-gnu-vendor-zero.elf",
+        "provider_id": "ghidra"
+      },
+      "expect_success": false,
+      "oracle": {
+        "category": "refusal",
+        "fixture": "mips32r2-little-gnu-vendor-zero"
+      }
+    },
+    {
+      "label": "mips32r2-little-gnu-vendor-overrun-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-mips-legacy-oracles-coci5ytu/mips32r2-little-gnu-vendor-overrun.elf",
+        "provider_id": "ghidra"
+      },
+      "expect_success": false,
+      "oracle": {
+        "category": "refusal",
+        "fixture": "mips32r2-little-gnu-vendor-overrun"
+      }
+    },
+    {
+      "label": "mips32r2-little-gnu-unterminated-vendor-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-mips-legacy-oracles-coci5ytu/mips32r2-little-gnu-unterminated-vendor.elf",
+        "provider_id": "ghidra"
+      },
+      "expect_success": false,
+      "oracle": {
+        "category": "refusal",
+        "fixture": "mips32r2-little-gnu-unterminated-vendor"
+      }
+    },
+    {
+      "label": "mips32r2-little-gnu-scope-too-short-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-mips-legacy-oracles-coci5ytu/mips32r2-little-gnu-scope-too-short.elf",
+        "provider_id": "ghidra"
+      },
+      "expect_success": false,
+      "oracle": {
+        "category": "refusal",
+        "fixture": "mips32r2-little-gnu-scope-too-short"
+      }
+    },
+    {
+      "label": "mips32r2-little-gnu-scope-overrun-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-mips-legacy-oracles-coci5ytu/mips32r2-little-gnu-scope-overrun.elf",
+        "provider_id": "ghidra"
+      },
+      "expect_success": false,
+      "oracle": {
+        "category": "refusal",
+        "fixture": "mips32r2-little-gnu-scope-overrun"
+      }
+    },
+    {
+      "label": "mips32r2-little-gnu-unterminated-tag-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-mips-legacy-oracles-coci5ytu/mips32r2-little-gnu-unterminated-tag.elf",
+        "provider_id": "ghidra"
+      },
+      "expect_success": false,
+      "oracle": {
+        "category": "refusal",
+        "fixture": "mips32r2-little-gnu-unterminated-tag"
+      }
+    },
+    {
+      "label": "mips32r2-little-gnu-unterminated-integer-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-mips-legacy-oracles-coci5ytu/mips32r2-little-gnu-unterminated-integer.elf",
+        "provider_id": "ghidra"
+      },
+      "expect_success": false,
+      "oracle": {
+        "category": "refusal",
+        "fixture": "mips32r2-little-gnu-unterminated-integer"
+      }
+    },
+    {
+      "label": "mips32r2-little-gnu-unterminated-string-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-mips-legacy-oracles-coci5ytu/mips32r2-little-gnu-unterminated-string.elf",
+        "provider_id": "ghidra"
+      },
+      "expect_success": false,
+      "oracle": {
+        "category": "refusal",
+        "fixture": "mips32r2-little-gnu-unterminated-string"
+      }
+    },
+    {
+      "label": "mips32r2-little-gnu-unterminated-compat-string-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-mips-legacy-oracles-coci5ytu/mips32r2-little-gnu-unterminated-compat-string.elf",
+        "provider_id": "ghidra"
+      },
+      "expect_success": false,
+      "oracle": {
+        "category": "refusal",
+        "fixture": "mips32r2-little-gnu-unterminated-compat-string"
+      }
+    },
+    {
+      "label": "mips32r2-little-gnu-wrong-type-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-mips-legacy-oracles-coci5ytu/mips32r2-little-gnu-wrong-type.elf",
+        "provider_id": "ghidra"
+      },
+      "expect_success": false,
+      "oracle": {
+        "category": "refusal",
+        "fixture": "mips32r2-little-gnu-wrong-type"
+      }
+    },
+    {
+      "label": "mips32r2-little-gnu-partial-table-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-mips-legacy-oracles-coci5ytu/mips32r2-little-gnu-partial-table.elf",
+        "provider_id": "ghidra"
+      },
+      "expect_success": false,
+      "oracle": {
+        "category": "refusal",
+        "fixture": "mips32r2-little-gnu-partial-table"
+      }
+    },
+    {
+      "label": "mips32r2-little-modern-carved-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-mips-legacy-oracles-coci5ytu/mips32r2-little-modern-carved.elf",
+        "provider_id": "ghidra"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "open",
+        "fixture": "mips32r2-little-modern-carved"
+      }
+    },
+    {
+      "label": "mips32r2-little-modern-carved-function-unavailable",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x11000"
+      },
+      "expect_success": false,
+      "oracle": {
+        "category": "function-unavailable",
+        "fixture": "mips32r2-little-modern-carved",
+        "function": "return42"
+      }
+    },
+    {
+      "label": "mips32r2-little-modern-carved-procedures",
+      "name": "list_procedures",
+      "arguments": {},
+      "expect_success": true,
+      "oracle": {
+        "category": "procedures",
+        "fixture": "mips32r2-little-modern-carved"
+      }
+    },
+    {
+      "label": "mips32r2-little-modern-carved-image",
+      "name": "inspect_native_load_image",
+      "arguments": {},
+      "expect_success": true,
+      "oracle": {
+        "category": "image",
+        "fixture": "mips32r2-little-modern-carved"
+      }
+    },
+    {
+      "label": "mips32r2-little-modern-carved-instruction-0",
+      "name": "inspect_native_instruction",
+      "arguments": {
+        "address": "0x11000",
+        "decode_unlisted": true
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "native-instruction",
+        "fixture": "mips32r2-little-modern-carved",
+        "function": "return42",
+        "instruction_offset": 0
+      }
+    },
+    {
+      "label": "mips32r2-little-modern-carved-instruction-4",
+      "name": "inspect_native_instruction",
+      "arguments": {
+        "address": "0x11004",
+        "decode_unlisted": true
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "native-instruction",
+        "fixture": "mips32r2-little-modern-carved",
+        "function": "return42",
+        "instruction_offset": 4
+      }
+    },
+    {
+      "label": "mips32r2-little-modern-carved-close",
+      "name": "close_binary",
+      "arguments": {},
+      "expect_success": true,
+      "oracle": {
+        "category": "close",
+        "fixture": "mips32r2-little-modern-carved"
+      }
+    },
+    {
+      "label": "mips32r2-little-gnu-source-outside-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-mips-legacy-oracles-coci5ytu/mips32r2-little-gnu-source-outside.elf",
+        "provider_id": "ghidra"
+      },
+      "expect_success": false,
+      "oracle": {
+        "category": "refusal",
+        "fixture": "mips32r2-little-gnu-source-outside"
+      }
+    },
+    {
+      "label": "mips32r2-little-gnu-source-partial-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-mips-legacy-oracles-coci5ytu/mips32r2-little-gnu-source-partial.elf",
+        "provider_id": "ghidra"
+      },
+      "expect_success": false,
+      "oracle": {
+        "category": "refusal",
+        "fixture": "mips32r2-little-gnu-source-partial"
+      }
+    },
+    {
+      "label": "mips32r1-little-modern-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-mips-legacy-oracles-coci5ytu/mips32r1-little-modern.elf",
+        "provider_id": "ghidra"
+      },
+      "expect_success": false,
+      "oracle": {
+        "category": "refusal",
+        "fixture": "mips32r1-little-modern"
+      }
+    },
+    {
+      "label": "mips32r1-big-modern-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-mips-legacy-oracles-coci5ytu/mips32r1-big-modern.elf",
+        "provider_id": "ghidra"
+      },
+      "expect_success": false,
+      "oracle": {
+        "category": "refusal",
+        "fixture": "mips32r1-big-modern"
+      }
+    },
+    {
+      "label": "mips32r2-little-modern-compressed-program-alias-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-mips-legacy-oracles-coci5ytu/mips32r2-little-modern-compressed-program-alias.elf",
+        "provider_id": "ghidra"
+      },
+      "expect_success": false,
+      "oracle": {
+        "category": "refusal",
+        "fixture": "mips32r2-little-modern-compressed-program-alias"
+      }
+    },
+    {
+      "label": "mips32r2-little-modern-compressed-section-only-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-mips-legacy-oracles-coci5ytu/mips32r2-little-modern-compressed-section-only.elf",
+        "provider_id": "ghidra"
+      },
+      "expect_success": false,
+      "oracle": {
+        "category": "refusal",
+        "fixture": "mips32r2-little-modern-compressed-section-only"
+      }
+    },
+    {
+      "label": "mips32r2-big-modern-compressed-program-alias-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-mips-legacy-oracles-coci5ytu/mips32r2-big-modern-compressed-program-alias.elf",
+        "provider_id": "ghidra"
+      },
+      "expect_success": false,
+      "oracle": {
+        "category": "refusal",
+        "fixture": "mips32r2-big-modern-compressed-program-alias"
+      }
+    },
+    {
+      "label": "mips32r2-big-modern-compressed-section-only-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-mips-legacy-oracles-coci5ytu/mips32r2-big-modern-compressed-section-only.elf",
+        "provider_id": "ghidra"
+      },
+      "expect_success": false,
+      "oracle": {
+        "category": "refusal",
+        "fixture": "mips32r2-big-modern-compressed-section-only"
+      }
+    },
+    {
+      "label": "mips32r2-little-gnu-pic-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-mips-legacy-oracles-coci5ytu/mips32r2-little-gnu-pic.elf",
+        "provider_id": "ghidra"
+      },
+      "expect_success": false,
+      "oracle": {
+        "category": "refusal",
+        "fixture": "mips32r2-little-gnu-pic"
+      }
+    },
+    {
+      "label": "mips32r2-little-gnu-unknown-low-bit-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-mips-legacy-oracles-coci5ytu/mips32r2-little-gnu-unknown-low-bit.elf",
+        "provider_id": "ghidra"
+      },
+      "expect_success": false,
+      "oracle": {
+        "category": "refusal",
+        "fixture": "mips32r2-little-gnu-unknown-low-bit"
+      }
+    },
+    {
+      "label": "mips32r2-little-gnu-noreorder-zero-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-mips-legacy-oracles-coci5ytu/mips32r2-little-gnu-noreorder-zero.elf",
+        "provider_id": "ghidra"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "open",
+        "fixture": "mips32r2-little-gnu-noreorder-zero"
+      }
+    },
+    {
+      "label": "mips32r2-little-gnu-noreorder-zero-return42-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x11000"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "mips32r2-little-gnu-noreorder-zero",
+        "function": "return42"
+      }
+    },
+    {
+      "label": "mips32r2-little-gnu-noreorder-zero-close",
+      "name": "close_binary",
+      "arguments": {},
+      "expect_success": true,
+      "oracle": {
+        "category": "close",
+        "fixture": "mips32r2-little-gnu-noreorder-zero"
+      }
+    },
+    {
+      "label": "replay-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-mips-legacy-oracles-coci5ytu/mips32r2-little-gnu-double.elf",
+        "provider_id": "ghidra",
+        "snapshot_path": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/field-tests/upstream-mips-legacy-2026-12-05/gnu-hard-attempt02.snapshot.json"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "replay-open",
+        "fixture": "mips32r2-little-gnu-double"
+      }
+    },
+    {
+      "label": "replay-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x11000",
+        "document": {
+          "$json_file": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/field-tests/upstream-mips-legacy-2026-12-05/mcp-matrix-attempt02/mips32r2-little-gnu-double-documents.evidence.json",
+          "select": [
+            "normalized_result",
+            0
+          ]
+        }
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "replay-instructions",
+        "fixture": "mips32r2-little-gnu-double",
+        "function": "return42"
+      }
+    },
+    {
+      "label": "replay-close",
+      "name": "close_binary",
+      "arguments": {},
+      "expect_success": true,
+      "oracle": {
+        "category": "close",
+        "fixture": "mips32r2-little-gnu-double"
+      }
+    }
+  ],
+  "oracle_receipt": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/field-tests/upstream-mips-legacy-2026-12-05/fixture-oracles.json",
+  "oracle_receipt_sha256": "ddb9e979451faaa2c9e9920878f5e14cf00c0929ed1d0ea491347fc833f45adb",
+  "snapshot": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/field-tests/upstream-mips-legacy-2026-12-05/gnu-hard-attempt02.snapshot.json",
+  "target_executed": false
+}

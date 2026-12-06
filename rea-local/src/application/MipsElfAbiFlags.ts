@@ -87,6 +87,7 @@ export const readMipsElfAbiFlags = async (
       dataOffset: 4,
       sizeOffset: 16,
       recordType: 0x70000003, // PT_MIPS_ABIFLAGS
+      flagsOffset: null,
       optional: false,
     },
     {
@@ -99,6 +100,7 @@ export const readMipsElfAbiFlags = async (
       dataOffset: 16,
       sizeOffset: 20,
       recordType: 0x7000002a, // SHT_MIPS_ABIFLAGS
+      flagsOffset: 8,
       optional: true,
     },
   ];
@@ -145,6 +147,14 @@ export const readMipsElfAbiFlags = async (
       found = true;
       const offset = u32(contents.value, position + table.dataOffset);
       const size = u32(contents.value, position + table.sizeOffset);
+      const sectionFlags =
+        table.flagsOffset === null
+          ? null
+          : u32(contents.value, position + table.flagsOffset);
+      if (sectionFlags !== null && (sectionFlags & 0x800) !== 0)
+        return err(
+          `MIPS ABI section header ${i} at file offset ${table.offset + position} declares SHF_COMPRESSED (section flags 0x${sectionFlags.toString(16)}), payload offset ${offset}, declared size ${size}; decoded ABI declarations are unavailable without qualified decompression, including when a program-header ABI record is also present`,
+        );
       if (size !== 24)
         return err("unsupported MIPS ABI record size; expected 24 bytes");
       const candidate = await read(offset, 24, "ABI record");

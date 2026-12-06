@@ -2,13 +2,13 @@ import { describe, expect, it } from "vitest";
 import { parseRiscvAttributes } from "./riscvAttributes.js";
 import {
   attributeInteger,
-  attributeSection,
   attributeString,
   attributeUleb,
   attributeScope,
   attributeVendor,
   concatenateAttributeBytes,
-} from "./riscvAttributes.fixture.js";
+} from "./elfAttributes.fixture.js";
+import { attributeSection } from "./riscvAttributes.fixture.js";
 
 const parse = (bytes: Uint8Array, little = true, budget = 100_000) => {
   const result = parseRiscvAttributes(bytes, little ? "little" : "big", {

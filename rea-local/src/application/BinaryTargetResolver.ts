@@ -1,3 +1,4 @@
+import { readMipsGnuElfAttributes } from "./MipsGnuElfAttributes.js";
 import { readRiscvElfAttributes } from "./RiscvElfAttributes.js";
 import {
   admitRawBinary,
@@ -698,24 +699,36 @@ const readExecutableMetadata = async (
       riscv: { ...parsed.value.riscv, attributes: attributes.value },
     });
   }
-  if (
-    !parsed.ok ||
-    parsed.value.architecture !== "mips" ||
-    parsed.value.mips.elfClass !== 32
-  )
-    return parsed;
-  const abiFlags = await readMipsElfAbiFlags(handle, parsed.value.mips, () =>
-    throwIfTargetResolutionCancelled(signal),
+  if (!parsed.ok || parsed.value.architecture !== "mips") return parsed;
+  // The ABI-flags reader retains the established carved-ELF behavior. GNU
+  // source coverage is separately inspected and never repairs those facts.
+  const abiFlags =
+    parsed.value.mips.elfClass === 32
+      ? await readMipsElfAbiFlags(handle, parsed.value.mips, () =>
+          throwIfTargetResolutionCancelled(signal),
+        )
+      : null;
+  if (abiFlags !== null && !abiFlags.ok) return abiFlags;
+  const gnuAttributes = await readMipsGnuElfAttributes(
+    handle,
+    parsed.value.mips,
+    () => throwIfTargetResolutionCancelled(signal),
+    { representationBudgetBytes: metadataBudgetBytes },
   );
-  if (!abiFlags.ok) return abiFlags;
+  if (!gnuAttributes.ok) return gnuAttributes;
   return ok({
     ...parsed.value,
     mips: {
       ...parsed.value.mips,
-      abiFlags: abiFlags.value.abiFlags,
-      ...(abiFlags.value.limitations.length === 0
-        ? {}
-        : { limitations: abiFlags.value.limitations }),
+      ...(abiFlags?.ok === true
+        ? {
+            abiFlags: abiFlags.value.abiFlags,
+            ...(abiFlags.value.limitations.length === 0
+              ? {}
+              : { limitations: abiFlags.value.limitations }),
+          }
+        : {}),
+      gnuAttributes: gnuAttributes.value,
     },
   });
 };

@@ -61,6 +61,11 @@ explicit path or endpoint and do not need it.
   explicit `architecture`, `load_address` and independent `entry_point`; choose
   Ghidra. No CPU/board detection or device execution is implied. ARM is A32 LE;
   Thumb and alternate-endian variants need separate support.
+- MIPS ELF: use ordinary `open_binary` with Ghidra for the qualified modern
+  ABI-record lane or explicit-o32/MIPS32r2 GNU double/FPXX lane. Preserve GNU
+  source coverage and FPXX register-width uncertainty. Encoded sections need
+  qualified decoding; unspecified ABI, soft-float and alternate loader modes
+  remain separate qualifications. See the MIPS guide.
 - RISC-V ELF: use ordinary `open_binary` with Ghidra. The bounded LE ET_EXEC
   profiles cover RV32/RV64 double-float and RV32 soft-float ILP32 on stock
   Ghidra12.1.4. Inspect retained attribute coverage and declarations before

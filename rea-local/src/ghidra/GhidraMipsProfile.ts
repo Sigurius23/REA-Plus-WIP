@@ -1,5 +1,139 @@
-import type { BinaryTarget } from "../domain/binaryTargetTypes.js";
+import type {
+  BinaryTarget,
+  MipsElfMetadata,
+} from "../domain/binaryTargetTypes.js";
+import type { GhidraLanguageOverride } from "../config/ghidraLanguageOverride.js";
+import { err, ok, type Result } from "../domain/result.js";
 import type { JsonValue } from "../domain/jsonValue.js";
+
+interface GnuDeclarations {
+  readonly fpAbi: string | null;
+  readonly msa: string | null;
+}
+
+/** Interpret admitted GNU file declarations once; the source inspection remains lossless. */
+const gnuDeclarations = (
+  metadata: MipsElfMetadata,
+): Result<GnuDeclarations, string> => {
+  const inspection = metadata.gnuAttributes;
+  if (inspection === undefined) return ok({ fpAbi: null, msa: null });
+  const values = new Map<string, string>();
+  for (const source of inspection.sources) {
+    const issue = source.issues[0];
+    if (source.parseStatus !== "complete" || issue !== undefined)
+      return err(
+        `MIPS GNU attribute source at ${source.fileOffset} is not qualified: ${issue?.reason ?? "complete interpretation is unavailable"}`,
+      );
+    for (const vendor of source.vendors) {
+      if (vendor.name.ascii !== "gnu")
+        return err(
+          "MIPS GNU attribute sources contain an opaque vendor whose compatibility is unqualified.",
+        );
+      for (const scope of vendor.subsections) {
+        if (scope.tag.unsignedDecimal !== "1" || scope.attributes === null)
+          return err(
+            "MIPS GNU attributes outside file scope have no qualified whole-file ABI interpretation.",
+          );
+        for (const attribute of scope.attributes) {
+          const tag = attribute.tag.unsignedDecimal;
+          const value = attribute.value;
+          if (tag === "32") {
+            if (
+              value.kind !== "compatibility" ||
+              value.integer.unsignedDecimal !== "0"
+            )
+              return err(
+                "GNU Tag_compatibility declares a toolchain restriction that this analysis profile has not qualified; the compound integer and vendor bytes remain retained.",
+              );
+            continue;
+          }
+          if (
+            (tag !== "4" && tag !== "8") ||
+            value.kind !== "integer" ||
+            value.unsignedDecimal === null
+          )
+            return err(
+              `GNU attribute tag ${tag ?? "outside uint64"} has no qualified compatibility interpretation; raw bytes remain retained.`,
+            );
+          const prior = values.get(tag);
+          if (prior !== undefined && prior !== value.unsignedDecimal)
+            return err(
+              `Different repeated GNU attribute tag ${tag} declarations are preserved; this profile does not merge them.`,
+            );
+          values.set(tag, value.unsignedDecimal);
+        }
+      }
+    }
+  }
+  const fpAbi = values.get("4") ?? null;
+  const msa = values.get("8") ?? null;
+  if (msa !== null && msa !== "0")
+    return err(
+      "GNU MIPS MSA ABI declarations require a separately qualified vector calling convention.",
+    );
+  if (
+    fpAbi !== null &&
+    !["0", "1", "2", "3", "4", "5", "6", "7"].includes(fpAbi)
+  )
+    return err(
+      `GNU MIPS floating-point ABI ${fpAbi} is not a qualified defined value.`,
+    );
+  if (
+    metadata.abiFlags !== undefined &&
+    metadata.abiFlags !== null &&
+    fpAbi !== null &&
+    fpAbi !== "0" &&
+    fpAbi !== String(metadata.abiFlags.fpAbi)
+  )
+    return err(
+      "GNU MIPS floating-point ABI conflicts with the separate modern ABI-flags record; both source declarations remain retained.",
+    );
+  return ok({ fpAbi, msa });
+};
+
+/** Also applies to separately qualified PSP records, without changing carved-table policy. */
+export const ghidraMipsGnuUnsupportedReason = (
+  metadata: MipsElfMetadata,
+): string | null => {
+  const declarations = gnuDeclarations(metadata);
+  return declarations.ok ? null : declarations.error;
+};
+
+/** Shape only: compatibility is checked before any language is selected. */
+export const isGhidraMipsGnuTarget = (target: BinaryTarget): boolean =>
+  target.kind === "executable" &&
+  target.format === "elf" &&
+  target.architecture === "mips" &&
+  target.mips.abiFlags === null &&
+  (target.mips.flags & 0x00ff0000) === 0;
+
+const recordlessReason = (metadata: MipsElfMetadata): string | null => {
+  const inspection = metadata.gnuAttributes;
+  if (inspection === undefined)
+    return "The recordless MIPS lane requires an inspected ABI record or explicit inspected GNU file attributes; an uninspected source is not an absent declaration.";
+  if (
+    inspection.status !== "complete" ||
+    inspection.tables.some(
+      (table) => table.declared === null || table.examined !== table.declared,
+    ) ||
+    (metadata.limitations?.length ?? 0) > 0
+  )
+    return [
+      "The recordless MIPS lane requires inspected ABI/GNU declaration tables with complete coverage; partial facts remain retained and do not establish an absent conflicting declaration.",
+      ...(metadata.limitations ?? []),
+      ...inspection.limitations,
+    ].join(" ");
+  // The new lane qualifies only NOREORDER in addition to the explicit ISA/o32
+  // declarations. PIC/load/unknown flag combinations need their own fixtures.
+  const extraFlags = (metadata.flags & ~0x70001001) >>> 0;
+  if (extraFlags !== 0)
+    return `The recordless MIPS lane has unqualified additional header flags 0x${extraFlags.toString(16)}.`;
+  const declarations = gnuDeclarations(metadata);
+  if (!declarations.ok) return declarations.error;
+  if (declarations.value.fpAbi !== "1" && declarations.value.fpAbi !== "5")
+    return "Without an inspected ABI-flags record, this MIPS lane requires explicit GNU double-precision (1) or FPXX (5) declarations; absent, any, soft-float and other FP modes are not inferred.";
+  return null;
+};
 
 /** Keep family recognition separate from the deliberately bounded Ghidra lane. */
 export const ghidraMipsUnsupportedReason = (
@@ -29,8 +163,11 @@ export const ghidraMipsUnsupportedReason = (
     return "EF_MIPS_FP64 requires separate verification of 64-bit floating-point register semantics in this Ghidra lane.";
   if ((metadata.flags & 0x00000400) !== 0)
     return "EF_MIPS_NAN2008 requires separate verification of NaN encoding semantics in this Ghidra lane.";
+  const gnuReason = ghidraMipsGnuUnsupportedReason(metadata);
+  if (gnuReason !== null) return gnuReason;
   const abi = metadata.abiFlags;
-  if (abi === undefined || abi === null)
+  if (abi === null) return recordlessReason(metadata);
+  if (abi === undefined)
     return [
       "This Ghidra MIPS lane requires an inspected ABI flags record; header flags alone do not establish the floating-point ABI.",
       ...(metadata.limitations ?? []),
@@ -87,6 +224,51 @@ export const ghidraMipsProfileParameters = (
               flags2: abi.flags2,
             },
     },
-    mips_support_lane: "elf32-exec-o32-arch32r2-standard-v3",
+    mips_gnu_attributes: target.mips.gnuAttributes ?? "not-inspected",
+    mips_support_lane: isGhidraMipsGnuTarget(target)
+      ? "elf32-exec-o32-arch32r2-gnu-hard-float-v1"
+      : "elf32-exec-o32-arch32r2-standard-v3",
+    ...(isGhidraMipsGnuTarget(target)
+      ? { mips_abi_basis: "explicit-o32-gnu-file-fp-v1" }
+      : {}),
   };
+};
+
+/** The GNU-backed lane chooses a deterministic stock analysis convention. */
+export const ghidraMipsGnuLanguage = (
+  target: BinaryTarget,
+): Readonly<Required<GhidraLanguageOverride>> | undefined =>
+  isGhidraMipsGnuTarget(target) &&
+  target.architecture === "mips" &&
+  ghidraMipsUnsupportedReason(target) === null
+    ? {
+        languageId: `MIPS:${target.mips.byteOrder === "little" ? "LE" : "BE"}:32:default`,
+        compilerSpecId: "default",
+      }
+    : undefined;
+
+export const ghidraMipsGnuLimitations = (
+  target: BinaryTarget,
+): readonly string[] => {
+  if (target.kind !== "executable" || target.architecture !== "mips") return [];
+  const declarations = gnuDeclarations(target.mips);
+  return [
+    ...(isGhidraMipsGnuTarget(target)
+      ? [
+          "The recordless MIPS lane uses the header's explicit o32 and GNU file floating-point declarations, with a pinned endian-matched generic MIPS32/default compiler analysis convention. It does not infer a modern ABI-flags record or original compiler identity.",
+          ...(declarations.ok && declarations.value.fpAbi === "5"
+            ? [
+                "GNU FPXX permits 32- or 64-bit floating-point registers and does not declare their actual width. The pinned 32-bit paired-register model is an analysis convention, not measured hardware state; complete FP semantics and original prototypes remain unqualified.",
+              ]
+            : []),
+          "MIPS ET_EXEC does not establish static linkage. Dynamic dependencies, runtime GP/T9 state, external calls, boot behavior and devices remain uninspected; no target code is executed.",
+        ]
+      : []),
+    ...(target.mips.gnuAttributes === undefined
+      ? []
+      : [
+          "Typed GNU attribute sources preserve exact bytes, unknowns, duplicates and measured table/source coverage. GNU comprehension is not inferred from RISC-V mandatory-tag rules; opaque or conflicting declared compatibility remains unqualified.",
+          ...target.mips.gnuAttributes.limitations,
+        ]),
+  ];
 };

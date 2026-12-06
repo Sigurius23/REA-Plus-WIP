@@ -363,3 +363,34 @@ it("preserves cancellation instead of turning it into malformed target data", as
   if (result.ok) throw new Error("Cancelled target resolution succeeded");
   assert.ok(result.error instanceof AnalysisCancelledError);
 });
+
+for (const little of [true, false]) {
+  for (const programAlias of [true, false]) {
+    it(`refuses a compressed SHT ABI declaration with plain-looking payload (${little ? "LE" : "BE"}, PT=${programAlias})`, async () => {
+      const bytes = fixture(little);
+      if (little) {
+        bytes.writeUInt32LE(0x800, 176);
+        if (!programAlias) {
+          bytes.writeUInt32LE(0, 28);
+          bytes.writeUInt16LE(0, 44);
+        }
+      } else {
+        bytes.writeUInt32BE(0x800, 176);
+        if (!programAlias) {
+          bytes.writeUInt32BE(0, 28);
+          bytes.writeUInt16BE(0, 44);
+        }
+      }
+      const result = await inspect(bytes, little);
+      assert.ok(!result.ok);
+      assert.match(
+        result.error,
+        /SHF_COMPRESSED.*section flags 0x800.*payload offset 8192, declared size 24.*decoded ABI declarations are unavailable/u,
+      );
+      assert.doesNotMatch(result.error, /malformed/u);
+      const control = await inspect(fixture(little), little);
+      assert.ok(control.ok);
+      assert.equal(control.value?.fpAbi, 5);
+    });
+  }
+}

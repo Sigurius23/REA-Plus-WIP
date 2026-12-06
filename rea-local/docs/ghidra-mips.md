@@ -13,8 +13,8 @@ retains class, byte order, `e_type`, raw `e_flags`, and inspected ABI declaratio
 Recognition does not mean every provider or MIPS variant is supported. Existing
 PE, managed and Mach-O architecture sets are unchanged.
 
-The first Ghidra lane admits ELF32 `ET_EXEC`, little or big endian, with explicit
-o32 and `EF_MIPS_ARCH_32R2` flags and no machine-specific or ASE encoding flags.
+The modern-record Ghidra lane admits ELF32 `ET_EXEC`, little or big endian, with
+explicit o32 and `EF_MIPS_ARCH_32R2` flags and no machine-specific or ASE encoding flags.
 These are header declarations, not proof that every instruction conforms to
 that ISA. ELF64, n32/n64, unspecified ABI, MIPS16/microMIPS, machine-specific
 variants, shared/relocatable objects and PSP PRX are not covered by this lane.
@@ -41,8 +41,8 @@ The field layout follows
 
 Provider admission requires record version 0, MIPS32r2, 32-bit GPR/CPR1, no CPR2,
 and a double-precision or FPXX ABI declaration with no ISA extension, ASE or
-unknown general flags. Missing records remain unknown rather than defaulting
-to a compatible ABI, and this initial lane refuses them. Unknown record values
+unknown general flags. Missing modern records remain unknown. The GNU-backed lane below requires its
+own explicit source declarations before analysis is admitted. Unknown record values
 are retained for diagnosis but do not gain provider support. These checks bind
 the declared interpretation; the integer-only fixture does not establish full
 floating-point behavioral conformance.
@@ -52,6 +52,52 @@ interpretation changes invalidate profile-bound snapshots. The support-lane
 identity is versioned independently of file identity. Evidence, lifecycle
 outputs and saved snapshots preserve the `mips` family. Hopper and IDA adapters
 do not implicitly gain MIPS support. Windows Ghidra P0 remains PE x86/x86-64 only.
+
+## GNU-backed recordless images
+
+A separate bounded profile covers ELF32 LE/BE `ET_EXEC`, explicit o32 and
+MIPS32r2, with a completely examined absence of modern ABI flags and explicit
+GNU file-scope `Tag_GNU_MIPS_ABI_FP` value1 (double) or5 (FPXX). The only
+additional qualified header flag is NOREORDER, set or clear. PIC/CPIC/XGOT,
+unspecified ABI, other ISA revisions and missing/any/soft/single/FP64 declarations
+remain separate work. The upstream inferred-o32 legacy fallback is not part of
+this declared-o32 profile.
+
+REA+ pins `MIPS:LE:32:default` or `MIPS:BE:32:default`, compiler `default`, and
+commits `mips_abi_basis: explicit-o32-gnu-file-fp-v1` with every retained source.
+The pin selects a stock analysis convention. GNU FPXX permits either32- or64-bit
+floating-point registers; the actual width remains unknown. The paired-register
+model does not recover the original compiler, complete function prototypes or
+runtime state. Caller language overrides, extensions, existing projects and
+packed-Program checkpoints are outside this new profile. Result snapshots and
+primitive-cache replay are independent of packed-Program checkpoints.
+
+The shared ELF attribute reader inventories typed `SHT_GNU_ATTRIBUTES` sources,
+exact integer/NTBS encodings, compound `Tag_compatibility` (integer plus vendor
+string), repeated declarations and source/table/capacity coverage. Foreign
+vendors, unknown tags/scopes/formats and nonzero compatibility restrictions are
+preserved and refuse unqualified compatibility. Equal repeated known values stay
+separate source facts. Conflicts with modern ABI records are explicit. GNU's
+comprehension classification differs from RISC-V's mandatory-tag rule.
+See [GNU Object Attributes](https://sourceware.org/binutils/docs/as/GNU-Object-Attributes.html).
+
+Metadata retention accounts for buffers, hex, decoded objects and serialized
+output before allocation. Large sources retain measured ranges/digests and
+partial interpretation; 10 MiB is the default receive-frame representation
+capacity, not an ELF format maximum. Header-only observations preserve an
+uninspected sentinel. The existing modern-record carved-file lane retains its
+supported partial section-table behavior and limitations; the new recordless
+lane requires complete declaration coverage.
+
+`SHF_COMPRESSED` is a section declaration. Physical encoded source bytes remain
+opaque with their flags, range and digest; decoding requires separately
+qualified decompression. The fixed modern ABI reader returns an explicit refusal
+with header/payload coordinates. A valid program-header ABI alias cannot remove
+that available encoded section declaration. This also repairs the shared
+RISC-V attribute reader; program `p_flags` are not section compression flags.
+
+`ET_EXEC` alone does not establish static linkage. Dynamic dependencies, GP/T9
+state, external calls, boot behavior and devices remain outside this lane.
 
 ## Use
 

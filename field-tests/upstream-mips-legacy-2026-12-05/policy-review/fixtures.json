@@ -1,0 +1,848 @@
+{
+  "version": 1,
+  "scope": "Declaration-reader compression regressions; invalid encoded declarations contain raw ordinary payloads to expose misinterpretation. No code bytes or target execution. PT p_flags0x800 is a separate ordinary-source control.",
+  "producer_uses_rea": false,
+  "target_executed": false,
+  "fixtures": [
+    {
+      "id": "mips-little-section-only-ordinary",
+      "family": "mips",
+      "byte_order": "little",
+      "shape": "section-only",
+      "sht_compressed": false,
+      "ph_flags_0x800_control": false,
+      "metadata": {
+        "elfClass": 32,
+        "byteOrder": "little",
+        "type": 2,
+        "flags": 1879052289
+      },
+      "bytes": 168,
+      "sha256": "4ef0dce66a7d385f75ca90cc741681d8a97a7bcbd833698cdc976e67b46f715e",
+      "hex": "7f454c4601010100000000000000000002000800010000000000000000000000400000000110007034000000000028000200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002a0000700000000000000000900000001800000000000000000000000100000000000000000020020101000100000000000000000000000000000000",
+      "declarations": {
+        "program_table_offset": 0,
+        "program_entries": 0,
+        "program_entry_bytes": 0,
+        "section_table_offset": 64,
+        "section_entries": 2,
+        "section_entry_bytes": 40,
+        "attribute_section_index": 1,
+        "section_flags_offset": 112,
+        "section_flags": 0,
+        "program_flags": null,
+        "source_offset": 144,
+        "source_bytes": 24,
+        "source_hex": "000020020101000100000000000000000000000000000000",
+        "source_sha256": "7f04786af8720cff764cef804a5cd11ec1b757c5b44828c910ae24b1969da41c"
+      },
+      "expected_before": {
+        "parser_ok": true,
+        "provider_admitted": true,
+        "encoded_payload_incorrectly_decoded": false
+      },
+      "expected_after": {
+        "ordinary_payload_decoding_preserved": true,
+        "compressed_sht_not_qualified": false
+      }
+    },
+    {
+      "id": "mips-little-section-only-shf-compressed",
+      "family": "mips",
+      "byte_order": "little",
+      "shape": "section-only",
+      "sht_compressed": true,
+      "ph_flags_0x800_control": false,
+      "metadata": {
+        "elfClass": 32,
+        "byteOrder": "little",
+        "type": 2,
+        "flags": 1879052289
+      },
+      "bytes": 168,
+      "sha256": "75e2147b08d8821c3bb8f6d586b489e875839b369a67e2ffde0b6e629ef977f4",
+      "hex": "7f454c4601010100000000000000000002000800010000000000000000000000400000000110007034000000000028000200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002a0000700008000000000000900000001800000000000000000000000100000000000000000020020101000100000000000000000000000000000000",
+      "declarations": {
+        "program_table_offset": 0,
+        "program_entries": 0,
+        "program_entry_bytes": 0,
+        "section_table_offset": 64,
+        "section_entries": 2,
+        "section_entry_bytes": 40,
+        "attribute_section_index": 1,
+        "section_flags_offset": 112,
+        "section_flags": 2048,
+        "program_flags": null,
+        "source_offset": 144,
+        "source_bytes": 24,
+        "source_hex": "000020020101000100000000000000000000000000000000",
+        "source_sha256": "7f04786af8720cff764cef804a5cd11ec1b757c5b44828c910ae24b1969da41c"
+      },
+      "expected_before": {
+        "parser_ok": true,
+        "provider_admitted": true,
+        "encoded_payload_incorrectly_decoded": true
+      },
+      "expected_after": {
+        "ordinary_payload_decoding_preserved": false,
+        "compressed_sht_not_qualified": true
+      }
+    },
+    {
+      "id": "mips-little-alias-ordinary",
+      "family": "mips",
+      "byte_order": "little",
+      "shape": "alias",
+      "sht_compressed": false,
+      "ph_flags_0x800_control": false,
+      "metadata": {
+        "elfClass": 32,
+        "byteOrder": "little",
+        "type": 2,
+        "flags": 1879052289
+      },
+      "bytes": 200,
+      "sha256": "3380eb249ce15c386503c556ea14e16cc3538b91204cf5865ace49806ba56175",
+      "hex": "7f454c4601010100000000000000000002000800010000000000000034000000600000000110007034002000010028000200000003000070b000000000000000000000001800000018000000040000000400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002a0000700000000000000000b00000001800000000000000000000000100000000000000000020020101000100000000000000000000000000000000",
+      "declarations": {
+        "program_table_offset": 52,
+        "program_entries": 1,
+        "program_entry_bytes": 32,
+        "section_table_offset": 96,
+        "section_entries": 2,
+        "section_entry_bytes": 40,
+        "attribute_section_index": 1,
+        "section_flags_offset": 144,
+        "section_flags": 0,
+        "program_flags": 4,
+        "source_offset": 176,
+        "source_bytes": 24,
+        "source_hex": "000020020101000100000000000000000000000000000000",
+        "source_sha256": "7f04786af8720cff764cef804a5cd11ec1b757c5b44828c910ae24b1969da41c"
+      },
+      "expected_before": {
+        "parser_ok": true,
+        "provider_admitted": true,
+        "encoded_payload_incorrectly_decoded": false
+      },
+      "expected_after": {
+        "ordinary_payload_decoding_preserved": true,
+        "compressed_sht_not_qualified": false
+      }
+    },
+    {
+      "id": "mips-little-alias-shf-compressed",
+      "family": "mips",
+      "byte_order": "little",
+      "shape": "alias",
+      "sht_compressed": true,
+      "ph_flags_0x800_control": false,
+      "metadata": {
+        "elfClass": 32,
+        "byteOrder": "little",
+        "type": 2,
+        "flags": 1879052289
+      },
+      "bytes": 200,
+      "sha256": "7e6b5b0cce23208ea1b0178dd656d615afec72d8d9ce6793545442ab5c604904",
+      "hex": "7f454c4601010100000000000000000002000800010000000000000034000000600000000110007034002000010028000200000003000070b000000000000000000000001800000018000000040000000400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002a0000700008000000000000b00000001800000000000000000000000100000000000000000020020101000100000000000000000000000000000000",
+      "declarations": {
+        "program_table_offset": 52,
+        "program_entries": 1,
+        "program_entry_bytes": 32,
+        "section_table_offset": 96,
+        "section_entries": 2,
+        "section_entry_bytes": 40,
+        "attribute_section_index": 1,
+        "section_flags_offset": 144,
+        "section_flags": 2048,
+        "program_flags": 4,
+        "source_offset": 176,
+        "source_bytes": 24,
+        "source_hex": "000020020101000100000000000000000000000000000000",
+        "source_sha256": "7f04786af8720cff764cef804a5cd11ec1b757c5b44828c910ae24b1969da41c"
+      },
+      "expected_before": {
+        "parser_ok": true,
+        "provider_admitted": true,
+        "encoded_payload_incorrectly_decoded": true
+      },
+      "expected_after": {
+        "ordinary_payload_decoding_preserved": false,
+        "compressed_sht_not_qualified": true
+      }
+    },
+    {
+      "id": "mips-little-program-only-ordinary",
+      "family": "mips",
+      "byte_order": "little",
+      "shape": "program-only",
+      "sht_compressed": false,
+      "ph_flags_0x800_control": true,
+      "metadata": {
+        "elfClass": 32,
+        "byteOrder": "little",
+        "type": 2,
+        "flags": 1879052289
+      },
+      "bytes": 108,
+      "sha256": "749995a59f995ca1d708ef88fa5254fc6583fea91bdb8fe31e56ff7cefd8c45a",
+      "hex": "7f454c460101010000000000000000000200080001000000000000003400000000000000011000703400200001000000000000000300007054000000000000000000000018000000180000000008000004000000000020020101000100000000000000000000000000000000",
+      "declarations": {
+        "program_table_offset": 52,
+        "program_entries": 1,
+        "program_entry_bytes": 32,
+        "section_table_offset": 0,
+        "section_entries": 0,
+        "section_entry_bytes": 0,
+        "attribute_section_index": null,
+        "section_flags_offset": null,
+        "section_flags": 0,
+        "program_flags": 2048,
+        "source_offset": 84,
+        "source_bytes": 24,
+        "source_hex": "000020020101000100000000000000000000000000000000",
+        "source_sha256": "7f04786af8720cff764cef804a5cd11ec1b757c5b44828c910ae24b1969da41c"
+      },
+      "expected_before": {
+        "parser_ok": true,
+        "provider_admitted": true,
+        "encoded_payload_incorrectly_decoded": false
+      },
+      "expected_after": {
+        "ordinary_payload_decoding_preserved": true,
+        "compressed_sht_not_qualified": false
+      }
+    },
+    {
+      "id": "mips-big-section-only-ordinary",
+      "family": "mips",
+      "byte_order": "big",
+      "shape": "section-only",
+      "sht_compressed": false,
+      "ph_flags_0x800_control": false,
+      "metadata": {
+        "elfClass": 32,
+        "byteOrder": "big",
+        "type": 2,
+        "flags": 1879052289
+      },
+      "bytes": 168,
+      "sha256": "1ed47c2eb4d847046fb5253a8d4afdf354785e0d4da2c1e68758b6d7bdcc21e2",
+      "hex": "7f454c4601020100000000000000000000020008000000010000000000000000000000407000100100340000000000280002000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000007000002a0000000000000000000000900000001800000000000000000000000100000000000020020101000100000000000000000000000000000000",
+      "declarations": {
+        "program_table_offset": 0,
+        "program_entries": 0,
+        "program_entry_bytes": 0,
+        "section_table_offset": 64,
+        "section_entries": 2,
+        "section_entry_bytes": 40,
+        "attribute_section_index": 1,
+        "section_flags_offset": 112,
+        "section_flags": 0,
+        "program_flags": null,
+        "source_offset": 144,
+        "source_bytes": 24,
+        "source_hex": "000020020101000100000000000000000000000000000000",
+        "source_sha256": "7f04786af8720cff764cef804a5cd11ec1b757c5b44828c910ae24b1969da41c"
+      },
+      "expected_before": {
+        "parser_ok": true,
+        "provider_admitted": true,
+        "encoded_payload_incorrectly_decoded": false
+      },
+      "expected_after": {
+        "ordinary_payload_decoding_preserved": true,
+        "compressed_sht_not_qualified": false
+      }
+    },
+    {
+      "id": "mips-big-section-only-shf-compressed",
+      "family": "mips",
+      "byte_order": "big",
+      "shape": "section-only",
+      "sht_compressed": true,
+      "ph_flags_0x800_control": false,
+      "metadata": {
+        "elfClass": 32,
+        "byteOrder": "big",
+        "type": 2,
+        "flags": 1879052289
+      },
+      "bytes": 168,
+      "sha256": "d8c2a07e953ba354f70926f2170992c7e5ed78340b665609c5b17ae09aa4b110",
+      "hex": "7f454c4601020100000000000000000000020008000000010000000000000000000000407000100100340000000000280002000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000007000002a0000080000000000000000900000001800000000000000000000000100000000000020020101000100000000000000000000000000000000",
+      "declarations": {
+        "program_table_offset": 0,
+        "program_entries": 0,
+        "program_entry_bytes": 0,
+        "section_table_offset": 64,
+        "section_entries": 2,
+        "section_entry_bytes": 40,
+        "attribute_section_index": 1,
+        "section_flags_offset": 112,
+        "section_flags": 2048,
+        "program_flags": null,
+        "source_offset": 144,
+        "source_bytes": 24,
+        "source_hex": "000020020101000100000000000000000000000000000000",
+        "source_sha256": "7f04786af8720cff764cef804a5cd11ec1b757c5b44828c910ae24b1969da41c"
+      },
+      "expected_before": {
+        "parser_ok": true,
+        "provider_admitted": true,
+        "encoded_payload_incorrectly_decoded": true
+      },
+      "expected_after": {
+        "ordinary_payload_decoding_preserved": false,
+        "compressed_sht_not_qualified": true
+      }
+    },
+    {
+      "id": "mips-big-alias-ordinary",
+      "family": "mips",
+      "byte_order": "big",
+      "shape": "alias",
+      "sht_compressed": false,
+      "ph_flags_0x800_control": false,
+      "metadata": {
+        "elfClass": 32,
+        "byteOrder": "big",
+        "type": 2,
+        "flags": 1879052289
+      },
+      "bytes": 200,
+      "sha256": "d24b23285de4239b4118c92cd9f41b35f489a957a258e08b8c08e49f008409a9",
+      "hex": "7f454c4601020100000000000000000000020008000000010000000000000034000000607000100100340020000100280002000070000003000000b000000000000000000000001800000018000000040000000400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000007000002a0000000000000000000000b00000001800000000000000000000000100000000000020020101000100000000000000000000000000000000",
+      "declarations": {
+        "program_table_offset": 52,
+        "program_entries": 1,
+        "program_entry_bytes": 32,
+        "section_table_offset": 96,
+        "section_entries": 2,
+        "section_entry_bytes": 40,
+        "attribute_section_index": 1,
+        "section_flags_offset": 144,
+        "section_flags": 0,
+        "program_flags": 4,
+        "source_offset": 176,
+        "source_bytes": 24,
+        "source_hex": "000020020101000100000000000000000000000000000000",
+        "source_sha256": "7f04786af8720cff764cef804a5cd11ec1b757c5b44828c910ae24b1969da41c"
+      },
+      "expected_before": {
+        "parser_ok": true,
+        "provider_admitted": true,
+        "encoded_payload_incorrectly_decoded": false
+      },
+      "expected_after": {
+        "ordinary_payload_decoding_preserved": true,
+        "compressed_sht_not_qualified": false
+      }
+    },
+    {
+      "id": "mips-big-alias-shf-compressed",
+      "family": "mips",
+      "byte_order": "big",
+      "shape": "alias",
+      "sht_compressed": true,
+      "ph_flags_0x800_control": false,
+      "metadata": {
+        "elfClass": 32,
+        "byteOrder": "big",
+        "type": 2,
+        "flags": 1879052289
+      },
+      "bytes": 200,
+      "sha256": "24034c59a8c6dc51e02ae0dd254292613ae8547bf7688201e5ae9a1fee002252",
+      "hex": "7f454c4601020100000000000000000000020008000000010000000000000034000000607000100100340020000100280002000070000003000000b000000000000000000000001800000018000000040000000400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000007000002a0000080000000000000000b00000001800000000000000000000000100000000000020020101000100000000000000000000000000000000",
+      "declarations": {
+        "program_table_offset": 52,
+        "program_entries": 1,
+        "program_entry_bytes": 32,
+        "section_table_offset": 96,
+        "section_entries": 2,
+        "section_entry_bytes": 40,
+        "attribute_section_index": 1,
+        "section_flags_offset": 144,
+        "section_flags": 2048,
+        "program_flags": 4,
+        "source_offset": 176,
+        "source_bytes": 24,
+        "source_hex": "000020020101000100000000000000000000000000000000",
+        "source_sha256": "7f04786af8720cff764cef804a5cd11ec1b757c5b44828c910ae24b1969da41c"
+      },
+      "expected_before": {
+        "parser_ok": true,
+        "provider_admitted": true,
+        "encoded_payload_incorrectly_decoded": true
+      },
+      "expected_after": {
+        "ordinary_payload_decoding_preserved": false,
+        "compressed_sht_not_qualified": true
+      }
+    },
+    {
+      "id": "mips-big-program-only-ordinary",
+      "family": "mips",
+      "byte_order": "big",
+      "shape": "program-only",
+      "sht_compressed": false,
+      "ph_flags_0x800_control": true,
+      "metadata": {
+        "elfClass": 32,
+        "byteOrder": "big",
+        "type": 2,
+        "flags": 1879052289
+      },
+      "bytes": 108,
+      "sha256": "6378d396b8247d855f2dc95c8dc334ac74b71c3c7027fe94f720fd6bfa00ced7",
+      "hex": "7f454c460102010000000000000000000002000800000001000000000000003400000000700010010034002000010000000000007000000300000054000000000000000000000018000000180000080000000004000020020101000100000000000000000000000000000000",
+      "declarations": {
+        "program_table_offset": 52,
+        "program_entries": 1,
+        "program_entry_bytes": 32,
+        "section_table_offset": 0,
+        "section_entries": 0,
+        "section_entry_bytes": 0,
+        "attribute_section_index": null,
+        "section_flags_offset": null,
+        "section_flags": 0,
+        "program_flags": 2048,
+        "source_offset": 84,
+        "source_bytes": 24,
+        "source_hex": "000020020101000100000000000000000000000000000000",
+        "source_sha256": "7f04786af8720cff764cef804a5cd11ec1b757c5b44828c910ae24b1969da41c"
+      },
+      "expected_before": {
+        "parser_ok": true,
+        "provider_admitted": true,
+        "encoded_payload_incorrectly_decoded": false
+      },
+      "expected_after": {
+        "ordinary_payload_decoding_preserved": true,
+        "compressed_sht_not_qualified": false
+      }
+    },
+    {
+      "id": "riscv-little-section-only-ordinary",
+      "family": "riscv",
+      "byte_order": "little",
+      "shape": "section-only",
+      "sht_compressed": false,
+      "ph_flags_0x800_control": false,
+      "metadata": {
+        "elfClass": 32,
+        "byteOrder": "little",
+        "type": 2,
+        "flags": 4
+      },
+      "bytes": 160,
+      "sha256": "0785501e73b397cb516a37182cea89fe4c41dba905665de7dd35f203cd4fd764",
+      "hex": "7f454c460101010000000000000000000200f30001000000000000000000000040000000040000003400000000002800020000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000030000700000000000000000900000001000000000000000000000000100000000000000410f0000007269736376000105000000",
+      "declarations": {
+        "program_table_offset": 0,
+        "program_entries": 0,
+        "program_entry_bytes": 0,
+        "section_table_offset": 64,
+        "section_entries": 2,
+        "section_entry_bytes": 40,
+        "attribute_section_index": 1,
+        "section_flags_offset": 112,
+        "section_flags": 0,
+        "program_flags": null,
+        "source_offset": 144,
+        "source_bytes": 16,
+        "source_hex": "410f0000007269736376000105000000",
+        "source_sha256": "864b3ab74619e40eb8584e98976f4a411010c96d8aa8583980a97ace93b9ebd5"
+      },
+      "expected_before": {
+        "parser_ok": true,
+        "provider_admitted": true,
+        "encoded_payload_incorrectly_decoded": false
+      },
+      "expected_after": {
+        "ordinary_payload_decoding_preserved": true,
+        "compressed_sht_not_qualified": false
+      }
+    },
+    {
+      "id": "riscv-little-section-only-shf-compressed",
+      "family": "riscv",
+      "byte_order": "little",
+      "shape": "section-only",
+      "sht_compressed": true,
+      "ph_flags_0x800_control": false,
+      "metadata": {
+        "elfClass": 32,
+        "byteOrder": "little",
+        "type": 2,
+        "flags": 4
+      },
+      "bytes": 160,
+      "sha256": "734551a47dade3f1628f1011464e4850ce73f92b39f6ba47791da05a7ba8ca04",
+      "hex": "7f454c460101010000000000000000000200f30001000000000000000000000040000000040000003400000000002800020000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000030000700008000000000000900000001000000000000000000000000100000000000000410f0000007269736376000105000000",
+      "declarations": {
+        "program_table_offset": 0,
+        "program_entries": 0,
+        "program_entry_bytes": 0,
+        "section_table_offset": 64,
+        "section_entries": 2,
+        "section_entry_bytes": 40,
+        "attribute_section_index": 1,
+        "section_flags_offset": 112,
+        "section_flags": 2048,
+        "program_flags": null,
+        "source_offset": 144,
+        "source_bytes": 16,
+        "source_hex": "410f0000007269736376000105000000",
+        "source_sha256": "864b3ab74619e40eb8584e98976f4a411010c96d8aa8583980a97ace93b9ebd5"
+      },
+      "expected_before": {
+        "parser_ok": true,
+        "provider_admitted": true,
+        "encoded_payload_incorrectly_decoded": true
+      },
+      "expected_after": {
+        "ordinary_payload_decoding_preserved": false,
+        "compressed_sht_not_qualified": true
+      }
+    },
+    {
+      "id": "riscv-little-alias-ordinary",
+      "family": "riscv",
+      "byte_order": "little",
+      "shape": "alias",
+      "sht_compressed": false,
+      "ph_flags_0x800_control": false,
+      "metadata": {
+        "elfClass": 32,
+        "byteOrder": "little",
+        "type": 2,
+        "flags": 4
+      },
+      "bytes": 192,
+      "sha256": "5219159905a80b2c06a154ad152c08b9edaacbbd80e0ba79cc50ec267ba373db",
+      "hex": "7f454c460101010000000000000000000200f300010000000000000034000000600000000400000034002000010028000200000003000070b00000000000000000000000100000001000000004000000040000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000030000700000000000000000b00000001000000000000000000000000100000000000000410f0000007269736376000105000000",
+      "declarations": {
+        "program_table_offset": 52,
+        "program_entries": 1,
+        "program_entry_bytes": 32,
+        "section_table_offset": 96,
+        "section_entries": 2,
+        "section_entry_bytes": 40,
+        "attribute_section_index": 1,
+        "section_flags_offset": 144,
+        "section_flags": 0,
+        "program_flags": 4,
+        "source_offset": 176,
+        "source_bytes": 16,
+        "source_hex": "410f0000007269736376000105000000",
+        "source_sha256": "864b3ab74619e40eb8584e98976f4a411010c96d8aa8583980a97ace93b9ebd5"
+      },
+      "expected_before": {
+        "parser_ok": true,
+        "provider_admitted": true,
+        "encoded_payload_incorrectly_decoded": false
+      },
+      "expected_after": {
+        "ordinary_payload_decoding_preserved": true,
+        "compressed_sht_not_qualified": false
+      }
+    },
+    {
+      "id": "riscv-little-alias-shf-compressed",
+      "family": "riscv",
+      "byte_order": "little",
+      "shape": "alias",
+      "sht_compressed": true,
+      "ph_flags_0x800_control": false,
+      "metadata": {
+        "elfClass": 32,
+        "byteOrder": "little",
+        "type": 2,
+        "flags": 4
+      },
+      "bytes": 192,
+      "sha256": "5dfe18bcc6c841efc8a673278af89cb47ebc1c3aeb57266931dfd81a040cce66",
+      "hex": "7f454c460101010000000000000000000200f300010000000000000034000000600000000400000034002000010028000200000003000070b00000000000000000000000100000001000000004000000040000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000030000700008000000000000b00000001000000000000000000000000100000000000000410f0000007269736376000105000000",
+      "declarations": {
+        "program_table_offset": 52,
+        "program_entries": 1,
+        "program_entry_bytes": 32,
+        "section_table_offset": 96,
+        "section_entries": 2,
+        "section_entry_bytes": 40,
+        "attribute_section_index": 1,
+        "section_flags_offset": 144,
+        "section_flags": 2048,
+        "program_flags": 4,
+        "source_offset": 176,
+        "source_bytes": 16,
+        "source_hex": "410f0000007269736376000105000000",
+        "source_sha256": "864b3ab74619e40eb8584e98976f4a411010c96d8aa8583980a97ace93b9ebd5"
+      },
+      "expected_before": {
+        "parser_ok": true,
+        "provider_admitted": true,
+        "encoded_payload_incorrectly_decoded": true
+      },
+      "expected_after": {
+        "ordinary_payload_decoding_preserved": false,
+        "compressed_sht_not_qualified": true
+      }
+    },
+    {
+      "id": "riscv-little-program-only-ordinary",
+      "family": "riscv",
+      "byte_order": "little",
+      "shape": "program-only",
+      "sht_compressed": false,
+      "ph_flags_0x800_control": true,
+      "metadata": {
+        "elfClass": 32,
+        "byteOrder": "little",
+        "type": 2,
+        "flags": 4
+      },
+      "bytes": 100,
+      "sha256": "4e671c25e2b59c1edb74aee1600cbacfa3b21a61126156774a8b5d3aef4eaa68",
+      "hex": "7f454c460101010000000000000000000200f30001000000000000003400000000000000040000003400200001000000000000000300007054000000000000000000000010000000100000000008000004000000410f0000007269736376000105000000",
+      "declarations": {
+        "program_table_offset": 52,
+        "program_entries": 1,
+        "program_entry_bytes": 32,
+        "section_table_offset": 0,
+        "section_entries": 0,
+        "section_entry_bytes": 0,
+        "attribute_section_index": null,
+        "section_flags_offset": null,
+        "section_flags": 0,
+        "program_flags": 2048,
+        "source_offset": 84,
+        "source_bytes": 16,
+        "source_hex": "410f0000007269736376000105000000",
+        "source_sha256": "864b3ab74619e40eb8584e98976f4a411010c96d8aa8583980a97ace93b9ebd5"
+      },
+      "expected_before": {
+        "parser_ok": true,
+        "provider_admitted": true,
+        "encoded_payload_incorrectly_decoded": false
+      },
+      "expected_after": {
+        "ordinary_payload_decoding_preserved": true,
+        "compressed_sht_not_qualified": false
+      }
+    },
+    {
+      "id": "riscv-big-section-only-ordinary",
+      "family": "riscv",
+      "byte_order": "big",
+      "shape": "section-only",
+      "sht_compressed": false,
+      "ph_flags_0x800_control": false,
+      "metadata": {
+        "elfClass": 32,
+        "byteOrder": "big",
+        "type": 2,
+        "flags": 4
+      },
+      "bytes": 160,
+      "sha256": "436c2d110424d388a47abc08658335b81550c23919798b0029af271d91adad6e",
+      "hex": "7f454c46010201000000000000000000000200f300000001000000000000000000000040000000040034000000000028000200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000700000030000000000000000000000900000001000000000000000000000000100000000410000000f7269736376000100000005",
+      "declarations": {
+        "program_table_offset": 0,
+        "program_entries": 0,
+        "program_entry_bytes": 0,
+        "section_table_offset": 64,
+        "section_entries": 2,
+        "section_entry_bytes": 40,
+        "attribute_section_index": 1,
+        "section_flags_offset": 112,
+        "section_flags": 0,
+        "program_flags": null,
+        "source_offset": 144,
+        "source_bytes": 16,
+        "source_hex": "410000000f7269736376000100000005",
+        "source_sha256": "029d60c60dcf2a7e57b1f1aac44d6d463174afdc1d53dde934634c7243416ab7"
+      },
+      "expected_before": {
+        "parser_ok": true,
+        "provider_admitted": false,
+        "encoded_payload_incorrectly_decoded": false
+      },
+      "expected_after": {
+        "ordinary_payload_decoding_preserved": true,
+        "compressed_sht_not_qualified": false
+      }
+    },
+    {
+      "id": "riscv-big-section-only-shf-compressed",
+      "family": "riscv",
+      "byte_order": "big",
+      "shape": "section-only",
+      "sht_compressed": true,
+      "ph_flags_0x800_control": false,
+      "metadata": {
+        "elfClass": 32,
+        "byteOrder": "big",
+        "type": 2,
+        "flags": 4
+      },
+      "bytes": 160,
+      "sha256": "bc141f66928d4a394b86411f285848dff3d4f16b265983dc3d2ccfbba87b4fa5",
+      "hex": "7f454c46010201000000000000000000000200f300000001000000000000000000000040000000040034000000000028000200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000700000030000080000000000000000900000001000000000000000000000000100000000410000000f7269736376000100000005",
+      "declarations": {
+        "program_table_offset": 0,
+        "program_entries": 0,
+        "program_entry_bytes": 0,
+        "section_table_offset": 64,
+        "section_entries": 2,
+        "section_entry_bytes": 40,
+        "attribute_section_index": 1,
+        "section_flags_offset": 112,
+        "section_flags": 2048,
+        "program_flags": null,
+        "source_offset": 144,
+        "source_bytes": 16,
+        "source_hex": "410000000f7269736376000100000005",
+        "source_sha256": "029d60c60dcf2a7e57b1f1aac44d6d463174afdc1d53dde934634c7243416ab7"
+      },
+      "expected_before": {
+        "parser_ok": true,
+        "provider_admitted": false,
+        "encoded_payload_incorrectly_decoded": true
+      },
+      "expected_after": {
+        "ordinary_payload_decoding_preserved": false,
+        "compressed_sht_not_qualified": true
+      }
+    },
+    {
+      "id": "riscv-big-alias-ordinary",
+      "family": "riscv",
+      "byte_order": "big",
+      "shape": "alias",
+      "sht_compressed": false,
+      "ph_flags_0x800_control": false,
+      "metadata": {
+        "elfClass": 32,
+        "byteOrder": "big",
+        "type": 2,
+        "flags": 4
+      },
+      "bytes": 192,
+      "sha256": "da5ed65c90229e7d7415995328fffe1a8ff471dc3c25152dfa049008a6eb4e2b",
+      "hex": "7f454c46010201000000000000000000000200f3000000010000000000000034000000600000000400340020000100280002000070000003000000b00000000000000000000000100000001000000004000000040000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000700000030000000000000000000000b00000001000000000000000000000000100000000410000000f7269736376000100000005",
+      "declarations": {
+        "program_table_offset": 52,
+        "program_entries": 1,
+        "program_entry_bytes": 32,
+        "section_table_offset": 96,
+        "section_entries": 2,
+        "section_entry_bytes": 40,
+        "attribute_section_index": 1,
+        "section_flags_offset": 144,
+        "section_flags": 0,
+        "program_flags": 4,
+        "source_offset": 176,
+        "source_bytes": 16,
+        "source_hex": "410000000f7269736376000100000005",
+        "source_sha256": "029d60c60dcf2a7e57b1f1aac44d6d463174afdc1d53dde934634c7243416ab7"
+      },
+      "expected_before": {
+        "parser_ok": true,
+        "provider_admitted": false,
+        "encoded_payload_incorrectly_decoded": false
+      },
+      "expected_after": {
+        "ordinary_payload_decoding_preserved": true,
+        "compressed_sht_not_qualified": false
+      }
+    },
+    {
+      "id": "riscv-big-alias-shf-compressed",
+      "family": "riscv",
+      "byte_order": "big",
+      "shape": "alias",
+      "sht_compressed": true,
+      "ph_flags_0x800_control": false,
+      "metadata": {
+        "elfClass": 32,
+        "byteOrder": "big",
+        "type": 2,
+        "flags": 4
+      },
+      "bytes": 192,
+      "sha256": "1337176bd712533c6f72a99e5421875c5219c092220e9d1497f677333d5ed1a5",
+      "hex": "7f454c46010201000000000000000000000200f3000000010000000000000034000000600000000400340020000100280002000070000003000000b00000000000000000000000100000001000000004000000040000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000700000030000080000000000000000b00000001000000000000000000000000100000000410000000f7269736376000100000005",
+      "declarations": {
+        "program_table_offset": 52,
+        "program_entries": 1,
+        "program_entry_bytes": 32,
+        "section_table_offset": 96,
+        "section_entries": 2,
+        "section_entry_bytes": 40,
+        "attribute_section_index": 1,
+        "section_flags_offset": 144,
+        "section_flags": 2048,
+        "program_flags": 4,
+        "source_offset": 176,
+        "source_bytes": 16,
+        "source_hex": "410000000f7269736376000100000005",
+        "source_sha256": "029d60c60dcf2a7e57b1f1aac44d6d463174afdc1d53dde934634c7243416ab7"
+      },
+      "expected_before": {
+        "parser_ok": true,
+        "provider_admitted": false,
+        "encoded_payload_incorrectly_decoded": true
+      },
+      "expected_after": {
+        "ordinary_payload_decoding_preserved": false,
+        "compressed_sht_not_qualified": true
+      }
+    },
+    {
+      "id": "riscv-big-program-only-ordinary",
+      "family": "riscv",
+      "byte_order": "big",
+      "shape": "program-only",
+      "sht_compressed": false,
+      "ph_flags_0x800_control": true,
+      "metadata": {
+        "elfClass": 32,
+        "byteOrder": "big",
+        "type": 2,
+        "flags": 4
+      },
+      "bytes": 100,
+      "sha256": "4f6c59db4fe3100012e36c26c0de0e52027a7052cfb9162e37cbfdb9054d9176",
+      "hex": "7f454c46010201000000000000000000000200f300000001000000000000003400000000000000040034002000010000000000007000000300000054000000000000000000000010000000100000080000000004410000000f7269736376000100000005",
+      "declarations": {
+        "program_table_offset": 52,
+        "program_entries": 1,
+        "program_entry_bytes": 32,
+        "section_table_offset": 0,
+        "section_entries": 0,
+        "section_entry_bytes": 0,
+        "attribute_section_index": null,
+        "section_flags_offset": null,
+        "section_flags": 0,
+        "program_flags": 2048,
+        "source_offset": 84,
+        "source_bytes": 16,
+        "source_hex": "410000000f7269736376000100000005",
+        "source_sha256": "029d60c60dcf2a7e57b1f1aac44d6d463174afdc1d53dde934634c7243416ab7"
+      },
+      "expected_before": {
+        "parser_ok": true,
+        "provider_admitted": false,
+        "encoded_payload_incorrectly_decoded": false
+      },
+      "expected_after": {
+        "ordinary_payload_decoding_preserved": true,
+        "compressed_sht_not_qualified": false
+      }
+    }
+  ]
+}

@@ -180,6 +180,17 @@ export class GhidraProvider implements AnalysisProviderCandidate {
       target.riscv.attributes !== undefined
         ? { riscv_attributes: target.riscv.attributes }
         : {}),
+      ...(target.kind === "executable" && target.architecture === "mips"
+        ? {
+            mips_abi_flags:
+              target.mips.abiFlags === undefined
+                ? "not-inspected"
+                : target.mips.abiFlags === null
+                  ? null
+                  : { ...target.mips.abiFlags },
+            mips_gnu_attributes: target.mips.gnuAttributes ?? "not-inspected",
+          }
+        : {}),
       available_architectures:
         target.kind === "executable"
           ? [...target.availableArchitectures]
@@ -257,7 +268,9 @@ export class GhidraProvider implements AnalysisProviderCandidate {
     )
       return err(
         new ConfigurationError(
-          "Raw, RISC-V, PowerPC and DOL imports do not admit checkpoint, existing-project or extension modes until separately qualified",
+          target.architecture === "mips"
+            ? "GNU-backed MIPS imports do not admit checkpoint, existing-project or extension modes until separately qualified"
+            : "Raw, RISC-V, PowerPC and DOL imports do not admit checkpoint, existing-project or extension modes until separately qualified",
         ),
       );
     const installation = this.#inspectInstallation();

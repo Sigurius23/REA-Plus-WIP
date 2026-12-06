@@ -1,0 +1,185 @@
+{
+  "evidence_id": "ev_e97fc9abc4bc6c06ce02e644fa1096cec48111f7daa519141242e66e1e2f7369",
+  "subject": {
+    "name": "mips32r2-big-gnu-fpxx.elf",
+    "digest": {
+      "sha256": "5e0e0de5b96b40406bd8bd520c79266663a9869c4519cacad223baf542fb7f1f"
+    },
+    "format": "elf",
+    "architecture": "mips",
+    "local_path": "/private/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-mips-legacy-oracles-coci5ytu/mips32r2-big-gnu-fpxx.elf"
+  },
+  "provider": {
+    "id": "ghidra",
+    "name": "Ghidra",
+    "version": "12.1.4"
+  },
+  "analysis_profile": {
+    "provider": {
+      "id": "ghidra",
+      "name": "Ghidra",
+      "version": "12.1.4"
+    },
+    "parameters": {
+      "target_kind": "executable",
+      "target_format": "elf",
+      "architecture": "mips",
+      "available_architectures": [
+        "mips"
+      ],
+      "import_mode": "ephemeral-source-immutable",
+      "annotation_policy": "atomic-function-entry-metadata-v1",
+      "load_image_observations": "source-mappings-entry-context-permissions-v3",
+      "function_body_evidence": "complete-inclusive-ranges-v1",
+      "function_references": "complete-body-and-entry-reference-manager-v2",
+      "string_inventory_evidence": "defined-data-coverage-v1",
+      "location_resolution": "explicit-address-exact-entry-symbol-first-v3",
+      "instruction_flow_evidence": "decoded-return-pcode-v1",
+      "instruction_references": "exact-address-incoming-v1",
+      "function_boundary_observations": "ghidra-terminal-call-limitations-v1",
+      "no_return_repair": "returning-imports-decoded-return-v2",
+      "process_launch": "inspected-jvm-launch-support-v1",
+      "jump_table_evidence": "typed-case-default-blocks-v1",
+      "decompiler_jump_loads": true,
+      "loader": "auto-from-header",
+      "language_id": "MIPS:BE:32:default",
+      "compiler_spec_id": "default",
+      "language_selection": "mips-gnu-elf-declarations-v1",
+      "analyzer_preset": "ghidra-default",
+      "mips_elf": {
+        "elf_class": 32,
+        "byte_order": "big",
+        "type": 2,
+        "flags": 1879052289,
+        "abi_flags": null
+      },
+      "mips_gnu_attributes": {
+        "status": "complete",
+        "representation": {
+          "capacityBytes": 10485760,
+          "retainedChargeBytes": 4264
+        },
+        "tables": [
+          {
+            "kind": "section",
+            "fileOffset": 12860,
+            "entryBytes": 40,
+            "declared": 8,
+            "examined": 8,
+            "extendedNumbering": false
+          },
+          {
+            "kind": "program",
+            "fileOffset": 52,
+            "entryBytes": 32,
+            "declared": 2,
+            "examined": 2,
+            "extendedNumbering": false
+          }
+        ],
+        "sources": [
+          {
+            "origin": {
+              "kind": "section",
+              "index": 4
+            },
+            "fileOffset": 12312,
+            "size": 16,
+            "sourceBytes": 16,
+            "sha256": "498590fadb23b1e90ed97dc943228db5f2896cb657eb08c6d5710a31b3b1317c",
+            "sectionFlags": "0",
+            "capture": {
+              "kind": "complete",
+              "rawHex": "410000000f676e750001000000070405"
+            },
+            "parseStatus": "complete",
+            "formatVersion": 65,
+            "vendors": [
+              {
+                "fileOffset": 12313,
+                "byteLength": 15,
+                "name": {
+                  "fileOffset": 12317,
+                  "byteLength": 4,
+                  "bytesHex": "676e75",
+                  "ascii": "gnu"
+                },
+                "bodyFileOffset": 12321,
+                "bodyByteLength": 7,
+                "subsections": [
+                  {
+                    "fileOffset": 12321,
+                    "byteLength": 7,
+                    "tag": {
+                      "fileOffset": 12321,
+                      "byteLength": 1,
+                      "bytesHex": "01",
+                      "unsignedDecimal": "1"
+                    },
+                    "attributes": [
+                      {
+                        "fileOffset": 12326,
+                        "byteLength": 2,
+                        "tag": {
+                          "fileOffset": 12326,
+                          "byteLength": 1,
+                          "bytesHex": "04",
+                          "unsignedDecimal": "4"
+                        },
+                        "mandatory": null,
+                        "name": "Tag_GNU_MIPS_ABI_FP",
+                        "value": {
+                          "kind": "integer",
+                          "fileOffset": 12327,
+                          "byteLength": 1,
+                          "bytesHex": "05",
+                          "unsignedDecimal": "5"
+                        }
+                      }
+                    ],
+                    "bodyFileOffset": 12326,
+                    "bodyByteLength": 2
+                  }
+                ]
+              }
+            ],
+            "issues": []
+          }
+        ],
+        "limitations": []
+      },
+      "mips_support_lane": "elf32-exec-o32-arch32r2-gnu-hard-float-v1",
+      "mips_abi_basis": "explicit-o32-gnu-file-fp-v1"
+    },
+    "digest": "f00d68729eaf00675fee080aae68d808a6202383d5375c6ee60529ff2d489151"
+  },
+  "predicate_type": "rea.analysis",
+  "operation": "procedure_pseudo_code",
+  "parameters": {
+    "procedure": "0x11000"
+  },
+  "raw_result": {
+    "value": "\nundefined4 processEntry return42(void)\n\n{\n  return 0x2a;\n}\n\n",
+    "limitations": []
+  },
+  "normalized_result": "\nundefined4 processEntry return42(void)\n\n{\n  return 0x2a;\n}\n\n",
+  "confidence": "observed",
+  "authority": "shipped-artifact",
+  "environment": null,
+  "limitations": [
+    "The default profile requires Ghidra to report default auto-analysis complete; an explicitly bounded profile can admit a stable partial Program after its configured deadline. Every observation reports the measured analysis outcome.",
+    "The imported Program and temporary project are ephemeral and deleted on close. Annotation operations edit session database metadata; original executable bytes are never written.",
+    "Cancelling an active Ghidra request terminates its ephemeral database and discards session annotations. The selected target remains open; the next provider query imports the original artifact again.",
+    "Default-space addresses use lowercase 0x-prefixed hexadecimal; other address spaces use <percent-encoded-space>:0x<hex>.",
+    "Pseudocode is Ghidra decompiler output, not original source and not text-equivalent to Hopper output.",
+    "External functions and functions without an analyzable body return null; other decompiler failures remain explicit.",
+    "Ghidra auto-analysis state: analysis_complete=true; analysis_timed_out=false.",
+    "macOS sessions require a matching executable Ghidra native decompiler; REA+ checks for it but does not build native components or change Gatekeeper quarantine state.",
+    "The recordless MIPS lane uses the header's explicit o32 and GNU file floating-point declarations, with a pinned endian-matched generic MIPS32/default compiler analysis convention. It does not infer a modern ABI-flags record or original compiler identity.",
+    "GNU FPXX permits 32- or 64-bit floating-point registers and does not declare their actual width. The pinned 32-bit paired-register model is an analysis convention, not measured hardware state; complete FP semantics and original prototypes remain unqualified.",
+    "MIPS ET_EXEC does not establish static linkage. Dynamic dependencies, runtime GP/T9 state, external calls, boot behavior and devices remain uninspected; no target code is executed.",
+    "Typed GNU attribute sources preserve exact bytes, unknowns, duplicates and measured table/source coverage. GNU comprehension is not inferred from RISC-V mandatory-tag rules; opaque or conflicting declared compatibility remains unqualified."
+  ],
+  "locations": [],
+  "evidence_links": []
+}

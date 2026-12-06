@@ -51,6 +51,11 @@ an ELF format maximum. Exhausted capacity or unavailable source/table bytes
 produce explicit partial coverage, never proof that attributes are absent.
 Header-only observations retain `riscv_isa_attributes: "not-inspected"`.
 
+Sections declaring `SHF_COMPRESSED` retain physical bytes, flags, ranges and
+hashes as opaque source facts. They require separately qualified decompression
+before decoded attribute compatibility can be established. Program `p_flags`
+are separate from section flags.
+
 Known conflicting declarations and unknown mandatory attributes refuse deep
 analysis with their source facts retained. The private RV32 lane also requires
 fully examined ELF header tables: a partial-table control exposed a Ghidra

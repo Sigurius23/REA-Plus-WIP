@@ -1,5 +1,9 @@
 import { isGhidraRv32SoftFloatTarget } from "./GhidraRiscvProfile.js";
 import { ghidraRiscvSoftFloatModuleSchema } from "./GhidraRiscvSoftFloat.js";
+import {
+  ghidraMipsGnuLimitations,
+  isGhidraMipsGnuTarget,
+} from "./GhidraMipsProfile.js";
 import { isDeepStrictEqual } from "node:util";
 import { ghidraRawBinaryLanguage } from "./GhidraRawBinaryLanguage.js";
 import {
@@ -641,6 +645,7 @@ export const createGhidraProviderClient = (input: {
       ? GHIDRA_GAMECUBE_DOL_LIMITATIONS
       : []),
     ...(headerProfile?.limitations ?? []),
+    ...(isGhidraMipsGnuTarget(target) ? [] : ghidraMipsGnuLimitations(target)),
     ...(target.format === "raw-binary"
       ? [
           "Raw binary is an explicit caller-selected analysis mapping, not format or CPU identification from the bytes. Both load address and instruction entry are declarations.",

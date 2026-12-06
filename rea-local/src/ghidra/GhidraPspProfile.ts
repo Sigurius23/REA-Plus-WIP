@@ -1,4 +1,5 @@
 import type { BinaryTarget } from "../domain/binaryTargetTypes.js";
+import { ghidraMipsGnuUnsupportedReason } from "./GhidraMipsProfile.js";
 
 /** Allegrex's ELF machine declaration, not a filename or inferred instruction. */
 export const isGhidraPspTarget = (target: BinaryTarget): boolean =>
@@ -28,6 +29,8 @@ export const ghidraPspUnsupportedReason = (
   // unknown producer flags or treat this as proof of instruction semantics.
   if (metadata.flags !== 0x10a23001)
     return "The PSP Allegrex profile requires the verified PSPSDK ELF declaration 0x10a23001; other ISA/ABI/ASE flags are not inferred.";
+  const gnuReason = ghidraMipsGnuUnsupportedReason(metadata);
+  if (gnuReason !== null) return gnuReason;
   const abi = metadata.abiFlags;
   if (abi === undefined || abi === null)
     return "The PSP Allegrex profile requires an inspected separate MIPS ABI flags record; missing declarations are not inferred.";
