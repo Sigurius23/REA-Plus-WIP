@@ -1,6 +1,5 @@
-import { createHash } from "node:crypto";
-import { lstat, mkdir, realpath, writeFile } from "node:fs/promises";
-import { isAbsolute, join } from "node:path";
+import { realpath } from "node:fs/promises";
+import { isAbsolute } from "node:path";
 import { z } from "zod";
 
 import {
@@ -10,13 +9,12 @@ import {
 import type { AnalysisError } from "../domain/analysisErrorBase.js";
 import { canonicalJson } from "../domain/comparisonSemantics.js";
 import { err, ok, type Result } from "../domain/result.js";
-import { OwnedFileHandle } from "../filesystem/OwnedFileHandle.js";
-import {
-  openRegularFile,
-  RegularFileChangedError,
-  sameRegularFileState,
-} from "../filesystem/RegularFile.js";
 import type { GhidraInstallationInspection } from "./GhidraInstallation.js";
+import {
+  ghidraCompilerResourceDigest as digest,
+  readQualifiedGhidraCompilerResource,
+  snapshotGhidraCompilerDataModule,
+} from "./GhidraSoftFloatResource.js";
 
 /** A distinct private language prevents the installed gcc/FP convention being relabeled. */
 export const GHIDRA_RV32_SOFT_FLOAT_LANGUAGE = {
@@ -49,7 +47,6 @@ const SOURCES = {
     sha256: "a1474ad5d4c8b263e91bad970b122ad4a0e10c8d895c8a105f4ce486253f7a4d",
   },
 } as const;
-type Source = (typeof SOURCES)[keyof typeof SOURCES];
 
 const DEFINITIONS = `<?xml version="1.0" encoding="UTF-8"?>
 <language_definitions>
@@ -61,8 +58,6 @@ const DEFINITIONS = `<?xml version="1.0" encoding="UTF-8"?>
 `;
 // Ghidra's module discovery accepts its ordinary empty processor manifest.
 const MANIFEST = "";
-const digest = (value: string | Buffer): string =>
-  createHash("sha256").update(value).digest("hex");
 const GENERATED = {
   language_definitions: {
     relative_path: "data/languages/rea-rv32-ilp32.ldefs",
@@ -122,83 +117,6 @@ export type GhidraRiscvSoftFloatModule = z.infer<
   typeof ghidraRiscvSoftFloatModuleSchema
 >;
 
-/** A failed close remains owned, and cannot replace a primary read failure. */
-class SoftFloatResourceCloseFailure extends Error {
-  constructor(
-    readonly path: string,
-    readonly owner: OwnedFileHandle,
-    readonly outcome:
-      | { readonly kind: "complete" }
-      | { readonly kind: "failed"; readonly cause: unknown },
-    readonly cleanupCause: unknown,
-  ) {
-    super(`RISC-V compiler resource close was not confirmed: ${path}`, {
-      cause: outcome.kind === "failed" ? outcome.cause : cleanupCause,
-    });
-    this.name = "SoftFloatResourceCloseFailure";
-  }
-}
-
-/** Read one exact qualified extent through its regular descriptor, including EOF/stability checks. */
-const readQualifiedResource = async (
-  root: string,
-  source: Source,
-  signal?: AbortSignal,
-): Promise<Buffer> => {
-  signal?.throwIfAborted();
-  const path = join(root, source.relative_path);
-  const file = await openRegularFile(path, { symlinks: "reject", signal });
-  const owner = new OwnedFileHandle(file);
-  let outcome:
-    | { readonly kind: "complete"; readonly bytes: Buffer }
-    | { readonly kind: "failed"; readonly cause: unknown };
-  try {
-    const initial = await file.stat();
-    signal?.throwIfAborted();
-    if (initial.size !== source.bytes)
-      throw new Error(
-        `RISC-V compiler resource does not match the qualified ${source.bytes}-byte extent: ${path}`,
-      );
-    const buffer = Buffer.alloc(source.bytes + 1);
-    let position = 0;
-    while (position <= source.bytes) {
-      signal?.throwIfAborted();
-      const read = await file.read(
-        buffer,
-        position,
-        buffer.length - position,
-        position,
-      );
-      signal?.throwIfAborted();
-      if (read.bytesRead === 0) break;
-      position += read.bytesRead;
-      if (position > source.bytes) throw new RegularFileChangedError(path);
-    }
-    if (
-      position !== source.bytes ||
-      !sameRegularFileState(initial, await file.stat()) ||
-      !sameRegularFileState(initial, await lstat(path))
-    )
-      throw new RegularFileChangedError(path);
-    const bytes = buffer.subarray(0, position);
-    if (digest(bytes) !== source.sha256)
-      throw new Error(
-        `RISC-V compiler resource content differs from the qualified stock Ghidra 12.1.4 resource: ${path}`,
-      );
-    outcome = { kind: "complete", bytes };
-  } catch (cause: unknown) {
-    outcome = { kind: "failed", cause };
-  }
-  try {
-    await owner.close();
-  } catch (cleanupCause: unknown) {
-    throw new SoftFloatResourceCloseFailure(path, owner, outcome, cleanupCause);
-  }
-  if (outcome.kind === "failed") throw outcome.cause;
-  signal?.throwIfAborted();
-  return outcome.bytes;
-};
-
 /** Resolve only the source-bound stock compiler resources, without modifying an installation. */
 export const resolveGhidraRiscvSoftFloatModule = async (
   installation: GhidraInstallationInspection,
@@ -216,7 +134,7 @@ export const resolveGhidraRiscvSoftFloatModule = async (
       );
     const root = await realpath(installation.installDir);
     for (const source of Object.values(SOURCES))
-      await readQualifiedResource(root, source, signal);
+      await readQualifiedGhidraCompilerResource(root, source, "RISC-V", signal);
     return ok(
       ghidraRiscvSoftFloatModuleSchema.parse({
         ...CONTENT,
@@ -248,59 +166,21 @@ export const snapshotGhidraRiscvSoftFloatModule = async (
   signal?: AbortSignal,
 ): Promise<string> => {
   const committed = ghidraRiscvSoftFloatModuleSchema.parse(input);
-  signal?.throwIfAborted();
-  if (
-    !isAbsolute(runtimeRoot) ||
-    (await realpath(committed.installation_root)) !==
-      committed.installation_root
-  )
-    throw new Error(
-      "RISC-V compiler module requires absolute private and canonical installation roots.",
-    );
-  // Verify every source before creating a discoverable module. These are four
-  // fixed qualified extents, not a caller-sized directory or dependency scan.
-  const sources = {
-    language_definitions: await readQualifiedResource(
-      committed.installation_root,
-      SOURCES.language_definitions,
-      signal,
-    ),
-    decoder: await readQualifiedResource(
-      committed.installation_root,
-      SOURCES.decoder,
-      signal,
-    ),
-    processor: await readQualifiedResource(
-      committed.installation_root,
-      SOURCES.processor,
-      signal,
-    ),
-    compiler: await readQualifiedResource(
-      committed.installation_root,
-      SOURCES.compiler,
-      signal,
-    ),
-  };
-  const moduleRoot = join(runtimeRoot, "riscv32-ilp32-module");
-  await mkdir(moduleRoot, { mode: 0o700 });
-  const languageRoot = join(moduleRoot, "data/languages");
-  await mkdir(languageRoot, { recursive: true, mode: 0o700 });
-  const files = [
-    ["data/languages/rea-rv32-ilp32.sla", sources.decoder],
-    ["data/languages/rea-rv32-ilp32.pspec", sources.processor],
-    ["data/languages/rea-rv32-ilp32.cspec", sources.compiler],
-    [GENERATED.language_definitions.relative_path, DEFINITIONS],
-    [GENERATED.manifest.relative_path, MANIFEST],
-  ] as const;
-  for (const [relative, content] of files) {
-    signal?.throwIfAborted();
-    await writeFile(join(moduleRoot, relative), content, {
-      flag: "wx",
-      // Pinned compiled SLA is intentionally immutable: Ghidra otherwise
-      // treats missing private include sources as stale and tries to compile.
-      mode: relative.endsWith(".sla") ? 0o400 : 0o600,
-    });
-  }
-  signal?.throwIfAborted();
-  return moduleRoot;
+  return snapshotGhidraCompilerDataModule(
+    {
+      installationRoot: committed.installation_root,
+      runtimeRoot,
+      moduleDirectory: "riscv32-ilp32-module",
+      resourceName: "RISC-V",
+      sources: SOURCES,
+      files: (sources) => [
+        ["data/languages/rea-rv32-ilp32.sla", sources.decoder],
+        ["data/languages/rea-rv32-ilp32.pspec", sources.processor],
+        ["data/languages/rea-rv32-ilp32.cspec", sources.compiler],
+        [GENERATED.language_definitions.relative_path, DEFINITIONS],
+        [GENERATED.manifest.relative_path, MANIFEST],
+      ],
+    },
+    signal,
+  );
 };

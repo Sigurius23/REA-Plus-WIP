@@ -1,3 +1,4 @@
+import { isGhidraMipsSoftFloatTarget } from "./GhidraMipsProfile.js";
 import {
   GhidraCheckpoint,
   ghidraCheckpointFailure,
@@ -269,7 +270,9 @@ export class GhidraProvider implements AnalysisProviderCandidate {
       return err(
         new ConfigurationError(
           target.architecture === "mips"
-            ? "GNU-backed MIPS imports do not admit checkpoint, existing-project or extension modes until separately qualified"
+            ? isGhidraMipsSoftFloatTarget(target)
+              ? "MIPS soft-float imports do not admit checkpoint, existing-project or extension modes until separately qualified"
+              : "GNU-backed MIPS imports do not admit checkpoint, existing-project or extension modes until separately qualified"
             : "Raw, RISC-V, PowerPC and DOL imports do not admit checkpoint, existing-project or extension modes until separately qualified",
         ),
       );

@@ -1,0 +1,41 @@
+{"fixture":"mips32r2-little-modern-soft","expected":true,"accepts":true,"reason":null}
+{"fixture":"mips32r2-little-modern-soft-typed","expected":true,"accepts":true,"reason":null}
+{"fixture":"mips32r2-little-modern-hard","expected":true,"accepts":true,"reason":null}
+{"fixture":"mips32r2-little-modern-hard-typed","expected":true,"accepts":true,"reason":null}
+{"fixture":"mips32r2-little-modern-soft-noreorder-zero","expected":true,"accepts":true,"reason":null}
+{"fixture":"mips32r2-little-modern-soft-gnu-3","expected":true,"accepts":true,"reason":null}
+{"fixture":"mips32r2-little-modern-soft-gnu-0","expected":true,"accepts":true,"reason":null}
+{"fixture":"mips32r2-little-modern-soft-gnu-1","expected":false,"accepts":false,"reason":"GNU MIPS floating-point ABI conflicts with the separate modern ABI-flags record; both source declarations remain retained."}
+{"fixture":"mips32r2-little-modern-soft-gnu-5","expected":false,"accepts":false,"reason":"GNU MIPS floating-point ABI conflicts with the separate modern ABI-flags record; both source declarations remain retained."}
+{"fixture":"mips32r2-little-recordless-gnu-soft","expected":false,"accepts":false,"reason":"Without an inspected ABI-flags record, this MIPS lane requires explicit GNU double-precision (1) or FPXX (5) declarations; absent, any, soft-float and other FP modes are not inferred."}
+{"fixture":"mips32r2-big-modern-soft","expected":true,"accepts":true,"reason":null}
+{"fixture":"mips32r2-big-modern-soft-typed","expected":true,"accepts":true,"reason":null}
+{"fixture":"mips32r2-big-modern-hard","expected":true,"accepts":true,"reason":null}
+{"fixture":"mips32r2-big-modern-hard-typed","expected":true,"accepts":true,"reason":null}
+{"fixture":"mips32r2-big-modern-soft-noreorder-zero","expected":true,"accepts":true,"reason":null}
+{"fixture":"mips32r2-big-modern-soft-gnu-3","expected":true,"accepts":true,"reason":null}
+{"fixture":"mips32r2-big-modern-soft-gnu-0","expected":true,"accepts":true,"reason":null}
+{"fixture":"mips32r2-big-modern-soft-gnu-1","expected":false,"accepts":false,"reason":"GNU MIPS floating-point ABI conflicts with the separate modern ABI-flags record; both source declarations remain retained."}
+{"fixture":"mips32r2-big-modern-soft-gnu-5","expected":false,"accepts":false,"reason":"GNU MIPS floating-point ABI conflicts with the separate modern ABI-flags record; both source declarations remain retained."}
+{"fixture":"mips32r2-big-recordless-gnu-soft","expected":false,"accepts":false,"reason":"Without an inspected ABI-flags record, this MIPS lane requires explicit GNU double-precision (1) or FPXX (5) declarations; absent, any, soft-float and other FP modes are not inferred."}
+{"fixture":"mips32r2-little-soft-abi-version-1","expected":false,"accepts":false,"reason":"This Ghidra MIPS lane requires ABI flags version 0; newer record semantics are unsupported."}
+{"fixture":"mips32r2-little-soft-abi-isa_revision-1","expected":false,"accepts":false,"reason":"MIPS ABI flags must agree with the declared MIPS32r2 ISA."}
+{"fixture":"mips32r2-little-soft-abi-gpr_size-2","expected":false,"accepts":false,"reason":"This Ghidra MIPS lane requires 32-bit GPRs and no CPR2; other register modes need separate verification."}
+{"fixture":"mips32r2-little-soft-abi-cpr1_size-1","expected":false,"accepts":false,"reason":"This Ghidra MIPS lane requires double/FPXX with 32-bit CPR1 or soft-float without CPR1; single/FP64, unspecified and conflicting register modes need separate verification."}
+{"fixture":"mips32r2-little-soft-abi-cpr2_size-1","expected":false,"accepts":false,"reason":"This Ghidra MIPS lane requires 32-bit GPRs and no CPR2; other register modes need separate verification."}
+{"fixture":"mips32r2-little-soft-abi-fp_abi-1","expected":false,"accepts":false,"reason":"This Ghidra MIPS lane requires double/FPXX with 32-bit CPR1 or soft-float without CPR1; single/FP64, unspecified and conflicting register modes need separate verification."}
+{"fixture":"mips32r2-little-soft-abi-fp_abi-5","expected":false,"accepts":false,"reason":"This Ghidra MIPS lane requires double/FPXX with 32-bit CPR1 or soft-float without CPR1; single/FP64, unspecified and conflicting register modes need separate verification."}
+{"fixture":"mips32r2-little-soft-abi-isa_extension-1","expected":false,"accepts":false,"reason":"MIPS ABI flags declare an ISA extension or ASE outside this standard-instruction lane."}
+{"fixture":"mips32r2-little-soft-abi-ases-1","expected":false,"accepts":false,"reason":"MIPS ABI flags declare an ISA extension or ASE outside this standard-instruction lane."}
+{"fixture":"mips32r2-little-soft-abi-flags1-2","expected":false,"accepts":false,"reason":"MIPS ABI flags contain unsupported general flags."}
+{"fixture":"mips32r2-little-soft-abi-flags2-1","expected":false,"accepts":false,"reason":"MIPS ABI flags contain unsupported general flags."}
+{"fixture":"mips32r2-little-soft-abi-flags1-zero","expected":true,"accepts":true,"reason":null}
+{"fixture":"mips32r2-little-soft-unknown-low-bit","expected":false,"accepts":false,"reason":"The private MIPS soft-float lane has unqualified additional header flags 0x80."}
+{"fixture":"mips32r2-little-soft-pic","expected":false,"accepts":false,"reason":"The private MIPS soft-float lane has unqualified additional header flags 0x2."}
+{"fixture":"mips32r2-little-soft-fp64-header","expected":false,"accepts":false,"reason":"EF_MIPS_FP64 requires separate verification of 64-bit floating-point register semantics in this Ghidra lane."}
+{"fixture":"mips32r2-little-soft-no-abi-record","expected":false,"accepts":false,"reason":"Without an inspected ABI-flags record, this MIPS lane requires explicit GNU double-precision (1) or FPXX (5) declarations; absent, any, soft-float and other FP modes are not inferred."}
+{"fixture":"mips32r2-little-soft-gnu-unknown","expected":false,"accepts":false,"reason":"MIPS GNU attribute source at 12336 is not qualified: Unknown GNU attribute tag is preserved; no compatibility or comprehension rule is assumed"}
+{"fixture":"mips32r2-little-soft-partial-section-table","expected":false,"accepts":false,"reason":"The private MIPS soft-float lane requires complete examined ABI/GNU declaration-table coverage; partial facts remain retained and do not establish an absent conflicting declaration. MIPS section header table at file offset 12984 extends beyond the captured file: examined 3 of 8 complete headers. ABI declarations in unavailable headers remain unknown. MIPS GNU section table extends beyond the captured file: 3 of 8 complete headers are available"}
+{"fixture":"mips32r2-little-soft-partial-program-table","expected":false,"accepts":false,"reason":"Cannot open artifact: MIPS program header table lies outside the file"}
+{"fixture":"mips32r2-little-soft-compressed-abi-alias","expected":false,"accepts":false,"reason":"Cannot open artifact: MIPS ABI section header 3 at file offset 13104 declares SHF_COMPRESSED (section flags 0x802), payload offset 12288, declared size 24; decoded ABI declarations are unavailable without qualified decompression, including when a program-header ABI record is also present"}
+{"fixture":"mips32r2-little-soft-conflicting-modern-sources","expected":false,"accepts":false,"reason":"Cannot open artifact: conflicting MIPS program/section ABI declarations"}

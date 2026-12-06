@@ -1,0 +1,48 @@
+{
+  "review_date": "2026-12-06",
+  "scope": "Primary-source ABI interpretation. Local source/tool hashes are in source-audit.json and pair-significance.json. Mutable web documentation is labeled; no unverified content hash is invented.",
+  "sources": [
+    {
+      "url": "https://sourceware.org/binutils/docs/as/MIPS-FP-ABI-Variants.html",
+      "title": "GNU as: Supported FP ABIs",
+      "pin": "Unversioned official manual, retrieved 2026-12-06; section 9.28.9.2, variant 3",
+      "finding": "Value 3 is soft-float; floating-point data passes in general-purpose registers. Value 0 means no floating-point ABI impact and does not establish soft-float."
+    },
+    {
+      "url": "https://www.sourceware.org/binutils/docs-2.25/as/GNU-Object-Attributes.html",
+      "title": "GNU as 2.25: GNU Object Attributes",
+      "pin": "Versioned official manual; Tag_GNU_MIPS_ABI_FP (4)",
+      "finding": "GNU vendor FP tag 4 value 3 identifies software floating-point ABI."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/llvm/llvm-project/llvmorg-20.1.8/llvm/lib/Target/Mips/MipsISelLowering.cpp",
+      "title": "LLVM 20.1.8 MIPS call lowering",
+      "pin": "llvmorg-20.1.8; CC_MipsO32, lines 2706-2832 in retrieved source",
+      "finding": "o32 uses a0-a3 then stack. i64 first pieces align to a0/a2. f64 integer allocation skips a1/a3 and consumes an adjacent register. Variadic calls allocate floating arguments in integer registers. Original alignment controls stack allocation. This is compiler source, not a normative guarantee for every producer."
+    },
+    {
+      "url": "https://llvm.org/docs/doxygen/MipsABIFlagsSection_8h_source.html",
+      "title": "LLVM MIPS ABI flags producer header",
+      "pin": "Mutable official Doxygen, retrieved 2026-12-06, identified as LLVM 23.0.0git; setCPR1SizeFromPredicates lines 131-139",
+      "finding": "useSoftFloat selects AFL_REG_NONE for CPR1. This supports the bounded qualified modern soft-float profile requiring CPR1=0, without making a universal ELF structural-validity claim."
+    },
+    {
+      "url": "https://reviews.llvm.org/D9073?id=23906",
+      "title": "LLVM MIPS integrated assembler softfloat/hardfloat change and tests",
+      "pin": "Review D9073 diff 23906; test/MC/Mips/module-softfloat.s",
+      "finding": "The primary assembler regression expects gpr_size=1, cpr1_size=0, cpr2_size=0, fp_abi=3."
+    },
+    {
+      "url": "https://ecos.sourceware.org/ml/binutils/2014-05/msg00015.html",
+      "title": "GNU binutils primary FPXX producer patch discussion",
+      "pin": "2014-05 message 00015; proposed ABI flags producer assignment",
+      "finding": "GNU producer source selects AFL_REG_NONE for CPR1 when file_mips_opts.soft_float is true. Historical source corroboration; not the sole qualification authority."
+    },
+    {
+      "url": "https://refspecs.linuxfoundation.org/elf/mipsabi.pdf",
+      "title": "MIPS System V ABI processor supplement",
+      "status": "not retrieved",
+      "limitation": "Official host returned access denied. Search snippets were not used as normative proof. Independent installed Clang assembly and LLVM primary source establish this review's bounded scalar layout expectations."
+    }
+  ]
+}

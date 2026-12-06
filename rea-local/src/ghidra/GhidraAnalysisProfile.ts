@@ -1,3 +1,5 @@
+import { isGhidraMipsSoftFloatTarget } from "./GhidraMipsProfile.js";
+import { resolveGhidraMipsSoftFloatModule } from "./GhidraMipsSoftFloat.js";
 import { isGhidraRv32SoftFloatTarget } from "./GhidraRiscvProfile.js";
 import { resolveGhidraRiscvSoftFloatModule } from "./GhidraRiscvSoftFloat.js";
 import {
@@ -114,6 +116,16 @@ export const resolveGhidraAnalysisProfile = async (
     ? await resolveGhidraRiscvSoftFloatModule(installation, signal)
     : null;
   if (softFloatModule !== null && !softFloatModule.ok) return softFloatModule;
+  const mipsSoftFloatModule =
+    isGhidraMipsSoftFloatTarget(target) && target.architecture === "mips"
+      ? await resolveGhidraMipsSoftFloatModule(
+          installation,
+          target.mips.byteOrder,
+          signal,
+        )
+      : null;
+  if (mipsSoftFloatModule !== null && !mipsSoftFloatModule.ok)
+    return mipsSoftFloatModule;
   const provider = { ...identity, version: installation.providerVersion };
   const headerProfile = ghidraHeaderPinnedElfProfile(target);
   if (headerProfile !== undefined && languageOverride !== undefined)
@@ -317,6 +329,9 @@ export const resolveGhidraAnalysisProfile = async (
         ...(headerProfile?.parameters ?? {}),
         ...(softFloatModule?.ok === true
           ? { riscv_soft_float_module: { ...softFloatModule.value } }
+          : {}),
+        ...(mipsSoftFloatModule?.ok === true
+          ? { mips_soft_float_module: { ...mipsSoftFloatModule.value } }
           : {}),
         ...(dol === undefined
           ? {}

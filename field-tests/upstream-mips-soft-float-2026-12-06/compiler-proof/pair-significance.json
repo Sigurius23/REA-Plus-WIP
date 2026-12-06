@@ -1,0 +1,65 @@
+{
+  "scope": "Assembly-only independent ABI register significance; no MIPS execution",
+  "clang": "/opt/homebrew/Cellar/llvm/23.1.6/bin/clang-23",
+  "clang_sha256": "868307cf1f26e59a9c18a278a71fb43d4704fc157b982f30345958baa4a43f78",
+  "version": {
+    "argv": [
+      "/opt/homebrew/Cellar/llvm/23.1.6/bin/clang-23",
+      "--version"
+    ],
+    "exit_code": 0,
+    "stdout": "Homebrew clang version 23.1.6\nTarget: arm64-apple-darwin27.2.0\nThread model: posix\nInstalledDir: /opt/homebrew/Cellar/llvm/23.1.6/bin\nConfiguration file: /opt/homebrew/Cellar/llvm/23.1.6/etc/clang/arm64-apple-darwin.cfg\n",
+    "stderr": ""
+  },
+  "source_sha256": "c3d8880e5156ab9c4d01a6c966d3c6fafe9ec469760a5a5cb7a047fe3c462fd9",
+  "compiles": [
+    {
+      "argv": [
+        "/opt/homebrew/Cellar/llvm/23.1.6/bin/clang-23",
+        "-target",
+        "mipsel-unknown-linux-gnu",
+        "-march=mips32r2",
+        "-mabi=o32",
+        "-msoft-float",
+        "-ffreestanding",
+        "-fno-pic",
+        "-mno-abicalls",
+        "-O2",
+        "-S",
+        "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/field-tests/upstream-mips-soft-float-2026-12-06/compiler-proof/pair-significance.c",
+        "-o",
+        "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/field-tests/upstream-mips-soft-float-2026-12-06/compiler-proof/pair-significance-little.s"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "byte_order": "little",
+      "assembly": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/field-tests/upstream-mips-soft-float-2026-12-06/compiler-proof/pair-significance-little.s",
+      "assembly_sha256": "e09f1b7dc61cb65c4f4920d9850950147b1f54dcaf2d4aea1b7a7eb878e22223"
+    },
+    {
+      "argv": [
+        "/opt/homebrew/Cellar/llvm/23.1.6/bin/clang-23",
+        "-target",
+        "mips-unknown-linux-gnu",
+        "-march=mips32r2",
+        "-mabi=o32",
+        "-msoft-float",
+        "-ffreestanding",
+        "-fno-pic",
+        "-mno-abicalls",
+        "-O2",
+        "-S",
+        "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/field-tests/upstream-mips-soft-float-2026-12-06/compiler-proof/pair-significance.c",
+        "-o",
+        "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/field-tests/upstream-mips-soft-float-2026-12-06/compiler-proof/pair-significance-big.s"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "byte_order": "big",
+      "assembly": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/field-tests/upstream-mips-soft-float-2026-12-06/compiler-proof/pair-significance-big.s",
+      "assembly_sha256": "5aee7258720f0c07a466ba59d5c8fecc29310065450278a165c3147aab063edb"
+    }
+  ]
+}

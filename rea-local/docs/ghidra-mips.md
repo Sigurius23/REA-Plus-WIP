@@ -29,7 +29,7 @@ section names or the record being inside the initial 4 KiB header probe.
 Program and section declarations must agree; duplicate, conflicting, truncated
 or out-of-file records are rejected. Stripped section tables and section-only
 records are supported. Extended table numbering is explicitly unsupported.
-For carved ELFs whose section table extends beyond the captured file, REA+
+For the existing hard-float lane, carved ELFs whose section table extends beyond the captured file are handled separately: REA+
 examines every complete captured section header and records the unavailable
 headers as a limitation. A valid program-header ABI record can still establish
 the supported declaration. Available section declarations must agree with it;
@@ -39,9 +39,9 @@ absent or supply a default ABI.
 The field layout follows
 [`Elf_MIPS_ABIFlags_v0`](https://github.com/bminor/glibc/blob/master/elf/elf.h).
 
-Provider admission requires record version 0, MIPS32r2, 32-bit GPR/CPR1, no CPR2,
-and a double-precision or FPXX ABI declaration with no ISA extension, ASE or
-unknown general flags. Missing modern records remain unknown. The GNU-backed lane below requires its
+The stock hard-float profile requires record version 0, MIPS32r2, 32-bit GPR/CPR1,
+no CPR2, and a double-precision or FPXX ABI declaration with no ISA extension, ASE
+or unknown general flags. The separately qualified soft-float profile is described below. Missing modern records remain unknown. The GNU-backed lane below requires its
 own explicit source declarations before analysis is admitted. Unknown record values
 are retained for diagnosis but do not gain provider support. These checks bind
 the declared interpretation; the integer-only fixture does not establish full
@@ -52,6 +52,45 @@ interpretation changes invalidate profile-bound snapshots. The support-lane
 identity is versioned independently of file identity. Evidence, lifecycle
 outputs and saved snapshots preserve the `mips` family. Hopper and IDA adapters
 do not implicitly gain MIPS support. Windows Ghidra P0 remains PE x86/x86-64 only.
+
+## Integer-register soft-float convention
+
+A separate profile admits ELF32 LE/BE `ET_EXEC`, explicit o32/MIPS32r2, modern
+ABI record version0, 32-bit GPRs, no CPR1/CPR2, and FP ABI3 (soft-float).
+It requires completely examined declaration tables, no ISA extension/ASE,
+`flags1` zero or ODDSPREG only, and `flags2` zero. Header flags must be
+`0x70001000` or `0x70001001` (NOREORDER clear/set). GNU FP3, FP0 or examined
+absence can agree with that modern record; conflicting, opaque or unknown GNU
+sources refuse the profile. Recordless GNU soft-float and incomplete source
+coverage remain unqualified. CPR1 zero is this lane's qualified boundary, not
+an assertion that every other producer's soft-float object is invalid.
+
+On stock Ghidra12.1.4, REA+ creates an owned data-only module before analysis,
+selecting `MIPS:LE:32:REA-o32-soft` or `MIPS:BE:32:REA-o32-soft`, compiler
+`rea-o32-soft`. Exact installed decoder, processor, compiler, language and DWARF
+mapping resources are hashed and committed in Evidence. The derived compiler
+removes floating-register entries and floating-only allocation rules, including
+the variadic rule that would otherwise consume a general register slot twice.
+Integer allocation, alignment, stack, joins and endian conventions remain stock.
+The decoder is read-only to avoid recompiling unavailable private Sleigh sources.
+Installed Ghidra files are unchanged; private resources are owned and cleaned up.
+
+This selects an analysis calling convention; it does not recover original
+prototypes. Untyped functions can retain `undefined` types even when all
+instructions are available. Four separately owned model contexts with supplied
+formal types verify float in v0/a0/a1, aligned double/int64 pairs in v0/v1 and
+a0/a1 or a2/a3, odd-slot skipping, stack offsets and variadic placement.
+Independent Clang output establishes pair significance for both byte orders.
+Public typed controls use explicitly authored DWARF types without parameter
+locations or manual storage; those are qualification inputs, not recovered
+original source types. Aggregate ABI behavior, arbitrary varargs, ISA conformance
+and runtime behavior are not established by these scalar controls.
+
+Caller language overrides, extensions, existing projects, other Ghidra releases,
+Windows and packed-Program checkpoints are outside this new profile. Result
+snapshots and primitive-cache replay are separately verified. See the
+[soft-float qualification](../../field-tests/upstream-mips-soft-float-2026-12-06.md)
+for exact inputs, public results and limitations.
 
 ## GNU-backed recordless images
 

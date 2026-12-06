@@ -5,6 +5,7 @@ import type {
 import type { GhidraLanguageOverride } from "../config/ghidraLanguageOverride.js";
 import { err, ok, type Result } from "../domain/result.js";
 import type { JsonValue } from "../domain/jsonValue.js";
+import { ghidraMipsSoftFloatLanguage } from "./GhidraMipsSoftFloat.js";
 
 interface GnuDeclarations {
   readonly fpAbi: string | null;
@@ -99,6 +100,37 @@ export const ghidraMipsGnuUnsupportedReason = (
   return declarations.ok ? null : declarations.error;
 };
 
+/** Declaration shape only; the full ABI and source coverage are checked for admission. */
+export const isGhidraMipsSoftFloatTarget = (target: BinaryTarget): boolean =>
+  target.kind === "executable" &&
+  target.format === "elf" &&
+  target.architecture === "mips" &&
+  target.mips.elfClass === 32 &&
+  target.mips.abiFlags?.fpAbi === 3;
+
+const softFloatUnsupportedReason = (
+  metadata: MipsElfMetadata,
+): string | null => {
+  const extraFlags = (metadata.flags & ~0x70001001) >>> 0;
+  if (extraFlags !== 0)
+    return `The private MIPS soft-float lane has unqualified additional header flags 0x${extraFlags.toString(16)}.`;
+  const inspection = metadata.gnuAttributes;
+  if (
+    inspection === undefined ||
+    inspection.status !== "complete" ||
+    inspection.tables.some(
+      (table) => table.declared === null || table.examined !== table.declared,
+    ) ||
+    (metadata.limitations?.length ?? 0) > 0
+  )
+    return [
+      "The private MIPS soft-float lane requires complete examined ABI/GNU declaration-table coverage; partial facts remain retained and do not establish an absent conflicting declaration.",
+      ...(metadata.limitations ?? []),
+      ...(inspection?.limitations ?? []),
+    ].join(" ");
+  return null;
+};
+
 /** Shape only: compatibility is checked before any language is selected. */
 export const isGhidraMipsGnuTarget = (target: BinaryTarget): boolean =>
   target.kind === "executable" &&
@@ -176,15 +208,17 @@ export const ghidraMipsUnsupportedReason = (
     return "This Ghidra MIPS lane requires ABI flags version 0; newer record semantics are unsupported.";
   if (abi.isaLevel !== 32 || abi.isaRevision !== 2)
     return "MIPS ABI flags must agree with the declared MIPS32r2 ISA.";
-  if (abi.gprSize !== 1 || abi.cpr1Size !== 1 || abi.cpr2Size !== 0)
-    return "This Ghidra MIPS lane requires 32-bit GPR/CPR1 and no CPR2; other register modes need separate verification.";
-  if (abi.fpAbi !== 1 && abi.fpAbi !== 5)
-    return "This Ghidra MIPS lane admits double-precision or FPXX ABI declarations only; soft-float, FP64 and unspecified modes need separate verification.";
+  if (abi.gprSize !== 1 || abi.cpr2Size !== 0)
+    return "This Ghidra MIPS lane requires 32-bit GPRs and no CPR2; other register modes need separate verification.";
+  const hardFloat = abi.cpr1Size === 1 && (abi.fpAbi === 1 || abi.fpAbi === 5);
+  const softFloat = abi.cpr1Size === 0 && abi.fpAbi === 3;
+  if (!hardFloat && !softFloat)
+    return "This Ghidra MIPS lane requires double/FPXX with 32-bit CPR1 or soft-float without CPR1; single/FP64, unspecified and conflicting register modes need separate verification.";
   if (abi.isaExtension !== 0 || abi.ases !== 0)
     return "MIPS ABI flags declare an ISA extension or ASE outside this standard-instruction lane.";
   if ((abi.flags1 & ~1) !== 0 || abi.flags2 !== 0)
     return "MIPS ABI flags contain unsupported general flags.";
-  return null;
+  return softFloat ? softFloatUnsupportedReason(metadata) : null;
 };
 
 /** Commit source ELF interpretation without confusing target ISA with host CPU. */
@@ -225,9 +259,14 @@ export const ghidraMipsProfileParameters = (
             },
     },
     mips_gnu_attributes: target.mips.gnuAttributes ?? "not-inspected",
-    mips_support_lane: isGhidraMipsGnuTarget(target)
-      ? "elf32-exec-o32-arch32r2-gnu-hard-float-v1"
-      : "elf32-exec-o32-arch32r2-standard-v3",
+    mips_support_lane: isGhidraMipsSoftFloatTarget(target)
+      ? "elf32-exec-o32-arch32r2-soft-private-v1"
+      : isGhidraMipsGnuTarget(target)
+        ? "elf32-exec-o32-arch32r2-gnu-hard-float-v1"
+        : "elf32-exec-o32-arch32r2-standard-v3",
+    ...(isGhidraMipsSoftFloatTarget(target)
+      ? { mips_abi_basis: "explicit-o32-abi-flags-soft-v1" }
+      : {}),
     ...(isGhidraMipsGnuTarget(target)
       ? { mips_abi_basis: "explicit-o32-gnu-file-fp-v1" }
       : {}),
@@ -272,3 +311,25 @@ export const ghidraMipsGnuLimitations = (
         ]),
   ];
 };
+
+/** The modern soft-float record selects the integer-register compiler convention. */
+export const ghidraMipsSoftLanguage = (
+  target: BinaryTarget,
+): Readonly<Required<GhidraLanguageOverride>> | undefined =>
+  isGhidraMipsSoftFloatTarget(target) &&
+  target.architecture === "mips" &&
+  ghidraMipsUnsupportedReason(target) === null
+    ? ghidraMipsSoftFloatLanguage(target.mips.byteOrder)
+    : undefined;
+
+export const ghidraMipsSoftLimitations = (
+  target: BinaryTarget,
+): readonly string[] =>
+  !isGhidraMipsSoftFloatTarget(target)
+    ? []
+    : [
+        "MIPS soft-float o32 uses a private data-only module with source-bound stock decoder/processor resources and an integer-register compiler model before analysis. Its generated compiler specification removes floating-only storage entries and rules while retaining stock integer, endian and stack conventions. Installed Ghidra files are unchanged.",
+        "The soft-float ABI record declares no CPR1 register usage. The selected model is an analysis convention, not recovered original compiler identity, complete source prototypes or proof of instruction/hardware conformance. Untyped input can remain untyped.",
+        "ET_EXEC alone does not establish static linkage. Dynamic dependencies, GP/T9 runtime state, external callees, boot behavior and devices remain uninspected; no target code is executed.",
+        ...ghidraMipsGnuLimitations(target),
+      ];

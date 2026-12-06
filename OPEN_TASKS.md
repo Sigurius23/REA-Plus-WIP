@@ -4,6 +4,24 @@ Open work on `main` following PR #1 and the field tests.
 
 ## Status
 
+- **Modern-record MIPS soft-float integrated (2026-12-06, item 62 partial):**
+  An owned preanalysis LE/BE compiler module selects the integer-register
+  convention from pinned stock Ghidra12.1.4 resources. Complete declaration
+  coverage, exact admission and unknown original types are preserved. Independent
+  XML/Clang proofs and four native model contexts verify pairs, alignment, stack
+  and variadic allocation; the float-only consume-general rule missed by the
+  upstream patch is removed. 332 MCP calls / 274 Evidence / 26 expected refusals,
+  56 authored-type pseudocode controls, 12 whole CLI Evidence pairs, all 26 shared
+  error pairs and actual cache replay pass. 184 tests pass / one Windows skip;
+  build/fast/docs/format/knip/architecture/discovery and installed-package gates
+  pass (209 tools / six prompts). Historical GNU MIPS preserves 230 observations;
+  RISC-V124, PowerPC28 and DOL15 whole Evidence records remain identical. Arc's
+  complete 2,518-instruction reducer is preserved, with only measured checkpoint
+  source/dependent digest changes. Native cleanup lineages are empty. Recordless
+  soft-float, older/inferred-o32 and relocatable/PIC/shared modes remain open,
+  along with broader Arc work. See
+  [qualification](field-tests/upstream-mips-soft-float-2026-12-06.md).
+
 - **MIPS GNU declarations / encoded ELF source fixes integrated (2026-12-05, item 62 partial / #76):**
   Typed GNU sources retain exact encodings, compound compatibility, unknowns,
   duplicates and coverage. The new explicit-o32/MIPS32r2 GNU double/FPXX lane
@@ -18,7 +36,7 @@ Open work on `main` following PR #1 and the field tests.
   (209 tools / six prompts) pass. 124 RISC-V, 28 PowerPC and 15 DOL observations
   and Arc's complete 2,518-instruction reducer are preserved with only declared
   temporary-path/checkpoint provenance changes. Final native lineages are empty.
-  Full prototype/ISA recovery, inferred-o32 legacy, soft-float and alternate
+  Full prototype/ISA recovery, inferred-o32 legacy, recordless soft-float and alternate
   MIPS loader modes remain open. See
   [qualification](field-tests/upstream-mips-legacy-2026-12-05.md).
 
@@ -2164,7 +2182,15 @@ numbered defect was reproduced, and full Arc feature recovery remains open.
             framing preserves prior ordinary RISC-V results. Confirmed compressed
             MIPS/RISC-V source defects are fixed as item 76. See
             [qualification](field-tests/upstream-mips-legacy-2026-12-05.md).
-      - [ ] Remaining MIPS inferred-o32 legacy/MIPS1/r1, soft-float, relocatable,
+      - [x] Modern-record MIPS32r2/o32 soft-float LE/BE (2026-12-06): owned
+            preanalysis module with pinned stock resources and integer-register
+            allocation; source types and unknown inference remain distinct. The
+            independent model proves aligned pairs/stack/varargs and fixes the
+            floating-only variadic allocation rule missed by upstream's patch.
+            Public matrix: 332 MCP calls / 274 Evidence / 26 expected refusals,
+            56 authored-type pseudocode controls and actual primitive-cache replay.
+            See [qualification](field-tests/upstream-mips-soft-float-2026-12-06.md).
+      - [ ] Remaining MIPS inferred-o32 legacy/MIPS1/r1, recordless soft-float, relocatable,
             PIC and MIPS16 shared-image lanes; full original prototypes and ISA
             conformance remain unqualified. Existing carved modern-MIPS partial
             declarations remain deliberately supported. The stripped leaf control

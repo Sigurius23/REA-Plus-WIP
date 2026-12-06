@@ -1,4 +1,4 @@
-# Arc / REA+ handoff — updated 2026-12-05
+# Arc / REA+ handoff — updated 2026-12-06
 
 ## Start here
 
@@ -27,6 +27,48 @@ Do not depend on worker chat memory.
 URLs, use accounts/profiles, submit requests to its services, or collect live
 UI/runtime behavior.** Owned source fixtures were compiled/analyzed and, where explicitly stated,
 replayed inside the bounded emulator; they were never launched as host programs. The earlier HeyClicky UI permission does not authorize Arc execution.
+
+## Latest MIPS soft-float slice (completed 2026-12-06)
+
+Read `field-tests/upstream-mips-soft-float-2026-12-06.md` and the final receipts.
+The immutable 41-input source receipt SHA is
+`9c4e391f92beef62db0c93011f9c60e779f08c90f640d6df26ddf0807763bb91`.
+Frozen runtime: `rea-local/.cache/upstream-mips-soft-float-runtime-2026-12-06-attempt01`,
+1,982 files, source parent `4ef9751dfcbb7d837b8b2d9bd45f315573013239`.
+
+Modern-record ELF32 o32/MIPS32r2 soft-float selects an owned preanalysis private
+LE/BE integer-register compiler convention on stock Ghidra12.1.4. Exact source
+and generated resources bind Evidence; installed files remain unchanged.
+Complete declaration coverage is required. Recordless soft-float, partial soft
+tables, PIC/relocations/shared modes and other Ghidra releases remain unqualified.
+The upstream postanalysis bridge is not copied. The private model removes the
+float-only variadic consume-general rule too; keeping it would spill doubles
+incorrectly despite free argument registers.
+
+Independent XML and Clang proofs, four native model contexts, 332 public MCP
+calls /274 Evidence /26 refusals, 56 authored-type semantic checks, actual cache
+replay, twelve whole CLI Evidence pairs and all26 shared error pairs pass.
+Authored DWARF carries types, never parameter locations. Untyped original
+prototypes remain unknown; model storage proof is supplemental and distinct
+from public recovery. 184 tests pass /one Windows skip; source/docs gates pass.
+Historical GNU MIPS preserves230 observations/48 refusals; RISC-V124,
+PowerPC28 and DOL15 whole Evidence records including IDs remain identical.
+RISC-V/PowerPC/DOL reused still-available earlier owned fixture paths; exact SHA
+readback distinguishes them from unused new copies. The future materializer now
+remaps already-rematerialized paths too. Arc preserves all2518 instructions /
+10072 bytes; checkpoint source changes cold-to-hit with verified packed-Program
+SHA and dependent digests only. Base profile/key/Java bridge are unchanged.
+The installed-package gate passes:209 tools/six prompts, full cleanup. All native
+lineages are verified empty. The snapshot manifest seals the complete UTF-8
+source/docs/captures; local binaries and the three intentional exclusions stay
+outside Git. Live compiled runtime matches all1982 frozen files. A test-fixture
+Apache attribution header amendment is separately recorded; compiler XML bytes
+and production modules are unchanged.
+
+After this block continue item62 with older/inferred-o32, recordless soft-float,
+relocatable/PIC/MIPS16 shared modes or the next inspector/workflow gap. Full Arc
+persistence/features and Client unknown revision3 remain open. Keep the offline
+authority boundary above.
 
 ## Latest GNU-backed MIPS / compressed ELF fixes (completed 2026-12-05)
 
@@ -67,7 +109,8 @@ JSON and charges are unchanged. Arc keeps its saved input path and byte-for-byte
 reducer; its checkpoint source changes hit-to-cold after old cache removal, with
 only dependent digests changing. Base profile/key/bridge are unchanged.
 
-Continue item 62 with the remaining MIPS soft-float/relocation/legacy assumptions
+The GNU checkpoint left MIPS soft-float/relocation/legacy assumptions; the bounded
+modern-record soft-float slice is now qualified above. Continue the other modes
 and processor/inspector/workflow gaps. Full Arc persistence/features and Client
 unknown revision 3 remain open. Keep the offline authority boundary above.
 

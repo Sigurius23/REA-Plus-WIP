@@ -1,0 +1,2720 @@
+{
+  "status": "passed",
+  "receipt_path": "field-tests/upstream-mips-soft-float-2026-12-06/fixture-oracles.json",
+  "receipt_sha256": "9c4e391f92beef62db0c93011f9c60e779f08c90f640d6df26ddf0807763bb91",
+  "fixture_files": 41,
+  "binary_bytes": 550421,
+  "function_slice_readbacks": 574,
+  "gnu_sources": 11,
+  "parsed_attribute_records": 12,
+  "typed_controls": 4,
+  "supplemental_compiler_debug_objects": [
+    {
+      "variant": "little-mips32r2-msoft-float",
+      "sha256": "9c8b666b9df8add554fa7decbe55c563984c3c9ce0b93f4e41a70f84bc81d353",
+      "compiler_debug_relocations_present": true,
+      "provider_input": false
+    },
+    {
+      "variant": "little-mips32r2-mfp32",
+      "sha256": "adc1f214ee0157e390f6e49110fe2809771aa56d8ca03366e995c310245be338",
+      "compiler_debug_relocations_present": true,
+      "provider_input": false
+    },
+    {
+      "variant": "big-mips32r2-msoft-float",
+      "sha256": "566f7917729da5fdc489c4d87360b12cda743d6d4a49e17f00ddb84d602bc6af",
+      "compiler_debug_relocations_present": true,
+      "provider_input": false
+    },
+    {
+      "variant": "big-mips32r2-mfp32",
+      "sha256": "320e73277a409a6e17ae8fd2125e60436a67834c279c50a97122fcabaf51ed00",
+      "compiler_debug_relocations_present": true,
+      "provider_input": false
+    }
+  ],
+  "producer_variants": [
+    {
+      "variant": "little-mips32r2-msoft-float",
+      "exact_c_text_before_after_equal": true,
+      "carrier_input_relocations": 0,
+      "source_header_flags_equal": true,
+      "omitted_only_ent_end_metadata_directives": 28
+    },
+    {
+      "variant": "little-mips32r2-mfp32",
+      "exact_c_text_before_after_equal": true,
+      "carrier_input_relocations": 0,
+      "source_header_flags_equal": true,
+      "omitted_only_ent_end_metadata_directives": 28
+    },
+    {
+      "variant": "big-mips32r2-msoft-float",
+      "exact_c_text_before_after_equal": true,
+      "carrier_input_relocations": 0,
+      "source_header_flags_equal": true,
+      "omitted_only_ent_end_metadata_directives": 28
+    },
+    {
+      "variant": "big-mips32r2-mfp32",
+      "exact_c_text_before_after_equal": true,
+      "carrier_input_relocations": 0,
+      "source_header_flags_equal": true,
+      "omitted_only_ent_end_metadata_directives": 28
+    }
+  ],
+  "records": [
+    {
+      "fixture": "mips32r2-little-modern-soft",
+      "sha256": "d7666c4bd3df7c6193c41097192a7db3626b0efc6f1c225fb3bff5c3e3fcfefe",
+      "table_coverage": [
+        {
+          "kind": "section",
+          "offset": 12984,
+          "entry_bytes": 40,
+          "declared_entries": 8,
+          "available_complete_entries": 8,
+          "coverage": "complete"
+        },
+        {
+          "kind": "program",
+          "offset": 52,
+          "entry_bytes": 32,
+          "declared_entries": 3,
+          "available_complete_entries": 3,
+          "coverage": "complete"
+        }
+      ],
+      "sources": [],
+      "function_slice_readbacks": 14,
+      "direct_branch_and_delay_slot_verified": true,
+      "authored_dwarf_readback": null
+    },
+    {
+      "fixture": "mips32r2-little-modern-soft-typed",
+      "sha256": "3a605f22310048c6e1472e845c49f7e58914d4933ffdac93123bd1c34cdd04aa",
+      "table_coverage": [
+        {
+          "kind": "section",
+          "offset": 14044,
+          "entry_bytes": 40,
+          "declared_entries": 10,
+          "available_complete_entries": 10,
+          "coverage": "complete"
+        },
+        {
+          "kind": "program",
+          "offset": 52,
+          "entry_bytes": 32,
+          "declared_entries": 3,
+          "available_complete_entries": 3,
+          "coverage": "complete"
+        }
+      ],
+      "sources": [],
+      "function_slice_readbacks": 14,
+      "direct_branch_and_delay_slot_verified": true,
+      "authored_dwarf_readback": {
+        "version": 4,
+        "subprograms": [
+          {
+            "name": "return42",
+            "address": 69632,
+            "size": 8,
+            "return_type": "int",
+            "parameters": []
+          },
+          {
+            "name": "add3",
+            "address": 69640,
+            "size": 8,
+            "return_type": "int",
+            "parameters": [
+              {
+                "name": "value",
+                "type": "int"
+              }
+            ]
+          },
+          {
+            "name": "identity_float",
+            "address": 69648,
+            "size": 8,
+            "return_type": "float",
+            "parameters": [
+              {
+                "name": "value",
+                "type": "float"
+              }
+            ]
+          },
+          {
+            "name": "identity_double",
+            "address": 69656,
+            "size": 12,
+            "return_type": "double",
+            "parameters": [
+              {
+                "name": "value",
+                "type": "double"
+              }
+            ]
+          },
+          {
+            "name": "choose_float",
+            "address": 69668,
+            "size": 12,
+            "return_type": "float",
+            "parameters": [
+              {
+                "name": "left",
+                "type": "float"
+              },
+              {
+                "name": "right",
+                "type": "float"
+              },
+              {
+                "name": "which",
+                "type": "int"
+              }
+            ]
+          },
+          {
+            "name": "store_float",
+            "address": 69680,
+            "size": 12,
+            "return_type": "float",
+            "parameters": [
+              {
+                "name": "target",
+                "type": "float*"
+              },
+              {
+                "name": "value",
+                "type": "float"
+              }
+            ]
+          },
+          {
+            "name": "choose_double",
+            "address": 69692,
+            "size": 24,
+            "return_type": "double",
+            "parameters": [
+              {
+                "name": "left",
+                "type": "double"
+              },
+              {
+                "name": "right",
+                "type": "double"
+              },
+              {
+                "name": "which",
+                "type": "int"
+              }
+            ]
+          },
+          {
+            "name": "store_double",
+            "address": 69716,
+            "size": 20,
+            "return_type": "double",
+            "parameters": [
+              {
+                "name": "target",
+                "type": "double*"
+              },
+              {
+                "name": "value",
+                "type": "double"
+              }
+            ]
+          },
+          {
+            "name": "add_u64",
+            "address": 69736,
+            "size": 20,
+            "return_type": "u64",
+            "parameters": [
+              {
+                "name": "left",
+                "type": "u64"
+              },
+              {
+                "name": "right",
+                "type": "u64"
+              }
+            ]
+          },
+          {
+            "name": "stack_pair",
+            "address": 69756,
+            "size": 16,
+            "return_type": "int",
+            "parameters": [
+              {
+                "name": "a",
+                "type": "int"
+              },
+              {
+                "name": "b",
+                "type": "int"
+              },
+              {
+                "name": "c",
+                "type": "int"
+              },
+              {
+                "name": "d",
+                "type": "int"
+              },
+              {
+                "name": "e",
+                "type": "int"
+              },
+              {
+                "name": "f",
+                "type": "int"
+              }
+            ]
+          },
+          {
+            "name": "double_after_one_int",
+            "address": 69772,
+            "size": 12,
+            "return_type": "double",
+            "parameters": [
+              {
+                "name": "tag",
+                "type": "int"
+              },
+              {
+                "name": "value",
+                "type": "double"
+              }
+            ]
+          },
+          {
+            "name": "double_after_three_ints",
+            "address": 69784,
+            "size": 16,
+            "return_type": "double",
+            "parameters": [
+              {
+                "name": "a",
+                "type": "int"
+              },
+              {
+                "name": "b",
+                "type": "int"
+              },
+              {
+                "name": "c",
+                "type": "int"
+              },
+              {
+                "name": "value",
+                "type": "double"
+              }
+            ]
+          },
+          {
+            "name": "call_add3",
+            "address": 73728,
+            "size": 28,
+            "return_type": "int",
+            "parameters": [
+              {
+                "name": "value",
+                "type": "int"
+              }
+            ]
+          },
+          {
+            "name": "add3_asm",
+            "address": 73760,
+            "size": 12,
+            "return_type": "int",
+            "parameters": [
+              {
+                "name": "value",
+                "type": "int"
+              }
+            ]
+          }
+        ],
+        "formal_parameter_count": 29,
+        "attribute_codes": [
+          3,
+          11,
+          17,
+          18,
+          19,
+          27,
+          37,
+          39,
+          62,
+          63,
+          73
+        ],
+        "parameter_locations_authored": false,
+        "calling_convention_override_authored": false
+      }
+    },
+    {
+      "fixture": "mips32r2-little-modern-hard",
+      "sha256": "b1e4d897e364b3bb2912ade3ed375dd08763535db7aa13ddd479d3b05ea24952",
+      "table_coverage": [
+        {
+          "kind": "section",
+          "offset": 12984,
+          "entry_bytes": 40,
+          "declared_entries": 8,
+          "available_complete_entries": 8,
+          "coverage": "complete"
+        },
+        {
+          "kind": "program",
+          "offset": 52,
+          "entry_bytes": 32,
+          "declared_entries": 3,
+          "available_complete_entries": 3,
+          "coverage": "complete"
+        }
+      ],
+      "sources": [],
+      "function_slice_readbacks": 14,
+      "direct_branch_and_delay_slot_verified": true,
+      "authored_dwarf_readback": null
+    },
+    {
+      "fixture": "mips32r2-little-modern-hard-typed",
+      "sha256": "afa6f83a8ef189ba42ebce4da02ed890accaa08ec969d0bf7171f0008586e3bc",
+      "table_coverage": [
+        {
+          "kind": "section",
+          "offset": 14044,
+          "entry_bytes": 40,
+          "declared_entries": 10,
+          "available_complete_entries": 10,
+          "coverage": "complete"
+        },
+        {
+          "kind": "program",
+          "offset": 52,
+          "entry_bytes": 32,
+          "declared_entries": 3,
+          "available_complete_entries": 3,
+          "coverage": "complete"
+        }
+      ],
+      "sources": [],
+      "function_slice_readbacks": 14,
+      "direct_branch_and_delay_slot_verified": true,
+      "authored_dwarf_readback": {
+        "version": 4,
+        "subprograms": [
+          {
+            "name": "return42",
+            "address": 69632,
+            "size": 8,
+            "return_type": "int",
+            "parameters": []
+          },
+          {
+            "name": "add3",
+            "address": 69640,
+            "size": 8,
+            "return_type": "int",
+            "parameters": [
+              {
+                "name": "value",
+                "type": "int"
+              }
+            ]
+          },
+          {
+            "name": "identity_float",
+            "address": 69648,
+            "size": 8,
+            "return_type": "float",
+            "parameters": [
+              {
+                "name": "value",
+                "type": "float"
+              }
+            ]
+          },
+          {
+            "name": "identity_double",
+            "address": 69656,
+            "size": 8,
+            "return_type": "double",
+            "parameters": [
+              {
+                "name": "value",
+                "type": "double"
+              }
+            ]
+          },
+          {
+            "name": "choose_float",
+            "address": 69664,
+            "size": 12,
+            "return_type": "float",
+            "parameters": [
+              {
+                "name": "left",
+                "type": "float"
+              },
+              {
+                "name": "right",
+                "type": "float"
+              },
+              {
+                "name": "which",
+                "type": "int"
+              }
+            ]
+          },
+          {
+            "name": "store_float",
+            "address": 69676,
+            "size": 12,
+            "return_type": "float",
+            "parameters": [
+              {
+                "name": "target",
+                "type": "float*"
+              },
+              {
+                "name": "value",
+                "type": "float"
+              }
+            ]
+          },
+          {
+            "name": "choose_double",
+            "address": 69688,
+            "size": 16,
+            "return_type": "double",
+            "parameters": [
+              {
+                "name": "left",
+                "type": "double"
+              },
+              {
+                "name": "right",
+                "type": "double"
+              },
+              {
+                "name": "which",
+                "type": "int"
+              }
+            ]
+          },
+          {
+            "name": "store_double",
+            "address": 69704,
+            "size": 16,
+            "return_type": "double",
+            "parameters": [
+              {
+                "name": "target",
+                "type": "double*"
+              },
+              {
+                "name": "value",
+                "type": "double"
+              }
+            ]
+          },
+          {
+            "name": "add_u64",
+            "address": 69720,
+            "size": 20,
+            "return_type": "u64",
+            "parameters": [
+              {
+                "name": "left",
+                "type": "u64"
+              },
+              {
+                "name": "right",
+                "type": "u64"
+              }
+            ]
+          },
+          {
+            "name": "stack_pair",
+            "address": 69740,
+            "size": 16,
+            "return_type": "int",
+            "parameters": [
+              {
+                "name": "a",
+                "type": "int"
+              },
+              {
+                "name": "b",
+                "type": "int"
+              },
+              {
+                "name": "c",
+                "type": "int"
+              },
+              {
+                "name": "d",
+                "type": "int"
+              },
+              {
+                "name": "e",
+                "type": "int"
+              },
+              {
+                "name": "f",
+                "type": "int"
+              }
+            ]
+          },
+          {
+            "name": "double_after_one_int",
+            "address": 69756,
+            "size": 16,
+            "return_type": "double",
+            "parameters": [
+              {
+                "name": "tag",
+                "type": "int"
+              },
+              {
+                "name": "value",
+                "type": "double"
+              }
+            ]
+          },
+          {
+            "name": "double_after_three_ints",
+            "address": 69772,
+            "size": 12,
+            "return_type": "double",
+            "parameters": [
+              {
+                "name": "a",
+                "type": "int"
+              },
+              {
+                "name": "b",
+                "type": "int"
+              },
+              {
+                "name": "c",
+                "type": "int"
+              },
+              {
+                "name": "value",
+                "type": "double"
+              }
+            ]
+          },
+          {
+            "name": "call_add3",
+            "address": 73728,
+            "size": 28,
+            "return_type": "int",
+            "parameters": [
+              {
+                "name": "value",
+                "type": "int"
+              }
+            ]
+          },
+          {
+            "name": "add3_asm",
+            "address": 73760,
+            "size": 12,
+            "return_type": "int",
+            "parameters": [
+              {
+                "name": "value",
+                "type": "int"
+              }
+            ]
+          }
+        ],
+        "formal_parameter_count": 29,
+        "attribute_codes": [
+          3,
+          11,
+          17,
+          18,
+          19,
+          27,
+          37,
+          39,
+          62,
+          63,
+          73
+        ],
+        "parameter_locations_authored": false,
+        "calling_convention_override_authored": false
+      }
+    },
+    {
+      "fixture": "mips32r2-little-modern-soft-noreorder-zero",
+      "sha256": "816b6174454cedb199b3a70bc96ece0ab0e0cb94469c85a12faaf002a8edb784",
+      "table_coverage": [
+        {
+          "kind": "section",
+          "offset": 12984,
+          "entry_bytes": 40,
+          "declared_entries": 8,
+          "available_complete_entries": 8,
+          "coverage": "complete"
+        },
+        {
+          "kind": "program",
+          "offset": 52,
+          "entry_bytes": 32,
+          "declared_entries": 3,
+          "available_complete_entries": 3,
+          "coverage": "complete"
+        }
+      ],
+      "sources": [],
+      "function_slice_readbacks": 14,
+      "direct_branch_and_delay_slot_verified": true,
+      "authored_dwarf_readback": null
+    },
+    {
+      "fixture": "mips32r2-little-modern-soft-gnu-3",
+      "sha256": "4ce1b13c3bcfdd7a12e92ecf76369563201687007466ba9cf4566699ec798a48",
+      "table_coverage": [
+        {
+          "kind": "section",
+          "offset": 13016,
+          "entry_bytes": 40,
+          "declared_entries": 9,
+          "available_complete_entries": 9,
+          "coverage": "complete"
+        },
+        {
+          "kind": "program",
+          "offset": 52,
+          "entry_bytes": 32,
+          "declared_entries": 3,
+          "available_complete_entries": 3,
+          "coverage": "complete"
+        }
+      ],
+      "sources": [
+        {
+          "origin": {
+            "kind": "section",
+            "index": 5,
+            "header_offset": 13216
+          },
+          "offset": 12336,
+          "declared_bytes": 16,
+          "available_bytes": 16,
+          "complete": true,
+          "sha256": "692d254bb4fa3b38310812e03b4527636e9e3deb93d5f384cd46c6bd5e700c61",
+          "hex": "410f000000676e750001070000000403",
+          "flags": 0,
+          "compressed": false,
+          "attributes": {
+            "format_version": 65,
+            "vendors": [
+              {
+                "offset": 1,
+                "size": 15,
+                "name_hex": "676e75",
+                "name": "gnu",
+                "body_offset": 9,
+                "body_bytes": 7,
+                "subsections": [
+                  {
+                    "offset": 9,
+                    "size": 7,
+                    "tag": "1",
+                    "tag_hex": "01",
+                    "body_offset": 14,
+                    "body_bytes": 2,
+                    "attributes": [
+                      {
+                        "offset": 14,
+                        "tag": "4",
+                        "tag_hex": "04",
+                        "value_offset": 15,
+                        "kind": "integer",
+                        "value": "3",
+                        "value_hex": "03",
+                        "end": 16,
+                        "size": 2
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "interpretation": "complete-A-layout"
+          }
+        }
+      ],
+      "function_slice_readbacks": 14,
+      "direct_branch_and_delay_slot_verified": true,
+      "authored_dwarf_readback": null
+    },
+    {
+      "fixture": "mips32r2-little-modern-soft-gnu-0",
+      "sha256": "5d829766be205d3382639390f8d966db54f73d5278627cd5a3e8c4326d1e06b6",
+      "table_coverage": [
+        {
+          "kind": "section",
+          "offset": 13016,
+          "entry_bytes": 40,
+          "declared_entries": 9,
+          "available_complete_entries": 9,
+          "coverage": "complete"
+        },
+        {
+          "kind": "program",
+          "offset": 52,
+          "entry_bytes": 32,
+          "declared_entries": 3,
+          "available_complete_entries": 3,
+          "coverage": "complete"
+        }
+      ],
+      "sources": [
+        {
+          "origin": {
+            "kind": "section",
+            "index": 5,
+            "header_offset": 13216
+          },
+          "offset": 12336,
+          "declared_bytes": 16,
+          "available_bytes": 16,
+          "complete": true,
+          "sha256": "81e44ae259e0f3ddae3d10ec3cbfdfd20cc54290ac383629d64d3885bcd93444",
+          "hex": "410f000000676e750001070000000400",
+          "flags": 0,
+          "compressed": false,
+          "attributes": {
+            "format_version": 65,
+            "vendors": [
+              {
+                "offset": 1,
+                "size": 15,
+                "name_hex": "676e75",
+                "name": "gnu",
+                "body_offset": 9,
+                "body_bytes": 7,
+                "subsections": [
+                  {
+                    "offset": 9,
+                    "size": 7,
+                    "tag": "1",
+                    "tag_hex": "01",
+                    "body_offset": 14,
+                    "body_bytes": 2,
+                    "attributes": [
+                      {
+                        "offset": 14,
+                        "tag": "4",
+                        "tag_hex": "04",
+                        "value_offset": 15,
+                        "kind": "integer",
+                        "value": "0",
+                        "value_hex": "00",
+                        "end": 16,
+                        "size": 2
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "interpretation": "complete-A-layout"
+          }
+        }
+      ],
+      "function_slice_readbacks": 14,
+      "direct_branch_and_delay_slot_verified": true,
+      "authored_dwarf_readback": null
+    },
+    {
+      "fixture": "mips32r2-little-modern-soft-gnu-1",
+      "sha256": "0622de3842ea256f8a9c4eeb72cccbf6cecd72733e228dbd9d8be64529e21840",
+      "table_coverage": [
+        {
+          "kind": "section",
+          "offset": 13016,
+          "entry_bytes": 40,
+          "declared_entries": 9,
+          "available_complete_entries": 9,
+          "coverage": "complete"
+        },
+        {
+          "kind": "program",
+          "offset": 52,
+          "entry_bytes": 32,
+          "declared_entries": 3,
+          "available_complete_entries": 3,
+          "coverage": "complete"
+        }
+      ],
+      "sources": [
+        {
+          "origin": {
+            "kind": "section",
+            "index": 5,
+            "header_offset": 13216
+          },
+          "offset": 12336,
+          "declared_bytes": 16,
+          "available_bytes": 16,
+          "complete": true,
+          "sha256": "216973f3f0fc143f32165e8cd6114664ee49b39e03ccb13ea3a576fbe3a5f43b",
+          "hex": "410f000000676e750001070000000401",
+          "flags": 0,
+          "compressed": false,
+          "attributes": {
+            "format_version": 65,
+            "vendors": [
+              {
+                "offset": 1,
+                "size": 15,
+                "name_hex": "676e75",
+                "name": "gnu",
+                "body_offset": 9,
+                "body_bytes": 7,
+                "subsections": [
+                  {
+                    "offset": 9,
+                    "size": 7,
+                    "tag": "1",
+                    "tag_hex": "01",
+                    "body_offset": 14,
+                    "body_bytes": 2,
+                    "attributes": [
+                      {
+                        "offset": 14,
+                        "tag": "4",
+                        "tag_hex": "04",
+                        "value_offset": 15,
+                        "kind": "integer",
+                        "value": "1",
+                        "value_hex": "01",
+                        "end": 16,
+                        "size": 2
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "interpretation": "complete-A-layout"
+          }
+        }
+      ],
+      "function_slice_readbacks": 14,
+      "direct_branch_and_delay_slot_verified": true,
+      "authored_dwarf_readback": null
+    },
+    {
+      "fixture": "mips32r2-little-modern-soft-gnu-5",
+      "sha256": "467b3da7332aa09da51efa079409a646936ce1855a836b8262b3f4694dea03f7",
+      "table_coverage": [
+        {
+          "kind": "section",
+          "offset": 13016,
+          "entry_bytes": 40,
+          "declared_entries": 9,
+          "available_complete_entries": 9,
+          "coverage": "complete"
+        },
+        {
+          "kind": "program",
+          "offset": 52,
+          "entry_bytes": 32,
+          "declared_entries": 3,
+          "available_complete_entries": 3,
+          "coverage": "complete"
+        }
+      ],
+      "sources": [
+        {
+          "origin": {
+            "kind": "section",
+            "index": 5,
+            "header_offset": 13216
+          },
+          "offset": 12336,
+          "declared_bytes": 16,
+          "available_bytes": 16,
+          "complete": true,
+          "sha256": "eed5fc10bff6e82503bce50a3480311695286f656ca73da300036c8081c2282e",
+          "hex": "410f000000676e750001070000000405",
+          "flags": 0,
+          "compressed": false,
+          "attributes": {
+            "format_version": 65,
+            "vendors": [
+              {
+                "offset": 1,
+                "size": 15,
+                "name_hex": "676e75",
+                "name": "gnu",
+                "body_offset": 9,
+                "body_bytes": 7,
+                "subsections": [
+                  {
+                    "offset": 9,
+                    "size": 7,
+                    "tag": "1",
+                    "tag_hex": "01",
+                    "body_offset": 14,
+                    "body_bytes": 2,
+                    "attributes": [
+                      {
+                        "offset": 14,
+                        "tag": "4",
+                        "tag_hex": "04",
+                        "value_offset": 15,
+                        "kind": "integer",
+                        "value": "5",
+                        "value_hex": "05",
+                        "end": 16,
+                        "size": 2
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "interpretation": "complete-A-layout"
+          }
+        }
+      ],
+      "function_slice_readbacks": 14,
+      "direct_branch_and_delay_slot_verified": true,
+      "authored_dwarf_readback": null
+    },
+    {
+      "fixture": "mips32r2-little-recordless-gnu-soft",
+      "sha256": "3944dc139d7c28be82a878c5793d912e523636da3fc72bb07a3ade5ae1d834a2",
+      "table_coverage": [
+        {
+          "kind": "section",
+          "offset": 12976,
+          "entry_bytes": 40,
+          "declared_entries": 8,
+          "available_complete_entries": 8,
+          "coverage": "complete"
+        },
+        {
+          "kind": "program",
+          "offset": 52,
+          "entry_bytes": 32,
+          "declared_entries": 2,
+          "available_complete_entries": 2,
+          "coverage": "complete"
+        }
+      ],
+      "sources": [
+        {
+          "origin": {
+            "kind": "section",
+            "index": 4,
+            "header_offset": 13136
+          },
+          "offset": 12312,
+          "declared_bytes": 16,
+          "available_bytes": 16,
+          "complete": true,
+          "sha256": "692d254bb4fa3b38310812e03b4527636e9e3deb93d5f384cd46c6bd5e700c61",
+          "hex": "410f000000676e750001070000000403",
+          "flags": 0,
+          "compressed": false,
+          "attributes": {
+            "format_version": 65,
+            "vendors": [
+              {
+                "offset": 1,
+                "size": 15,
+                "name_hex": "676e75",
+                "name": "gnu",
+                "body_offset": 9,
+                "body_bytes": 7,
+                "subsections": [
+                  {
+                    "offset": 9,
+                    "size": 7,
+                    "tag": "1",
+                    "tag_hex": "01",
+                    "body_offset": 14,
+                    "body_bytes": 2,
+                    "attributes": [
+                      {
+                        "offset": 14,
+                        "tag": "4",
+                        "tag_hex": "04",
+                        "value_offset": 15,
+                        "kind": "integer",
+                        "value": "3",
+                        "value_hex": "03",
+                        "end": 16,
+                        "size": 2
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "interpretation": "complete-A-layout"
+          }
+        }
+      ],
+      "function_slice_readbacks": 14,
+      "direct_branch_and_delay_slot_verified": true,
+      "authored_dwarf_readback": null
+    },
+    {
+      "fixture": "mips32r2-big-modern-soft",
+      "sha256": "e4ad37f2efbe1ba30d2bd7513e33a27f338604f2513e6009b0c4e819e8390beb",
+      "table_coverage": [
+        {
+          "kind": "section",
+          "offset": 12984,
+          "entry_bytes": 40,
+          "declared_entries": 8,
+          "available_complete_entries": 8,
+          "coverage": "complete"
+        },
+        {
+          "kind": "program",
+          "offset": 52,
+          "entry_bytes": 32,
+          "declared_entries": 3,
+          "available_complete_entries": 3,
+          "coverage": "complete"
+        }
+      ],
+      "sources": [],
+      "function_slice_readbacks": 14,
+      "direct_branch_and_delay_slot_verified": true,
+      "authored_dwarf_readback": null
+    },
+    {
+      "fixture": "mips32r2-big-modern-soft-typed",
+      "sha256": "71a4dd1eb60cb89325c011393ddce22efa82eaa69ef1c8ba286f0f246a78ab10",
+      "table_coverage": [
+        {
+          "kind": "section",
+          "offset": 14044,
+          "entry_bytes": 40,
+          "declared_entries": 10,
+          "available_complete_entries": 10,
+          "coverage": "complete"
+        },
+        {
+          "kind": "program",
+          "offset": 52,
+          "entry_bytes": 32,
+          "declared_entries": 3,
+          "available_complete_entries": 3,
+          "coverage": "complete"
+        }
+      ],
+      "sources": [],
+      "function_slice_readbacks": 14,
+      "direct_branch_and_delay_slot_verified": true,
+      "authored_dwarf_readback": {
+        "version": 4,
+        "subprograms": [
+          {
+            "name": "return42",
+            "address": 69632,
+            "size": 8,
+            "return_type": "int",
+            "parameters": []
+          },
+          {
+            "name": "add3",
+            "address": 69640,
+            "size": 8,
+            "return_type": "int",
+            "parameters": [
+              {
+                "name": "value",
+                "type": "int"
+              }
+            ]
+          },
+          {
+            "name": "identity_float",
+            "address": 69648,
+            "size": 8,
+            "return_type": "float",
+            "parameters": [
+              {
+                "name": "value",
+                "type": "float"
+              }
+            ]
+          },
+          {
+            "name": "identity_double",
+            "address": 69656,
+            "size": 12,
+            "return_type": "double",
+            "parameters": [
+              {
+                "name": "value",
+                "type": "double"
+              }
+            ]
+          },
+          {
+            "name": "choose_float",
+            "address": 69668,
+            "size": 12,
+            "return_type": "float",
+            "parameters": [
+              {
+                "name": "left",
+                "type": "float"
+              },
+              {
+                "name": "right",
+                "type": "float"
+              },
+              {
+                "name": "which",
+                "type": "int"
+              }
+            ]
+          },
+          {
+            "name": "store_float",
+            "address": 69680,
+            "size": 12,
+            "return_type": "float",
+            "parameters": [
+              {
+                "name": "target",
+                "type": "float*"
+              },
+              {
+                "name": "value",
+                "type": "float"
+              }
+            ]
+          },
+          {
+            "name": "choose_double",
+            "address": 69692,
+            "size": 24,
+            "return_type": "double",
+            "parameters": [
+              {
+                "name": "left",
+                "type": "double"
+              },
+              {
+                "name": "right",
+                "type": "double"
+              },
+              {
+                "name": "which",
+                "type": "int"
+              }
+            ]
+          },
+          {
+            "name": "store_double",
+            "address": 69716,
+            "size": 20,
+            "return_type": "double",
+            "parameters": [
+              {
+                "name": "target",
+                "type": "double*"
+              },
+              {
+                "name": "value",
+                "type": "double"
+              }
+            ]
+          },
+          {
+            "name": "add_u64",
+            "address": 69736,
+            "size": 20,
+            "return_type": "u64",
+            "parameters": [
+              {
+                "name": "left",
+                "type": "u64"
+              },
+              {
+                "name": "right",
+                "type": "u64"
+              }
+            ]
+          },
+          {
+            "name": "stack_pair",
+            "address": 69756,
+            "size": 16,
+            "return_type": "int",
+            "parameters": [
+              {
+                "name": "a",
+                "type": "int"
+              },
+              {
+                "name": "b",
+                "type": "int"
+              },
+              {
+                "name": "c",
+                "type": "int"
+              },
+              {
+                "name": "d",
+                "type": "int"
+              },
+              {
+                "name": "e",
+                "type": "int"
+              },
+              {
+                "name": "f",
+                "type": "int"
+              }
+            ]
+          },
+          {
+            "name": "double_after_one_int",
+            "address": 69772,
+            "size": 12,
+            "return_type": "double",
+            "parameters": [
+              {
+                "name": "tag",
+                "type": "int"
+              },
+              {
+                "name": "value",
+                "type": "double"
+              }
+            ]
+          },
+          {
+            "name": "double_after_three_ints",
+            "address": 69784,
+            "size": 16,
+            "return_type": "double",
+            "parameters": [
+              {
+                "name": "a",
+                "type": "int"
+              },
+              {
+                "name": "b",
+                "type": "int"
+              },
+              {
+                "name": "c",
+                "type": "int"
+              },
+              {
+                "name": "value",
+                "type": "double"
+              }
+            ]
+          },
+          {
+            "name": "call_add3",
+            "address": 73728,
+            "size": 28,
+            "return_type": "int",
+            "parameters": [
+              {
+                "name": "value",
+                "type": "int"
+              }
+            ]
+          },
+          {
+            "name": "add3_asm",
+            "address": 73760,
+            "size": 12,
+            "return_type": "int",
+            "parameters": [
+              {
+                "name": "value",
+                "type": "int"
+              }
+            ]
+          }
+        ],
+        "formal_parameter_count": 29,
+        "attribute_codes": [
+          3,
+          11,
+          17,
+          18,
+          19,
+          27,
+          37,
+          39,
+          62,
+          63,
+          73
+        ],
+        "parameter_locations_authored": false,
+        "calling_convention_override_authored": false
+      }
+    },
+    {
+      "fixture": "mips32r2-big-modern-hard",
+      "sha256": "4a3608c767b92bbd8fdc64ac183b65f93f3ec2c1e570cf4afc21fb485b04cba6",
+      "table_coverage": [
+        {
+          "kind": "section",
+          "offset": 12984,
+          "entry_bytes": 40,
+          "declared_entries": 8,
+          "available_complete_entries": 8,
+          "coverage": "complete"
+        },
+        {
+          "kind": "program",
+          "offset": 52,
+          "entry_bytes": 32,
+          "declared_entries": 3,
+          "available_complete_entries": 3,
+          "coverage": "complete"
+        }
+      ],
+      "sources": [],
+      "function_slice_readbacks": 14,
+      "direct_branch_and_delay_slot_verified": true,
+      "authored_dwarf_readback": null
+    },
+    {
+      "fixture": "mips32r2-big-modern-hard-typed",
+      "sha256": "c6c1b7a748e12df093e170386d67f7f4e27b8f4ff20509be85187d3faafd7aee",
+      "table_coverage": [
+        {
+          "kind": "section",
+          "offset": 14044,
+          "entry_bytes": 40,
+          "declared_entries": 10,
+          "available_complete_entries": 10,
+          "coverage": "complete"
+        },
+        {
+          "kind": "program",
+          "offset": 52,
+          "entry_bytes": 32,
+          "declared_entries": 3,
+          "available_complete_entries": 3,
+          "coverage": "complete"
+        }
+      ],
+      "sources": [],
+      "function_slice_readbacks": 14,
+      "direct_branch_and_delay_slot_verified": true,
+      "authored_dwarf_readback": {
+        "version": 4,
+        "subprograms": [
+          {
+            "name": "return42",
+            "address": 69632,
+            "size": 8,
+            "return_type": "int",
+            "parameters": []
+          },
+          {
+            "name": "add3",
+            "address": 69640,
+            "size": 8,
+            "return_type": "int",
+            "parameters": [
+              {
+                "name": "value",
+                "type": "int"
+              }
+            ]
+          },
+          {
+            "name": "identity_float",
+            "address": 69648,
+            "size": 8,
+            "return_type": "float",
+            "parameters": [
+              {
+                "name": "value",
+                "type": "float"
+              }
+            ]
+          },
+          {
+            "name": "identity_double",
+            "address": 69656,
+            "size": 8,
+            "return_type": "double",
+            "parameters": [
+              {
+                "name": "value",
+                "type": "double"
+              }
+            ]
+          },
+          {
+            "name": "choose_float",
+            "address": 69664,
+            "size": 12,
+            "return_type": "float",
+            "parameters": [
+              {
+                "name": "left",
+                "type": "float"
+              },
+              {
+                "name": "right",
+                "type": "float"
+              },
+              {
+                "name": "which",
+                "type": "int"
+              }
+            ]
+          },
+          {
+            "name": "store_float",
+            "address": 69676,
+            "size": 12,
+            "return_type": "float",
+            "parameters": [
+              {
+                "name": "target",
+                "type": "float*"
+              },
+              {
+                "name": "value",
+                "type": "float"
+              }
+            ]
+          },
+          {
+            "name": "choose_double",
+            "address": 69688,
+            "size": 16,
+            "return_type": "double",
+            "parameters": [
+              {
+                "name": "left",
+                "type": "double"
+              },
+              {
+                "name": "right",
+                "type": "double"
+              },
+              {
+                "name": "which",
+                "type": "int"
+              }
+            ]
+          },
+          {
+            "name": "store_double",
+            "address": 69704,
+            "size": 16,
+            "return_type": "double",
+            "parameters": [
+              {
+                "name": "target",
+                "type": "double*"
+              },
+              {
+                "name": "value",
+                "type": "double"
+              }
+            ]
+          },
+          {
+            "name": "add_u64",
+            "address": 69720,
+            "size": 20,
+            "return_type": "u64",
+            "parameters": [
+              {
+                "name": "left",
+                "type": "u64"
+              },
+              {
+                "name": "right",
+                "type": "u64"
+              }
+            ]
+          },
+          {
+            "name": "stack_pair",
+            "address": 69740,
+            "size": 16,
+            "return_type": "int",
+            "parameters": [
+              {
+                "name": "a",
+                "type": "int"
+              },
+              {
+                "name": "b",
+                "type": "int"
+              },
+              {
+                "name": "c",
+                "type": "int"
+              },
+              {
+                "name": "d",
+                "type": "int"
+              },
+              {
+                "name": "e",
+                "type": "int"
+              },
+              {
+                "name": "f",
+                "type": "int"
+              }
+            ]
+          },
+          {
+            "name": "double_after_one_int",
+            "address": 69756,
+            "size": 16,
+            "return_type": "double",
+            "parameters": [
+              {
+                "name": "tag",
+                "type": "int"
+              },
+              {
+                "name": "value",
+                "type": "double"
+              }
+            ]
+          },
+          {
+            "name": "double_after_three_ints",
+            "address": 69772,
+            "size": 12,
+            "return_type": "double",
+            "parameters": [
+              {
+                "name": "a",
+                "type": "int"
+              },
+              {
+                "name": "b",
+                "type": "int"
+              },
+              {
+                "name": "c",
+                "type": "int"
+              },
+              {
+                "name": "value",
+                "type": "double"
+              }
+            ]
+          },
+          {
+            "name": "call_add3",
+            "address": 73728,
+            "size": 28,
+            "return_type": "int",
+            "parameters": [
+              {
+                "name": "value",
+                "type": "int"
+              }
+            ]
+          },
+          {
+            "name": "add3_asm",
+            "address": 73760,
+            "size": 12,
+            "return_type": "int",
+            "parameters": [
+              {
+                "name": "value",
+                "type": "int"
+              }
+            ]
+          }
+        ],
+        "formal_parameter_count": 29,
+        "attribute_codes": [
+          3,
+          11,
+          17,
+          18,
+          19,
+          27,
+          37,
+          39,
+          62,
+          63,
+          73
+        ],
+        "parameter_locations_authored": false,
+        "calling_convention_override_authored": false
+      }
+    },
+    {
+      "fixture": "mips32r2-big-modern-soft-noreorder-zero",
+      "sha256": "6eea600bd9b21200f81aa8681ae9c78ebe4c0e81f46be5c4ddeb929d481b8f29",
+      "table_coverage": [
+        {
+          "kind": "section",
+          "offset": 12984,
+          "entry_bytes": 40,
+          "declared_entries": 8,
+          "available_complete_entries": 8,
+          "coverage": "complete"
+        },
+        {
+          "kind": "program",
+          "offset": 52,
+          "entry_bytes": 32,
+          "declared_entries": 3,
+          "available_complete_entries": 3,
+          "coverage": "complete"
+        }
+      ],
+      "sources": [],
+      "function_slice_readbacks": 14,
+      "direct_branch_and_delay_slot_verified": true,
+      "authored_dwarf_readback": null
+    },
+    {
+      "fixture": "mips32r2-big-modern-soft-gnu-3",
+      "sha256": "15e331be1620d07a76bee39065e908f3de4cc8f0cacdbc6fbfab9a8a726d4136",
+      "table_coverage": [
+        {
+          "kind": "section",
+          "offset": 13016,
+          "entry_bytes": 40,
+          "declared_entries": 9,
+          "available_complete_entries": 9,
+          "coverage": "complete"
+        },
+        {
+          "kind": "program",
+          "offset": 52,
+          "entry_bytes": 32,
+          "declared_entries": 3,
+          "available_complete_entries": 3,
+          "coverage": "complete"
+        }
+      ],
+      "sources": [
+        {
+          "origin": {
+            "kind": "section",
+            "index": 5,
+            "header_offset": 13216
+          },
+          "offset": 12336,
+          "declared_bytes": 16,
+          "available_bytes": 16,
+          "complete": true,
+          "sha256": "81df8594002f703b021bf2f74de2309cf7cbdb89c0df1035215782535bd710ea",
+          "hex": "410000000f676e750001000000070403",
+          "flags": 0,
+          "compressed": false,
+          "attributes": {
+            "format_version": 65,
+            "vendors": [
+              {
+                "offset": 1,
+                "size": 15,
+                "name_hex": "676e75",
+                "name": "gnu",
+                "body_offset": 9,
+                "body_bytes": 7,
+                "subsections": [
+                  {
+                    "offset": 9,
+                    "size": 7,
+                    "tag": "1",
+                    "tag_hex": "01",
+                    "body_offset": 14,
+                    "body_bytes": 2,
+                    "attributes": [
+                      {
+                        "offset": 14,
+                        "tag": "4",
+                        "tag_hex": "04",
+                        "value_offset": 15,
+                        "kind": "integer",
+                        "value": "3",
+                        "value_hex": "03",
+                        "end": 16,
+                        "size": 2
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "interpretation": "complete-A-layout"
+          }
+        }
+      ],
+      "function_slice_readbacks": 14,
+      "direct_branch_and_delay_slot_verified": true,
+      "authored_dwarf_readback": null
+    },
+    {
+      "fixture": "mips32r2-big-modern-soft-gnu-0",
+      "sha256": "526fb4ea46c099efff23abb243be20c0897a7945362adc43628173dd3bbae700",
+      "table_coverage": [
+        {
+          "kind": "section",
+          "offset": 13016,
+          "entry_bytes": 40,
+          "declared_entries": 9,
+          "available_complete_entries": 9,
+          "coverage": "complete"
+        },
+        {
+          "kind": "program",
+          "offset": 52,
+          "entry_bytes": 32,
+          "declared_entries": 3,
+          "available_complete_entries": 3,
+          "coverage": "complete"
+        }
+      ],
+      "sources": [
+        {
+          "origin": {
+            "kind": "section",
+            "index": 5,
+            "header_offset": 13216
+          },
+          "offset": 12336,
+          "declared_bytes": 16,
+          "available_bytes": 16,
+          "complete": true,
+          "sha256": "b4aa5235679df090e3bbb67e3364b5b49401abf54b8dc82dab9dd321aeb61818",
+          "hex": "410000000f676e750001000000070400",
+          "flags": 0,
+          "compressed": false,
+          "attributes": {
+            "format_version": 65,
+            "vendors": [
+              {
+                "offset": 1,
+                "size": 15,
+                "name_hex": "676e75",
+                "name": "gnu",
+                "body_offset": 9,
+                "body_bytes": 7,
+                "subsections": [
+                  {
+                    "offset": 9,
+                    "size": 7,
+                    "tag": "1",
+                    "tag_hex": "01",
+                    "body_offset": 14,
+                    "body_bytes": 2,
+                    "attributes": [
+                      {
+                        "offset": 14,
+                        "tag": "4",
+                        "tag_hex": "04",
+                        "value_offset": 15,
+                        "kind": "integer",
+                        "value": "0",
+                        "value_hex": "00",
+                        "end": 16,
+                        "size": 2
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "interpretation": "complete-A-layout"
+          }
+        }
+      ],
+      "function_slice_readbacks": 14,
+      "direct_branch_and_delay_slot_verified": true,
+      "authored_dwarf_readback": null
+    },
+    {
+      "fixture": "mips32r2-big-modern-soft-gnu-1",
+      "sha256": "7c3741c5aa4bc040a7a6bddfc0531f9005924052ac6aa6f00ed6c4f33e8a3390",
+      "table_coverage": [
+        {
+          "kind": "section",
+          "offset": 13016,
+          "entry_bytes": 40,
+          "declared_entries": 9,
+          "available_complete_entries": 9,
+          "coverage": "complete"
+        },
+        {
+          "kind": "program",
+          "offset": 52,
+          "entry_bytes": 32,
+          "declared_entries": 3,
+          "available_complete_entries": 3,
+          "coverage": "complete"
+        }
+      ],
+      "sources": [
+        {
+          "origin": {
+            "kind": "section",
+            "index": 5,
+            "header_offset": 13216
+          },
+          "offset": 12336,
+          "declared_bytes": 16,
+          "available_bytes": 16,
+          "complete": true,
+          "sha256": "b070b45445750531d03a704ad41698422480782765a9a4f6b4c7c1466de78f8b",
+          "hex": "410000000f676e750001000000070401",
+          "flags": 0,
+          "compressed": false,
+          "attributes": {
+            "format_version": 65,
+            "vendors": [
+              {
+                "offset": 1,
+                "size": 15,
+                "name_hex": "676e75",
+                "name": "gnu",
+                "body_offset": 9,
+                "body_bytes": 7,
+                "subsections": [
+                  {
+                    "offset": 9,
+                    "size": 7,
+                    "tag": "1",
+                    "tag_hex": "01",
+                    "body_offset": 14,
+                    "body_bytes": 2,
+                    "attributes": [
+                      {
+                        "offset": 14,
+                        "tag": "4",
+                        "tag_hex": "04",
+                        "value_offset": 15,
+                        "kind": "integer",
+                        "value": "1",
+                        "value_hex": "01",
+                        "end": 16,
+                        "size": 2
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "interpretation": "complete-A-layout"
+          }
+        }
+      ],
+      "function_slice_readbacks": 14,
+      "direct_branch_and_delay_slot_verified": true,
+      "authored_dwarf_readback": null
+    },
+    {
+      "fixture": "mips32r2-big-modern-soft-gnu-5",
+      "sha256": "410053bf9a32836b84bcc6c2d0206ca5516321203a1b576c7fb34a2811beebc6",
+      "table_coverage": [
+        {
+          "kind": "section",
+          "offset": 13016,
+          "entry_bytes": 40,
+          "declared_entries": 9,
+          "available_complete_entries": 9,
+          "coverage": "complete"
+        },
+        {
+          "kind": "program",
+          "offset": 52,
+          "entry_bytes": 32,
+          "declared_entries": 3,
+          "available_complete_entries": 3,
+          "coverage": "complete"
+        }
+      ],
+      "sources": [
+        {
+          "origin": {
+            "kind": "section",
+            "index": 5,
+            "header_offset": 13216
+          },
+          "offset": 12336,
+          "declared_bytes": 16,
+          "available_bytes": 16,
+          "complete": true,
+          "sha256": "498590fadb23b1e90ed97dc943228db5f2896cb657eb08c6d5710a31b3b1317c",
+          "hex": "410000000f676e750001000000070405",
+          "flags": 0,
+          "compressed": false,
+          "attributes": {
+            "format_version": 65,
+            "vendors": [
+              {
+                "offset": 1,
+                "size": 15,
+                "name_hex": "676e75",
+                "name": "gnu",
+                "body_offset": 9,
+                "body_bytes": 7,
+                "subsections": [
+                  {
+                    "offset": 9,
+                    "size": 7,
+                    "tag": "1",
+                    "tag_hex": "01",
+                    "body_offset": 14,
+                    "body_bytes": 2,
+                    "attributes": [
+                      {
+                        "offset": 14,
+                        "tag": "4",
+                        "tag_hex": "04",
+                        "value_offset": 15,
+                        "kind": "integer",
+                        "value": "5",
+                        "value_hex": "05",
+                        "end": 16,
+                        "size": 2
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "interpretation": "complete-A-layout"
+          }
+        }
+      ],
+      "function_slice_readbacks": 14,
+      "direct_branch_and_delay_slot_verified": true,
+      "authored_dwarf_readback": null
+    },
+    {
+      "fixture": "mips32r2-big-recordless-gnu-soft",
+      "sha256": "8d048f4d992269cb8f1c5738dd5e73936473186bbb162f57a5d3ffec2215cd3e",
+      "table_coverage": [
+        {
+          "kind": "section",
+          "offset": 12976,
+          "entry_bytes": 40,
+          "declared_entries": 8,
+          "available_complete_entries": 8,
+          "coverage": "complete"
+        },
+        {
+          "kind": "program",
+          "offset": 52,
+          "entry_bytes": 32,
+          "declared_entries": 2,
+          "available_complete_entries": 2,
+          "coverage": "complete"
+        }
+      ],
+      "sources": [
+        {
+          "origin": {
+            "kind": "section",
+            "index": 4,
+            "header_offset": 13136
+          },
+          "offset": 12312,
+          "declared_bytes": 16,
+          "available_bytes": 16,
+          "complete": true,
+          "sha256": "81df8594002f703b021bf2f74de2309cf7cbdb89c0df1035215782535bd710ea",
+          "hex": "410000000f676e750001000000070403",
+          "flags": 0,
+          "compressed": false,
+          "attributes": {
+            "format_version": 65,
+            "vendors": [
+              {
+                "offset": 1,
+                "size": 15,
+                "name_hex": "676e75",
+                "name": "gnu",
+                "body_offset": 9,
+                "body_bytes": 7,
+                "subsections": [
+                  {
+                    "offset": 9,
+                    "size": 7,
+                    "tag": "1",
+                    "tag_hex": "01",
+                    "body_offset": 14,
+                    "body_bytes": 2,
+                    "attributes": [
+                      {
+                        "offset": 14,
+                        "tag": "4",
+                        "tag_hex": "04",
+                        "value_offset": 15,
+                        "kind": "integer",
+                        "value": "3",
+                        "value_hex": "03",
+                        "end": 16,
+                        "size": 2
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "interpretation": "complete-A-layout"
+          }
+        }
+      ],
+      "function_slice_readbacks": 14,
+      "direct_branch_and_delay_slot_verified": true,
+      "authored_dwarf_readback": null
+    },
+    {
+      "fixture": "mips32r2-little-soft-abi-version-1",
+      "sha256": "2186a65ca5ef24359148a850b2b9c3404f3758331c536f5b099446052aaf4b9c",
+      "table_coverage": [
+        {
+          "kind": "section",
+          "offset": 12984,
+          "entry_bytes": 40,
+          "declared_entries": 8,
+          "available_complete_entries": 8,
+          "coverage": "complete"
+        },
+        {
+          "kind": "program",
+          "offset": 52,
+          "entry_bytes": 32,
+          "declared_entries": 3,
+          "available_complete_entries": 3,
+          "coverage": "complete"
+        }
+      ],
+      "sources": [],
+      "function_slice_readbacks": 14,
+      "direct_branch_and_delay_slot_verified": true,
+      "authored_dwarf_readback": null
+    },
+    {
+      "fixture": "mips32r2-little-soft-abi-isa_revision-1",
+      "sha256": "8efe418595654ed1e0065c82a67dbd652b4455b69857dfec3228d648f6b69e3f",
+      "table_coverage": [
+        {
+          "kind": "section",
+          "offset": 12984,
+          "entry_bytes": 40,
+          "declared_entries": 8,
+          "available_complete_entries": 8,
+          "coverage": "complete"
+        },
+        {
+          "kind": "program",
+          "offset": 52,
+          "entry_bytes": 32,
+          "declared_entries": 3,
+          "available_complete_entries": 3,
+          "coverage": "complete"
+        }
+      ],
+      "sources": [],
+      "function_slice_readbacks": 14,
+      "direct_branch_and_delay_slot_verified": true,
+      "authored_dwarf_readback": null
+    },
+    {
+      "fixture": "mips32r2-little-soft-abi-gpr_size-2",
+      "sha256": "e0df703241557b86db82b4d96739898448fd250f40a3b0a9c63c2f9ae858898e",
+      "table_coverage": [
+        {
+          "kind": "section",
+          "offset": 12984,
+          "entry_bytes": 40,
+          "declared_entries": 8,
+          "available_complete_entries": 8,
+          "coverage": "complete"
+        },
+        {
+          "kind": "program",
+          "offset": 52,
+          "entry_bytes": 32,
+          "declared_entries": 3,
+          "available_complete_entries": 3,
+          "coverage": "complete"
+        }
+      ],
+      "sources": [],
+      "function_slice_readbacks": 14,
+      "direct_branch_and_delay_slot_verified": true,
+      "authored_dwarf_readback": null
+    },
+    {
+      "fixture": "mips32r2-little-soft-abi-cpr1_size-1",
+      "sha256": "f11244d29ebb19b894d860297ea941723e397492c80fcff4696d6acf4dd78b3b",
+      "table_coverage": [
+        {
+          "kind": "section",
+          "offset": 12984,
+          "entry_bytes": 40,
+          "declared_entries": 8,
+          "available_complete_entries": 8,
+          "coverage": "complete"
+        },
+        {
+          "kind": "program",
+          "offset": 52,
+          "entry_bytes": 32,
+          "declared_entries": 3,
+          "available_complete_entries": 3,
+          "coverage": "complete"
+        }
+      ],
+      "sources": [],
+      "function_slice_readbacks": 14,
+      "direct_branch_and_delay_slot_verified": true,
+      "authored_dwarf_readback": null
+    },
+    {
+      "fixture": "mips32r2-little-soft-abi-cpr2_size-1",
+      "sha256": "687672932becee226650022fda288e4f74fd83c0ab4fe2234d56889ed3005428",
+      "table_coverage": [
+        {
+          "kind": "section",
+          "offset": 12984,
+          "entry_bytes": 40,
+          "declared_entries": 8,
+          "available_complete_entries": 8,
+          "coverage": "complete"
+        },
+        {
+          "kind": "program",
+          "offset": 52,
+          "entry_bytes": 32,
+          "declared_entries": 3,
+          "available_complete_entries": 3,
+          "coverage": "complete"
+        }
+      ],
+      "sources": [],
+      "function_slice_readbacks": 14,
+      "direct_branch_and_delay_slot_verified": true,
+      "authored_dwarf_readback": null
+    },
+    {
+      "fixture": "mips32r2-little-soft-abi-fp_abi-1",
+      "sha256": "81dd94924458aec4aff481fba69e5d880289980bd1db6e3257573d13712b9f1b",
+      "table_coverage": [
+        {
+          "kind": "section",
+          "offset": 12984,
+          "entry_bytes": 40,
+          "declared_entries": 8,
+          "available_complete_entries": 8,
+          "coverage": "complete"
+        },
+        {
+          "kind": "program",
+          "offset": 52,
+          "entry_bytes": 32,
+          "declared_entries": 3,
+          "available_complete_entries": 3,
+          "coverage": "complete"
+        }
+      ],
+      "sources": [],
+      "function_slice_readbacks": 14,
+      "direct_branch_and_delay_slot_verified": true,
+      "authored_dwarf_readback": null
+    },
+    {
+      "fixture": "mips32r2-little-soft-abi-fp_abi-5",
+      "sha256": "0a6b1344978490e9df50a0498acce454e830c8e7fbc79c217a1fc5c302de578f",
+      "table_coverage": [
+        {
+          "kind": "section",
+          "offset": 12984,
+          "entry_bytes": 40,
+          "declared_entries": 8,
+          "available_complete_entries": 8,
+          "coverage": "complete"
+        },
+        {
+          "kind": "program",
+          "offset": 52,
+          "entry_bytes": 32,
+          "declared_entries": 3,
+          "available_complete_entries": 3,
+          "coverage": "complete"
+        }
+      ],
+      "sources": [],
+      "function_slice_readbacks": 14,
+      "direct_branch_and_delay_slot_verified": true,
+      "authored_dwarf_readback": null
+    },
+    {
+      "fixture": "mips32r2-little-soft-abi-isa_extension-1",
+      "sha256": "3db60b57dd3bad11cb08f3d85062706bca2ed43b946b2f9cbf5675e10185ee0e",
+      "table_coverage": [
+        {
+          "kind": "section",
+          "offset": 12984,
+          "entry_bytes": 40,
+          "declared_entries": 8,
+          "available_complete_entries": 8,
+          "coverage": "complete"
+        },
+        {
+          "kind": "program",
+          "offset": 52,
+          "entry_bytes": 32,
+          "declared_entries": 3,
+          "available_complete_entries": 3,
+          "coverage": "complete"
+        }
+      ],
+      "sources": [],
+      "function_slice_readbacks": 14,
+      "direct_branch_and_delay_slot_verified": true,
+      "authored_dwarf_readback": null
+    },
+    {
+      "fixture": "mips32r2-little-soft-abi-ases-1",
+      "sha256": "23ffac2488831fee810770d900631cb036a4f85ae74c8878800248ec31769d8e",
+      "table_coverage": [
+        {
+          "kind": "section",
+          "offset": 12984,
+          "entry_bytes": 40,
+          "declared_entries": 8,
+          "available_complete_entries": 8,
+          "coverage": "complete"
+        },
+        {
+          "kind": "program",
+          "offset": 52,
+          "entry_bytes": 32,
+          "declared_entries": 3,
+          "available_complete_entries": 3,
+          "coverage": "complete"
+        }
+      ],
+      "sources": [],
+      "function_slice_readbacks": 14,
+      "direct_branch_and_delay_slot_verified": true,
+      "authored_dwarf_readback": null
+    },
+    {
+      "fixture": "mips32r2-little-soft-abi-flags1-2",
+      "sha256": "a246d3d2cde811b29d78ee86233712feaab78011ce76f0f71c09547b7118bfc7",
+      "table_coverage": [
+        {
+          "kind": "section",
+          "offset": 12984,
+          "entry_bytes": 40,
+          "declared_entries": 8,
+          "available_complete_entries": 8,
+          "coverage": "complete"
+        },
+        {
+          "kind": "program",
+          "offset": 52,
+          "entry_bytes": 32,
+          "declared_entries": 3,
+          "available_complete_entries": 3,
+          "coverage": "complete"
+        }
+      ],
+      "sources": [],
+      "function_slice_readbacks": 14,
+      "direct_branch_and_delay_slot_verified": true,
+      "authored_dwarf_readback": null
+    },
+    {
+      "fixture": "mips32r2-little-soft-abi-flags2-1",
+      "sha256": "3efd792a05460249544ff2078fdcc598466d9e7d18a8154a464be0610aec68a1",
+      "table_coverage": [
+        {
+          "kind": "section",
+          "offset": 12984,
+          "entry_bytes": 40,
+          "declared_entries": 8,
+          "available_complete_entries": 8,
+          "coverage": "complete"
+        },
+        {
+          "kind": "program",
+          "offset": 52,
+          "entry_bytes": 32,
+          "declared_entries": 3,
+          "available_complete_entries": 3,
+          "coverage": "complete"
+        }
+      ],
+      "sources": [],
+      "function_slice_readbacks": 14,
+      "direct_branch_and_delay_slot_verified": true,
+      "authored_dwarf_readback": null
+    },
+    {
+      "fixture": "mips32r2-little-soft-abi-flags1-zero",
+      "sha256": "736ff31917f9f6bbe62c682177aeffcf87b8a6c4da9079174b16ed6f65aa646c",
+      "table_coverage": [
+        {
+          "kind": "section",
+          "offset": 12984,
+          "entry_bytes": 40,
+          "declared_entries": 8,
+          "available_complete_entries": 8,
+          "coverage": "complete"
+        },
+        {
+          "kind": "program",
+          "offset": 52,
+          "entry_bytes": 32,
+          "declared_entries": 3,
+          "available_complete_entries": 3,
+          "coverage": "complete"
+        }
+      ],
+      "sources": [],
+      "function_slice_readbacks": 14,
+      "direct_branch_and_delay_slot_verified": true,
+      "authored_dwarf_readback": null
+    },
+    {
+      "fixture": "mips32r2-little-soft-unknown-low-bit",
+      "sha256": "c42e04927bbee6a496f30c9eecad449e0e654fd531fa80e3277a3624806c0bb4",
+      "table_coverage": [
+        {
+          "kind": "section",
+          "offset": 12984,
+          "entry_bytes": 40,
+          "declared_entries": 8,
+          "available_complete_entries": 8,
+          "coverage": "complete"
+        },
+        {
+          "kind": "program",
+          "offset": 52,
+          "entry_bytes": 32,
+          "declared_entries": 3,
+          "available_complete_entries": 3,
+          "coverage": "complete"
+        }
+      ],
+      "sources": [],
+      "function_slice_readbacks": 14,
+      "direct_branch_and_delay_slot_verified": true,
+      "authored_dwarf_readback": null
+    },
+    {
+      "fixture": "mips32r2-little-soft-pic",
+      "sha256": "546dbd34d8f460470ec7b7fc52d66dcb95ebf84e78c2b3451eeecfc8e0d23e6d",
+      "table_coverage": [
+        {
+          "kind": "section",
+          "offset": 12984,
+          "entry_bytes": 40,
+          "declared_entries": 8,
+          "available_complete_entries": 8,
+          "coverage": "complete"
+        },
+        {
+          "kind": "program",
+          "offset": 52,
+          "entry_bytes": 32,
+          "declared_entries": 3,
+          "available_complete_entries": 3,
+          "coverage": "complete"
+        }
+      ],
+      "sources": [],
+      "function_slice_readbacks": 14,
+      "direct_branch_and_delay_slot_verified": true,
+      "authored_dwarf_readback": null
+    },
+    {
+      "fixture": "mips32r2-little-soft-fp64-header",
+      "sha256": "ecc169a8d391b446ab69d9377ddf574fc4e46a8789a57d3c91911fd558077cd2",
+      "table_coverage": [
+        {
+          "kind": "section",
+          "offset": 12984,
+          "entry_bytes": 40,
+          "declared_entries": 8,
+          "available_complete_entries": 8,
+          "coverage": "complete"
+        },
+        {
+          "kind": "program",
+          "offset": 52,
+          "entry_bytes": 32,
+          "declared_entries": 3,
+          "available_complete_entries": 3,
+          "coverage": "complete"
+        }
+      ],
+      "sources": [],
+      "function_slice_readbacks": 14,
+      "direct_branch_and_delay_slot_verified": true,
+      "authored_dwarf_readback": null
+    },
+    {
+      "fixture": "mips32r2-little-soft-no-abi-record",
+      "sha256": "e3b431791ad4926873cdc5a64d96d63d62da6cdc5e1c3d7c237c0fb9e8f52e78",
+      "table_coverage": [
+        {
+          "kind": "section",
+          "offset": 12944,
+          "entry_bytes": 40,
+          "declared_entries": 7,
+          "available_complete_entries": 7,
+          "coverage": "complete"
+        },
+        {
+          "kind": "program",
+          "offset": 52,
+          "entry_bytes": 32,
+          "declared_entries": 2,
+          "available_complete_entries": 2,
+          "coverage": "complete"
+        }
+      ],
+      "sources": [],
+      "function_slice_readbacks": 14,
+      "direct_branch_and_delay_slot_verified": true,
+      "authored_dwarf_readback": null
+    },
+    {
+      "fixture": "mips32r2-little-soft-gnu-unknown",
+      "sha256": "61776a1c715f9988e76cae932dbe238da01ace4dfcbc743289f17ba898da8c89",
+      "table_coverage": [
+        {
+          "kind": "section",
+          "offset": 13020,
+          "entry_bytes": 40,
+          "declared_entries": 9,
+          "available_complete_entries": 9,
+          "coverage": "complete"
+        },
+        {
+          "kind": "program",
+          "offset": 52,
+          "entry_bytes": 32,
+          "declared_entries": 3,
+          "available_complete_entries": 3,
+          "coverage": "complete"
+        }
+      ],
+      "sources": [
+        {
+          "origin": {
+            "kind": "section",
+            "index": 5,
+            "header_offset": 13220
+          },
+          "offset": 12336,
+          "declared_bytes": 18,
+          "available_bytes": 18,
+          "complete": true,
+          "sha256": "b611bd24c70ac376960507724911e4f6510eb64d62d6fd5964474b61c59d8c35",
+          "hex": "4111000000676e7500010900000004034207",
+          "flags": 0,
+          "compressed": false,
+          "attributes": {
+            "format_version": 65,
+            "vendors": [
+              {
+                "offset": 1,
+                "size": 17,
+                "name_hex": "676e75",
+                "name": "gnu",
+                "body_offset": 9,
+                "body_bytes": 9,
+                "subsections": [
+                  {
+                    "offset": 9,
+                    "size": 9,
+                    "tag": "1",
+                    "tag_hex": "01",
+                    "body_offset": 14,
+                    "body_bytes": 4,
+                    "attributes": [
+                      {
+                        "offset": 14,
+                        "tag": "4",
+                        "tag_hex": "04",
+                        "value_offset": 15,
+                        "kind": "integer",
+                        "value": "3",
+                        "value_hex": "03",
+                        "end": 16,
+                        "size": 2
+                      },
+                      {
+                        "offset": 16,
+                        "tag": "66",
+                        "tag_hex": "42",
+                        "value_offset": 17,
+                        "kind": "integer",
+                        "value": "7",
+                        "value_hex": "07",
+                        "end": 18,
+                        "size": 2
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "interpretation": "complete-A-layout"
+          }
+        }
+      ],
+      "function_slice_readbacks": 14,
+      "direct_branch_and_delay_slot_verified": true,
+      "authored_dwarf_readback": null
+    },
+    {
+      "fixture": "mips32r2-little-soft-partial-section-table",
+      "sha256": "d63943aa987fb05795413372d7ea5565bed35093f6b0d314522117357d127d37",
+      "table_coverage": [
+        {
+          "kind": "section",
+          "offset": 12984,
+          "entry_bytes": 40,
+          "declared_entries": 8,
+          "available_complete_entries": 3,
+          "coverage": "partial"
+        },
+        {
+          "kind": "program",
+          "offset": 52,
+          "entry_bytes": 32,
+          "declared_entries": 3,
+          "available_complete_entries": 3,
+          "coverage": "complete"
+        }
+      ],
+      "sources": [],
+      "function_slice_readbacks": 14,
+      "direct_branch_and_delay_slot_verified": true,
+      "authored_dwarf_readback": null
+    },
+    {
+      "fixture": "mips32r2-little-soft-partial-program-table",
+      "sha256": "dd8980e0f8bffe0a325144bf11d4ee0f3fac0d354560a578a48e8b00681e1319",
+      "table_coverage": [
+        {
+          "kind": "section",
+          "offset": 12984,
+          "entry_bytes": 40,
+          "declared_entries": 8,
+          "available_complete_entries": 8,
+          "coverage": "complete"
+        },
+        {
+          "kind": "program",
+          "offset": 13255,
+          "entry_bytes": 32,
+          "declared_entries": 2,
+          "available_complete_entries": 1,
+          "coverage": "partial"
+        }
+      ],
+      "sources": [],
+      "function_slice_readbacks": 14,
+      "direct_branch_and_delay_slot_verified": true,
+      "authored_dwarf_readback": null
+    },
+    {
+      "fixture": "mips32r2-little-soft-compressed-abi-alias",
+      "sha256": "e3c2f0a6c064fbbcd87ed3f874ef6c09a6dd81377971950f6cca2a6b66846e95",
+      "table_coverage": [
+        {
+          "kind": "section",
+          "offset": 12984,
+          "entry_bytes": 40,
+          "declared_entries": 8,
+          "available_complete_entries": 8,
+          "coverage": "complete"
+        },
+        {
+          "kind": "program",
+          "offset": 52,
+          "entry_bytes": 32,
+          "declared_entries": 3,
+          "available_complete_entries": 3,
+          "coverage": "complete"
+        }
+      ],
+      "sources": [],
+      "function_slice_readbacks": 14,
+      "direct_branch_and_delay_slot_verified": true,
+      "authored_dwarf_readback": null
+    },
+    {
+      "fixture": "mips32r2-little-soft-conflicting-modern-sources",
+      "sha256": "3772b1e8d38dd75b6c7f40849b88c6c712c4e28a288686acdba9118590e9b459",
+      "table_coverage": [
+        {
+          "kind": "section",
+          "offset": 12984,
+          "entry_bytes": 40,
+          "declared_entries": 8,
+          "available_complete_entries": 8,
+          "coverage": "complete"
+        },
+        {
+          "kind": "program",
+          "offset": 52,
+          "entry_bytes": 32,
+          "declared_entries": 3,
+          "available_complete_entries": 3,
+          "coverage": "complete"
+        }
+      ],
+      "sources": [],
+      "function_slice_readbacks": 14,
+      "direct_branch_and_delay_slot_verified": true,
+      "authored_dwarf_readback": null
+    }
+  ],
+  "target_executed": false,
+  "provider_invoked": false,
+  "scope": "Independent byte/compiler/attribute/DWARF readback only; not production parser, provider or original application recovery"
+}

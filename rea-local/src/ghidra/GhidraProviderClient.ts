@@ -1,8 +1,12 @@
+import {
+  ghidraMipsSoftFloatModuleSchema,
+  ghidraMipsSoftFloatLanguage,
+} from "./GhidraMipsSoftFloat.js";
 import { isGhidraRv32SoftFloatTarget } from "./GhidraRiscvProfile.js";
 import { ghidraRiscvSoftFloatModuleSchema } from "./GhidraRiscvSoftFloat.js";
 import {
   ghidraMipsGnuLimitations,
-  isGhidraMipsGnuTarget,
+  isGhidraMipsSoftFloatTarget,
 } from "./GhidraMipsProfile.js";
 import { isDeepStrictEqual } from "node:util";
 import { ghidraRawBinaryLanguage } from "./GhidraRawBinaryLanguage.js";
@@ -516,6 +520,29 @@ export const createGhidraProviderClient = (input: {
       }),
     );
 
+  const mipsSoftFloatModule = ghidraMipsSoftFloatModuleSchema
+    .optional()
+    .safeParse(committedProfile.parameters.mips_soft_float_module);
+  if (
+    !mipsSoftFloatModule.success ||
+    isGhidraMipsSoftFloatTarget(target) !==
+      (mipsSoftFloatModule.data !== undefined) ||
+    (mipsSoftFloatModule.data !== undefined &&
+      (mipsSoftFloatModule.data.ghidra_version !==
+        prerequisites.value.providerVersion ||
+        target.architecture !== "mips" ||
+        mipsSoftFloatModule.data.language_id !==
+          ghidraMipsSoftFloatLanguage(target.mips.byteOrder).languageId))
+  )
+    return unavailableClient(
+      new ProviderAdapterError("ghidra", "open_binary", {
+        diagnostics: {
+          reason:
+            "The private MIPS soft-float compiler-module commitment is missing or differs from the admitted endian/installation/profile; reopen the selected target.",
+        },
+      }),
+    );
+
   if (target.format === "gamecube-dol") {
     const admission = gamecubeDolAdmissionSchema.safeParse(target.gamecubeDol);
     if (
@@ -645,7 +672,7 @@ export const createGhidraProviderClient = (input: {
       ? GHIDRA_GAMECUBE_DOL_LIMITATIONS
       : []),
     ...(headerProfile?.limitations ?? []),
-    ...(isGhidraMipsGnuTarget(target) ? [] : ghidraMipsGnuLimitations(target)),
+    ...(headerProfile === undefined ? ghidraMipsGnuLimitations(target) : []),
     ...(target.format === "raw-binary"
       ? [
           "Raw binary is an explicit caller-selected analysis mapping, not format or CPU identification from the bytes. Both load address and instruction entry are declarations.",
@@ -693,6 +720,9 @@ export const createGhidraProviderClient = (input: {
       ...(softFloatModule.data === undefined
         ? {}
         : { riscvSoftFloatModule: softFloatModule.data }),
+      ...(mipsSoftFloatModule.data === undefined
+        ? {}
+        : { mipsSoftFloatModule: mipsSoftFloatModule.data }),
       ...(target.format === "dos-mz" ? { dosMz: true } : {}),
       ...(target.format === "dos-com" ? { dosCom: true } : {}),
       ...(target.format === "raw-binary"

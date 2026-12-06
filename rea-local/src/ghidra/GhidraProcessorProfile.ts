@@ -3,6 +3,9 @@ import type { GhidraLanguageOverride } from "../config/ghidraLanguageOverride.js
 import type { JsonValue } from "../domain/jsonValue.js";
 import {
   ghidraMipsUnsupportedReason,
+  isGhidraMipsSoftFloatTarget,
+  ghidraMipsSoftLanguage,
+  ghidraMipsSoftLimitations,
   isGhidraMipsGnuTarget,
   ghidraMipsGnuLanguage,
   ghidraMipsGnuLimitations,
@@ -45,13 +48,15 @@ export const isGhidraHeaderPinnedElfTarget = (target: BinaryTarget): boolean =>
   target.format === "elf" &&
   (target.architecture === "riscv" ||
     target.architecture === "powerpc" ||
-    isGhidraMipsGnuTarget(target));
+    isGhidraMipsGnuTarget(target) ||
+    isGhidraMipsSoftFloatTarget(target));
 
 interface GhidraHeaderPinnedElfProfile {
   readonly languageSelection:
     | "riscv-elf-header-v1"
     | "powerpc-elf-header-v1"
-    | "mips-gnu-elf-declarations-v1";
+    | "mips-gnu-elf-declarations-v1"
+    | "mips-soft-float-elf-declarations-v1";
   readonly language: Readonly<Required<GhidraLanguageOverride>>;
   readonly parameters: Readonly<Record<string, JsonValue>>;
   readonly limitations: readonly string[];
@@ -62,6 +67,17 @@ export const ghidraHeaderPinnedElfProfile = (
   target: BinaryTarget,
 ): GhidraHeaderPinnedElfProfile | undefined => {
   if (target.kind !== "executable" || target.format !== "elf") return undefined;
+  if (isGhidraMipsSoftFloatTarget(target)) {
+    const language = ghidraMipsSoftLanguage(target);
+    return language === undefined
+      ? undefined
+      : {
+          languageSelection: "mips-soft-float-elf-declarations-v1",
+          language,
+          parameters: ghidraMipsProfileParameters(target),
+          limitations: ghidraMipsSoftLimitations(target),
+        };
+  }
   if (isGhidraMipsGnuTarget(target)) {
     const language = ghidraMipsGnuLanguage(target);
     return language === undefined

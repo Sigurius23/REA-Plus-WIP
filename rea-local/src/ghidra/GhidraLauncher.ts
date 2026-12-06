@@ -1,7 +1,10 @@
 import {
+  snapshotGhidraMipsSoftFloatModule,
+  type GhidraMipsSoftFloatModule,
+} from "./GhidraMipsSoftFloat.js";
+import {
   snapshotGhidraRiscvSoftFloatModule,
   type GhidraRiscvSoftFloatModule,
-  GHIDRA_RV32_SOFT_FLOAT_LANGUAGE,
 } from "./GhidraRiscvSoftFloat.js";
 import {
   gamecubeDolAdmissionSchema,
@@ -136,6 +139,7 @@ export interface GhidraHeadlessLauncherOptions {
   readonly analysisExtensions?: readonly GhidraExtension[];
   readonly pspExtension?: GhidraPspExtension;
   readonly riscvSoftFloatModule?: GhidraRiscvSoftFloatModule;
+  readonly mipsSoftFloatModule?: GhidraMipsSoftFloatModule;
   /** Spawn seam for provider-boundary lifecycle tests. */
   readonly spawnProcess?: typeof spawnOwnedProviderProcess;
 }
@@ -198,7 +202,18 @@ export class GhidraHeadlessLauncher implements GhidraLauncher {
           );
       }
       await createGhidraRuntimeDirectories(paths, platform);
-      const softFloatModule = this.options.riscvSoftFloatModule;
+      const riscvSoftFloatModule = this.options.riscvSoftFloatModule;
+      const mipsSoftFloatModule = this.options.mipsSoftFloatModule;
+      if (
+        riscvSoftFloatModule !== undefined &&
+        mipsSoftFloatModule !== undefined
+      )
+        throw new GhidraLaunchError(
+          "Only one private soft-float processor module may own the import convention",
+        );
+      const softFloatModule = riscvSoftFloatModule ?? mipsSoftFloatModule;
+      const softFloatName =
+        riscvSoftFloatModule === undefined ? "MIPS o32" : "RV32";
       if (
         softFloatModule !== undefined &&
         (platform === "win32" ||
@@ -212,12 +227,12 @@ export class GhidraHeadlessLauncher implements GhidraLauncher {
           this.options.pspExtension !== undefined ||
           (this.options.analysisExtensions?.length ?? 0) > 0 ||
           this.options.languageOverride?.languageId !==
-            GHIDRA_RV32_SOFT_FLOAT_LANGUAGE.languageId ||
+            softFloatModule.language_id ||
           this.options.languageOverride.compilerSpecId !==
-            GHIDRA_RV32_SOFT_FLOAT_LANGUAGE.compilerSpecId)
+            softFloatModule.compiler_spec_id)
       )
         throw new GhidraLaunchError(
-          "Private RV32 soft-float import cannot combine another loader, project, checkpoint, extension or compiler convention",
+          `Private ${softFloatName} soft-float import cannot combine another loader, project, checkpoint, extension or compiler convention`,
         );
       if (
         softFloatModule !== undefined &&
@@ -225,16 +240,22 @@ export class GhidraHeadlessLauncher implements GhidraLauncher {
           softFloatModule.installation_root
       )
         throw new GhidraLaunchError(
-          "The RV32 compiler module does not belong to the selected Ghidra installation",
+          `The ${softFloatName} compiler module does not belong to the selected Ghidra installation`,
         );
       const externalModulePath =
-        softFloatModule === undefined
-          ? undefined
-          : await snapshotGhidraRiscvSoftFloatModule(
-              softFloatModule,
+        riscvSoftFloatModule !== undefined
+          ? await snapshotGhidraRiscvSoftFloatModule(
+              riscvSoftFloatModule,
               session.runtimeRoot,
               options.signal,
-            );
+            )
+          : mipsSoftFloatModule !== undefined
+            ? await snapshotGhidraMipsSoftFloatModule(
+                mipsSoftFloatModule,
+                session.runtimeRoot,
+                options.signal,
+              )
+            : undefined;
 
       if (this.options.existingProject !== undefined)
         await this.#projectFiles.copy(
