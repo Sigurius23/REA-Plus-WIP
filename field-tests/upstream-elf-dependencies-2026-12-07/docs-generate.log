@@ -1,0 +1,49 @@
+
+> rea-agents@6.4.0 docs:generate
+> node scripts/check-dependency-install.mjs && node scripts/run-exclusive.mjs artifacts npm run docs:prepare
+
+
+> rea-agents@6.4.0 docs:prepare
+> node scripts/generate-package-metadata.mjs && turbo run artifacts:product-catalog artifacts:managed-evidence artifacts:error-schema
+
+
+   • turbo 2.11.7
+   • Running artifacts:product-catalog, artifacts:managed-evidence, artifacts:error-schema
+   • Remote caching disabled
+
+metadata:check: cache hit, replaying logs ac45d459374b8dc1
+metadata:check: 
+metadata:check: > rea-agents@6.4.0 metadata:check
+metadata:check: > node scripts/generate-package-metadata.mjs --check
+metadata:check: 
+compile: cache hit, replaying logs 088690e7a915fa90
+compile: 
+compile: > rea-agents@6.4.0 compile
+compile: > node scripts/clean-build-output.mjs && tsc -p tsconfig.build.json
+compile: 
+artifacts:product-catalog: cache miss, executing 873382918b57788d
+artifacts:skills: cache hit, replaying logs f5b8427a7eb192e4
+artifacts:error-schema: cache miss, executing e4a21cc62b919439
+artifacts:skills: 
+artifacts:skills: > rea-agents@6.4.0 artifacts:skills
+artifacts:skills: > node scripts/generate-skill-metadata.mjs
+artifacts:skills: 
+artifacts:managed-evidence: cache miss, executing a6c493ac0b4e0ea6
+artifacts:error-schema: 
+artifacts:error-schema: > rea-agents@6.4.0 artifacts:error-schema
+artifacts:error-schema: > node scripts/generate-error-schema.mjs
+artifacts:error-schema: 
+artifacts:product-catalog: 
+artifacts:product-catalog: > rea-agents@6.4.0 artifacts:product-catalog
+artifacts:product-catalog: > node scripts/generate-product-catalog.mjs
+artifacts:product-catalog: 
+artifacts:managed-evidence: 
+artifacts:managed-evidence: > rea-agents@6.4.0 artifacts:managed-evidence
+artifacts:managed-evidence: > node scripts/generate-completion-ledger.mjs
+artifacts:managed-evidence: 
+artifacts:managed-evidence: {"manifest_id":"ecm_4310ed6c5095842d9757898e69c7552e08221963b557a2bb01acd2b0e6d9cfc1","ledger_id":"ecl_cae29b5be6164d4cbdd39d47489adf95619efb7521885322cd7d781c7e67c021","claims":13,"complete":false}
+
+ Tasks:    6 successful, 6 total
+Cached:    3 cached, 6 total
+  Time:    2.864s 
+

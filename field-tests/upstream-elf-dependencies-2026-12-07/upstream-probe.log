@@ -1,0 +1,9 @@
+file:///Users/sigur/Desktop/projekte/reverse%20engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/field-tests/upstream-elf-dependencies-2026-12-07/probe_upstream.mjs:8
+async function compile(relative){if(seen.has(relative))return;seen.add(relative);const raw=await fs.readFile(source+'/'+relative),text=raw.toString('utf8');const js=ts.transpileModule(text,{compilerOptions:{module:ts.ModuleKind.ESNext,target:ts.ScriptTarget.ES2023,verbatimModuleSyntax:true}}).outputText;const dest=path.join(scratch,relative.replace(/\.ts$/,'.js'));await fs.mkdir(path.dirname(dest),{recursive:true});await fs.writeFile(dest,js);files.push({path:relative,sha256:sha(raw),bytes:raw.length});for(const {fileName} of ts.preProcessFile(js).importedFiles)if(fileName.startsWith('.')){assert.ok(fileName.endsWith('.js'));await compile(path.normalize(path.join(path.dirname(relative),fileName.replace(/\.js$/,'.ts'))));}}
+                                                                                                                                                                                                                                    ^
+
+TypeError: Cannot read properties of undefined (reading 'ESNext')
+    at compile (file:///Users/sigur/Desktop/projekte/reverse%20engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/field-tests/upstream-elf-dependencies-2026-12-07/probe_upstream.mjs:8:229)
+    at async file:///Users/sigur/Desktop/projekte/reverse%20engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/field-tests/upstream-elf-dependencies-2026-12-07/probe_upstream.mjs:9:1
+
+Node.js v24.22.3

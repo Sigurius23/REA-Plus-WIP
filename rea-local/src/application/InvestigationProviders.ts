@@ -18,6 +18,13 @@ export const ELF_NOTES_PROVIDER = {
   version: "1",
 } as const;
 
+/** Provider identity for explicit-file load-time dependency declarations. */
+export const ELF_DEPENDENCIES_PROVIDER = {
+  id: "elf-dependency-reader",
+  name: "REA+ ELF dependency reader",
+  version: "1",
+} as const;
+
 /** Provider identity for declarations and explicitly selected debug-file checks. */
 export const ELF_DEBUG_LINK_PROVIDER = {
   id: "elf-debug-link-reader",

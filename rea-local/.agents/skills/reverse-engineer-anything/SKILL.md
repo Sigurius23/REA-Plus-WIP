@@ -71,6 +71,12 @@ explicit path or endpoint and do not need it.
   the recorded qualified profile; System V headers use an explicit Linux-layout
   assumption. Unknown ABI, compression and overlapping reinterpretations remain
   unqualified. Source/entry/decoded budgets are caller-selected.
+- ELF load-time dependency declarations: `inspect_elf_dependencies` reads an
+  explicit local ET_EXEC/ET_DYN without a loader or host lookup. Preserve ordered
+  duplicate names, search-path tokens, full-width flags, GNU versions and unknowns.
+  Missing DT pointers never select section-only metadata. Hash bounds and version
+  maxima are qualified derivations; partial coverage does not prove import absence
+  or runtime compatibility. Source-read-only failure Evidence is not an inventory.
 - ELF separate-debug declarations: `inspect_elf_debug_link` preserves named
   debuglink/altlink/debugdata sections and qualified GNU build IDs. Optionally
   compare one explicit `candidate_path`; derived paths are never followed.

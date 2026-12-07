@@ -72,6 +72,7 @@ export const CLI_COMMANDS = Object.freeze({
   inspectBinaryLayout: "inspect-binary-layout",
   inspectByteEntropy: "inspect-byte-entropy",
   inspectDevicetree: "inspect-devicetree",
+  inspectElfDependencies: "inspect-elf-dependencies",
   inspectElfDebugLink: "inspect-elf-debug-link",
   inspectElfNotes: "inspect-elf-notes",
   inspectPeResources: "inspect-pe-resources",

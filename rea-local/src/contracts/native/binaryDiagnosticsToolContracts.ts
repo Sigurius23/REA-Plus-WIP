@@ -1,4 +1,8 @@
 import {
+  inspectElfDependenciesInputSchema,
+  elfDependenciesSchema,
+} from "../../domain/native/elfDependencies.js";
+import {
   inspectElfDebugLinkInputSchema,
   elfDebugLinkSchema,
 } from "../../domain/native/elfDebugLink.js";
@@ -60,6 +64,21 @@ export const inspectDevicetreeRequestSchema =
 
 /** Offline binary diagnostics are independent of macOS process/UI providers. */
 export const BINARY_DIAGNOSTICS_TOOL_CONTRACTS = [
+  {
+    name: "inspect_elf_dependencies",
+    ...toolContractMetadata("inspect_elf_dependencies"),
+    kind: "native-provider",
+    description:
+      "Inspect load-time dependency declarations in an explicit stable local ELF32/ELF64 ET_EXEC/ET_DYN without a loader, ldd, engine, library lookup or execution. Preserves ordered duplicate DT_NEEDED, SONAME, RPATH/RUNPATH raw spelling/empty components/tokens, interpreter declarations, full-width flags, unknown dynamic rows, GNU version requirements/definitions and versioned undefined symbol imports. DT pointers select tables; sections alone never establish load-time metadata. Exact integer mapping retains conflicting, compressed or unavailable tables as partial with source ranges. Version maxima and GNU hash bounds are qualified derivations, not compatibility or library availability claims. Caller budgets separately bound complete source bytes, dynamic rows, NEEDED rows, version records including auxiliaries, all scanned symbols, retained imports, hash work and expanded representation. Raising limits increases memory/output, not transport capacity. Parse/admission failures after a stable read retain source-read-only partial Evidence, not an empty dependency inventory. No active binary or external tool is required.",
+    inputSchema: inspectElfDependenciesInputSchema,
+    outputSchema: evidenceResultOf(elfDependenciesSchema),
+    examples: [
+      {
+        title: "Inspect declared dynamic dependencies",
+        input: { path: "/artifacts/program" },
+      },
+    ],
+  },
   {
     name: "inspect_elf_debug_link",
     ...toolContractMetadata("inspect_elf_debug_link"),

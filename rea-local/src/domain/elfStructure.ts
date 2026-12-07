@@ -16,8 +16,17 @@ interface ElfProgramRecord {
   readonly offset: bigint;
   readonly size: bigint;
   readonly alignment: bigint;
+  readonly virtualAddress: bigint;
+  readonly memorySize: bigint;
+  readonly flags: number;
 }
-interface ElfSectionRecord extends ElfProgramRecord {
+interface ElfSectionRecord {
+  readonly type: number;
+  readonly offset: bigint;
+  readonly size: bigint;
+  readonly alignment: bigint;
+  readonly address: bigint;
+  readonly entrySize: bigint;
   readonly nameOffset: number;
   readonly flags: bigint;
   readonly link: number;
@@ -109,21 +118,25 @@ export const readElfStructure = (
             nameOffset: u32(at),
             type: u32(at + 4),
             flags: BigInt(u32(at + 8)),
+            address: BigInt(u32(at + 12)),
             offset: BigInt(u32(at + 16)),
             size: BigInt(u32(at + 20)),
             link: u32(at + 24),
             info: u32(at + 28),
             alignment: BigInt(u32(at + 32)),
+            entrySize: BigInt(u32(at + 36)),
           }
         : {
             nameOffset: u32(at),
             type: u32(at + 4),
             flags: u64(at + 8),
+            address: u64(at + 16),
             offset: u64(at + 24),
             size: u64(at + 32),
             link: u32(at + 40),
             info: u32(at + 44),
             alignment: u64(at + 48),
+            entrySize: u64(at + 56),
           };
     let phcount = rawPhcount;
     let shcount = rawShcount;
@@ -191,13 +204,19 @@ export const readElfStructure = (
         ? {
             type: u32(at),
             offset: BigInt(u32(at + 4)),
+            virtualAddress: BigInt(u32(at + 8)),
             size: BigInt(u32(at + 16)),
+            memorySize: BigInt(u32(at + 20)),
+            flags: u32(at + 24),
             alignment: BigInt(u32(at + 28)),
           }
         : {
             type: u32(at),
+            flags: u32(at + 4),
             offset: u64(at + 8),
+            virtualAddress: u64(at + 16),
             size: u64(at + 32),
+            memorySize: u64(at + 40),
             alignment: u64(at + 48),
           };
     };

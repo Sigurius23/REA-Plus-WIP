@@ -1,3 +1,4 @@
+import { inspectElfDependenciesInputSchema } from "../domain/native/elfDependencies.js";
 import { completeLocalInspection } from "./localInspection.js";
 import { inspectElfDebugLinkInputSchema } from "../domain/native/elfDebugLink.js";
 import { inspectElfNotesInputSchema } from "../domain/native/elfNotes.js";
@@ -14,6 +15,7 @@ import {
   createRecordedCrashService,
   createBinaryLayoutService,
   createElfNotesService,
+  createElfDependenciesService,
   createElfDebugLinkService,
   createPeResourcesService,
   createNativeTableDispatchService,
@@ -37,6 +39,60 @@ export const registerBinaryDiagnosticsCommands = (
   logger: Logger,
   environment: Readonly<NodeJS.ProcessEnv>,
 ): void => {
+  const dependencyShape = inspectElfDependenciesInputSchema.shape;
+  cli.command(CLI_COMMANDS.inspectElfDependencies, {
+    description:
+      "Inspect ELF load-time dependency declarations without execution or library resolution",
+    args: z.object({ path: z.string().describe("Local ELF image") }),
+    options: z.object({
+      maxFileBytes: dependencyShape.max_file_bytes,
+      maxDynamicEntries: dependencyShape.max_dynamic_entries,
+      maxNeeded: dependencyShape.max_needed,
+      maxVersions: dependencyShape.max_versions,
+      maxSymbols: dependencyShape.max_symbols,
+      maxImports: dependencyShape.max_imports,
+      maxHashEntries: dependencyShape.max_hash_entries,
+      maxDecodedBytes: dependencyShape.max_decoded_bytes,
+      evidenceOutput: z
+        .string()
+        .min(1)
+        .optional()
+        .describe("New portable complete Evidence bundle"),
+    }),
+    run: ({ args, options }) =>
+      logCliCommand(logger, CLI_COMMANDS.inspectElfDependencies, () =>
+        runCliRetainedAnalysis(
+          async (signal) => {
+            const service = createElfDependenciesService();
+            const result = await service.inspect(
+              {
+                path: resolve(args.path),
+                max_file_bytes: options.maxFileBytes,
+                max_dynamic_entries: options.maxDynamicEntries,
+                max_needed: options.maxNeeded,
+                max_versions: options.maxVersions,
+                max_symbols: options.maxSymbols,
+                max_imports: options.maxImports,
+                max_hash_entries: options.maxHashEntries,
+                max_decoded_bytes: options.maxDecodedBytes,
+              },
+              { signal },
+            );
+            return completeLocalInspection(service, result, {
+              provider: "elf-dependency-reader",
+              operation: "inspect_elf_dependencies",
+              path: args.path,
+              cleanupMessage: "ELF dependency file cleanup remains incomplete.",
+            });
+          },
+          {
+            operation: "inspect_elf_dependencies",
+            detail: "complete",
+            evidenceOutput: options.evidenceOutput,
+          },
+        ),
+      ),
+  });
   const debugShape = inspectElfDebugLinkInputSchema.shape;
   cli.command(CLI_COMMANDS.inspectElfDebugLink, {
     description:

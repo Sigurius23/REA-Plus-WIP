@@ -1,3 +1,5 @@
+import { ElfDependenciesService } from "../application/binaryDiagnostics/ElfDependenciesService.js";
+import { ElfDependenciesProvider } from "../native/elf/ElfDependenciesProvider.js";
 import { ElfDebugLinkService } from "../application/binaryDiagnostics/ElfDebugLinkService.js";
 import { ElfDebugLinkProvider } from "../native/elf/ElfDebugLinkProvider.js";
 import { ElfNotesService } from "../application/binaryDiagnostics/ElfNotesService.js";
@@ -79,3 +81,9 @@ export const createElfDebugLinkService = (
   resources = new ArtifactResourceScope(),
 ): ElfDebugLinkService =>
   new ElfDebugLinkService(new ElfDebugLinkProvider(resources));
+
+/** Explicit load-time metadata without host library resolution. */
+export const createElfDependenciesService = (
+  resources = new ArtifactResourceScope(),
+): ElfDependenciesService =>
+  new ElfDependenciesService(new ElfDependenciesProvider(resources));

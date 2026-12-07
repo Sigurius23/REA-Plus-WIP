@@ -28,6 +28,40 @@ URLs, use accounts/profiles, submit requests to its services, or collect live
 UI/runtime behavior.** Owned source fixtures were compiled/analyzed and, where explicitly stated,
 replayed inside the bounded emulator; they were never launched as host programs. The earlier HeyClicky UI permission does not authorize Arc execution.
 
+## Latest ELF dependency checkpoint (2026-12-07)
+
+Read `rea-local/docs/elf-dependencies.md` and
+`field-tests/upstream-elf-dependencies-2026-12-07.md`.
+`inspect_elf_dependencies` / CLI `inspect-elf-dependencies` inventories explicit
+ELF load-time declarations without a loader, host library lookup or execution.
+Missing DT pointers never select SHT-only metadata. Mapping/count/version
+uncertainty stays partial; numeric maxima do not establish ABI compatibility.
+Source-read-only failure Evidence explicitly has no available inventory.
+
+Main independent receipt SHA:
+`9ed45a1160c36177875d04454afec49b0fe9574af514caa1e480f7d5e1012df7`.
+Six immutable receipt files describe53 inert carriers /55 cases and three real
+WHOOP libraries. Source bytes and before-product LLVM observations qualify
+all288 vendor imports. The saved November24 upstream parser was actually run
+on five carriers; item83 records missing-DT section fallback, extended symbol
+index selection and local prepublication coverage/allocation repairs.
+
+Final runtime:
+`rea-local/.cache/upstream-elf-dependencies-runtime-2026-12-07-attempt02`.
+70 MCP calls /64 CLI calls,21 file-boundary tests and the installed-package gate
+pass (214 tools/six prompts). Earlier attempts remain separately named; final
+captures use `mcp-final/`, `cli-final/`, `mcp-arc/` and `package-final.log`.
+`restore_oracles.py` verifies/restores inert bytes and explicit members from the
+original supplied WHOOP XAPK, without executing any target.
+
+The final runtime reproduces whole reducer Evidence
+`ev_4d4eff0f1c07bb83a4506957bba7c9de748d5e8a7ccf7d12c476e9cf940eed00`
+(2518 instructions /10072 bytes). Arc was not launched. Full Arc persistence,
+features and runtime unknowns remain open. Next in item62: unwind/remaining
+native diagnostics, then other audited groups, then the saved offline Arc work.
+The scope calculator is complete. Workers remain unavailable; work sequentially
+rather than repeatedly respawning them.
+
 ## Latest ELF separate-debug checkpoint (2026-12-07)
 
 Read `rea-local/docs/elf-debug-links.md` and
@@ -53,7 +87,7 @@ Attempt02 changes only the debug provider's output fence and formatting of two
 note modules; the full matrix is repeated, and old reader whole Evidence matches.
 All bridge/program-loader bytes stay unchanged. No Arc process/UI was launched.
 
-Continue item62 with ELF dependency/unwind and remaining native/workflow groups,
+Continue item62 with ELF unwind and remaining native/workflow groups,
 then the saved offline Arc investigation. The scope calculator is already done;
 remaining broader Arc persistence/features and runtime unknowns are still open.
 The three independent workers left useful parser/oracle/review files before
@@ -82,7 +116,7 @@ misattribution of five standalone diagnostic tools to `pwntools-elf`; execution
 identities now share constants with the catalog.
 
 Continue selective upstream integration (item62): remaining ELF debug-link,
-dependency/unwind and other native/workflow groups, then the saved offline Arc
+unwind and other native/workflow groups, then the saved offline Arc
 investigation. Broader Arc persistence/features remain open. No Arc UI permission
 has been added; retain the authority boundaries above. Historical research
 requirements in this study are preserved; the new implementation status/report

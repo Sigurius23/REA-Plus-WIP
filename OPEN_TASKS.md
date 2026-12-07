@@ -2352,6 +2352,14 @@ numbered defect was reproduced, and full Arc feature recovery remains open.
           77 MCP calls,68 CLI calls,19 tests and the package gate pass. See
           [qualification](field-tests/upstream-elf-debug-link-2026-12-07.md).
 
+    - [x] ELF dependency declarations (2026-12-07): explicit-file DT ownership,
+          ordered duplicates/search tokens, exact-width flags and GNU versioned
+          imports with qualified mapping/count/coverage unknowns.70 MCP calls,
+          64 CLI calls,21 file-boundary tests and the installed-package gate pass;
+          three real WHOOP libraries agree with LLVM on all288 imports.
+          Saved Arc reducer Evidence remains identical. See
+          [qualification](field-tests/upstream-elf-dependencies-2026-12-07.md).
+
     - [ ] Review remaining native diagnostics, APK signing/JNI/R8, standalone packages,
           language/data inspectors and network/browser/Electron additions against
           overlapping local tools.
@@ -3065,3 +3073,33 @@ production defect or helper-global typed domain is claimed.
     tests and13 existing read/completion tests pass as well. This describes the
     integration draft, not a previously shipped local debug-link regression.
     See [qualification](field-tests/upstream-elf-debug-link-2026-12-07.md).
+
+
+83. **Keep ELF dependency declarations source-bound and account for partial work.**
+    Fixed and qualified during the new dependency integration (2026-12-07).
+    Running the saved November24 upstream parser on frozen independent carriers
+    confirms that missing DT_STRTAB/DT_SYMTAB/version tags still select section
+    metadata and report names/imports/versions without an issue. The local
+    reader retains those section declarations but never invents missing
+    load-time selections. The same source probe omits an undefined symbol whose
+    SHN_XINDEX is explicitly resolved by DT_SYMTAB_SHNDX; local inspection
+    qualifies that pointer and keeps a missing index table unknown. These are
+    frozen upstream observations, not regressions in a prior local dependency tool.
+
+    Draft qualification caught a short version-index section reported complete
+    when the omitted slot belonged to a defined symbol. The producing reader
+    now checks the entire admitted symbol prefix, including defined slots.
+    String-section/DT_STRSZ disagreements are explicit as well. Final allocation
+    review added a per-component charge before numeric-version splitting; a
+    50000-component control admitted under prior 3MiB accounting now refuses
+    at that budget and succeeds at the default. This is conservative work/
+    representation accounting, not an exact measured-heap guarantee.
+
+    Parser/admission failures after a stable read retain source-read-only
+    Evidence with inventory unavailable. Native I/O, permission, exact abort
+    reason, malformed/foreign producer output and failed-close ownership retain
+    their categories.70 public MCP calls,64 CLI calls,21 real filesystem tests,
+    independent source-span/record checks and the installed package gate pass.
+    All288 imports of three supplied WHOOP native libraries agree with captured
+    LLVM output. Whole prior-reader and saved Arc reducer Evidence is unchanged.
+    See [qualification](field-tests/upstream-elf-dependencies-2026-12-07.md).

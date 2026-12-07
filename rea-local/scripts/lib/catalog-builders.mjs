@@ -216,6 +216,13 @@ export const providerCatalog = (sources) => {
       contracts: sources.projectScopeContracts.PROJECT_SCOPE_TOOL_CONTRACTS,
     },
     {
+      identity: sources.artifactProviders.ELF_DEPENDENCIES_PROVIDER,
+      contracts:
+        sources.binaryDiagnosticsContracts.BINARY_DIAGNOSTICS_TOOL_CONTRACTS.filter(
+          ({ name }) => name === "inspect_elf_dependencies",
+        ),
+    },
+    {
       identity: sources.artifactProviders.ELF_DEBUG_LINK_PROVIDER,
       contracts:
         sources.binaryDiagnosticsContracts.BINARY_DIAGNOSTICS_TOOL_CONTRACTS.filter(
