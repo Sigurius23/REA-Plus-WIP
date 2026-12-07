@@ -28,6 +28,32 @@ URLs, use accounts/profiles, submit requests to its services, or collect live
 UI/runtime behavior.** Owned source fixtures were compiled/analyzed and, where explicitly stated,
 replayed inside the bounded emulator; they were never launched as host programs. The earlier HeyClicky UI permission does not authorize Arc execution.
 
+## Latest scope calculator checkpoint (2026-12-07)
+
+The requested **separate human labor and AI/API estimates** are implemented and
+publicly qualified. Read `rea-local/docs/project-scope.md` and
+`field-tests/project-scope-calculator-2026-12-07.md`. Tool
+`estimate_project_scope` / CLI `estimate-project-scope` takes explicit work packages,
+scenario bases and dated caller rates; no paid calls, target execution, live
+prices or calendar forecasts. Missing values stay unknown with known subtotals.
+The skill invokes it only on a user estimate request. Item80 is complete.
+
+Independent Decimal oracle SHA:
+`1815071f24e2d4bb747bb827dae5848d1f79d4bf2515e3911faf3fe396479132`.
+The final runtime is `rea-local/.cache/project-scope-runtime-2026-12-07-attempt02`
+(2000 frozen files). 41 MCP calls /38 CLI calls qualify16 estimates,20 malformed
+inputs, invalid JSON, portability and three whole-identical reader regressions.
+Twenty source/filesystem/public-adapter tests pass. Item81 corrects catalog
+misattribution of five standalone diagnostic tools to `pwntools-elf`; execution
+identities now share constants with the catalog.
+
+Continue selective upstream integration (item62): remaining ELF debug-link,
+dependency/unwind and other native/workflow groups, then the saved offline Arc
+investigation. Broader Arc persistence/features remain open. No Arc UI permission
+has been added; retain the authority boundaries above. Historical research
+requirements in this study are preserved; the new implementation status/report
+supersede their preimplementation status.
+
 ## Latest ELF note and shared-reader checkpoint (2026-12-07)
 
 Read `field-tests/upstream-elf-notes-2026-12-07.md` and the sealed receipts.
@@ -45,8 +71,8 @@ CLI/MCP checks are distinguished in the receipts. No Arc process was launched.
 User also requested an on-request scope calculator and clarified **both human
 labor and AI/API costs, separately**. Item80 and
 `field-tests/project-scope-calculator-2026-12-07/research-and-requirements.json`
-retain researched requirements; implement it next, then continue item62/offline Arc.
-Use dated supplied rates, explicit work-package bases and honest unknowns.
+retain the original researched requirements. The delivered calculator above
+supersedes that checkpoint's implementation-next state.
 
 ## Latest byte-entropy inspector (completed 2026-12-07)
 

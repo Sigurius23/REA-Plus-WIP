@@ -1,3 +1,4 @@
+import { CHROMIUM_DATAPACK_PROVIDER } from "../../application/InvestigationProviders.js";
 import { ArtifactReaderFailure } from "../../artifacts/ArtifactReader.js";
 import { readStableArtifact } from "../../artifacts/readStableArtifact.js";
 import {
@@ -16,11 +17,7 @@ import { err, ok } from "../../domain/result.js";
 import { searchChromiumResourcePack } from "./ChromiumResourceSearch.js";
 
 const OPERATION = "search_chromium_resources";
-const IDENTITY = {
-  id: "chromium-datapack-reader",
-  name: "REA+ Chromium resource reader",
-  version: "1",
-};
+
 const fileFailure = artifactInspectorFailure({
   operation: OPERATION,
   formatErrors: [ArtifactReaderFailure, RangeError],
@@ -64,7 +61,7 @@ export class ChromiumResourceSearchProvider implements ChromiumResourceSearchPor
         options?.signal,
       );
       return ok(
-        createAnalysisExecution(report, IDENTITY, {
+        createAnalysisExecution(report, CHROMIUM_DATAPACK_PROVIDER, {
           subject: {
             path: input.path,
             format: "file",

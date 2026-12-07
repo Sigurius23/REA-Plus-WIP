@@ -4,6 +4,41 @@ import {
   type AnalysisProfileCommitment,
 } from "../domain/analysisProfile.js";
 
+/** Provider identity shared by execution Evidence and the public catalog. */
+export const PROJECT_SCOPE_PROVIDER = {
+  id: "project-scope-calculator",
+  name: "REA+ project scope calculator",
+  version: "1",
+} as const;
+
+/** Provider identity shared by execution Evidence and the public catalog. */
+export const ELF_NOTES_PROVIDER = {
+  id: "elf-note-reader",
+  name: "REA+ ELF note reader",
+  version: "1",
+} as const;
+
+/** Provider identity shared by execution Evidence and the public catalog. */
+export const BYTE_ENTROPY_PROVIDER = {
+  id: "byte-entropy-reader",
+  name: "REA+ byte entropy reader",
+  version: "1",
+} as const;
+
+/** Provider identity shared by execution Evidence and the public catalog. */
+export const DEVICETREE_PROVIDER = {
+  id: "devicetree-reader",
+  name: "REA+ devicetree reader",
+  version: "1",
+} as const;
+
+/** Provider identity shared by execution Evidence and the public catalog. */
+export const CHROMIUM_DATAPACK_PROVIDER = {
+  id: "chromium-datapack-reader",
+  name: "REA+ Chromium resource reader",
+  version: "1",
+} as const;
+
 /** Provider identity for deterministic composed analysis workflows. */
 export const REA_WORKFLOW_PROVIDER = {
   id: "rea-workflow",

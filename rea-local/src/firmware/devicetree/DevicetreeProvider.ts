@@ -1,3 +1,4 @@
+import { DEVICETREE_PROVIDER } from "../../application/InvestigationProviders.js";
 import { ArtifactReaderFailure } from "../../artifacts/ArtifactReader.js";
 import { ArtifactResourceScope } from "../../artifacts/ArtifactResourceScope.js";
 import { readStableArtifact } from "../../artifacts/readStableArtifact.js";
@@ -22,11 +23,7 @@ import {
 import { err, ok } from "../../domain/result.js";
 
 const operation = "inspect_devicetree";
-const identity = {
-  id: "devicetree-reader",
-  name: "REA+ devicetree reader",
-  version: "1",
-};
+
 const fileFailure = artifactInspectorFailure({
   operation,
   formatErrors: [ArtifactReaderFailure, RangeError],
@@ -101,7 +98,7 @@ export class DevicetreeProvider implements DevicetreePort {
         );
       }
       return ok(
-        createAnalysisExecution(parsed.value, identity, {
+        createAnalysisExecution(parsed.value, DEVICETREE_PROVIDER, {
           subject: {
             path: input.path,
             format: "file",

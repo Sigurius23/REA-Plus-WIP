@@ -1,3 +1,4 @@
+import { PROJECT_SCOPE_TOOL_CONTRACTS } from "./projectScopeToolContracts.js";
 import { WASM_TOOL_CONTRACTS } from "./wasm/wasmToolContracts.js";
 import { JVM_TOOL_CONTRACTS } from "./jvm/jvmToolContracts.js";
 import { IL2CPP_TOOL_CONTRACTS } from "./il2cpp/il2cppToolContracts.js";
@@ -47,6 +48,7 @@ import { MOBILE_RUNTIME_TOOL_CONTRACTS } from "./mobileRuntime/mobileRuntimeTool
 
 /** Complete ordered public inventory used by registration and verification. */
 export const TOOL_CONTRACTS = [
+  ...PROJECT_SCOPE_TOOL_CONTRACTS,
   ...OFFICIAL_TOOL_CONTRACTS,
   ...ENHANCED_TOOL_CONTRACTS,
   ...NATIVE_TOOL_CONTRACTS,

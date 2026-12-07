@@ -242,6 +242,22 @@ explicit path or endpoint and do not need it.
   Results are conditional emulator evidence; missing runtime state and external
   calls remain explicit stops. See the native reference before using it.
 
+When the user explicitly asks for project scope, effort or cost, use
+`estimate_project_scope`; do not automatically add estimates to ordinary analysis.
+Start with the requested deliverables, exclusions and available inventory/Evidence.
+Build work packages for acquisition/extraction, feature tracing, unresolved gaps,
+verification and reporting as applicable. List unquantified work explicitly.
+Use measured pilots, actuals or relevant analogies when available. Label expert
+scenarios as assumptions; binary size alone does not determine effort. Keep
+human person-hours/cost separate from AI/API usage/cost and elapsed calendar time.
+Use dated supplied hourly/model rates; missing rates or usage are null, never zero.
+Ask for rates only when a monetary total is needed; useful effort and known
+subtotals remain available. Normalize provider usage into disjoint billing buckets,
+include reasoning in output and include all calls/retries/delegated work once.
+Record coherent low/central/high scenario bases, not fabricated percentiles.
+Update the estimate as pilots and actuals become available. See the
+[scope calculator guide](https://github.com/Sigurius23/REA-PLuS-WIP/blob/main/rea-local/docs/project-scope.md).
+
 For an existing IDA MCP configuration, use `open_binary` with the original
 input binary and `provider_id: "ida"`; do not pass an `.idb` or `.i64` database.
 The legacy attached profile binds the already-open GUI input by SHA-256 and

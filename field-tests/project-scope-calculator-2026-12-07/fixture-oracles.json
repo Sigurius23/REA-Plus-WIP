@@ -1,0 +1,5951 @@
+{
+  "version": 1,
+  "calculator": "Python standard-library Decimal, precision120; no product imports",
+  "rates": "Illustrative, caller-authored; no current provider/market price assertions",
+  "target_executed": false,
+  "network_requests": 0,
+  "cases": [
+    {
+      "id": "both-estimates",
+      "input": {
+        "project": {
+          "name": "Illustrative native feature",
+          "objective": "Trace and verify a source-bound feature",
+          "deliverables": [
+            "Feature report",
+            "Verification evidence"
+          ],
+          "exclusions": [
+            "Live account tests"
+          ],
+          "assumptions": [
+            "Tools already installed"
+          ],
+          "unscoped_work": []
+        },
+        "as_of": "2026-12-07",
+        "currency": "EUR",
+        "scenario_basis": {
+          "low": "One direct routine per unit",
+          "central": "An additional alias and verification",
+          "high": "More indirection and repeated verification"
+        },
+        "labor_rates": [
+          {
+            "role": "analyst",
+            "hourly_rate": "100.1",
+            "as_of": "2026-12-01",
+            "source": "Illustrative caller rate, not market data"
+          }
+        ],
+        "model_rates": [
+          {
+            "model": "illustrative-model",
+            "per_tokens": 1000000,
+            "rates": {
+              "uncached_input": "3",
+              "cached_input": "0.75",
+              "cache_write": "4",
+              "output": "12"
+            },
+            "as_of": "2026-12-02",
+            "source": "Illustrative caller rate card, not a provider quote"
+          }
+        ],
+        "work_packages": [
+          {
+            "id": "feature",
+            "title": "Trace feature",
+            "quantity": 2,
+            "unit": "feature",
+            "basis": {
+              "method": "pilot",
+              "description": "Illustrative pilot assumption, not a measured real application",
+              "references": [
+                "caller:pilot-1"
+              ]
+            },
+            "labor": [
+              {
+                "role": "analyst",
+                "hours_per_unit": {
+                  "low": "1.25",
+                  "central": "2.5",
+                  "high": "5"
+                }
+              }
+            ],
+            "ai": [
+              {
+                "model": "illustrative-model",
+                "tokens_per_unit": {
+                  "uncached_input": {
+                    "low": 10000,
+                    "central": 20000,
+                    "high": 30000
+                  },
+                  "cached_input": {
+                    "low": 100000,
+                    "central": 150000,
+                    "high": 200000
+                  },
+                  "cache_write": {
+                    "low": 2000,
+                    "central": 3000,
+                    "high": 4000
+                  },
+                  "output": {
+                    "low": 5000,
+                    "central": 10000,
+                    "high": 20000
+                  }
+                },
+                "billing_basis": "Per feature: all root and delegated calls, retries, repeated context; cached/read/write disjoint, output includes reasoning"
+              }
+            ],
+            "other_cost_per_unit": {
+              "low": "0.1",
+              "central": "0.2",
+              "high": "0.3"
+            }
+          }
+        ]
+      },
+      "expected_success": true,
+      "expected": {
+        "labor_hours": {
+          "known_subtotal": {
+            "low": "2.5",
+            "central": "5",
+            "high": "10"
+          },
+          "unknowns": [],
+          "complete": true
+        },
+        "labor_cost": {
+          "known_subtotal": {
+            "low": "250.25",
+            "central": "500.5",
+            "high": "1001"
+          },
+          "unknowns": [],
+          "complete": true
+        },
+        "ai_api_cost": {
+          "known_subtotal": {
+            "low": "0.346",
+            "central": "0.609",
+            "high": "0.992"
+          },
+          "unknowns": [],
+          "complete": true
+        },
+        "other_cost": {
+          "known_subtotal": {
+            "low": "0.2",
+            "central": "0.4",
+            "high": "0.6"
+          },
+          "unknowns": [],
+          "complete": true
+        },
+        "combined_cost": {
+          "known_subtotal": {
+            "low": "250.796",
+            "central": "501.509",
+            "high": "1002.592"
+          },
+          "unknowns": [],
+          "complete": true
+        },
+        "work_packages": [
+          {
+            "id": "feature",
+            "labor_hours": {
+              "known_subtotal": {
+                "low": "2.5",
+                "central": "5",
+                "high": "10"
+              },
+              "unknowns": [],
+              "complete": true
+            },
+            "labor_cost": {
+              "known_subtotal": {
+                "low": "250.25",
+                "central": "500.5",
+                "high": "1001"
+              },
+              "unknowns": [],
+              "complete": true
+            },
+            "ai_api_cost": {
+              "known_subtotal": {
+                "low": "0.346",
+                "central": "0.609",
+                "high": "0.992"
+              },
+              "unknowns": [],
+              "complete": true
+            },
+            "other_cost": {
+              "known_subtotal": {
+                "low": "0.2",
+                "central": "0.4",
+                "high": "0.6"
+              },
+              "unknowns": [],
+              "complete": true
+            },
+            "combined_cost": {
+              "known_subtotal": {
+                "low": "250.796",
+                "central": "501.509",
+                "high": "1002.592"
+              },
+              "unknowns": [],
+              "complete": true
+            }
+          }
+        ],
+        "range_contributions": [
+          {
+            "package_id": "feature",
+            "known_cost_spread": "751.796",
+            "complete": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "no-rates-known-hours",
+      "input": {
+        "project": {
+          "name": "Illustrative native feature",
+          "objective": "Trace and verify a source-bound feature",
+          "deliverables": [
+            "Feature report",
+            "Verification evidence"
+          ],
+          "exclusions": [
+            "Live account tests"
+          ],
+          "assumptions": [
+            "Tools already installed"
+          ],
+          "unscoped_work": []
+        },
+        "as_of": "2026-12-07",
+        "currency": "EUR",
+        "scenario_basis": {
+          "low": "One direct routine per unit",
+          "central": "An additional alias and verification",
+          "high": "More indirection and repeated verification"
+        },
+        "labor_rates": [],
+        "model_rates": [],
+        "work_packages": [
+          {
+            "id": "feature",
+            "title": "Trace feature",
+            "quantity": 2,
+            "unit": "feature",
+            "basis": {
+              "method": "pilot",
+              "description": "Illustrative pilot assumption, not a measured real application",
+              "references": [
+                "caller:pilot-1"
+              ]
+            },
+            "labor": [
+              {
+                "role": "analyst",
+                "hours_per_unit": {
+                  "low": "1.25",
+                  "central": "2.5",
+                  "high": "5"
+                }
+              }
+            ],
+            "ai": [
+              {
+                "model": "illustrative-model",
+                "tokens_per_unit": {
+                  "uncached_input": {
+                    "low": 10000,
+                    "central": 20000,
+                    "high": 30000
+                  },
+                  "cached_input": {
+                    "low": 100000,
+                    "central": 150000,
+                    "high": 200000
+                  },
+                  "cache_write": {
+                    "low": 2000,
+                    "central": 3000,
+                    "high": 4000
+                  },
+                  "output": {
+                    "low": 5000,
+                    "central": 10000,
+                    "high": 20000
+                  }
+                },
+                "billing_basis": "Per feature: all root and delegated calls, retries, repeated context; cached/read/write disjoint, output includes reasoning"
+              }
+            ],
+            "other_cost_per_unit": {
+              "low": "0.1",
+              "central": "0.2",
+              "high": "0.3"
+            }
+          }
+        ]
+      },
+      "expected_success": true,
+      "expected": {
+        "labor_hours": {
+          "known_subtotal": {
+            "low": "2.5",
+            "central": "5",
+            "high": "10"
+          },
+          "unknowns": [],
+          "complete": true
+        },
+        "labor_cost": {
+          "known_subtotal": {
+            "low": "0",
+            "central": "0",
+            "high": "0"
+          },
+          "unknowns": [
+            {
+              "package_id": "feature",
+              "component": "labor:analyst"
+            }
+          ],
+          "complete": false
+        },
+        "ai_api_cost": {
+          "known_subtotal": {
+            "low": "0",
+            "central": "0",
+            "high": "0"
+          },
+          "unknowns": [
+            {
+              "package_id": "feature",
+              "component": "ai:illustrative-model:uncached_input"
+            },
+            {
+              "package_id": "feature",
+              "component": "ai:illustrative-model:cached_input"
+            },
+            {
+              "package_id": "feature",
+              "component": "ai:illustrative-model:cache_write"
+            },
+            {
+              "package_id": "feature",
+              "component": "ai:illustrative-model:output"
+            }
+          ],
+          "complete": false
+        },
+        "other_cost": {
+          "known_subtotal": {
+            "low": "0.2",
+            "central": "0.4",
+            "high": "0.6"
+          },
+          "unknowns": [],
+          "complete": true
+        },
+        "combined_cost": {
+          "known_subtotal": {
+            "low": "0.2",
+            "central": "0.4",
+            "high": "0.6"
+          },
+          "unknowns": [
+            {
+              "package_id": "feature",
+              "component": "labor:analyst"
+            },
+            {
+              "package_id": "feature",
+              "component": "ai:illustrative-model:uncached_input"
+            },
+            {
+              "package_id": "feature",
+              "component": "ai:illustrative-model:cached_input"
+            },
+            {
+              "package_id": "feature",
+              "component": "ai:illustrative-model:cache_write"
+            },
+            {
+              "package_id": "feature",
+              "component": "ai:illustrative-model:output"
+            }
+          ],
+          "complete": false
+        },
+        "work_packages": [
+          {
+            "id": "feature",
+            "labor_hours": {
+              "known_subtotal": {
+                "low": "2.5",
+                "central": "5",
+                "high": "10"
+              },
+              "unknowns": [],
+              "complete": true
+            },
+            "labor_cost": {
+              "known_subtotal": {
+                "low": "0",
+                "central": "0",
+                "high": "0"
+              },
+              "unknowns": [
+                {
+                  "package_id": "feature",
+                  "component": "labor:analyst"
+                }
+              ],
+              "complete": false
+            },
+            "ai_api_cost": {
+              "known_subtotal": {
+                "low": "0",
+                "central": "0",
+                "high": "0"
+              },
+              "unknowns": [
+                {
+                  "package_id": "feature",
+                  "component": "ai:illustrative-model:uncached_input"
+                },
+                {
+                  "package_id": "feature",
+                  "component": "ai:illustrative-model:cached_input"
+                },
+                {
+                  "package_id": "feature",
+                  "component": "ai:illustrative-model:cache_write"
+                },
+                {
+                  "package_id": "feature",
+                  "component": "ai:illustrative-model:output"
+                }
+              ],
+              "complete": false
+            },
+            "other_cost": {
+              "known_subtotal": {
+                "low": "0.2",
+                "central": "0.4",
+                "high": "0.6"
+              },
+              "unknowns": [],
+              "complete": true
+            },
+            "combined_cost": {
+              "known_subtotal": {
+                "low": "0.2",
+                "central": "0.4",
+                "high": "0.6"
+              },
+              "unknowns": [
+                {
+                  "package_id": "feature",
+                  "component": "labor:analyst"
+                },
+                {
+                  "package_id": "feature",
+                  "component": "ai:illustrative-model:uncached_input"
+                },
+                {
+                  "package_id": "feature",
+                  "component": "ai:illustrative-model:cached_input"
+                },
+                {
+                  "package_id": "feature",
+                  "component": "ai:illustrative-model:cache_write"
+                },
+                {
+                  "package_id": "feature",
+                  "component": "ai:illustrative-model:output"
+                }
+              ],
+              "complete": false
+            }
+          }
+        ],
+        "range_contributions": [
+          {
+            "package_id": "feature",
+            "known_cost_spread": "0.4",
+            "complete": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "unknown-hours",
+      "input": {
+        "project": {
+          "name": "Illustrative native feature",
+          "objective": "Trace and verify a source-bound feature",
+          "deliverables": [
+            "Feature report",
+            "Verification evidence"
+          ],
+          "exclusions": [
+            "Live account tests"
+          ],
+          "assumptions": [
+            "Tools already installed"
+          ],
+          "unscoped_work": []
+        },
+        "as_of": "2026-12-07",
+        "currency": "EUR",
+        "scenario_basis": {
+          "low": "One direct routine per unit",
+          "central": "An additional alias and verification",
+          "high": "More indirection and repeated verification"
+        },
+        "labor_rates": [
+          {
+            "role": "analyst",
+            "hourly_rate": "100.1",
+            "as_of": "2026-12-01",
+            "source": "Illustrative caller rate, not market data"
+          }
+        ],
+        "model_rates": [
+          {
+            "model": "illustrative-model",
+            "per_tokens": 1000000,
+            "rates": {
+              "uncached_input": "3",
+              "cached_input": "0.75",
+              "cache_write": "4",
+              "output": "12"
+            },
+            "as_of": "2026-12-02",
+            "source": "Illustrative caller rate card, not a provider quote"
+          }
+        ],
+        "work_packages": [
+          {
+            "id": "feature",
+            "title": "Trace feature",
+            "quantity": 2,
+            "unit": "feature",
+            "basis": {
+              "method": "pilot",
+              "description": "Illustrative pilot assumption, not a measured real application",
+              "references": [
+                "caller:pilot-1"
+              ]
+            },
+            "labor": [
+              {
+                "role": "analyst",
+                "hours_per_unit": null
+              }
+            ],
+            "ai": [
+              {
+                "model": "illustrative-model",
+                "tokens_per_unit": {
+                  "uncached_input": {
+                    "low": 10000,
+                    "central": 20000,
+                    "high": 30000
+                  },
+                  "cached_input": {
+                    "low": 100000,
+                    "central": 150000,
+                    "high": 200000
+                  },
+                  "cache_write": {
+                    "low": 2000,
+                    "central": 3000,
+                    "high": 4000
+                  },
+                  "output": {
+                    "low": 5000,
+                    "central": 10000,
+                    "high": 20000
+                  }
+                },
+                "billing_basis": "Per feature: all root and delegated calls, retries, repeated context; cached/read/write disjoint, output includes reasoning"
+              }
+            ],
+            "other_cost_per_unit": {
+              "low": "0.1",
+              "central": "0.2",
+              "high": "0.3"
+            }
+          }
+        ]
+      },
+      "expected_success": true,
+      "expected": {
+        "labor_hours": {
+          "known_subtotal": {
+            "low": "0",
+            "central": "0",
+            "high": "0"
+          },
+          "unknowns": [
+            {
+              "package_id": "feature",
+              "component": "labor:analyst"
+            }
+          ],
+          "complete": false
+        },
+        "labor_cost": {
+          "known_subtotal": {
+            "low": "0",
+            "central": "0",
+            "high": "0"
+          },
+          "unknowns": [
+            {
+              "package_id": "feature",
+              "component": "labor:analyst"
+            }
+          ],
+          "complete": false
+        },
+        "ai_api_cost": {
+          "known_subtotal": {
+            "low": "0.346",
+            "central": "0.609",
+            "high": "0.992"
+          },
+          "unknowns": [],
+          "complete": true
+        },
+        "other_cost": {
+          "known_subtotal": {
+            "low": "0.2",
+            "central": "0.4",
+            "high": "0.6"
+          },
+          "unknowns": [],
+          "complete": true
+        },
+        "combined_cost": {
+          "known_subtotal": {
+            "low": "0.546",
+            "central": "1.009",
+            "high": "1.592"
+          },
+          "unknowns": [
+            {
+              "package_id": "feature",
+              "component": "labor:analyst"
+            }
+          ],
+          "complete": false
+        },
+        "work_packages": [
+          {
+            "id": "feature",
+            "labor_hours": {
+              "known_subtotal": {
+                "low": "0",
+                "central": "0",
+                "high": "0"
+              },
+              "unknowns": [
+                {
+                  "package_id": "feature",
+                  "component": "labor:analyst"
+                }
+              ],
+              "complete": false
+            },
+            "labor_cost": {
+              "known_subtotal": {
+                "low": "0",
+                "central": "0",
+                "high": "0"
+              },
+              "unknowns": [
+                {
+                  "package_id": "feature",
+                  "component": "labor:analyst"
+                }
+              ],
+              "complete": false
+            },
+            "ai_api_cost": {
+              "known_subtotal": {
+                "low": "0.346",
+                "central": "0.609",
+                "high": "0.992"
+              },
+              "unknowns": [],
+              "complete": true
+            },
+            "other_cost": {
+              "known_subtotal": {
+                "low": "0.2",
+                "central": "0.4",
+                "high": "0.6"
+              },
+              "unknowns": [],
+              "complete": true
+            },
+            "combined_cost": {
+              "known_subtotal": {
+                "low": "0.546",
+                "central": "1.009",
+                "high": "1.592"
+              },
+              "unknowns": [
+                {
+                  "package_id": "feature",
+                  "component": "labor:analyst"
+                }
+              ],
+              "complete": false
+            }
+          }
+        ],
+        "range_contributions": [
+          {
+            "package_id": "feature",
+            "known_cost_spread": "1.046",
+            "complete": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "unknown-usage-bucket",
+      "input": {
+        "project": {
+          "name": "Illustrative native feature",
+          "objective": "Trace and verify a source-bound feature",
+          "deliverables": [
+            "Feature report",
+            "Verification evidence"
+          ],
+          "exclusions": [
+            "Live account tests"
+          ],
+          "assumptions": [
+            "Tools already installed"
+          ],
+          "unscoped_work": []
+        },
+        "as_of": "2026-12-07",
+        "currency": "EUR",
+        "scenario_basis": {
+          "low": "One direct routine per unit",
+          "central": "An additional alias and verification",
+          "high": "More indirection and repeated verification"
+        },
+        "labor_rates": [
+          {
+            "role": "analyst",
+            "hourly_rate": "100.1",
+            "as_of": "2026-12-01",
+            "source": "Illustrative caller rate, not market data"
+          }
+        ],
+        "model_rates": [
+          {
+            "model": "illustrative-model",
+            "per_tokens": 1000000,
+            "rates": {
+              "uncached_input": "3",
+              "cached_input": "0.75",
+              "cache_write": "4",
+              "output": "12"
+            },
+            "as_of": "2026-12-02",
+            "source": "Illustrative caller rate card, not a provider quote"
+          }
+        ],
+        "work_packages": [
+          {
+            "id": "feature",
+            "title": "Trace feature",
+            "quantity": 2,
+            "unit": "feature",
+            "basis": {
+              "method": "pilot",
+              "description": "Illustrative pilot assumption, not a measured real application",
+              "references": [
+                "caller:pilot-1"
+              ]
+            },
+            "labor": [
+              {
+                "role": "analyst",
+                "hours_per_unit": {
+                  "low": "1.25",
+                  "central": "2.5",
+                  "high": "5"
+                }
+              }
+            ],
+            "ai": [
+              {
+                "model": "illustrative-model",
+                "tokens_per_unit": {
+                  "uncached_input": {
+                    "low": 10000,
+                    "central": 20000,
+                    "high": 30000
+                  },
+                  "cached_input": {
+                    "low": 100000,
+                    "central": 150000,
+                    "high": 200000
+                  },
+                  "cache_write": {
+                    "low": 2000,
+                    "central": 3000,
+                    "high": 4000
+                  },
+                  "output": null
+                },
+                "billing_basis": "Per feature: all root and delegated calls, retries, repeated context; cached/read/write disjoint, output includes reasoning"
+              }
+            ],
+            "other_cost_per_unit": {
+              "low": "0.1",
+              "central": "0.2",
+              "high": "0.3"
+            }
+          }
+        ]
+      },
+      "expected_success": true,
+      "expected": {
+        "labor_hours": {
+          "known_subtotal": {
+            "low": "2.5",
+            "central": "5",
+            "high": "10"
+          },
+          "unknowns": [],
+          "complete": true
+        },
+        "labor_cost": {
+          "known_subtotal": {
+            "low": "250.25",
+            "central": "500.5",
+            "high": "1001"
+          },
+          "unknowns": [],
+          "complete": true
+        },
+        "ai_api_cost": {
+          "known_subtotal": {
+            "low": "0.226",
+            "central": "0.369",
+            "high": "0.512"
+          },
+          "unknowns": [
+            {
+              "package_id": "feature",
+              "component": "ai:illustrative-model:output"
+            }
+          ],
+          "complete": false
+        },
+        "other_cost": {
+          "known_subtotal": {
+            "low": "0.2",
+            "central": "0.4",
+            "high": "0.6"
+          },
+          "unknowns": [],
+          "complete": true
+        },
+        "combined_cost": {
+          "known_subtotal": {
+            "low": "250.676",
+            "central": "501.269",
+            "high": "1002.112"
+          },
+          "unknowns": [
+            {
+              "package_id": "feature",
+              "component": "ai:illustrative-model:output"
+            }
+          ],
+          "complete": false
+        },
+        "work_packages": [
+          {
+            "id": "feature",
+            "labor_hours": {
+              "known_subtotal": {
+                "low": "2.5",
+                "central": "5",
+                "high": "10"
+              },
+              "unknowns": [],
+              "complete": true
+            },
+            "labor_cost": {
+              "known_subtotal": {
+                "low": "250.25",
+                "central": "500.5",
+                "high": "1001"
+              },
+              "unknowns": [],
+              "complete": true
+            },
+            "ai_api_cost": {
+              "known_subtotal": {
+                "low": "0.226",
+                "central": "0.369",
+                "high": "0.512"
+              },
+              "unknowns": [
+                {
+                  "package_id": "feature",
+                  "component": "ai:illustrative-model:output"
+                }
+              ],
+              "complete": false
+            },
+            "other_cost": {
+              "known_subtotal": {
+                "low": "0.2",
+                "central": "0.4",
+                "high": "0.6"
+              },
+              "unknowns": [],
+              "complete": true
+            },
+            "combined_cost": {
+              "known_subtotal": {
+                "low": "250.676",
+                "central": "501.269",
+                "high": "1002.112"
+              },
+              "unknowns": [
+                {
+                  "package_id": "feature",
+                  "component": "ai:illustrative-model:output"
+                }
+              ],
+              "complete": false
+            }
+          }
+        ],
+        "range_contributions": [
+          {
+            "package_id": "feature",
+            "known_cost_spread": "751.436",
+            "complete": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "unknown-other",
+      "input": {
+        "project": {
+          "name": "Illustrative native feature",
+          "objective": "Trace and verify a source-bound feature",
+          "deliverables": [
+            "Feature report",
+            "Verification evidence"
+          ],
+          "exclusions": [
+            "Live account tests"
+          ],
+          "assumptions": [
+            "Tools already installed"
+          ],
+          "unscoped_work": []
+        },
+        "as_of": "2026-12-07",
+        "currency": "EUR",
+        "scenario_basis": {
+          "low": "One direct routine per unit",
+          "central": "An additional alias and verification",
+          "high": "More indirection and repeated verification"
+        },
+        "labor_rates": [
+          {
+            "role": "analyst",
+            "hourly_rate": "100.1",
+            "as_of": "2026-12-01",
+            "source": "Illustrative caller rate, not market data"
+          }
+        ],
+        "model_rates": [
+          {
+            "model": "illustrative-model",
+            "per_tokens": 1000000,
+            "rates": {
+              "uncached_input": "3",
+              "cached_input": "0.75",
+              "cache_write": "4",
+              "output": "12"
+            },
+            "as_of": "2026-12-02",
+            "source": "Illustrative caller rate card, not a provider quote"
+          }
+        ],
+        "work_packages": [
+          {
+            "id": "feature",
+            "title": "Trace feature",
+            "quantity": 2,
+            "unit": "feature",
+            "basis": {
+              "method": "pilot",
+              "description": "Illustrative pilot assumption, not a measured real application",
+              "references": [
+                "caller:pilot-1"
+              ]
+            },
+            "labor": [
+              {
+                "role": "analyst",
+                "hours_per_unit": {
+                  "low": "1.25",
+                  "central": "2.5",
+                  "high": "5"
+                }
+              }
+            ],
+            "ai": [
+              {
+                "model": "illustrative-model",
+                "tokens_per_unit": {
+                  "uncached_input": {
+                    "low": 10000,
+                    "central": 20000,
+                    "high": 30000
+                  },
+                  "cached_input": {
+                    "low": 100000,
+                    "central": 150000,
+                    "high": 200000
+                  },
+                  "cache_write": {
+                    "low": 2000,
+                    "central": 3000,
+                    "high": 4000
+                  },
+                  "output": {
+                    "low": 5000,
+                    "central": 10000,
+                    "high": 20000
+                  }
+                },
+                "billing_basis": "Per feature: all root and delegated calls, retries, repeated context; cached/read/write disjoint, output includes reasoning"
+              }
+            ],
+            "other_cost_per_unit": null
+          }
+        ]
+      },
+      "expected_success": true,
+      "expected": {
+        "labor_hours": {
+          "known_subtotal": {
+            "low": "2.5",
+            "central": "5",
+            "high": "10"
+          },
+          "unknowns": [],
+          "complete": true
+        },
+        "labor_cost": {
+          "known_subtotal": {
+            "low": "250.25",
+            "central": "500.5",
+            "high": "1001"
+          },
+          "unknowns": [],
+          "complete": true
+        },
+        "ai_api_cost": {
+          "known_subtotal": {
+            "low": "0.346",
+            "central": "0.609",
+            "high": "0.992"
+          },
+          "unknowns": [],
+          "complete": true
+        },
+        "other_cost": {
+          "known_subtotal": {
+            "low": "0",
+            "central": "0",
+            "high": "0"
+          },
+          "unknowns": [
+            {
+              "package_id": "feature",
+              "component": "other"
+            }
+          ],
+          "complete": false
+        },
+        "combined_cost": {
+          "known_subtotal": {
+            "low": "250.596",
+            "central": "501.109",
+            "high": "1001.992"
+          },
+          "unknowns": [
+            {
+              "package_id": "feature",
+              "component": "other"
+            }
+          ],
+          "complete": false
+        },
+        "work_packages": [
+          {
+            "id": "feature",
+            "labor_hours": {
+              "known_subtotal": {
+                "low": "2.5",
+                "central": "5",
+                "high": "10"
+              },
+              "unknowns": [],
+              "complete": true
+            },
+            "labor_cost": {
+              "known_subtotal": {
+                "low": "250.25",
+                "central": "500.5",
+                "high": "1001"
+              },
+              "unknowns": [],
+              "complete": true
+            },
+            "ai_api_cost": {
+              "known_subtotal": {
+                "low": "0.346",
+                "central": "0.609",
+                "high": "0.992"
+              },
+              "unknowns": [],
+              "complete": true
+            },
+            "other_cost": {
+              "known_subtotal": {
+                "low": "0",
+                "central": "0",
+                "high": "0"
+              },
+              "unknowns": [
+                {
+                  "package_id": "feature",
+                  "component": "other"
+                }
+              ],
+              "complete": false
+            },
+            "combined_cost": {
+              "known_subtotal": {
+                "low": "250.596",
+                "central": "501.109",
+                "high": "1001.992"
+              },
+              "unknowns": [
+                {
+                  "package_id": "feature",
+                  "component": "other"
+                }
+              ],
+              "complete": false
+            }
+          }
+        ],
+        "range_contributions": [
+          {
+            "package_id": "feature",
+            "known_cost_spread": "751.396",
+            "complete": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "missing-cache-price",
+      "input": {
+        "project": {
+          "name": "Illustrative native feature",
+          "objective": "Trace and verify a source-bound feature",
+          "deliverables": [
+            "Feature report",
+            "Verification evidence"
+          ],
+          "exclusions": [
+            "Live account tests"
+          ],
+          "assumptions": [
+            "Tools already installed"
+          ],
+          "unscoped_work": []
+        },
+        "as_of": "2026-12-07",
+        "currency": "EUR",
+        "scenario_basis": {
+          "low": "One direct routine per unit",
+          "central": "An additional alias and verification",
+          "high": "More indirection and repeated verification"
+        },
+        "labor_rates": [
+          {
+            "role": "analyst",
+            "hourly_rate": "100.1",
+            "as_of": "2026-12-01",
+            "source": "Illustrative caller rate, not market data"
+          }
+        ],
+        "model_rates": [
+          {
+            "model": "illustrative-model",
+            "per_tokens": 1000000,
+            "rates": {
+              "uncached_input": "3",
+              "cached_input": null,
+              "cache_write": "4",
+              "output": "12"
+            },
+            "as_of": "2026-12-02",
+            "source": "Illustrative caller rate card, not a provider quote"
+          }
+        ],
+        "work_packages": [
+          {
+            "id": "feature",
+            "title": "Trace feature",
+            "quantity": 2,
+            "unit": "feature",
+            "basis": {
+              "method": "pilot",
+              "description": "Illustrative pilot assumption, not a measured real application",
+              "references": [
+                "caller:pilot-1"
+              ]
+            },
+            "labor": [
+              {
+                "role": "analyst",
+                "hours_per_unit": {
+                  "low": "1.25",
+                  "central": "2.5",
+                  "high": "5"
+                }
+              }
+            ],
+            "ai": [
+              {
+                "model": "illustrative-model",
+                "tokens_per_unit": {
+                  "uncached_input": {
+                    "low": 10000,
+                    "central": 20000,
+                    "high": 30000
+                  },
+                  "cached_input": {
+                    "low": 100000,
+                    "central": 150000,
+                    "high": 200000
+                  },
+                  "cache_write": {
+                    "low": 2000,
+                    "central": 3000,
+                    "high": 4000
+                  },
+                  "output": {
+                    "low": 5000,
+                    "central": 10000,
+                    "high": 20000
+                  }
+                },
+                "billing_basis": "Per feature: all root and delegated calls, retries, repeated context; cached/read/write disjoint, output includes reasoning"
+              }
+            ],
+            "other_cost_per_unit": {
+              "low": "0.1",
+              "central": "0.2",
+              "high": "0.3"
+            }
+          }
+        ]
+      },
+      "expected_success": true,
+      "expected": {
+        "labor_hours": {
+          "known_subtotal": {
+            "low": "2.5",
+            "central": "5",
+            "high": "10"
+          },
+          "unknowns": [],
+          "complete": true
+        },
+        "labor_cost": {
+          "known_subtotal": {
+            "low": "250.25",
+            "central": "500.5",
+            "high": "1001"
+          },
+          "unknowns": [],
+          "complete": true
+        },
+        "ai_api_cost": {
+          "known_subtotal": {
+            "low": "0.196",
+            "central": "0.384",
+            "high": "0.692"
+          },
+          "unknowns": [
+            {
+              "package_id": "feature",
+              "component": "ai:illustrative-model:cached_input"
+            }
+          ],
+          "complete": false
+        },
+        "other_cost": {
+          "known_subtotal": {
+            "low": "0.2",
+            "central": "0.4",
+            "high": "0.6"
+          },
+          "unknowns": [],
+          "complete": true
+        },
+        "combined_cost": {
+          "known_subtotal": {
+            "low": "250.646",
+            "central": "501.284",
+            "high": "1002.292"
+          },
+          "unknowns": [
+            {
+              "package_id": "feature",
+              "component": "ai:illustrative-model:cached_input"
+            }
+          ],
+          "complete": false
+        },
+        "work_packages": [
+          {
+            "id": "feature",
+            "labor_hours": {
+              "known_subtotal": {
+                "low": "2.5",
+                "central": "5",
+                "high": "10"
+              },
+              "unknowns": [],
+              "complete": true
+            },
+            "labor_cost": {
+              "known_subtotal": {
+                "low": "250.25",
+                "central": "500.5",
+                "high": "1001"
+              },
+              "unknowns": [],
+              "complete": true
+            },
+            "ai_api_cost": {
+              "known_subtotal": {
+                "low": "0.196",
+                "central": "0.384",
+                "high": "0.692"
+              },
+              "unknowns": [
+                {
+                  "package_id": "feature",
+                  "component": "ai:illustrative-model:cached_input"
+                }
+              ],
+              "complete": false
+            },
+            "other_cost": {
+              "known_subtotal": {
+                "low": "0.2",
+                "central": "0.4",
+                "high": "0.6"
+              },
+              "unknowns": [],
+              "complete": true
+            },
+            "combined_cost": {
+              "known_subtotal": {
+                "low": "250.646",
+                "central": "501.284",
+                "high": "1002.292"
+              },
+              "unknowns": [
+                {
+                  "package_id": "feature",
+                  "component": "ai:illustrative-model:cached_input"
+                }
+              ],
+              "complete": false
+            }
+          }
+        ],
+        "range_contributions": [
+          {
+            "package_id": "feature",
+            "known_cost_spread": "751.646",
+            "complete": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "explicit-unknown-hourly-rate",
+      "input": {
+        "project": {
+          "name": "Illustrative native feature",
+          "objective": "Trace and verify a source-bound feature",
+          "deliverables": [
+            "Feature report",
+            "Verification evidence"
+          ],
+          "exclusions": [
+            "Live account tests"
+          ],
+          "assumptions": [
+            "Tools already installed"
+          ],
+          "unscoped_work": []
+        },
+        "as_of": "2026-12-07",
+        "currency": "EUR",
+        "scenario_basis": {
+          "low": "One direct routine per unit",
+          "central": "An additional alias and verification",
+          "high": "More indirection and repeated verification"
+        },
+        "labor_rates": [
+          {
+            "role": "analyst",
+            "hourly_rate": null,
+            "as_of": "2026-12-01",
+            "source": "Illustrative caller rate, not market data"
+          }
+        ],
+        "model_rates": [
+          {
+            "model": "illustrative-model",
+            "per_tokens": 1000000,
+            "rates": {
+              "uncached_input": "3",
+              "cached_input": "0.75",
+              "cache_write": "4",
+              "output": "12"
+            },
+            "as_of": "2026-12-02",
+            "source": "Illustrative caller rate card, not a provider quote"
+          }
+        ],
+        "work_packages": [
+          {
+            "id": "feature",
+            "title": "Trace feature",
+            "quantity": 2,
+            "unit": "feature",
+            "basis": {
+              "method": "pilot",
+              "description": "Illustrative pilot assumption, not a measured real application",
+              "references": [
+                "caller:pilot-1"
+              ]
+            },
+            "labor": [
+              {
+                "role": "analyst",
+                "hours_per_unit": {
+                  "low": "1.25",
+                  "central": "2.5",
+                  "high": "5"
+                }
+              }
+            ],
+            "ai": [
+              {
+                "model": "illustrative-model",
+                "tokens_per_unit": {
+                  "uncached_input": {
+                    "low": 10000,
+                    "central": 20000,
+                    "high": 30000
+                  },
+                  "cached_input": {
+                    "low": 100000,
+                    "central": 150000,
+                    "high": 200000
+                  },
+                  "cache_write": {
+                    "low": 2000,
+                    "central": 3000,
+                    "high": 4000
+                  },
+                  "output": {
+                    "low": 5000,
+                    "central": 10000,
+                    "high": 20000
+                  }
+                },
+                "billing_basis": "Per feature: all root and delegated calls, retries, repeated context; cached/read/write disjoint, output includes reasoning"
+              }
+            ],
+            "other_cost_per_unit": {
+              "low": "0.1",
+              "central": "0.2",
+              "high": "0.3"
+            }
+          }
+        ]
+      },
+      "expected_success": true,
+      "expected": {
+        "labor_hours": {
+          "known_subtotal": {
+            "low": "2.5",
+            "central": "5",
+            "high": "10"
+          },
+          "unknowns": [],
+          "complete": true
+        },
+        "labor_cost": {
+          "known_subtotal": {
+            "low": "0",
+            "central": "0",
+            "high": "0"
+          },
+          "unknowns": [
+            {
+              "package_id": "feature",
+              "component": "labor:analyst"
+            }
+          ],
+          "complete": false
+        },
+        "ai_api_cost": {
+          "known_subtotal": {
+            "low": "0.346",
+            "central": "0.609",
+            "high": "0.992"
+          },
+          "unknowns": [],
+          "complete": true
+        },
+        "other_cost": {
+          "known_subtotal": {
+            "low": "0.2",
+            "central": "0.4",
+            "high": "0.6"
+          },
+          "unknowns": [],
+          "complete": true
+        },
+        "combined_cost": {
+          "known_subtotal": {
+            "low": "0.546",
+            "central": "1.009",
+            "high": "1.592"
+          },
+          "unknowns": [
+            {
+              "package_id": "feature",
+              "component": "labor:analyst"
+            }
+          ],
+          "complete": false
+        },
+        "work_packages": [
+          {
+            "id": "feature",
+            "labor_hours": {
+              "known_subtotal": {
+                "low": "2.5",
+                "central": "5",
+                "high": "10"
+              },
+              "unknowns": [],
+              "complete": true
+            },
+            "labor_cost": {
+              "known_subtotal": {
+                "low": "0",
+                "central": "0",
+                "high": "0"
+              },
+              "unknowns": [
+                {
+                  "package_id": "feature",
+                  "component": "labor:analyst"
+                }
+              ],
+              "complete": false
+            },
+            "ai_api_cost": {
+              "known_subtotal": {
+                "low": "0.346",
+                "central": "0.609",
+                "high": "0.992"
+              },
+              "unknowns": [],
+              "complete": true
+            },
+            "other_cost": {
+              "known_subtotal": {
+                "low": "0.2",
+                "central": "0.4",
+                "high": "0.6"
+              },
+              "unknowns": [],
+              "complete": true
+            },
+            "combined_cost": {
+              "known_subtotal": {
+                "low": "0.546",
+                "central": "1.009",
+                "high": "1.592"
+              },
+              "unknowns": [
+                {
+                  "package_id": "feature",
+                  "component": "labor:analyst"
+                }
+              ],
+              "complete": false
+            }
+          }
+        ],
+        "range_contributions": [
+          {
+            "package_id": "feature",
+            "known_cost_spread": "1.046",
+            "complete": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "unscoped-work",
+      "input": {
+        "project": {
+          "name": "Illustrative native feature",
+          "objective": "Trace and verify a source-bound feature",
+          "deliverables": [
+            "Feature report",
+            "Verification evidence"
+          ],
+          "exclusions": [
+            "Live account tests"
+          ],
+          "assumptions": [
+            "Tools already installed"
+          ],
+          "unscoped_work": [
+            "Unknown vendor library behavior"
+          ]
+        },
+        "as_of": "2026-12-07",
+        "currency": "EUR",
+        "scenario_basis": {
+          "low": "One direct routine per unit",
+          "central": "An additional alias and verification",
+          "high": "More indirection and repeated verification"
+        },
+        "labor_rates": [
+          {
+            "role": "analyst",
+            "hourly_rate": "100.1",
+            "as_of": "2026-12-01",
+            "source": "Illustrative caller rate, not market data"
+          }
+        ],
+        "model_rates": [
+          {
+            "model": "illustrative-model",
+            "per_tokens": 1000000,
+            "rates": {
+              "uncached_input": "3",
+              "cached_input": "0.75",
+              "cache_write": "4",
+              "output": "12"
+            },
+            "as_of": "2026-12-02",
+            "source": "Illustrative caller rate card, not a provider quote"
+          }
+        ],
+        "work_packages": [
+          {
+            "id": "feature",
+            "title": "Trace feature",
+            "quantity": 2,
+            "unit": "feature",
+            "basis": {
+              "method": "pilot",
+              "description": "Illustrative pilot assumption, not a measured real application",
+              "references": [
+                "caller:pilot-1"
+              ]
+            },
+            "labor": [
+              {
+                "role": "analyst",
+                "hours_per_unit": {
+                  "low": "1.25",
+                  "central": "2.5",
+                  "high": "5"
+                }
+              }
+            ],
+            "ai": [
+              {
+                "model": "illustrative-model",
+                "tokens_per_unit": {
+                  "uncached_input": {
+                    "low": 10000,
+                    "central": 20000,
+                    "high": 30000
+                  },
+                  "cached_input": {
+                    "low": 100000,
+                    "central": 150000,
+                    "high": 200000
+                  },
+                  "cache_write": {
+                    "low": 2000,
+                    "central": 3000,
+                    "high": 4000
+                  },
+                  "output": {
+                    "low": 5000,
+                    "central": 10000,
+                    "high": 20000
+                  }
+                },
+                "billing_basis": "Per feature: all root and delegated calls, retries, repeated context; cached/read/write disjoint, output includes reasoning"
+              }
+            ],
+            "other_cost_per_unit": {
+              "low": "0.1",
+              "central": "0.2",
+              "high": "0.3"
+            }
+          }
+        ]
+      },
+      "expected_success": true,
+      "expected": {
+        "labor_hours": {
+          "known_subtotal": {
+            "low": "2.5",
+            "central": "5",
+            "high": "10"
+          },
+          "unknowns": [],
+          "complete": true
+        },
+        "labor_cost": {
+          "known_subtotal": {
+            "low": "250.25",
+            "central": "500.5",
+            "high": "1001"
+          },
+          "unknowns": [],
+          "complete": true
+        },
+        "ai_api_cost": {
+          "known_subtotal": {
+            "low": "0.346",
+            "central": "0.609",
+            "high": "0.992"
+          },
+          "unknowns": [],
+          "complete": true
+        },
+        "other_cost": {
+          "known_subtotal": {
+            "low": "0.2",
+            "central": "0.4",
+            "high": "0.6"
+          },
+          "unknowns": [],
+          "complete": true
+        },
+        "combined_cost": {
+          "known_subtotal": {
+            "low": "250.796",
+            "central": "501.509",
+            "high": "1002.592"
+          },
+          "unknowns": [
+            {
+              "package_id": null,
+              "component": "unscoped-work"
+            }
+          ],
+          "complete": false
+        },
+        "work_packages": [
+          {
+            "id": "feature",
+            "labor_hours": {
+              "known_subtotal": {
+                "low": "2.5",
+                "central": "5",
+                "high": "10"
+              },
+              "unknowns": [],
+              "complete": true
+            },
+            "labor_cost": {
+              "known_subtotal": {
+                "low": "250.25",
+                "central": "500.5",
+                "high": "1001"
+              },
+              "unknowns": [],
+              "complete": true
+            },
+            "ai_api_cost": {
+              "known_subtotal": {
+                "low": "0.346",
+                "central": "0.609",
+                "high": "0.992"
+              },
+              "unknowns": [],
+              "complete": true
+            },
+            "other_cost": {
+              "known_subtotal": {
+                "low": "0.2",
+                "central": "0.4",
+                "high": "0.6"
+              },
+              "unknowns": [],
+              "complete": true
+            },
+            "combined_cost": {
+              "known_subtotal": {
+                "low": "250.796",
+                "central": "501.509",
+                "high": "1002.592"
+              },
+              "unknowns": [],
+              "complete": true
+            }
+          }
+        ],
+        "range_contributions": [
+          {
+            "package_id": "feature",
+            "known_cost_spread": "751.796",
+            "complete": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "explicit-no-work-cost",
+      "input": {
+        "project": {
+          "name": "Illustrative native feature",
+          "objective": "Trace and verify a source-bound feature",
+          "deliverables": [
+            "Feature report",
+            "Verification evidence"
+          ],
+          "exclusions": [
+            "Live account tests"
+          ],
+          "assumptions": [
+            "Tools already installed"
+          ],
+          "unscoped_work": []
+        },
+        "as_of": "2026-12-07",
+        "currency": "EUR",
+        "scenario_basis": {
+          "low": "One direct routine per unit",
+          "central": "An additional alias and verification",
+          "high": "More indirection and repeated verification"
+        },
+        "labor_rates": [],
+        "model_rates": [],
+        "work_packages": [
+          {
+            "id": "feature",
+            "title": "Trace feature",
+            "quantity": 2,
+            "unit": "feature",
+            "basis": {
+              "method": "pilot",
+              "description": "Illustrative pilot assumption, not a measured real application",
+              "references": [
+                "caller:pilot-1"
+              ]
+            },
+            "labor": [],
+            "ai": [],
+            "other_cost_per_unit": {
+              "low": "0",
+              "central": "0",
+              "high": "0"
+            }
+          }
+        ]
+      },
+      "expected_success": true,
+      "expected": {
+        "labor_hours": {
+          "known_subtotal": {
+            "low": "0",
+            "central": "0",
+            "high": "0"
+          },
+          "unknowns": [],
+          "complete": true
+        },
+        "labor_cost": {
+          "known_subtotal": {
+            "low": "0",
+            "central": "0",
+            "high": "0"
+          },
+          "unknowns": [],
+          "complete": true
+        },
+        "ai_api_cost": {
+          "known_subtotal": {
+            "low": "0",
+            "central": "0",
+            "high": "0"
+          },
+          "unknowns": [],
+          "complete": true
+        },
+        "other_cost": {
+          "known_subtotal": {
+            "low": "0",
+            "central": "0",
+            "high": "0"
+          },
+          "unknowns": [],
+          "complete": true
+        },
+        "combined_cost": {
+          "known_subtotal": {
+            "low": "0",
+            "central": "0",
+            "high": "0"
+          },
+          "unknowns": [],
+          "complete": true
+        },
+        "work_packages": [
+          {
+            "id": "feature",
+            "labor_hours": {
+              "known_subtotal": {
+                "low": "0",
+                "central": "0",
+                "high": "0"
+              },
+              "unknowns": [],
+              "complete": true
+            },
+            "labor_cost": {
+              "known_subtotal": {
+                "low": "0",
+                "central": "0",
+                "high": "0"
+              },
+              "unknowns": [],
+              "complete": true
+            },
+            "ai_api_cost": {
+              "known_subtotal": {
+                "low": "0",
+                "central": "0",
+                "high": "0"
+              },
+              "unknowns": [],
+              "complete": true
+            },
+            "other_cost": {
+              "known_subtotal": {
+                "low": "0",
+                "central": "0",
+                "high": "0"
+              },
+              "unknowns": [],
+              "complete": true
+            },
+            "combined_cost": {
+              "known_subtotal": {
+                "low": "0",
+                "central": "0",
+                "high": "0"
+              },
+              "unknowns": [],
+              "complete": true
+            }
+          }
+        ],
+        "range_contributions": [
+          {
+            "package_id": "feature",
+            "known_cost_spread": "0",
+            "complete": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "zero-usage-needs-no-price",
+      "input": {
+        "project": {
+          "name": "Illustrative native feature",
+          "objective": "Trace and verify a source-bound feature",
+          "deliverables": [
+            "Feature report",
+            "Verification evidence"
+          ],
+          "exclusions": [
+            "Live account tests"
+          ],
+          "assumptions": [
+            "Tools already installed"
+          ],
+          "unscoped_work": []
+        },
+        "as_of": "2026-12-07",
+        "currency": "EUR",
+        "scenario_basis": {
+          "low": "One direct routine per unit",
+          "central": "An additional alias and verification",
+          "high": "More indirection and repeated verification"
+        },
+        "labor_rates": [],
+        "model_rates": [],
+        "work_packages": [
+          {
+            "id": "feature",
+            "title": "Trace feature",
+            "quantity": 2,
+            "unit": "feature",
+            "basis": {
+              "method": "pilot",
+              "description": "Illustrative pilot assumption, not a measured real application",
+              "references": [
+                "caller:pilot-1"
+              ]
+            },
+            "labor": [
+              {
+                "role": "analyst",
+                "hours_per_unit": {
+                  "low": "0",
+                  "central": "0",
+                  "high": "0"
+                }
+              }
+            ],
+            "ai": [
+              {
+                "model": "illustrative-model",
+                "tokens_per_unit": {
+                  "uncached_input": {
+                    "low": 0,
+                    "central": 0,
+                    "high": 0
+                  },
+                  "cached_input": {
+                    "low": 0,
+                    "central": 0,
+                    "high": 0
+                  },
+                  "cache_write": {
+                    "low": 0,
+                    "central": 0,
+                    "high": 0
+                  },
+                  "output": {
+                    "low": 0,
+                    "central": 0,
+                    "high": 0
+                  }
+                },
+                "billing_basis": "Per feature: all root and delegated calls, retries, repeated context; cached/read/write disjoint, output includes reasoning"
+              }
+            ],
+            "other_cost_per_unit": {
+              "low": "0",
+              "central": "0",
+              "high": "0"
+            }
+          }
+        ]
+      },
+      "expected_success": true,
+      "expected": {
+        "labor_hours": {
+          "known_subtotal": {
+            "low": "0",
+            "central": "0",
+            "high": "0"
+          },
+          "unknowns": [],
+          "complete": true
+        },
+        "labor_cost": {
+          "known_subtotal": {
+            "low": "0",
+            "central": "0",
+            "high": "0"
+          },
+          "unknowns": [],
+          "complete": true
+        },
+        "ai_api_cost": {
+          "known_subtotal": {
+            "low": "0",
+            "central": "0",
+            "high": "0"
+          },
+          "unknowns": [],
+          "complete": true
+        },
+        "other_cost": {
+          "known_subtotal": {
+            "low": "0",
+            "central": "0",
+            "high": "0"
+          },
+          "unknowns": [],
+          "complete": true
+        },
+        "combined_cost": {
+          "known_subtotal": {
+            "low": "0",
+            "central": "0",
+            "high": "0"
+          },
+          "unknowns": [],
+          "complete": true
+        },
+        "work_packages": [
+          {
+            "id": "feature",
+            "labor_hours": {
+              "known_subtotal": {
+                "low": "0",
+                "central": "0",
+                "high": "0"
+              },
+              "unknowns": [],
+              "complete": true
+            },
+            "labor_cost": {
+              "known_subtotal": {
+                "low": "0",
+                "central": "0",
+                "high": "0"
+              },
+              "unknowns": [],
+              "complete": true
+            },
+            "ai_api_cost": {
+              "known_subtotal": {
+                "low": "0",
+                "central": "0",
+                "high": "0"
+              },
+              "unknowns": [],
+              "complete": true
+            },
+            "other_cost": {
+              "known_subtotal": {
+                "low": "0",
+                "central": "0",
+                "high": "0"
+              },
+              "unknowns": [],
+              "complete": true
+            },
+            "combined_cost": {
+              "known_subtotal": {
+                "low": "0",
+                "central": "0",
+                "high": "0"
+              },
+              "unknowns": [],
+              "complete": true
+            }
+          }
+        ],
+        "range_contributions": [
+          {
+            "package_id": "feature",
+            "known_cost_spread": "0",
+            "complete": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "explicit-zero-rates",
+      "input": {
+        "project": {
+          "name": "Illustrative native feature",
+          "objective": "Trace and verify a source-bound feature",
+          "deliverables": [
+            "Feature report",
+            "Verification evidence"
+          ],
+          "exclusions": [
+            "Live account tests"
+          ],
+          "assumptions": [
+            "Tools already installed"
+          ],
+          "unscoped_work": []
+        },
+        "as_of": "2026-12-07",
+        "currency": "EUR",
+        "scenario_basis": {
+          "low": "One direct routine per unit",
+          "central": "An additional alias and verification",
+          "high": "More indirection and repeated verification"
+        },
+        "labor_rates": [
+          {
+            "role": "analyst",
+            "hourly_rate": "0",
+            "as_of": "2026-12-01",
+            "source": "Illustrative caller rate, not market data"
+          }
+        ],
+        "model_rates": [
+          {
+            "model": "illustrative-model",
+            "per_tokens": 1000000,
+            "rates": {
+              "uncached_input": "0",
+              "cached_input": "0",
+              "cache_write": "0",
+              "output": "0"
+            },
+            "as_of": "2026-12-02",
+            "source": "Illustrative caller rate card, not a provider quote"
+          }
+        ],
+        "work_packages": [
+          {
+            "id": "feature",
+            "title": "Trace feature",
+            "quantity": 2,
+            "unit": "feature",
+            "basis": {
+              "method": "pilot",
+              "description": "Illustrative pilot assumption, not a measured real application",
+              "references": [
+                "caller:pilot-1"
+              ]
+            },
+            "labor": [
+              {
+                "role": "analyst",
+                "hours_per_unit": {
+                  "low": "1.25",
+                  "central": "2.5",
+                  "high": "5"
+                }
+              }
+            ],
+            "ai": [
+              {
+                "model": "illustrative-model",
+                "tokens_per_unit": {
+                  "uncached_input": {
+                    "low": 10000,
+                    "central": 20000,
+                    "high": 30000
+                  },
+                  "cached_input": {
+                    "low": 100000,
+                    "central": 150000,
+                    "high": 200000
+                  },
+                  "cache_write": {
+                    "low": 2000,
+                    "central": 3000,
+                    "high": 4000
+                  },
+                  "output": {
+                    "low": 5000,
+                    "central": 10000,
+                    "high": 20000
+                  }
+                },
+                "billing_basis": "Per feature: all root and delegated calls, retries, repeated context; cached/read/write disjoint, output includes reasoning"
+              }
+            ],
+            "other_cost_per_unit": {
+              "low": "0.1",
+              "central": "0.2",
+              "high": "0.3"
+            }
+          }
+        ]
+      },
+      "expected_success": true,
+      "expected": {
+        "labor_hours": {
+          "known_subtotal": {
+            "low": "2.5",
+            "central": "5",
+            "high": "10"
+          },
+          "unknowns": [],
+          "complete": true
+        },
+        "labor_cost": {
+          "known_subtotal": {
+            "low": "0",
+            "central": "0",
+            "high": "0"
+          },
+          "unknowns": [],
+          "complete": true
+        },
+        "ai_api_cost": {
+          "known_subtotal": {
+            "low": "0",
+            "central": "0",
+            "high": "0"
+          },
+          "unknowns": [],
+          "complete": true
+        },
+        "other_cost": {
+          "known_subtotal": {
+            "low": "0.2",
+            "central": "0.4",
+            "high": "0.6"
+          },
+          "unknowns": [],
+          "complete": true
+        },
+        "combined_cost": {
+          "known_subtotal": {
+            "low": "0.2",
+            "central": "0.4",
+            "high": "0.6"
+          },
+          "unknowns": [],
+          "complete": true
+        },
+        "work_packages": [
+          {
+            "id": "feature",
+            "labor_hours": {
+              "known_subtotal": {
+                "low": "2.5",
+                "central": "5",
+                "high": "10"
+              },
+              "unknowns": [],
+              "complete": true
+            },
+            "labor_cost": {
+              "known_subtotal": {
+                "low": "0",
+                "central": "0",
+                "high": "0"
+              },
+              "unknowns": [],
+              "complete": true
+            },
+            "ai_api_cost": {
+              "known_subtotal": {
+                "low": "0",
+                "central": "0",
+                "high": "0"
+              },
+              "unknowns": [],
+              "complete": true
+            },
+            "other_cost": {
+              "known_subtotal": {
+                "low": "0.2",
+                "central": "0.4",
+                "high": "0.6"
+              },
+              "unknowns": [],
+              "complete": true
+            },
+            "combined_cost": {
+              "known_subtotal": {
+                "low": "0.2",
+                "central": "0.4",
+                "high": "0.6"
+              },
+              "unknowns": [],
+              "complete": true
+            }
+          }
+        ],
+        "range_contributions": [
+          {
+            "package_id": "feature",
+            "known_cost_spread": "0.4",
+            "complete": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "exact-subcent-arithmetic",
+      "input": {
+        "project": {
+          "name": "Illustrative native feature",
+          "objective": "Trace and verify a source-bound feature",
+          "deliverables": [
+            "Feature report",
+            "Verification evidence"
+          ],
+          "exclusions": [
+            "Live account tests"
+          ],
+          "assumptions": [
+            "Tools already installed"
+          ],
+          "unscoped_work": []
+        },
+        "as_of": "2026-12-07",
+        "currency": "EUR",
+        "scenario_basis": {
+          "low": "One direct routine per unit",
+          "central": "An additional alias and verification",
+          "high": "More indirection and repeated verification"
+        },
+        "labor_rates": [
+          {
+            "role": "analyst",
+            "hourly_rate": "0.000000001",
+            "as_of": "2026-12-01",
+            "source": "Illustrative caller rate, not market data"
+          }
+        ],
+        "model_rates": [
+          {
+            "model": "illustrative-model",
+            "per_tokens": 1000000,
+            "rates": {
+              "uncached_input": "0.000000001",
+              "cached_input": "0.000000001",
+              "cache_write": "0.000000001",
+              "output": "0.000000001"
+            },
+            "as_of": "2026-12-02",
+            "source": "Illustrative caller rate card, not a provider quote"
+          }
+        ],
+        "work_packages": [
+          {
+            "id": "feature",
+            "title": "Trace feature",
+            "quantity": 1,
+            "unit": "feature",
+            "basis": {
+              "method": "pilot",
+              "description": "Illustrative pilot assumption, not a measured real application",
+              "references": [
+                "caller:pilot-1"
+              ]
+            },
+            "labor": [
+              {
+                "role": "analyst",
+                "hours_per_unit": {
+                  "low": "0.000000001",
+                  "central": "0.000000001",
+                  "high": "0.000000001"
+                }
+              }
+            ],
+            "ai": [
+              {
+                "model": "illustrative-model",
+                "tokens_per_unit": {
+                  "uncached_input": {
+                    "low": 1,
+                    "central": 1,
+                    "high": 1
+                  },
+                  "cached_input": {
+                    "low": 1,
+                    "central": 1,
+                    "high": 1
+                  },
+                  "cache_write": {
+                    "low": 1,
+                    "central": 1,
+                    "high": 1
+                  },
+                  "output": {
+                    "low": 1,
+                    "central": 1,
+                    "high": 1
+                  }
+                },
+                "billing_basis": "Per feature: all root and delegated calls, retries, repeated context; cached/read/write disjoint, output includes reasoning"
+              }
+            ],
+            "other_cost_per_unit": {
+              "low": "0.000000001",
+              "central": "0.000000001",
+              "high": "0.000000001"
+            }
+          }
+        ]
+      },
+      "expected_success": true,
+      "expected": {
+        "labor_hours": {
+          "known_subtotal": {
+            "low": "0.000000001",
+            "central": "0.000000001",
+            "high": "0.000000001"
+          },
+          "unknowns": [],
+          "complete": true
+        },
+        "labor_cost": {
+          "known_subtotal": {
+            "low": "0.000000000000000001",
+            "central": "0.000000000000000001",
+            "high": "0.000000000000000001"
+          },
+          "unknowns": [],
+          "complete": true
+        },
+        "ai_api_cost": {
+          "known_subtotal": {
+            "low": "0.000000000000004",
+            "central": "0.000000000000004",
+            "high": "0.000000000000004"
+          },
+          "unknowns": [],
+          "complete": true
+        },
+        "other_cost": {
+          "known_subtotal": {
+            "low": "0.000000001",
+            "central": "0.000000001",
+            "high": "0.000000001"
+          },
+          "unknowns": [],
+          "complete": true
+        },
+        "combined_cost": {
+          "known_subtotal": {
+            "low": "0.000000001000004001",
+            "central": "0.000000001000004001",
+            "high": "0.000000001000004001"
+          },
+          "unknowns": [],
+          "complete": true
+        },
+        "work_packages": [
+          {
+            "id": "feature",
+            "labor_hours": {
+              "known_subtotal": {
+                "low": "0.000000001",
+                "central": "0.000000001",
+                "high": "0.000000001"
+              },
+              "unknowns": [],
+              "complete": true
+            },
+            "labor_cost": {
+              "known_subtotal": {
+                "low": "0.000000000000000001",
+                "central": "0.000000000000000001",
+                "high": "0.000000000000000001"
+              },
+              "unknowns": [],
+              "complete": true
+            },
+            "ai_api_cost": {
+              "known_subtotal": {
+                "low": "0.000000000000004",
+                "central": "0.000000000000004",
+                "high": "0.000000000000004"
+              },
+              "unknowns": [],
+              "complete": true
+            },
+            "other_cost": {
+              "known_subtotal": {
+                "low": "0.000000001",
+                "central": "0.000000001",
+                "high": "0.000000001"
+              },
+              "unknowns": [],
+              "complete": true
+            },
+            "combined_cost": {
+              "known_subtotal": {
+                "low": "0.000000001000004001",
+                "central": "0.000000001000004001",
+                "high": "0.000000001000004001"
+              },
+              "unknowns": [],
+              "complete": true
+            }
+          }
+        ],
+        "range_contributions": [
+          {
+            "package_id": "feature",
+            "known_cost_spread": "0",
+            "complete": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "large-exact-values",
+      "input": {
+        "project": {
+          "name": "Illustrative native feature",
+          "objective": "Trace and verify a source-bound feature",
+          "deliverables": [
+            "Feature report",
+            "Verification evidence"
+          ],
+          "exclusions": [
+            "Live account tests"
+          ],
+          "assumptions": [
+            "Tools already installed"
+          ],
+          "unscoped_work": []
+        },
+        "as_of": "2026-12-07",
+        "currency": "EUR",
+        "scenario_basis": {
+          "low": "One direct routine per unit",
+          "central": "An additional alias and verification",
+          "high": "More indirection and repeated verification"
+        },
+        "labor_rates": [
+          {
+            "role": "analyst",
+            "hourly_rate": "999999999999999999.999999999",
+            "as_of": "2026-12-01",
+            "source": "Illustrative caller rate, not market data"
+          }
+        ],
+        "model_rates": [
+          {
+            "model": "illustrative-model",
+            "per_tokens": 1000000,
+            "rates": {
+              "uncached_input": "999999999999999999.999999999",
+              "cached_input": "999999999999999999.999999999",
+              "cache_write": "999999999999999999.999999999",
+              "output": "999999999999999999.999999999"
+            },
+            "as_of": "2026-12-02",
+            "source": "Illustrative caller rate card, not a provider quote"
+          }
+        ],
+        "work_packages": [
+          {
+            "id": "feature",
+            "title": "Trace feature",
+            "quantity": 9007199254740991,
+            "unit": "feature",
+            "basis": {
+              "method": "pilot",
+              "description": "Illustrative pilot assumption, not a measured real application",
+              "references": [
+                "caller:pilot-1"
+              ]
+            },
+            "labor": [
+              {
+                "role": "analyst",
+                "hours_per_unit": {
+                  "low": "999999999999999999.999999999",
+                  "central": "999999999999999999.999999999",
+                  "high": "999999999999999999.999999999"
+                }
+              }
+            ],
+            "ai": [
+              {
+                "model": "illustrative-model",
+                "tokens_per_unit": {
+                  "uncached_input": {
+                    "low": 9007199254740991,
+                    "central": 9007199254740991,
+                    "high": 9007199254740991
+                  },
+                  "cached_input": {
+                    "low": 9007199254740991,
+                    "central": 9007199254740991,
+                    "high": 9007199254740991
+                  },
+                  "cache_write": {
+                    "low": 9007199254740991,
+                    "central": 9007199254740991,
+                    "high": 9007199254740991
+                  },
+                  "output": {
+                    "low": 9007199254740991,
+                    "central": 9007199254740991,
+                    "high": 9007199254740991
+                  }
+                },
+                "billing_basis": "Per feature: all root and delegated calls, retries, repeated context; cached/read/write disjoint, output includes reasoning"
+              }
+            ],
+            "other_cost_per_unit": {
+              "low": "0.1",
+              "central": "0.2",
+              "high": "0.3"
+            }
+          }
+        ]
+      },
+      "expected_success": true,
+      "expected": {
+        "labor_hours": {
+          "known_subtotal": {
+            "low": "9007199254740990999999999990992800.745259009",
+            "central": "9007199254740990999999999990992800.745259009",
+            "high": "9007199254740990999999999990992800.745259009"
+          },
+          "unknowns": [],
+          "complete": true
+        },
+        "labor_cost": {
+          "known_subtotal": {
+            "low": "9007199254740990999999999981985601490518018000000000.009007199254740991",
+            "central": "9007199254740990999999999981985601490518018000000000.009007199254740991",
+            "high": "9007199254740990999999999981985601490518018000000000.009007199254740991"
+          },
+          "unknowns": [],
+          "complete": true
+        },
+        "ai_api_cost": {
+          "known_subtotal": {
+            "low": "324518553658426654725561982323805446341573345.274438017351676",
+            "central": "324518553658426654725561982323805446341573345.274438017351676",
+            "high": "324518553658426654725561982323805446341573345.274438017351676"
+          },
+          "unknowns": [],
+          "complete": true
+        },
+        "other_cost": {
+          "known_subtotal": {
+            "low": "900719925474099.1",
+            "central": "1801439850948198.2",
+            "high": "2702159776422297.3"
+          },
+          "unknowns": [],
+          "complete": true
+        },
+        "combined_cost": {
+          "known_subtotal": {
+            "low": "9007199579259544658426654707547583815224184267047444.383445216606416991",
+            "central": "9007199579259544658426654707547583816124904192521543.483445216606416991",
+            "high": "9007199579259544658426654707547583817025624117995642.583445216606416991"
+          },
+          "unknowns": [],
+          "complete": true
+        },
+        "work_packages": [
+          {
+            "id": "feature",
+            "labor_hours": {
+              "known_subtotal": {
+                "low": "9007199254740990999999999990992800.745259009",
+                "central": "9007199254740990999999999990992800.745259009",
+                "high": "9007199254740990999999999990992800.745259009"
+              },
+              "unknowns": [],
+              "complete": true
+            },
+            "labor_cost": {
+              "known_subtotal": {
+                "low": "9007199254740990999999999981985601490518018000000000.009007199254740991",
+                "central": "9007199254740990999999999981985601490518018000000000.009007199254740991",
+                "high": "9007199254740990999999999981985601490518018000000000.009007199254740991"
+              },
+              "unknowns": [],
+              "complete": true
+            },
+            "ai_api_cost": {
+              "known_subtotal": {
+                "low": "324518553658426654725561982323805446341573345.274438017351676",
+                "central": "324518553658426654725561982323805446341573345.274438017351676",
+                "high": "324518553658426654725561982323805446341573345.274438017351676"
+              },
+              "unknowns": [],
+              "complete": true
+            },
+            "other_cost": {
+              "known_subtotal": {
+                "low": "900719925474099.1",
+                "central": "1801439850948198.2",
+                "high": "2702159776422297.3"
+              },
+              "unknowns": [],
+              "complete": true
+            },
+            "combined_cost": {
+              "known_subtotal": {
+                "low": "9007199579259544658426654707547583815224184267047444.383445216606416991",
+                "central": "9007199579259544658426654707547583816124904192521543.483445216606416991",
+                "high": "9007199579259544658426654707547583817025624117995642.583445216606416991"
+              },
+              "unknowns": [],
+              "complete": true
+            }
+          }
+        ],
+        "range_contributions": [
+          {
+            "package_id": "feature",
+            "known_cost_spread": "1801439850948198.2",
+            "complete": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "quantity-and-contributions",
+      "input": {
+        "project": {
+          "name": "Illustrative native feature",
+          "objective": "Trace and verify a source-bound feature",
+          "deliverables": [
+            "Feature report",
+            "Verification evidence"
+          ],
+          "exclusions": [
+            "Live account tests"
+          ],
+          "assumptions": [
+            "Tools already installed"
+          ],
+          "unscoped_work": []
+        },
+        "as_of": "2026-12-07",
+        "currency": "EUR",
+        "scenario_basis": {
+          "low": "One direct routine per unit",
+          "central": "An additional alias and verification",
+          "high": "More indirection and repeated verification"
+        },
+        "labor_rates": [
+          {
+            "role": "analyst",
+            "hourly_rate": "100.1",
+            "as_of": "2026-12-01",
+            "source": "Illustrative caller rate, not market data"
+          }
+        ],
+        "model_rates": [
+          {
+            "model": "illustrative-model",
+            "per_tokens": 1000000,
+            "rates": {
+              "uncached_input": "3",
+              "cached_input": "0.75",
+              "cache_write": "4",
+              "output": "12"
+            },
+            "as_of": "2026-12-02",
+            "source": "Illustrative caller rate card, not a provider quote"
+          }
+        ],
+        "work_packages": [
+          {
+            "id": "feature",
+            "title": "Trace feature",
+            "quantity": 2,
+            "unit": "feature",
+            "basis": {
+              "method": "pilot",
+              "description": "Illustrative pilot assumption, not a measured real application",
+              "references": [
+                "caller:pilot-1"
+              ]
+            },
+            "labor": [
+              {
+                "role": "analyst",
+                "hours_per_unit": {
+                  "low": "1.25",
+                  "central": "2.5",
+                  "high": "5"
+                }
+              }
+            ],
+            "ai": [
+              {
+                "model": "illustrative-model",
+                "tokens_per_unit": {
+                  "uncached_input": {
+                    "low": 10000,
+                    "central": 20000,
+                    "high": 30000
+                  },
+                  "cached_input": {
+                    "low": 100000,
+                    "central": 150000,
+                    "high": 200000
+                  },
+                  "cache_write": {
+                    "low": 2000,
+                    "central": 3000,
+                    "high": 4000
+                  },
+                  "output": {
+                    "low": 5000,
+                    "central": 10000,
+                    "high": 20000
+                  }
+                },
+                "billing_basis": "Per feature: all root and delegated calls, retries, repeated context; cached/read/write disjoint, output includes reasoning"
+              }
+            ],
+            "other_cost_per_unit": {
+              "low": "0.1",
+              "central": "0.2",
+              "high": "0.3"
+            }
+          },
+          {
+            "id": "verification",
+            "title": "Independent verification",
+            "quantity": 3,
+            "unit": "feature",
+            "basis": {
+              "method": "pilot",
+              "description": "Illustrative pilot assumption, not a measured real application",
+              "references": [
+                "caller:pilot-1"
+              ]
+            },
+            "labor": [
+              {
+                "role": "analyst",
+                "hours_per_unit": {
+                  "low": "1.25",
+                  "central": "2.5",
+                  "high": "5"
+                }
+              }
+            ],
+            "ai": [
+              {
+                "model": "illustrative-model",
+                "tokens_per_unit": {
+                  "uncached_input": {
+                    "low": 10000,
+                    "central": 20000,
+                    "high": 30000
+                  },
+                  "cached_input": {
+                    "low": 100000,
+                    "central": 150000,
+                    "high": 200000
+                  },
+                  "cache_write": {
+                    "low": 2000,
+                    "central": 3000,
+                    "high": 4000
+                  },
+                  "output": {
+                    "low": 5000,
+                    "central": 10000,
+                    "high": 20000
+                  }
+                },
+                "billing_basis": "Per feature: all root and delegated calls, retries, repeated context; cached/read/write disjoint, output includes reasoning"
+              }
+            ],
+            "other_cost_per_unit": {
+              "low": "0.1",
+              "central": "0.2",
+              "high": "0.3"
+            }
+          }
+        ]
+      },
+      "expected_success": true,
+      "expected": {
+        "labor_hours": {
+          "known_subtotal": {
+            "low": "6.25",
+            "central": "12.5",
+            "high": "25"
+          },
+          "unknowns": [],
+          "complete": true
+        },
+        "labor_cost": {
+          "known_subtotal": {
+            "low": "625.625",
+            "central": "1251.25",
+            "high": "2502.5"
+          },
+          "unknowns": [],
+          "complete": true
+        },
+        "ai_api_cost": {
+          "known_subtotal": {
+            "low": "0.865",
+            "central": "1.5225",
+            "high": "2.48"
+          },
+          "unknowns": [],
+          "complete": true
+        },
+        "other_cost": {
+          "known_subtotal": {
+            "low": "0.5",
+            "central": "1",
+            "high": "1.5"
+          },
+          "unknowns": [],
+          "complete": true
+        },
+        "combined_cost": {
+          "known_subtotal": {
+            "low": "626.99",
+            "central": "1253.7725",
+            "high": "2506.48"
+          },
+          "unknowns": [],
+          "complete": true
+        },
+        "work_packages": [
+          {
+            "id": "feature",
+            "labor_hours": {
+              "known_subtotal": {
+                "low": "2.5",
+                "central": "5",
+                "high": "10"
+              },
+              "unknowns": [],
+              "complete": true
+            },
+            "labor_cost": {
+              "known_subtotal": {
+                "low": "250.25",
+                "central": "500.5",
+                "high": "1001"
+              },
+              "unknowns": [],
+              "complete": true
+            },
+            "ai_api_cost": {
+              "known_subtotal": {
+                "low": "0.346",
+                "central": "0.609",
+                "high": "0.992"
+              },
+              "unknowns": [],
+              "complete": true
+            },
+            "other_cost": {
+              "known_subtotal": {
+                "low": "0.2",
+                "central": "0.4",
+                "high": "0.6"
+              },
+              "unknowns": [],
+              "complete": true
+            },
+            "combined_cost": {
+              "known_subtotal": {
+                "low": "250.796",
+                "central": "501.509",
+                "high": "1002.592"
+              },
+              "unknowns": [],
+              "complete": true
+            }
+          },
+          {
+            "id": "verification",
+            "labor_hours": {
+              "known_subtotal": {
+                "low": "3.75",
+                "central": "7.5",
+                "high": "15"
+              },
+              "unknowns": [],
+              "complete": true
+            },
+            "labor_cost": {
+              "known_subtotal": {
+                "low": "375.375",
+                "central": "750.75",
+                "high": "1501.5"
+              },
+              "unknowns": [],
+              "complete": true
+            },
+            "ai_api_cost": {
+              "known_subtotal": {
+                "low": "0.519",
+                "central": "0.9135",
+                "high": "1.488"
+              },
+              "unknowns": [],
+              "complete": true
+            },
+            "other_cost": {
+              "known_subtotal": {
+                "low": "0.3",
+                "central": "0.6",
+                "high": "0.9"
+              },
+              "unknowns": [],
+              "complete": true
+            },
+            "combined_cost": {
+              "known_subtotal": {
+                "low": "376.194",
+                "central": "752.2635",
+                "high": "1503.888"
+              },
+              "unknowns": [],
+              "complete": true
+            }
+          }
+        ],
+        "range_contributions": [
+          {
+            "package_id": "verification",
+            "known_cost_spread": "1127.694",
+            "complete": true
+          },
+          {
+            "package_id": "feature",
+            "known_cost_spread": "751.796",
+            "complete": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "preserve-caller-identity",
+      "input": {
+        "project": {
+          "name": "  Project Δ  ",
+          "objective": "Trace and verify a source-bound feature",
+          "deliverables": [
+            "Feature report",
+            "Verification evidence"
+          ],
+          "exclusions": [
+            "Live account tests"
+          ],
+          "assumptions": [
+            "Tools already installed"
+          ],
+          "unscoped_work": []
+        },
+        "as_of": "2026-12-07",
+        "currency": "EUR",
+        "scenario_basis": {
+          "low": "One direct routine per unit",
+          "central": "An additional alias and verification",
+          "high": "More indirection and repeated verification"
+        },
+        "labor_rates": [
+          {
+            "role": " analyst ",
+            "hourly_rate": "100.1",
+            "as_of": "2026-12-01",
+            "source": "Illustrative caller rate, not market data"
+          }
+        ],
+        "model_rates": [
+          {
+            "model": "illustrative-model",
+            "per_tokens": 1000000,
+            "rates": {
+              "uncached_input": "3",
+              "cached_input": "0.75",
+              "cache_write": "4",
+              "output": "12"
+            },
+            "as_of": "2026-12-02",
+            "source": " https://example.invalid/rate?token=caller-text "
+          }
+        ],
+        "work_packages": [
+          {
+            "id": "feature",
+            "title": "Trace feature",
+            "quantity": 2,
+            "unit": "feature",
+            "basis": {
+              "method": "pilot",
+              "description": "Illustrative pilot assumption, not a measured real application",
+              "references": [
+                "caller:ß"
+              ]
+            },
+            "labor": [
+              {
+                "role": " analyst ",
+                "hours_per_unit": {
+                  "low": "1.25",
+                  "central": "2.5",
+                  "high": "5"
+                }
+              }
+            ],
+            "ai": [
+              {
+                "model": "illustrative-model",
+                "tokens_per_unit": {
+                  "uncached_input": {
+                    "low": 10000,
+                    "central": 20000,
+                    "high": 30000
+                  },
+                  "cached_input": {
+                    "low": 100000,
+                    "central": 150000,
+                    "high": 200000
+                  },
+                  "cache_write": {
+                    "low": 2000,
+                    "central": 3000,
+                    "high": 4000
+                  },
+                  "output": {
+                    "low": 5000,
+                    "central": 10000,
+                    "high": 20000
+                  }
+                },
+                "billing_basis": "Per feature: all root and delegated calls, retries, repeated context; cached/read/write disjoint, output includes reasoning"
+              }
+            ],
+            "other_cost_per_unit": {
+              "low": "0.1",
+              "central": "0.2",
+              "high": "0.3"
+            }
+          }
+        ]
+      },
+      "expected_success": true,
+      "expected": {
+        "labor_hours": {
+          "known_subtotal": {
+            "low": "2.5",
+            "central": "5",
+            "high": "10"
+          },
+          "unknowns": [],
+          "complete": true
+        },
+        "labor_cost": {
+          "known_subtotal": {
+            "low": "250.25",
+            "central": "500.5",
+            "high": "1001"
+          },
+          "unknowns": [],
+          "complete": true
+        },
+        "ai_api_cost": {
+          "known_subtotal": {
+            "low": "0.346",
+            "central": "0.609",
+            "high": "0.992"
+          },
+          "unknowns": [],
+          "complete": true
+        },
+        "other_cost": {
+          "known_subtotal": {
+            "low": "0.2",
+            "central": "0.4",
+            "high": "0.6"
+          },
+          "unknowns": [],
+          "complete": true
+        },
+        "combined_cost": {
+          "known_subtotal": {
+            "low": "250.796",
+            "central": "501.509",
+            "high": "1002.592"
+          },
+          "unknowns": [],
+          "complete": true
+        },
+        "work_packages": [
+          {
+            "id": "feature",
+            "labor_hours": {
+              "known_subtotal": {
+                "low": "2.5",
+                "central": "5",
+                "high": "10"
+              },
+              "unknowns": [],
+              "complete": true
+            },
+            "labor_cost": {
+              "known_subtotal": {
+                "low": "250.25",
+                "central": "500.5",
+                "high": "1001"
+              },
+              "unknowns": [],
+              "complete": true
+            },
+            "ai_api_cost": {
+              "known_subtotal": {
+                "low": "0.346",
+                "central": "0.609",
+                "high": "0.992"
+              },
+              "unknowns": [],
+              "complete": true
+            },
+            "other_cost": {
+              "known_subtotal": {
+                "low": "0.2",
+                "central": "0.4",
+                "high": "0.6"
+              },
+              "unknowns": [],
+              "complete": true
+            },
+            "combined_cost": {
+              "known_subtotal": {
+                "low": "250.796",
+                "central": "501.509",
+                "high": "1002.592"
+              },
+              "unknowns": [],
+              "complete": true
+            }
+          }
+        ],
+        "range_contributions": [
+          {
+            "package_id": "feature",
+            "known_cost_spread": "751.796",
+            "complete": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "all-unknown",
+      "input": {
+        "project": {
+          "name": "Illustrative native feature",
+          "objective": "Trace and verify a source-bound feature",
+          "deliverables": [
+            "Feature report",
+            "Verification evidence"
+          ],
+          "exclusions": [
+            "Live account tests"
+          ],
+          "assumptions": [
+            "Tools already installed"
+          ],
+          "unscoped_work": [
+            "Unquantified dependency"
+          ]
+        },
+        "as_of": "2026-12-07",
+        "currency": "EUR",
+        "scenario_basis": {
+          "low": "One direct routine per unit",
+          "central": "An additional alias and verification",
+          "high": "More indirection and repeated verification"
+        },
+        "labor_rates": [],
+        "model_rates": [],
+        "work_packages": [
+          {
+            "id": "feature",
+            "title": "Trace feature",
+            "quantity": 2,
+            "unit": "feature",
+            "basis": {
+              "method": "pilot",
+              "description": "Illustrative pilot assumption, not a measured real application",
+              "references": [
+                "caller:pilot-1"
+              ]
+            },
+            "labor": [
+              {
+                "role": "analyst",
+                "hours_per_unit": null
+              }
+            ],
+            "ai": [
+              {
+                "model": "illustrative-model",
+                "tokens_per_unit": {
+                  "uncached_input": null,
+                  "cached_input": null,
+                  "cache_write": null,
+                  "output": null
+                },
+                "billing_basis": "Per feature: all root and delegated calls, retries, repeated context; cached/read/write disjoint, output includes reasoning"
+              }
+            ],
+            "other_cost_per_unit": null
+          }
+        ]
+      },
+      "expected_success": true,
+      "expected": {
+        "labor_hours": {
+          "known_subtotal": {
+            "low": "0",
+            "central": "0",
+            "high": "0"
+          },
+          "unknowns": [
+            {
+              "package_id": "feature",
+              "component": "labor:analyst"
+            }
+          ],
+          "complete": false
+        },
+        "labor_cost": {
+          "known_subtotal": {
+            "low": "0",
+            "central": "0",
+            "high": "0"
+          },
+          "unknowns": [
+            {
+              "package_id": "feature",
+              "component": "labor:analyst"
+            }
+          ],
+          "complete": false
+        },
+        "ai_api_cost": {
+          "known_subtotal": {
+            "low": "0",
+            "central": "0",
+            "high": "0"
+          },
+          "unknowns": [
+            {
+              "package_id": "feature",
+              "component": "ai:illustrative-model:uncached_input"
+            },
+            {
+              "package_id": "feature",
+              "component": "ai:illustrative-model:cached_input"
+            },
+            {
+              "package_id": "feature",
+              "component": "ai:illustrative-model:cache_write"
+            },
+            {
+              "package_id": "feature",
+              "component": "ai:illustrative-model:output"
+            }
+          ],
+          "complete": false
+        },
+        "other_cost": {
+          "known_subtotal": {
+            "low": "0",
+            "central": "0",
+            "high": "0"
+          },
+          "unknowns": [
+            {
+              "package_id": "feature",
+              "component": "other"
+            }
+          ],
+          "complete": false
+        },
+        "combined_cost": {
+          "known_subtotal": {
+            "low": "0",
+            "central": "0",
+            "high": "0"
+          },
+          "unknowns": [
+            {
+              "package_id": "feature",
+              "component": "labor:analyst"
+            },
+            {
+              "package_id": "feature",
+              "component": "ai:illustrative-model:uncached_input"
+            },
+            {
+              "package_id": "feature",
+              "component": "ai:illustrative-model:cached_input"
+            },
+            {
+              "package_id": "feature",
+              "component": "ai:illustrative-model:cache_write"
+            },
+            {
+              "package_id": "feature",
+              "component": "ai:illustrative-model:output"
+            },
+            {
+              "package_id": "feature",
+              "component": "other"
+            },
+            {
+              "package_id": null,
+              "component": "unscoped-work"
+            }
+          ],
+          "complete": false
+        },
+        "work_packages": [
+          {
+            "id": "feature",
+            "labor_hours": {
+              "known_subtotal": {
+                "low": "0",
+                "central": "0",
+                "high": "0"
+              },
+              "unknowns": [
+                {
+                  "package_id": "feature",
+                  "component": "labor:analyst"
+                }
+              ],
+              "complete": false
+            },
+            "labor_cost": {
+              "known_subtotal": {
+                "low": "0",
+                "central": "0",
+                "high": "0"
+              },
+              "unknowns": [
+                {
+                  "package_id": "feature",
+                  "component": "labor:analyst"
+                }
+              ],
+              "complete": false
+            },
+            "ai_api_cost": {
+              "known_subtotal": {
+                "low": "0",
+                "central": "0",
+                "high": "0"
+              },
+              "unknowns": [
+                {
+                  "package_id": "feature",
+                  "component": "ai:illustrative-model:uncached_input"
+                },
+                {
+                  "package_id": "feature",
+                  "component": "ai:illustrative-model:cached_input"
+                },
+                {
+                  "package_id": "feature",
+                  "component": "ai:illustrative-model:cache_write"
+                },
+                {
+                  "package_id": "feature",
+                  "component": "ai:illustrative-model:output"
+                }
+              ],
+              "complete": false
+            },
+            "other_cost": {
+              "known_subtotal": {
+                "low": "0",
+                "central": "0",
+                "high": "0"
+              },
+              "unknowns": [
+                {
+                  "package_id": "feature",
+                  "component": "other"
+                }
+              ],
+              "complete": false
+            },
+            "combined_cost": {
+              "known_subtotal": {
+                "low": "0",
+                "central": "0",
+                "high": "0"
+              },
+              "unknowns": [
+                {
+                  "package_id": "feature",
+                  "component": "labor:analyst"
+                },
+                {
+                  "package_id": "feature",
+                  "component": "ai:illustrative-model:uncached_input"
+                },
+                {
+                  "package_id": "feature",
+                  "component": "ai:illustrative-model:cached_input"
+                },
+                {
+                  "package_id": "feature",
+                  "component": "ai:illustrative-model:cache_write"
+                },
+                {
+                  "package_id": "feature",
+                  "component": "ai:illustrative-model:output"
+                },
+                {
+                  "package_id": "feature",
+                  "component": "other"
+                }
+              ],
+              "complete": false
+            }
+          }
+        ],
+        "range_contributions": [
+          {
+            "package_id": "feature",
+            "known_cost_spread": "0",
+            "complete": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "rate-after-estimate",
+      "input": {
+        "project": {
+          "name": "Illustrative native feature",
+          "objective": "Trace and verify a source-bound feature",
+          "deliverables": [
+            "Feature report",
+            "Verification evidence"
+          ],
+          "exclusions": [
+            "Live account tests"
+          ],
+          "assumptions": [
+            "Tools already installed"
+          ],
+          "unscoped_work": []
+        },
+        "as_of": "2026-12-07",
+        "currency": "EUR",
+        "scenario_basis": {
+          "low": "One direct routine per unit",
+          "central": "An additional alias and verification",
+          "high": "More indirection and repeated verification"
+        },
+        "labor_rates": [
+          {
+            "role": "analyst",
+            "hourly_rate": "100.1",
+            "as_of": "2026-12-01",
+            "source": "Illustrative caller rate, not market data"
+          }
+        ],
+        "model_rates": [
+          {
+            "model": "illustrative-model",
+            "per_tokens": 1000000,
+            "rates": {
+              "uncached_input": "3",
+              "cached_input": "0.75",
+              "cache_write": "4",
+              "output": "12"
+            },
+            "as_of": "2026-12-08",
+            "source": "Illustrative caller rate card, not a provider quote"
+          }
+        ],
+        "work_packages": [
+          {
+            "id": "feature",
+            "title": "Trace feature",
+            "quantity": 2,
+            "unit": "feature",
+            "basis": {
+              "method": "pilot",
+              "description": "Illustrative pilot assumption, not a measured real application",
+              "references": [
+                "caller:pilot-1"
+              ]
+            },
+            "labor": [
+              {
+                "role": "analyst",
+                "hours_per_unit": {
+                  "low": "1.25",
+                  "central": "2.5",
+                  "high": "5"
+                }
+              }
+            ],
+            "ai": [
+              {
+                "model": "illustrative-model",
+                "tokens_per_unit": {
+                  "uncached_input": {
+                    "low": 10000,
+                    "central": 20000,
+                    "high": 30000
+                  },
+                  "cached_input": {
+                    "low": 100000,
+                    "central": 150000,
+                    "high": 200000
+                  },
+                  "cache_write": {
+                    "low": 2000,
+                    "central": 3000,
+                    "high": 4000
+                  },
+                  "output": {
+                    "low": 5000,
+                    "central": 10000,
+                    "high": 20000
+                  }
+                },
+                "billing_basis": "Per feature: all root and delegated calls, retries, repeated context; cached/read/write disjoint, output includes reasoning"
+              }
+            ],
+            "other_cost_per_unit": {
+              "low": "0.1",
+              "central": "0.2",
+              "high": "0.3"
+            }
+          }
+        ]
+      },
+      "expected_success": false
+    },
+    {
+      "id": "invalid-calendar-date",
+      "input": {
+        "project": {
+          "name": "Illustrative native feature",
+          "objective": "Trace and verify a source-bound feature",
+          "deliverables": [
+            "Feature report",
+            "Verification evidence"
+          ],
+          "exclusions": [
+            "Live account tests"
+          ],
+          "assumptions": [
+            "Tools already installed"
+          ],
+          "unscoped_work": []
+        },
+        "as_of": "2026-02-30",
+        "currency": "EUR",
+        "scenario_basis": {
+          "low": "One direct routine per unit",
+          "central": "An additional alias and verification",
+          "high": "More indirection and repeated verification"
+        },
+        "labor_rates": [
+          {
+            "role": "analyst",
+            "hourly_rate": "100.1",
+            "as_of": "2026-12-01",
+            "source": "Illustrative caller rate, not market data"
+          }
+        ],
+        "model_rates": [
+          {
+            "model": "illustrative-model",
+            "per_tokens": 1000000,
+            "rates": {
+              "uncached_input": "3",
+              "cached_input": "0.75",
+              "cache_write": "4",
+              "output": "12"
+            },
+            "as_of": "2026-12-02",
+            "source": "Illustrative caller rate card, not a provider quote"
+          }
+        ],
+        "work_packages": [
+          {
+            "id": "feature",
+            "title": "Trace feature",
+            "quantity": 2,
+            "unit": "feature",
+            "basis": {
+              "method": "pilot",
+              "description": "Illustrative pilot assumption, not a measured real application",
+              "references": [
+                "caller:pilot-1"
+              ]
+            },
+            "labor": [
+              {
+                "role": "analyst",
+                "hours_per_unit": {
+                  "low": "1.25",
+                  "central": "2.5",
+                  "high": "5"
+                }
+              }
+            ],
+            "ai": [
+              {
+                "model": "illustrative-model",
+                "tokens_per_unit": {
+                  "uncached_input": {
+                    "low": 10000,
+                    "central": 20000,
+                    "high": 30000
+                  },
+                  "cached_input": {
+                    "low": 100000,
+                    "central": 150000,
+                    "high": 200000
+                  },
+                  "cache_write": {
+                    "low": 2000,
+                    "central": 3000,
+                    "high": 4000
+                  },
+                  "output": {
+                    "low": 5000,
+                    "central": 10000,
+                    "high": 20000
+                  }
+                },
+                "billing_basis": "Per feature: all root and delegated calls, retries, repeated context; cached/read/write disjoint, output includes reasoning"
+              }
+            ],
+            "other_cost_per_unit": {
+              "low": "0.1",
+              "central": "0.2",
+              "high": "0.3"
+            }
+          }
+        ]
+      },
+      "expected_success": false
+    },
+    {
+      "id": "invalid-currency",
+      "input": {
+        "project": {
+          "name": "Illustrative native feature",
+          "objective": "Trace and verify a source-bound feature",
+          "deliverables": [
+            "Feature report",
+            "Verification evidence"
+          ],
+          "exclusions": [
+            "Live account tests"
+          ],
+          "assumptions": [
+            "Tools already installed"
+          ],
+          "unscoped_work": []
+        },
+        "as_of": "2026-12-07",
+        "currency": "usd",
+        "scenario_basis": {
+          "low": "One direct routine per unit",
+          "central": "An additional alias and verification",
+          "high": "More indirection and repeated verification"
+        },
+        "labor_rates": [
+          {
+            "role": "analyst",
+            "hourly_rate": "100.1",
+            "as_of": "2026-12-01",
+            "source": "Illustrative caller rate, not market data"
+          }
+        ],
+        "model_rates": [
+          {
+            "model": "illustrative-model",
+            "per_tokens": 1000000,
+            "rates": {
+              "uncached_input": "3",
+              "cached_input": "0.75",
+              "cache_write": "4",
+              "output": "12"
+            },
+            "as_of": "2026-12-02",
+            "source": "Illustrative caller rate card, not a provider quote"
+          }
+        ],
+        "work_packages": [
+          {
+            "id": "feature",
+            "title": "Trace feature",
+            "quantity": 2,
+            "unit": "feature",
+            "basis": {
+              "method": "pilot",
+              "description": "Illustrative pilot assumption, not a measured real application",
+              "references": [
+                "caller:pilot-1"
+              ]
+            },
+            "labor": [
+              {
+                "role": "analyst",
+                "hours_per_unit": {
+                  "low": "1.25",
+                  "central": "2.5",
+                  "high": "5"
+                }
+              }
+            ],
+            "ai": [
+              {
+                "model": "illustrative-model",
+                "tokens_per_unit": {
+                  "uncached_input": {
+                    "low": 10000,
+                    "central": 20000,
+                    "high": 30000
+                  },
+                  "cached_input": {
+                    "low": 100000,
+                    "central": 150000,
+                    "high": 200000
+                  },
+                  "cache_write": {
+                    "low": 2000,
+                    "central": 3000,
+                    "high": 4000
+                  },
+                  "output": {
+                    "low": 5000,
+                    "central": 10000,
+                    "high": 20000
+                  }
+                },
+                "billing_basis": "Per feature: all root and delegated calls, retries, repeated context; cached/read/write disjoint, output includes reasoning"
+              }
+            ],
+            "other_cost_per_unit": {
+              "low": "0.1",
+              "central": "0.2",
+              "high": "0.3"
+            }
+          }
+        ]
+      },
+      "expected_success": false
+    },
+    {
+      "id": "duplicate-package",
+      "input": {
+        "project": {
+          "name": "Illustrative native feature",
+          "objective": "Trace and verify a source-bound feature",
+          "deliverables": [
+            "Feature report",
+            "Verification evidence"
+          ],
+          "exclusions": [
+            "Live account tests"
+          ],
+          "assumptions": [
+            "Tools already installed"
+          ],
+          "unscoped_work": []
+        },
+        "as_of": "2026-12-07",
+        "currency": "EUR",
+        "scenario_basis": {
+          "low": "One direct routine per unit",
+          "central": "An additional alias and verification",
+          "high": "More indirection and repeated verification"
+        },
+        "labor_rates": [
+          {
+            "role": "analyst",
+            "hourly_rate": "100.1",
+            "as_of": "2026-12-01",
+            "source": "Illustrative caller rate, not market data"
+          }
+        ],
+        "model_rates": [
+          {
+            "model": "illustrative-model",
+            "per_tokens": 1000000,
+            "rates": {
+              "uncached_input": "3",
+              "cached_input": "0.75",
+              "cache_write": "4",
+              "output": "12"
+            },
+            "as_of": "2026-12-02",
+            "source": "Illustrative caller rate card, not a provider quote"
+          }
+        ],
+        "work_packages": [
+          {
+            "id": "feature",
+            "title": "Trace feature",
+            "quantity": 2,
+            "unit": "feature",
+            "basis": {
+              "method": "pilot",
+              "description": "Illustrative pilot assumption, not a measured real application",
+              "references": [
+                "caller:pilot-1"
+              ]
+            },
+            "labor": [
+              {
+                "role": "analyst",
+                "hours_per_unit": {
+                  "low": "1.25",
+                  "central": "2.5",
+                  "high": "5"
+                }
+              }
+            ],
+            "ai": [
+              {
+                "model": "illustrative-model",
+                "tokens_per_unit": {
+                  "uncached_input": {
+                    "low": 10000,
+                    "central": 20000,
+                    "high": 30000
+                  },
+                  "cached_input": {
+                    "low": 100000,
+                    "central": 150000,
+                    "high": 200000
+                  },
+                  "cache_write": {
+                    "low": 2000,
+                    "central": 3000,
+                    "high": 4000
+                  },
+                  "output": {
+                    "low": 5000,
+                    "central": 10000,
+                    "high": 20000
+                  }
+                },
+                "billing_basis": "Per feature: all root and delegated calls, retries, repeated context; cached/read/write disjoint, output includes reasoning"
+              }
+            ],
+            "other_cost_per_unit": {
+              "low": "0.1",
+              "central": "0.2",
+              "high": "0.3"
+            }
+          },
+          {
+            "id": "feature",
+            "title": "Trace feature",
+            "quantity": 2,
+            "unit": "feature",
+            "basis": {
+              "method": "pilot",
+              "description": "Illustrative pilot assumption, not a measured real application",
+              "references": [
+                "caller:pilot-1"
+              ]
+            },
+            "labor": [
+              {
+                "role": "analyst",
+                "hours_per_unit": {
+                  "low": "1.25",
+                  "central": "2.5",
+                  "high": "5"
+                }
+              }
+            ],
+            "ai": [
+              {
+                "model": "illustrative-model",
+                "tokens_per_unit": {
+                  "uncached_input": {
+                    "low": 10000,
+                    "central": 20000,
+                    "high": 30000
+                  },
+                  "cached_input": {
+                    "low": 100000,
+                    "central": 150000,
+                    "high": 200000
+                  },
+                  "cache_write": {
+                    "low": 2000,
+                    "central": 3000,
+                    "high": 4000
+                  },
+                  "output": {
+                    "low": 5000,
+                    "central": 10000,
+                    "high": 20000
+                  }
+                },
+                "billing_basis": "Per feature: all root and delegated calls, retries, repeated context; cached/read/write disjoint, output includes reasoning"
+              }
+            ],
+            "other_cost_per_unit": {
+              "low": "0.1",
+              "central": "0.2",
+              "high": "0.3"
+            }
+          }
+        ]
+      },
+      "expected_success": false
+    },
+    {
+      "id": "duplicate-rate",
+      "input": {
+        "project": {
+          "name": "Illustrative native feature",
+          "objective": "Trace and verify a source-bound feature",
+          "deliverables": [
+            "Feature report",
+            "Verification evidence"
+          ],
+          "exclusions": [
+            "Live account tests"
+          ],
+          "assumptions": [
+            "Tools already installed"
+          ],
+          "unscoped_work": []
+        },
+        "as_of": "2026-12-07",
+        "currency": "EUR",
+        "scenario_basis": {
+          "low": "One direct routine per unit",
+          "central": "An additional alias and verification",
+          "high": "More indirection and repeated verification"
+        },
+        "labor_rates": [
+          {
+            "role": "analyst",
+            "hourly_rate": "100.1",
+            "as_of": "2026-12-01",
+            "source": "Illustrative caller rate, not market data"
+          }
+        ],
+        "model_rates": [
+          {
+            "model": "illustrative-model",
+            "per_tokens": 1000000,
+            "rates": {
+              "uncached_input": "3",
+              "cached_input": "0.75",
+              "cache_write": "4",
+              "output": "12"
+            },
+            "as_of": "2026-12-02",
+            "source": "Illustrative caller rate card, not a provider quote"
+          },
+          {
+            "model": "illustrative-model",
+            "per_tokens": 1000000,
+            "rates": {
+              "uncached_input": "3",
+              "cached_input": "0.75",
+              "cache_write": "4",
+              "output": "12"
+            },
+            "as_of": "2026-12-02",
+            "source": "Illustrative caller rate card, not a provider quote"
+          }
+        ],
+        "work_packages": [
+          {
+            "id": "feature",
+            "title": "Trace feature",
+            "quantity": 2,
+            "unit": "feature",
+            "basis": {
+              "method": "pilot",
+              "description": "Illustrative pilot assumption, not a measured real application",
+              "references": [
+                "caller:pilot-1"
+              ]
+            },
+            "labor": [
+              {
+                "role": "analyst",
+                "hours_per_unit": {
+                  "low": "1.25",
+                  "central": "2.5",
+                  "high": "5"
+                }
+              }
+            ],
+            "ai": [
+              {
+                "model": "illustrative-model",
+                "tokens_per_unit": {
+                  "uncached_input": {
+                    "low": 10000,
+                    "central": 20000,
+                    "high": 30000
+                  },
+                  "cached_input": {
+                    "low": 100000,
+                    "central": 150000,
+                    "high": 200000
+                  },
+                  "cache_write": {
+                    "low": 2000,
+                    "central": 3000,
+                    "high": 4000
+                  },
+                  "output": {
+                    "low": 5000,
+                    "central": 10000,
+                    "high": 20000
+                  }
+                },
+                "billing_basis": "Per feature: all root and delegated calls, retries, repeated context; cached/read/write disjoint, output includes reasoning"
+              }
+            ],
+            "other_cost_per_unit": {
+              "low": "0.1",
+              "central": "0.2",
+              "high": "0.3"
+            }
+          }
+        ]
+      },
+      "expected_success": false
+    },
+    {
+      "id": "duplicate-role-rate",
+      "input": {
+        "project": {
+          "name": "Illustrative native feature",
+          "objective": "Trace and verify a source-bound feature",
+          "deliverables": [
+            "Feature report",
+            "Verification evidence"
+          ],
+          "exclusions": [
+            "Live account tests"
+          ],
+          "assumptions": [
+            "Tools already installed"
+          ],
+          "unscoped_work": []
+        },
+        "as_of": "2026-12-07",
+        "currency": "EUR",
+        "scenario_basis": {
+          "low": "One direct routine per unit",
+          "central": "An additional alias and verification",
+          "high": "More indirection and repeated verification"
+        },
+        "labor_rates": [
+          {
+            "role": "analyst",
+            "hourly_rate": "100.1",
+            "as_of": "2026-12-01",
+            "source": "Illustrative caller rate, not market data"
+          },
+          {
+            "role": "analyst",
+            "hourly_rate": "100.1",
+            "as_of": "2026-12-01",
+            "source": "Illustrative caller rate, not market data"
+          }
+        ],
+        "model_rates": [
+          {
+            "model": "illustrative-model",
+            "per_tokens": 1000000,
+            "rates": {
+              "uncached_input": "3",
+              "cached_input": "0.75",
+              "cache_write": "4",
+              "output": "12"
+            },
+            "as_of": "2026-12-02",
+            "source": "Illustrative caller rate card, not a provider quote"
+          }
+        ],
+        "work_packages": [
+          {
+            "id": "feature",
+            "title": "Trace feature",
+            "quantity": 2,
+            "unit": "feature",
+            "basis": {
+              "method": "pilot",
+              "description": "Illustrative pilot assumption, not a measured real application",
+              "references": [
+                "caller:pilot-1"
+              ]
+            },
+            "labor": [
+              {
+                "role": "analyst",
+                "hours_per_unit": {
+                  "low": "1.25",
+                  "central": "2.5",
+                  "high": "5"
+                }
+              }
+            ],
+            "ai": [
+              {
+                "model": "illustrative-model",
+                "tokens_per_unit": {
+                  "uncached_input": {
+                    "low": 10000,
+                    "central": 20000,
+                    "high": 30000
+                  },
+                  "cached_input": {
+                    "low": 100000,
+                    "central": 150000,
+                    "high": 200000
+                  },
+                  "cache_write": {
+                    "low": 2000,
+                    "central": 3000,
+                    "high": 4000
+                  },
+                  "output": {
+                    "low": 5000,
+                    "central": 10000,
+                    "high": 20000
+                  }
+                },
+                "billing_basis": "Per feature: all root and delegated calls, retries, repeated context; cached/read/write disjoint, output includes reasoning"
+              }
+            ],
+            "other_cost_per_unit": {
+              "low": "0.1",
+              "central": "0.2",
+              "high": "0.3"
+            }
+          }
+        ]
+      },
+      "expected_success": false
+    },
+    {
+      "id": "duplicate-package-model",
+      "input": {
+        "project": {
+          "name": "Illustrative native feature",
+          "objective": "Trace and verify a source-bound feature",
+          "deliverables": [
+            "Feature report",
+            "Verification evidence"
+          ],
+          "exclusions": [
+            "Live account tests"
+          ],
+          "assumptions": [
+            "Tools already installed"
+          ],
+          "unscoped_work": []
+        },
+        "as_of": "2026-12-07",
+        "currency": "EUR",
+        "scenario_basis": {
+          "low": "One direct routine per unit",
+          "central": "An additional alias and verification",
+          "high": "More indirection and repeated verification"
+        },
+        "labor_rates": [
+          {
+            "role": "analyst",
+            "hourly_rate": "100.1",
+            "as_of": "2026-12-01",
+            "source": "Illustrative caller rate, not market data"
+          }
+        ],
+        "model_rates": [
+          {
+            "model": "illustrative-model",
+            "per_tokens": 1000000,
+            "rates": {
+              "uncached_input": "3",
+              "cached_input": "0.75",
+              "cache_write": "4",
+              "output": "12"
+            },
+            "as_of": "2026-12-02",
+            "source": "Illustrative caller rate card, not a provider quote"
+          }
+        ],
+        "work_packages": [
+          {
+            "id": "feature",
+            "title": "Trace feature",
+            "quantity": 2,
+            "unit": "feature",
+            "basis": {
+              "method": "pilot",
+              "description": "Illustrative pilot assumption, not a measured real application",
+              "references": [
+                "caller:pilot-1"
+              ]
+            },
+            "labor": [
+              {
+                "role": "analyst",
+                "hours_per_unit": {
+                  "low": "1.25",
+                  "central": "2.5",
+                  "high": "5"
+                }
+              }
+            ],
+            "ai": [
+              {
+                "model": "illustrative-model",
+                "tokens_per_unit": {
+                  "uncached_input": {
+                    "low": 10000,
+                    "central": 20000,
+                    "high": 30000
+                  },
+                  "cached_input": {
+                    "low": 100000,
+                    "central": 150000,
+                    "high": 200000
+                  },
+                  "cache_write": {
+                    "low": 2000,
+                    "central": 3000,
+                    "high": 4000
+                  },
+                  "output": {
+                    "low": 5000,
+                    "central": 10000,
+                    "high": 20000
+                  }
+                },
+                "billing_basis": "Per feature: all root and delegated calls, retries, repeated context; cached/read/write disjoint, output includes reasoning"
+              },
+              {
+                "model": "illustrative-model",
+                "tokens_per_unit": {
+                  "uncached_input": {
+                    "low": 10000,
+                    "central": 20000,
+                    "high": 30000
+                  },
+                  "cached_input": {
+                    "low": 100000,
+                    "central": 150000,
+                    "high": 200000
+                  },
+                  "cache_write": {
+                    "low": 2000,
+                    "central": 3000,
+                    "high": 4000
+                  },
+                  "output": {
+                    "low": 5000,
+                    "central": 10000,
+                    "high": 20000
+                  }
+                },
+                "billing_basis": "Per feature: all root and delegated calls, retries, repeated context; cached/read/write disjoint, output includes reasoning"
+              }
+            ],
+            "other_cost_per_unit": {
+              "low": "0.1",
+              "central": "0.2",
+              "high": "0.3"
+            }
+          }
+        ]
+      },
+      "expected_success": false
+    },
+    {
+      "id": "duplicate-package-role",
+      "input": {
+        "project": {
+          "name": "Illustrative native feature",
+          "objective": "Trace and verify a source-bound feature",
+          "deliverables": [
+            "Feature report",
+            "Verification evidence"
+          ],
+          "exclusions": [
+            "Live account tests"
+          ],
+          "assumptions": [
+            "Tools already installed"
+          ],
+          "unscoped_work": []
+        },
+        "as_of": "2026-12-07",
+        "currency": "EUR",
+        "scenario_basis": {
+          "low": "One direct routine per unit",
+          "central": "An additional alias and verification",
+          "high": "More indirection and repeated verification"
+        },
+        "labor_rates": [
+          {
+            "role": "analyst",
+            "hourly_rate": "100.1",
+            "as_of": "2026-12-01",
+            "source": "Illustrative caller rate, not market data"
+          }
+        ],
+        "model_rates": [
+          {
+            "model": "illustrative-model",
+            "per_tokens": 1000000,
+            "rates": {
+              "uncached_input": "3",
+              "cached_input": "0.75",
+              "cache_write": "4",
+              "output": "12"
+            },
+            "as_of": "2026-12-02",
+            "source": "Illustrative caller rate card, not a provider quote"
+          }
+        ],
+        "work_packages": [
+          {
+            "id": "feature",
+            "title": "Trace feature",
+            "quantity": 2,
+            "unit": "feature",
+            "basis": {
+              "method": "pilot",
+              "description": "Illustrative pilot assumption, not a measured real application",
+              "references": [
+                "caller:pilot-1"
+              ]
+            },
+            "labor": [
+              {
+                "role": "analyst",
+                "hours_per_unit": {
+                  "low": "1.25",
+                  "central": "2.5",
+                  "high": "5"
+                }
+              },
+              {
+                "role": "analyst",
+                "hours_per_unit": {
+                  "low": "1.25",
+                  "central": "2.5",
+                  "high": "5"
+                }
+              }
+            ],
+            "ai": [
+              {
+                "model": "illustrative-model",
+                "tokens_per_unit": {
+                  "uncached_input": {
+                    "low": 10000,
+                    "central": 20000,
+                    "high": 30000
+                  },
+                  "cached_input": {
+                    "low": 100000,
+                    "central": 150000,
+                    "high": 200000
+                  },
+                  "cache_write": {
+                    "low": 2000,
+                    "central": 3000,
+                    "high": 4000
+                  },
+                  "output": {
+                    "low": 5000,
+                    "central": 10000,
+                    "high": 20000
+                  }
+                },
+                "billing_basis": "Per feature: all root and delegated calls, retries, repeated context; cached/read/write disjoint, output includes reasoning"
+              }
+            ],
+            "other_cost_per_unit": {
+              "low": "0.1",
+              "central": "0.2",
+              "high": "0.3"
+            }
+          }
+        ]
+      },
+      "expected_success": false
+    },
+    {
+      "id": "zero-quantity",
+      "input": {
+        "project": {
+          "name": "Illustrative native feature",
+          "objective": "Trace and verify a source-bound feature",
+          "deliverables": [
+            "Feature report",
+            "Verification evidence"
+          ],
+          "exclusions": [
+            "Live account tests"
+          ],
+          "assumptions": [
+            "Tools already installed"
+          ],
+          "unscoped_work": []
+        },
+        "as_of": "2026-12-07",
+        "currency": "EUR",
+        "scenario_basis": {
+          "low": "One direct routine per unit",
+          "central": "An additional alias and verification",
+          "high": "More indirection and repeated verification"
+        },
+        "labor_rates": [
+          {
+            "role": "analyst",
+            "hourly_rate": "100.1",
+            "as_of": "2026-12-01",
+            "source": "Illustrative caller rate, not market data"
+          }
+        ],
+        "model_rates": [
+          {
+            "model": "illustrative-model",
+            "per_tokens": 1000000,
+            "rates": {
+              "uncached_input": "3",
+              "cached_input": "0.75",
+              "cache_write": "4",
+              "output": "12"
+            },
+            "as_of": "2026-12-02",
+            "source": "Illustrative caller rate card, not a provider quote"
+          }
+        ],
+        "work_packages": [
+          {
+            "id": "feature",
+            "title": "Trace feature",
+            "quantity": 0,
+            "unit": "feature",
+            "basis": {
+              "method": "pilot",
+              "description": "Illustrative pilot assumption, not a measured real application",
+              "references": [
+                "caller:pilot-1"
+              ]
+            },
+            "labor": [
+              {
+                "role": "analyst",
+                "hours_per_unit": {
+                  "low": "1.25",
+                  "central": "2.5",
+                  "high": "5"
+                }
+              }
+            ],
+            "ai": [
+              {
+                "model": "illustrative-model",
+                "tokens_per_unit": {
+                  "uncached_input": {
+                    "low": 10000,
+                    "central": 20000,
+                    "high": 30000
+                  },
+                  "cached_input": {
+                    "low": 100000,
+                    "central": 150000,
+                    "high": 200000
+                  },
+                  "cache_write": {
+                    "low": 2000,
+                    "central": 3000,
+                    "high": 4000
+                  },
+                  "output": {
+                    "low": 5000,
+                    "central": 10000,
+                    "high": 20000
+                  }
+                },
+                "billing_basis": "Per feature: all root and delegated calls, retries, repeated context; cached/read/write disjoint, output includes reasoning"
+              }
+            ],
+            "other_cost_per_unit": {
+              "low": "0.1",
+              "central": "0.2",
+              "high": "0.3"
+            }
+          }
+        ]
+      },
+      "expected_success": false
+    },
+    {
+      "id": "unordered-hours",
+      "input": {
+        "project": {
+          "name": "Illustrative native feature",
+          "objective": "Trace and verify a source-bound feature",
+          "deliverables": [
+            "Feature report",
+            "Verification evidence"
+          ],
+          "exclusions": [
+            "Live account tests"
+          ],
+          "assumptions": [
+            "Tools already installed"
+          ],
+          "unscoped_work": []
+        },
+        "as_of": "2026-12-07",
+        "currency": "EUR",
+        "scenario_basis": {
+          "low": "One direct routine per unit",
+          "central": "An additional alias and verification",
+          "high": "More indirection and repeated verification"
+        },
+        "labor_rates": [
+          {
+            "role": "analyst",
+            "hourly_rate": "100.1",
+            "as_of": "2026-12-01",
+            "source": "Illustrative caller rate, not market data"
+          }
+        ],
+        "model_rates": [
+          {
+            "model": "illustrative-model",
+            "per_tokens": 1000000,
+            "rates": {
+              "uncached_input": "3",
+              "cached_input": "0.75",
+              "cache_write": "4",
+              "output": "12"
+            },
+            "as_of": "2026-12-02",
+            "source": "Illustrative caller rate card, not a provider quote"
+          }
+        ],
+        "work_packages": [
+          {
+            "id": "feature",
+            "title": "Trace feature",
+            "quantity": 2,
+            "unit": "feature",
+            "basis": {
+              "method": "pilot",
+              "description": "Illustrative pilot assumption, not a measured real application",
+              "references": [
+                "caller:pilot-1"
+              ]
+            },
+            "labor": [
+              {
+                "role": "analyst",
+                "hours_per_unit": {
+                  "low": "3",
+                  "central": "2",
+                  "high": "4"
+                }
+              }
+            ],
+            "ai": [
+              {
+                "model": "illustrative-model",
+                "tokens_per_unit": {
+                  "uncached_input": {
+                    "low": 10000,
+                    "central": 20000,
+                    "high": 30000
+                  },
+                  "cached_input": {
+                    "low": 100000,
+                    "central": 150000,
+                    "high": 200000
+                  },
+                  "cache_write": {
+                    "low": 2000,
+                    "central": 3000,
+                    "high": 4000
+                  },
+                  "output": {
+                    "low": 5000,
+                    "central": 10000,
+                    "high": 20000
+                  }
+                },
+                "billing_basis": "Per feature: all root and delegated calls, retries, repeated context; cached/read/write disjoint, output includes reasoning"
+              }
+            ],
+            "other_cost_per_unit": {
+              "low": "0.1",
+              "central": "0.2",
+              "high": "0.3"
+            }
+          }
+        ]
+      },
+      "expected_success": false
+    },
+    {
+      "id": "unordered-tokens",
+      "input": {
+        "project": {
+          "name": "Illustrative native feature",
+          "objective": "Trace and verify a source-bound feature",
+          "deliverables": [
+            "Feature report",
+            "Verification evidence"
+          ],
+          "exclusions": [
+            "Live account tests"
+          ],
+          "assumptions": [
+            "Tools already installed"
+          ],
+          "unscoped_work": []
+        },
+        "as_of": "2026-12-07",
+        "currency": "EUR",
+        "scenario_basis": {
+          "low": "One direct routine per unit",
+          "central": "An additional alias and verification",
+          "high": "More indirection and repeated verification"
+        },
+        "labor_rates": [
+          {
+            "role": "analyst",
+            "hourly_rate": "100.1",
+            "as_of": "2026-12-01",
+            "source": "Illustrative caller rate, not market data"
+          }
+        ],
+        "model_rates": [
+          {
+            "model": "illustrative-model",
+            "per_tokens": 1000000,
+            "rates": {
+              "uncached_input": "3",
+              "cached_input": "0.75",
+              "cache_write": "4",
+              "output": "12"
+            },
+            "as_of": "2026-12-02",
+            "source": "Illustrative caller rate card, not a provider quote"
+          }
+        ],
+        "work_packages": [
+          {
+            "id": "feature",
+            "title": "Trace feature",
+            "quantity": 2,
+            "unit": "feature",
+            "basis": {
+              "method": "pilot",
+              "description": "Illustrative pilot assumption, not a measured real application",
+              "references": [
+                "caller:pilot-1"
+              ]
+            },
+            "labor": [
+              {
+                "role": "analyst",
+                "hours_per_unit": {
+                  "low": "1.25",
+                  "central": "2.5",
+                  "high": "5"
+                }
+              }
+            ],
+            "ai": [
+              {
+                "model": "illustrative-model",
+                "tokens_per_unit": {
+                  "uncached_input": {
+                    "low": 10000,
+                    "central": 20000,
+                    "high": 30000
+                  },
+                  "cached_input": {
+                    "low": 100000,
+                    "central": 150000,
+                    "high": 200000
+                  },
+                  "cache_write": {
+                    "low": 2000,
+                    "central": 3000,
+                    "high": 4000
+                  },
+                  "output": {
+                    "low": 3,
+                    "central": 2,
+                    "high": 4
+                  }
+                },
+                "billing_basis": "Per feature: all root and delegated calls, retries, repeated context; cached/read/write disjoint, output includes reasoning"
+              }
+            ],
+            "other_cost_per_unit": {
+              "low": "0.1",
+              "central": "0.2",
+              "high": "0.3"
+            }
+          }
+        ]
+      },
+      "expected_success": false
+    },
+    {
+      "id": "decimal-exponent",
+      "input": {
+        "project": {
+          "name": "Illustrative native feature",
+          "objective": "Trace and verify a source-bound feature",
+          "deliverables": [
+            "Feature report",
+            "Verification evidence"
+          ],
+          "exclusions": [
+            "Live account tests"
+          ],
+          "assumptions": [
+            "Tools already installed"
+          ],
+          "unscoped_work": []
+        },
+        "as_of": "2026-12-07",
+        "currency": "EUR",
+        "scenario_basis": {
+          "low": "One direct routine per unit",
+          "central": "An additional alias and verification",
+          "high": "More indirection and repeated verification"
+        },
+        "labor_rates": [
+          {
+            "role": "analyst",
+            "hourly_rate": "100.1",
+            "as_of": "2026-12-01",
+            "source": "Illustrative caller rate, not market data"
+          }
+        ],
+        "model_rates": [
+          {
+            "model": "illustrative-model",
+            "per_tokens": 1000000,
+            "rates": {
+              "uncached_input": "3",
+              "cached_input": "0.75",
+              "cache_write": "4",
+              "output": "12"
+            },
+            "as_of": "2026-12-02",
+            "source": "Illustrative caller rate card, not a provider quote"
+          }
+        ],
+        "work_packages": [
+          {
+            "id": "feature",
+            "title": "Trace feature",
+            "quantity": 2,
+            "unit": "feature",
+            "basis": {
+              "method": "pilot",
+              "description": "Illustrative pilot assumption, not a measured real application",
+              "references": [
+                "caller:pilot-1"
+              ]
+            },
+            "labor": [
+              {
+                "role": "analyst",
+                "hours_per_unit": {
+                  "low": "1e-3",
+                  "central": "2.5",
+                  "high": "5"
+                }
+              }
+            ],
+            "ai": [
+              {
+                "model": "illustrative-model",
+                "tokens_per_unit": {
+                  "uncached_input": {
+                    "low": 10000,
+                    "central": 20000,
+                    "high": 30000
+                  },
+                  "cached_input": {
+                    "low": 100000,
+                    "central": 150000,
+                    "high": 200000
+                  },
+                  "cache_write": {
+                    "low": 2000,
+                    "central": 3000,
+                    "high": 4000
+                  },
+                  "output": {
+                    "low": 5000,
+                    "central": 10000,
+                    "high": 20000
+                  }
+                },
+                "billing_basis": "Per feature: all root and delegated calls, retries, repeated context; cached/read/write disjoint, output includes reasoning"
+              }
+            ],
+            "other_cost_per_unit": {
+              "low": "0.1",
+              "central": "0.2",
+              "high": "0.3"
+            }
+          }
+        ]
+      },
+      "expected_success": false
+    },
+    {
+      "id": "malformed-decimal",
+      "input": {
+        "project": {
+          "name": "Illustrative native feature",
+          "objective": "Trace and verify a source-bound feature",
+          "deliverables": [
+            "Feature report",
+            "Verification evidence"
+          ],
+          "exclusions": [
+            "Live account tests"
+          ],
+          "assumptions": [
+            "Tools already installed"
+          ],
+          "unscoped_work": []
+        },
+        "as_of": "2026-12-07",
+        "currency": "EUR",
+        "scenario_basis": {
+          "low": "One direct routine per unit",
+          "central": "An additional alias and verification",
+          "high": "More indirection and repeated verification"
+        },
+        "labor_rates": [
+          {
+            "role": "analyst",
+            "hourly_rate": "100.1",
+            "as_of": "2026-12-01",
+            "source": "Illustrative caller rate, not market data"
+          }
+        ],
+        "model_rates": [
+          {
+            "model": "illustrative-model",
+            "per_tokens": 1000000,
+            "rates": {
+              "uncached_input": "3",
+              "cached_input": "0.75",
+              "cache_write": "4",
+              "output": "12"
+            },
+            "as_of": "2026-12-02",
+            "source": "Illustrative caller rate card, not a provider quote"
+          }
+        ],
+        "work_packages": [
+          {
+            "id": "feature",
+            "title": "Trace feature",
+            "quantity": 2,
+            "unit": "feature",
+            "basis": {
+              "method": "pilot",
+              "description": "Illustrative pilot assumption, not a measured real application",
+              "references": [
+                "caller:pilot-1"
+              ]
+            },
+            "labor": [
+              {
+                "role": "analyst",
+                "hours_per_unit": {
+                  "low": "abc",
+                  "central": "2.5",
+                  "high": "5"
+                }
+              }
+            ],
+            "ai": [
+              {
+                "model": "illustrative-model",
+                "tokens_per_unit": {
+                  "uncached_input": {
+                    "low": 10000,
+                    "central": 20000,
+                    "high": 30000
+                  },
+                  "cached_input": {
+                    "low": 100000,
+                    "central": 150000,
+                    "high": 200000
+                  },
+                  "cache_write": {
+                    "low": 2000,
+                    "central": 3000,
+                    "high": 4000
+                  },
+                  "output": {
+                    "low": 5000,
+                    "central": 10000,
+                    "high": 20000
+                  }
+                },
+                "billing_basis": "Per feature: all root and delegated calls, retries, repeated context; cached/read/write disjoint, output includes reasoning"
+              }
+            ],
+            "other_cost_per_unit": {
+              "low": "0.1",
+              "central": "0.2",
+              "high": "0.3"
+            }
+          }
+        ]
+      },
+      "expected_success": false
+    },
+    {
+      "id": "negative-rate",
+      "input": {
+        "project": {
+          "name": "Illustrative native feature",
+          "objective": "Trace and verify a source-bound feature",
+          "deliverables": [
+            "Feature report",
+            "Verification evidence"
+          ],
+          "exclusions": [
+            "Live account tests"
+          ],
+          "assumptions": [
+            "Tools already installed"
+          ],
+          "unscoped_work": []
+        },
+        "as_of": "2026-12-07",
+        "currency": "EUR",
+        "scenario_basis": {
+          "low": "One direct routine per unit",
+          "central": "An additional alias and verification",
+          "high": "More indirection and repeated verification"
+        },
+        "labor_rates": [
+          {
+            "role": "analyst",
+            "hourly_rate": "100.1",
+            "as_of": "2026-12-01",
+            "source": "Illustrative caller rate, not market data"
+          }
+        ],
+        "model_rates": [
+          {
+            "model": "illustrative-model",
+            "per_tokens": 1000000,
+            "rates": {
+              "uncached_input": "3",
+              "cached_input": "0.75",
+              "cache_write": "4",
+              "output": "-1"
+            },
+            "as_of": "2026-12-02",
+            "source": "Illustrative caller rate card, not a provider quote"
+          }
+        ],
+        "work_packages": [
+          {
+            "id": "feature",
+            "title": "Trace feature",
+            "quantity": 2,
+            "unit": "feature",
+            "basis": {
+              "method": "pilot",
+              "description": "Illustrative pilot assumption, not a measured real application",
+              "references": [
+                "caller:pilot-1"
+              ]
+            },
+            "labor": [
+              {
+                "role": "analyst",
+                "hours_per_unit": {
+                  "low": "1.25",
+                  "central": "2.5",
+                  "high": "5"
+                }
+              }
+            ],
+            "ai": [
+              {
+                "model": "illustrative-model",
+                "tokens_per_unit": {
+                  "uncached_input": {
+                    "low": 10000,
+                    "central": 20000,
+                    "high": 30000
+                  },
+                  "cached_input": {
+                    "low": 100000,
+                    "central": 150000,
+                    "high": 200000
+                  },
+                  "cache_write": {
+                    "low": 2000,
+                    "central": 3000,
+                    "high": 4000
+                  },
+                  "output": {
+                    "low": 5000,
+                    "central": 10000,
+                    "high": 20000
+                  }
+                },
+                "billing_basis": "Per feature: all root and delegated calls, retries, repeated context; cached/read/write disjoint, output includes reasoning"
+              }
+            ],
+            "other_cost_per_unit": {
+              "low": "0.1",
+              "central": "0.2",
+              "high": "0.3"
+            }
+          }
+        ]
+      },
+      "expected_success": false
+    },
+    {
+      "id": "excess-decimal-precision",
+      "input": {
+        "project": {
+          "name": "Illustrative native feature",
+          "objective": "Trace and verify a source-bound feature",
+          "deliverables": [
+            "Feature report",
+            "Verification evidence"
+          ],
+          "exclusions": [
+            "Live account tests"
+          ],
+          "assumptions": [
+            "Tools already installed"
+          ],
+          "unscoped_work": []
+        },
+        "as_of": "2026-12-07",
+        "currency": "EUR",
+        "scenario_basis": {
+          "low": "One direct routine per unit",
+          "central": "An additional alias and verification",
+          "high": "More indirection and repeated verification"
+        },
+        "labor_rates": [
+          {
+            "role": "analyst",
+            "hourly_rate": "0.0000000001",
+            "as_of": "2026-12-01",
+            "source": "Illustrative caller rate, not market data"
+          }
+        ],
+        "model_rates": [
+          {
+            "model": "illustrative-model",
+            "per_tokens": 1000000,
+            "rates": {
+              "uncached_input": "3",
+              "cached_input": "0.75",
+              "cache_write": "4",
+              "output": "12"
+            },
+            "as_of": "2026-12-02",
+            "source": "Illustrative caller rate card, not a provider quote"
+          }
+        ],
+        "work_packages": [
+          {
+            "id": "feature",
+            "title": "Trace feature",
+            "quantity": 2,
+            "unit": "feature",
+            "basis": {
+              "method": "pilot",
+              "description": "Illustrative pilot assumption, not a measured real application",
+              "references": [
+                "caller:pilot-1"
+              ]
+            },
+            "labor": [
+              {
+                "role": "analyst",
+                "hours_per_unit": {
+                  "low": "1.25",
+                  "central": "2.5",
+                  "high": "5"
+                }
+              }
+            ],
+            "ai": [
+              {
+                "model": "illustrative-model",
+                "tokens_per_unit": {
+                  "uncached_input": {
+                    "low": 10000,
+                    "central": 20000,
+                    "high": 30000
+                  },
+                  "cached_input": {
+                    "low": 100000,
+                    "central": 150000,
+                    "high": 200000
+                  },
+                  "cache_write": {
+                    "low": 2000,
+                    "central": 3000,
+                    "high": 4000
+                  },
+                  "output": {
+                    "low": 5000,
+                    "central": 10000,
+                    "high": 20000
+                  }
+                },
+                "billing_basis": "Per feature: all root and delegated calls, retries, repeated context; cached/read/write disjoint, output includes reasoning"
+              }
+            ],
+            "other_cost_per_unit": {
+              "low": "0.1",
+              "central": "0.2",
+              "high": "0.3"
+            }
+          }
+        ]
+      },
+      "expected_success": false
+    },
+    {
+      "id": "unsafe-token-number",
+      "input": {
+        "project": {
+          "name": "Illustrative native feature",
+          "objective": "Trace and verify a source-bound feature",
+          "deliverables": [
+            "Feature report",
+            "Verification evidence"
+          ],
+          "exclusions": [
+            "Live account tests"
+          ],
+          "assumptions": [
+            "Tools already installed"
+          ],
+          "unscoped_work": []
+        },
+        "as_of": "2026-12-07",
+        "currency": "EUR",
+        "scenario_basis": {
+          "low": "One direct routine per unit",
+          "central": "An additional alias and verification",
+          "high": "More indirection and repeated verification"
+        },
+        "labor_rates": [
+          {
+            "role": "analyst",
+            "hourly_rate": "100.1",
+            "as_of": "2026-12-01",
+            "source": "Illustrative caller rate, not market data"
+          }
+        ],
+        "model_rates": [
+          {
+            "model": "illustrative-model",
+            "per_tokens": 1000000,
+            "rates": {
+              "uncached_input": "3",
+              "cached_input": "0.75",
+              "cache_write": "4",
+              "output": "12"
+            },
+            "as_of": "2026-12-02",
+            "source": "Illustrative caller rate card, not a provider quote"
+          }
+        ],
+        "work_packages": [
+          {
+            "id": "feature",
+            "title": "Trace feature",
+            "quantity": 2,
+            "unit": "feature",
+            "basis": {
+              "method": "pilot",
+              "description": "Illustrative pilot assumption, not a measured real application",
+              "references": [
+                "caller:pilot-1"
+              ]
+            },
+            "labor": [
+              {
+                "role": "analyst",
+                "hours_per_unit": {
+                  "low": "1.25",
+                  "central": "2.5",
+                  "high": "5"
+                }
+              }
+            ],
+            "ai": [
+              {
+                "model": "illustrative-model",
+                "tokens_per_unit": {
+                  "uncached_input": {
+                    "low": 10000,
+                    "central": 20000,
+                    "high": 30000
+                  },
+                  "cached_input": {
+                    "low": 100000,
+                    "central": 150000,
+                    "high": 200000
+                  },
+                  "cache_write": {
+                    "low": 2000,
+                    "central": 3000,
+                    "high": 4000
+                  },
+                  "output": {
+                    "low": 9007199254740992,
+                    "central": 9007199254740992,
+                    "high": 9007199254740992
+                  }
+                },
+                "billing_basis": "Per feature: all root and delegated calls, retries, repeated context; cached/read/write disjoint, output includes reasoning"
+              }
+            ],
+            "other_cost_per_unit": {
+              "low": "0.1",
+              "central": "0.2",
+              "high": "0.3"
+            }
+          }
+        ]
+      },
+      "expected_success": false
+    },
+    {
+      "id": "double-counted-reasoning-field",
+      "input": {
+        "project": {
+          "name": "Illustrative native feature",
+          "objective": "Trace and verify a source-bound feature",
+          "deliverables": [
+            "Feature report",
+            "Verification evidence"
+          ],
+          "exclusions": [
+            "Live account tests"
+          ],
+          "assumptions": [
+            "Tools already installed"
+          ],
+          "unscoped_work": []
+        },
+        "as_of": "2026-12-07",
+        "currency": "EUR",
+        "scenario_basis": {
+          "low": "One direct routine per unit",
+          "central": "An additional alias and verification",
+          "high": "More indirection and repeated verification"
+        },
+        "labor_rates": [
+          {
+            "role": "analyst",
+            "hourly_rate": "100.1",
+            "as_of": "2026-12-01",
+            "source": "Illustrative caller rate, not market data"
+          }
+        ],
+        "model_rates": [
+          {
+            "model": "illustrative-model",
+            "per_tokens": 1000000,
+            "rates": {
+              "uncached_input": "3",
+              "cached_input": "0.75",
+              "cache_write": "4",
+              "output": "12"
+            },
+            "as_of": "2026-12-02",
+            "source": "Illustrative caller rate card, not a provider quote"
+          }
+        ],
+        "work_packages": [
+          {
+            "id": "feature",
+            "title": "Trace feature",
+            "quantity": 2,
+            "unit": "feature",
+            "basis": {
+              "method": "pilot",
+              "description": "Illustrative pilot assumption, not a measured real application",
+              "references": [
+                "caller:pilot-1"
+              ]
+            },
+            "labor": [
+              {
+                "role": "analyst",
+                "hours_per_unit": {
+                  "low": "1.25",
+                  "central": "2.5",
+                  "high": "5"
+                }
+              }
+            ],
+            "ai": [
+              {
+                "model": "illustrative-model",
+                "tokens_per_unit": {
+                  "uncached_input": {
+                    "low": 10000,
+                    "central": 20000,
+                    "high": 30000
+                  },
+                  "cached_input": {
+                    "low": 100000,
+                    "central": 150000,
+                    "high": 200000
+                  },
+                  "cache_write": {
+                    "low": 2000,
+                    "central": 3000,
+                    "high": 4000
+                  },
+                  "output": {
+                    "low": 5000,
+                    "central": 10000,
+                    "high": 20000
+                  },
+                  "reasoning": {
+                    "low": 100,
+                    "central": 100,
+                    "high": 100
+                  }
+                },
+                "billing_basis": "Per feature: all root and delegated calls, retries, repeated context; cached/read/write disjoint, output includes reasoning"
+              }
+            ],
+            "other_cost_per_unit": {
+              "low": "0.1",
+              "central": "0.2",
+              "high": "0.3"
+            }
+          }
+        ]
+      },
+      "expected_success": false
+    },
+    {
+      "id": "unsupported-pricing-unit",
+      "input": {
+        "project": {
+          "name": "Illustrative native feature",
+          "objective": "Trace and verify a source-bound feature",
+          "deliverables": [
+            "Feature report",
+            "Verification evidence"
+          ],
+          "exclusions": [
+            "Live account tests"
+          ],
+          "assumptions": [
+            "Tools already installed"
+          ],
+          "unscoped_work": []
+        },
+        "as_of": "2026-12-07",
+        "currency": "EUR",
+        "scenario_basis": {
+          "low": "One direct routine per unit",
+          "central": "An additional alias and verification",
+          "high": "More indirection and repeated verification"
+        },
+        "labor_rates": [
+          {
+            "role": "analyst",
+            "hourly_rate": "100.1",
+            "as_of": "2026-12-01",
+            "source": "Illustrative caller rate, not market data"
+          }
+        ],
+        "model_rates": [
+          {
+            "model": "illustrative-model",
+            "per_tokens": 1000,
+            "rates": {
+              "uncached_input": "3",
+              "cached_input": "0.75",
+              "cache_write": "4",
+              "output": "12"
+            },
+            "as_of": "2026-12-02",
+            "source": "Illustrative caller rate card, not a provider quote"
+          }
+        ],
+        "work_packages": [
+          {
+            "id": "feature",
+            "title": "Trace feature",
+            "quantity": 2,
+            "unit": "feature",
+            "basis": {
+              "method": "pilot",
+              "description": "Illustrative pilot assumption, not a measured real application",
+              "references": [
+                "caller:pilot-1"
+              ]
+            },
+            "labor": [
+              {
+                "role": "analyst",
+                "hours_per_unit": {
+                  "low": "1.25",
+                  "central": "2.5",
+                  "high": "5"
+                }
+              }
+            ],
+            "ai": [
+              {
+                "model": "illustrative-model",
+                "tokens_per_unit": {
+                  "uncached_input": {
+                    "low": 10000,
+                    "central": 20000,
+                    "high": 30000
+                  },
+                  "cached_input": {
+                    "low": 100000,
+                    "central": 150000,
+                    "high": 200000
+                  },
+                  "cache_write": {
+                    "low": 2000,
+                    "central": 3000,
+                    "high": 4000
+                  },
+                  "output": {
+                    "low": 5000,
+                    "central": 10000,
+                    "high": 20000
+                  }
+                },
+                "billing_basis": "Per feature: all root and delegated calls, retries, repeated context; cached/read/write disjoint, output includes reasoning"
+              }
+            ],
+            "other_cost_per_unit": {
+              "low": "0.1",
+              "central": "0.2",
+              "high": "0.3"
+            }
+          }
+        ]
+      },
+      "expected_success": false
+    },
+    {
+      "id": "blank-scope",
+      "input": {
+        "project": {
+          "name": "Illustrative native feature",
+          "objective": "   ",
+          "deliverables": [
+            "Feature report",
+            "Verification evidence"
+          ],
+          "exclusions": [
+            "Live account tests"
+          ],
+          "assumptions": [
+            "Tools already installed"
+          ],
+          "unscoped_work": []
+        },
+        "as_of": "2026-12-07",
+        "currency": "EUR",
+        "scenario_basis": {
+          "low": "One direct routine per unit",
+          "central": "An additional alias and verification",
+          "high": "More indirection and repeated verification"
+        },
+        "labor_rates": [
+          {
+            "role": "analyst",
+            "hourly_rate": "100.1",
+            "as_of": "2026-12-01",
+            "source": "Illustrative caller rate, not market data"
+          }
+        ],
+        "model_rates": [
+          {
+            "model": "illustrative-model",
+            "per_tokens": 1000000,
+            "rates": {
+              "uncached_input": "3",
+              "cached_input": "0.75",
+              "cache_write": "4",
+              "output": "12"
+            },
+            "as_of": "2026-12-02",
+            "source": "Illustrative caller rate card, not a provider quote"
+          }
+        ],
+        "work_packages": [
+          {
+            "id": "feature",
+            "title": "Trace feature",
+            "quantity": 2,
+            "unit": "feature",
+            "basis": {
+              "method": "pilot",
+              "description": "Illustrative pilot assumption, not a measured real application",
+              "references": [
+                "caller:pilot-1"
+              ]
+            },
+            "labor": [
+              {
+                "role": "analyst",
+                "hours_per_unit": {
+                  "low": "1.25",
+                  "central": "2.5",
+                  "high": "5"
+                }
+              }
+            ],
+            "ai": [
+              {
+                "model": "illustrative-model",
+                "tokens_per_unit": {
+                  "uncached_input": {
+                    "low": 10000,
+                    "central": 20000,
+                    "high": 30000
+                  },
+                  "cached_input": {
+                    "low": 100000,
+                    "central": 150000,
+                    "high": 200000
+                  },
+                  "cache_write": {
+                    "low": 2000,
+                    "central": 3000,
+                    "high": 4000
+                  },
+                  "output": {
+                    "low": 5000,
+                    "central": 10000,
+                    "high": 20000
+                  }
+                },
+                "billing_basis": "Per feature: all root and delegated calls, retries, repeated context; cached/read/write disjoint, output includes reasoning"
+              }
+            ],
+            "other_cost_per_unit": {
+              "low": "0.1",
+              "central": "0.2",
+              "high": "0.3"
+            }
+          }
+        ]
+      },
+      "expected_success": false
+    },
+    {
+      "id": "missing-deliverables",
+      "input": {
+        "project": {
+          "name": "Illustrative native feature",
+          "objective": "Trace and verify a source-bound feature",
+          "deliverables": [],
+          "exclusions": [
+            "Live account tests"
+          ],
+          "assumptions": [
+            "Tools already installed"
+          ],
+          "unscoped_work": []
+        },
+        "as_of": "2026-12-07",
+        "currency": "EUR",
+        "scenario_basis": {
+          "low": "One direct routine per unit",
+          "central": "An additional alias and verification",
+          "high": "More indirection and repeated verification"
+        },
+        "labor_rates": [
+          {
+            "role": "analyst",
+            "hourly_rate": "100.1",
+            "as_of": "2026-12-01",
+            "source": "Illustrative caller rate, not market data"
+          }
+        ],
+        "model_rates": [
+          {
+            "model": "illustrative-model",
+            "per_tokens": 1000000,
+            "rates": {
+              "uncached_input": "3",
+              "cached_input": "0.75",
+              "cache_write": "4",
+              "output": "12"
+            },
+            "as_of": "2026-12-02",
+            "source": "Illustrative caller rate card, not a provider quote"
+          }
+        ],
+        "work_packages": [
+          {
+            "id": "feature",
+            "title": "Trace feature",
+            "quantity": 2,
+            "unit": "feature",
+            "basis": {
+              "method": "pilot",
+              "description": "Illustrative pilot assumption, not a measured real application",
+              "references": [
+                "caller:pilot-1"
+              ]
+            },
+            "labor": [
+              {
+                "role": "analyst",
+                "hours_per_unit": {
+                  "low": "1.25",
+                  "central": "2.5",
+                  "high": "5"
+                }
+              }
+            ],
+            "ai": [
+              {
+                "model": "illustrative-model",
+                "tokens_per_unit": {
+                  "uncached_input": {
+                    "low": 10000,
+                    "central": 20000,
+                    "high": 30000
+                  },
+                  "cached_input": {
+                    "low": 100000,
+                    "central": 150000,
+                    "high": 200000
+                  },
+                  "cache_write": {
+                    "low": 2000,
+                    "central": 3000,
+                    "high": 4000
+                  },
+                  "output": {
+                    "low": 5000,
+                    "central": 10000,
+                    "high": 20000
+                  }
+                },
+                "billing_basis": "Per feature: all root and delegated calls, retries, repeated context; cached/read/write disjoint, output includes reasoning"
+              }
+            ],
+            "other_cost_per_unit": {
+              "low": "0.1",
+              "central": "0.2",
+              "high": "0.3"
+            }
+          }
+        ]
+      },
+      "expected_success": false
+    }
+  ]
+}

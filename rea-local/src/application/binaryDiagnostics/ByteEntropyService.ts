@@ -1,3 +1,4 @@
+import { BYTE_ENTROPY_PROVIDER } from "../InvestigationProviders.js";
 import { createHash } from "node:crypto";
 import { ArtifactResourceScope } from "../../artifacts/ArtifactResourceScope.js";
 import { ArtifactReaderFailure } from "../../artifacts/ArtifactReader.js";
@@ -59,11 +60,7 @@ export class ByteEntropyService {
     const evidence = (report: ByteEntropy): Evidence =>
       createEvidence(
         { path: input.path, format: "file", sha256: report.artifact.sha256 },
-        {
-          id: "byte-entropy-reader",
-          name: "REA+ byte entropy reader",
-          version: "1",
-        },
+        BYTE_ENTROPY_PROVIDER,
         {
           operation,
           parameters: {

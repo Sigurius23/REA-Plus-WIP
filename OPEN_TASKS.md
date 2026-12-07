@@ -4,6 +4,21 @@ Open work on `main` following PR #1 and the field tests.
 
 ## Status
 
+- **Scope/cost calculator delivered (2026-12-07, #80 / #81):**
+  New on-request `estimate_project_scope` / CLI `estimate-project-scope` separates
+  human person-hours/labor cost, AI/API and other charges. Explicit work packages,
+  quantities, basis/assumptions, ordered scenarios and dated caller rate cards
+  drive exact decimal arithmetic. Unknown usage/rates remain explicit with known
+  subtotals; unscoped work blocks a complete project total. No automatic target
+  scan, paid call, pricing lookup, binary-size productivity or percentile claim.
+  The 36 independent Decimal cases pass through MCP (16 estimates /20 refusals);
+  38 CLI calls cover16 whole Evidence pairs,21 refusals and portable export.
+  Twenty regression/cancellation tests and the212-tool/six-prompt package gate
+  pass. Shared provider catalog ownership
+  is corrected in #81; three old reader Evidence records remain identical.
+  See [guide](rea-local/docs/project-scope.md) and
+  [qualification](field-tests/project-scope-calculator-2026-12-07.md).
+
 - **ELF notes integrated (2026-12-07, item62 partial / #79):**
   New `inspect_elf_notes` / CLI `inspect-elf-notes` preserves ELF32/64 LE/BE
   note ranges, owner bytes, descriptor hashes, table aliases and qualified
@@ -17,10 +32,6 @@ Open work on `main` following PR #1 and the field tests.
   Package verification advertises211 tools/six prompts. Debug links, dependency
   and unwind inspection, remaining upstream groups and full Arc stay open.
   See [qualification](field-tests/upstream-elf-notes-2026-12-07.md).
-- **Requested scope calculator (2026-12-07, #80):** Human labor and AI/API cost
-  must be separate, on-request estimates. Research requirements are retained;
-  implementation and public qualification are next.
-
 - **Byte-entropy inspection integrated (2026-12-07, item62 partial / #78):**
   New standalone `inspect_byte_entropy` / CLI `inspect-byte-entropy` preserves
   whole-file identity/entropy and selected-window block/run measurements without
@@ -2981,11 +2992,31 @@ production defect or helper-global typed domain is claimed.
     See [qualification](field-tests/upstream-elf-notes-2026-12-07.md).
 
 80. **On-request project scope and separate labor/API cost estimates.**
-    Requested; research completed (2026-12-07), implementation next.
-    Use explicit work packages, pilot/analogy/assumption bases, low/central/high
-    scenarios and dated caller rates. Missing effort, usage or rates remain
-    unknown with known subtotals; no fabricated complete total, fixed model price,
-    binary-size effort prediction or statistical confidence claim. Count cache
-    buckets once, reasoning inside output, and all planned calls/retries/agents.
-    Preserve inputs and conditional derivations in shared CLI/MCP Evidence.
-    See `field-tests/project-scope-calculator-2026-12-07/research-and-requirements.json`.
+    Complete and independently verified (2026-12-07). Shared CLI/MCP conditional
+    calculation retains explicit objective, deliverables, exclusions, assumptions,
+    unscoped work, package quantities and pilot/analogy/expert/actuals bases.
+    Dated caller rates and disjoint AI billing buckets produce separate exact
+    decimal labor/API/other totals. Missing inputs remain unknown; known subtotals
+    do not masquerade as full totals. Reasoning belongs inside output, and
+    quantity/usage must include every call, retry and delegated call exactly once.
+    Scenarios and ranked cost spreads make assumptions inspectable without fake
+    P80 claims or calendar-time inference. The skill invokes estimation only on
+    request. Research follows GAO/NASA scope/WBS/update practices and provider
+    token-accounting documentation; prices in examples are illustrative only.
+    41 public MCP calls and38 CLI calls qualify36 independent Decimal cases,
+    three prior-reader whole Evidence regressions, retention and portable export.
+    Twenty source/real-filesystem/public-adapter regression tests pass. See
+    [qualification](field-tests/project-scope-calculator-2026-12-07.md).
+
+81. **Report standalone diagnostic providers accurately in the product catalog.**
+    Fixed and verified (2026-12-07). The generated provider catalog assigned every
+    binary-diagnostic contract except PE resources to `pwntools-elf`, despite
+    ELF notes, byte entropy, devicetree and Chromium resource inspection/search
+    returning distinct standalone reader identities. Central shared identity
+    constants now own both execution Evidence and catalog metadata; only the
+    four actual pwntools operations remain in that provider's capability list.
+    Compiled before/after catalog comparisons verify all five corrected mappings
+    and the new calculator mapping. Generated catalog data matches the producer,
+    three prior reader Evidence records remain whole-identical, and existing
+    Chromium MCP/CLI acceptance tests pass. This is capability metadata, not new
+    provider execution coverage. See the calculator qualification's catalog receipts.

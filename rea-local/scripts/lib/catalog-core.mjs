@@ -33,6 +33,7 @@ export const assertSameNames = (label, actual, expected) => {
 };
 
 const SOURCE_PATHS = {
+  projectScopeContracts: "dist/contracts/projectScopeToolContracts.js",
   packageMetadata: "dist/generatedPackageMetadata.js",
   catalogIdentity: "dist/catalogIdentity.js",
   cliCommandNames: "dist/cliCommandNames.js",

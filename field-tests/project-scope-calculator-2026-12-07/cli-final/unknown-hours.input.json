@@ -1,0 +1,100 @@
+{
+  "project": {
+    "name": "Illustrative native feature",
+    "objective": "Trace and verify a source-bound feature",
+    "deliverables": [
+      "Feature report",
+      "Verification evidence"
+    ],
+    "exclusions": [
+      "Live account tests"
+    ],
+    "assumptions": [
+      "Tools already installed"
+    ],
+    "unscoped_work": []
+  },
+  "as_of": "2026-12-07",
+  "currency": "EUR",
+  "scenario_basis": {
+    "low": "One direct routine per unit",
+    "central": "An additional alias and verification",
+    "high": "More indirection and repeated verification"
+  },
+  "labor_rates": [
+    {
+      "role": "analyst",
+      "hourly_rate": "100.1",
+      "as_of": "2026-12-01",
+      "source": "Illustrative caller rate, not market data"
+    }
+  ],
+  "model_rates": [
+    {
+      "model": "illustrative-model",
+      "per_tokens": 1000000,
+      "rates": {
+        "uncached_input": "3",
+        "cached_input": "0.75",
+        "cache_write": "4",
+        "output": "12"
+      },
+      "as_of": "2026-12-02",
+      "source": "Illustrative caller rate card, not a provider quote"
+    }
+  ],
+  "work_packages": [
+    {
+      "id": "feature",
+      "title": "Trace feature",
+      "quantity": 2,
+      "unit": "feature",
+      "basis": {
+        "method": "pilot",
+        "description": "Illustrative pilot assumption, not a measured real application",
+        "references": [
+          "caller:pilot-1"
+        ]
+      },
+      "labor": [
+        {
+          "role": "analyst",
+          "hours_per_unit": null
+        }
+      ],
+      "ai": [
+        {
+          "model": "illustrative-model",
+          "tokens_per_unit": {
+            "uncached_input": {
+              "low": 10000,
+              "central": 20000,
+              "high": 30000
+            },
+            "cached_input": {
+              "low": 100000,
+              "central": 150000,
+              "high": 200000
+            },
+            "cache_write": {
+              "low": 2000,
+              "central": 3000,
+              "high": 4000
+            },
+            "output": {
+              "low": 5000,
+              "central": 10000,
+              "high": 20000
+            }
+          },
+          "billing_basis": "Per feature: all root and delegated calls, retries, repeated context; cached/read/write disjoint, output includes reasoning"
+        }
+      ],
+      "other_cost_per_unit": {
+        "low": "0.1",
+        "central": "0.2",
+        "high": "0.3"
+      }
+    }
+  ]
+}

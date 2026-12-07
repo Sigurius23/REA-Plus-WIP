@@ -1,3 +1,4 @@
+import { ELF_NOTES_PROVIDER } from "../../application/InvestigationProviders.js";
 import { constants as bufferConstants } from "node:buffer";
 import { ArtifactReaderFailure } from "../../artifacts/ArtifactReader.js";
 import { ArtifactResourceScope } from "../../artifacts/ArtifactResourceScope.js";
@@ -21,11 +22,7 @@ import { err, ok } from "../../domain/result.js";
 import { parseElfNotes } from "./ElfNoteParser.js";
 
 const operation = "inspect_elf_notes";
-const identity = {
-  id: "elf-note-reader",
-  name: "REA+ ELF note reader",
-  version: "1",
-};
+
 const fileFailure = artifactInspectorFailure({
   operation,
   formatErrors: [ArtifactReaderFailure, RangeError],
@@ -107,7 +104,7 @@ export class ElfNotesProvider implements ElfNotesPort {
         }
         const architecture = elfArchitecture(parsed.value.machine);
         return ok(
-          createAnalysisExecution(parsed.value, identity, {
+          createAnalysisExecution(parsed.value, ELF_NOTES_PROVIDER, {
             subject: {
               path: input.path,
               format: "elf",

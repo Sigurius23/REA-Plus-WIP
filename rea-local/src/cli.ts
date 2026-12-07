@@ -1,3 +1,4 @@
+import { registerProjectScopeCommands } from "./cli/projectScopeCommands.js";
 import { registerWasmCommands } from "./cli/wasmCommands.js";
 import { registerJvmCommands } from "./cli/jvmCommands.js";
 import { registerIl2CppCommands } from "./cli/il2cppCommands.js";
@@ -123,6 +124,7 @@ export const createCli = (
   registerAdbCommands(cli, logger, environment);
   registerFirmwareCommands(cli, logger, environment);
   registerBinaryDiagnosticsCommands(cli, logger, environment);
+  registerProjectScopeCommands(cli, logger);
   registerAnalysisViewCommands(cli, logger);
   registerEvidenceCommands(cli, logger);
   registerProcessCommands(cli, logger, environment);

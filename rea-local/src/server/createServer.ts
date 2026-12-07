@@ -1,3 +1,4 @@
+import { registerProjectScopeTool } from "./registerProjectScopeTool.js";
 import { registerElfNotesTool } from "./registerElfNotesTool.js";
 import { registerByteEntropyTool } from "./registerByteEntropyTool.js";
 import { registerDevicetreeTool } from "./registerDevicetreeTool.js";
@@ -566,6 +567,12 @@ const registerConfiguredAnalysisTools = (
   registerNativeTableDispatchTool(
     server,
     createNativeTableDispatchService(),
+    toolLogger,
+    recordEvidence,
+    withAdmittedAnalysis,
+  );
+  registerProjectScopeTool(
+    server,
     toolLogger,
     recordEvidence,
     withAdmittedAnalysis,
