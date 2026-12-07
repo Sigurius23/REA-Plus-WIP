@@ -66,7 +66,10 @@ explicit path or endpoint and do not need it.
   or explicit-o32/MIPS32r2 GNU double/FPXX lane. The bounded older recordless
   ELF32 ET_EXEC profile records inferred o32 as an analysis assumption, never a
   source declaration. Modern-record o32/MIPS32r2 `ET_REL` objects use a separate
-  profile: preserve analysis coordinates, synthetic externals and original versus
+  profile. Older explicit-o32 modern-record MIPS-I/MIPS32r1 `ET_EXEC` uses the
+  stock32 convention with matching ISA/FP declarations and complete coverage.
+  Keep the original declarations and ISA-superset/load-delay limitations. For objects,
+  preserve analysis coordinates, synthetic externals and original versus
   relocated bytes; PARTIAL status does not establish a resolved HI16 pair.
   Preserve GNU source coverage,
   private-module commitments and FPXX register-width uncertainty. Encoded sections

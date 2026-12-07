@@ -1,0 +1,30 @@
+{"fixture":"little-mips1-mfp32","expected":true,"accepts":true,"reason":null}
+{"fixture":"little-mips32-mfp32","expected":true,"accepts":true,"reason":null}
+{"fixture":"little-mips32-mfpxx","expected":true,"accepts":true,"reason":null}
+{"fixture":"big-mips1-mfp32","expected":true,"accepts":true,"reason":null}
+{"fixture":"big-mips32-mfp32","expected":true,"accepts":true,"reason":null}
+{"fixture":"big-mips32-mfpxx","expected":true,"accepts":true,"reason":null}
+{"fixture":"little-mips32-gnu-fpxx","expected":true,"accepts":true,"reason":null}
+{"fixture":"big-mips32-gnu-fpxx","expected":true,"accepts":true,"reason":null}
+{"fixture":"little-mips1-noreorder-zero","expected":true,"accepts":true,"reason":null}
+{"fixture":"refuse-pic","expected":false,"accepts":false,"reason":"The MIPS older explicit-ABI convention has unqualified additional header flags 0x2; PIC/CPIC and other loader modes need separate qualification."}
+{"fixture":"refuse-cpic","expected":false,"accepts":false,"reason":"The MIPS older explicit-ABI convention has unqualified additional header flags 0x4; PIC/CPIC and other loader modes need separate qualification."}
+{"fixture":"refuse-abi-on32","expected":false,"accepts":false,"reason":"The MIPS older explicit-ABI convention has unqualified additional header flags 0x40; PIC/CPIC and other loader modes need separate qualification."}
+{"fixture":"refuse-32bitmode","expected":false,"accepts":false,"reason":"The MIPS older explicit-ABI convention has unqualified additional header flags 0x100; PIC/CPIC and other loader modes need separate qualification."}
+{"fixture":"refuse-fp64","expected":false,"accepts":false,"reason":"EF_MIPS_FP64 requires separate verification of 64-bit floating-point register semantics in this Ghidra lane."}
+{"fixture":"refuse-nan2008","expected":false,"accepts":false,"reason":"EF_MIPS_NAN2008 requires separate verification of NaN encoding semantics in this Ghidra lane."}
+{"fixture":"refuse-mips16","expected":false,"accepts":false,"reason":"MIPS16, microMIPS and other ASE encodings are outside this standard-instruction MIPS lane."}
+{"fixture":"refuse-unknown-low","expected":false,"accepts":false,"reason":"The MIPS older explicit-ABI convention has unqualified additional header flags 0x80; PIC/CPIC and other loader modes need separate qualification."}
+{"fixture":"refuse-osabi","expected":false,"accepts":false,"reason":"The MIPS older explicit-ABI convention requires captured EI_OSABI/EI_ABIVERSION zero; omitted or other ABI-identification declarations remain unqualified."}
+{"fixture":"refuse-abi-version","expected":false,"accepts":false,"reason":"The MIPS older explicit-ABI convention requires captured EI_OSABI/EI_ABIVERSION zero; omitted or other ABI-identification declarations remain unqualified."}
+{"fixture":"refuse-rel","expected":false,"accepts":false,"reason":"This Ghidra MIPS lane requires EF_MIPS_ARCH_32R2; other ISA revisions need separate verification."}
+{"fixture":"refuse-shared","expected":false,"accepts":false,"reason":"This Ghidra MIPS lane supports ET_EXEC and bounded modern-record ET_REL; shared images and PSP PRX need separate load verification."}
+{"fixture":"refuse-version","expected":false,"accepts":false,"reason":"This Ghidra MIPS lane requires ABI flags version 0; newer record semantics are unsupported."}
+{"fixture":"refuse-isa-level","expected":false,"accepts":false,"reason":"Older MIPS ABI flags must agree exactly with the declared MIPS-I or MIPS32r1 ISA."}
+{"fixture":"refuse-isa-revision","expected":false,"accepts":false,"reason":"Older MIPS ABI flags must agree exactly with the declared MIPS-I or MIPS32r1 ISA."}
+{"fixture":"refuse-fp-soft","expected":false,"accepts":false,"reason":"Older explicit-ABI MIPS supports double precision and, for MIPS32r1, FPXX only; MIPS-I FPXX and older soft-float need separate qualification."}
+{"fixture":"refuse-fp-unknown","expected":false,"accepts":false,"reason":"Older explicit-ABI MIPS supports double precision and, for MIPS32r1, FPXX only; MIPS-I FPXX and older soft-float need separate qualification."}
+{"fixture":"refuse-gpr64","expected":false,"accepts":false,"reason":"This Ghidra MIPS lane requires 32-bit GPRs and no CPR2; other register modes need separate verification."}
+{"fixture":"refuse-mips1-fpxx","expected":false,"accepts":false,"reason":"Older explicit-ABI MIPS supports double precision and, for MIPS32r1, FPXX only; MIPS-I FPXX and older soft-float need separate qualification."}
+{"fixture":"refuse-gnu-conflict","expected":false,"accepts":false,"reason":"GNU MIPS floating-point ABI conflicts with the separate modern ABI-flags record; both source declarations remain retained."}
+{"fixture":"refuse-partial-section-table","expected":false,"accepts":false,"reason":"The MIPS older explicit-ABI convention requires complete examined ABI/GNU declaration-table coverage; partial sources cannot establish an absent conflicting declaration. MIPS section header table at file offset 12844 extends beyond the captured file: examined 2 of 8 complete headers. ABI declarations in unavailable headers remain unknown. MIPS GNU section table extends beyond the captured file: 2 of 8 complete headers are available"}

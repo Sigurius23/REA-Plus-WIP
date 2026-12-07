@@ -16,6 +16,9 @@ import {
   isGhidraMipsRelocatableTarget,
   ghidraMipsRelocatableLanguage,
   ghidraMipsRelocatableLimitations,
+  isGhidraMipsOlderTarget,
+  ghidraMipsOlderLanguage,
+  ghidraMipsOlderLimitations,
 } from "./GhidraMipsProfile.js";
 import {
   ghidraPspUnsupportedReason,
@@ -57,6 +60,7 @@ export const isGhidraHeaderPinnedElfTarget = (target: BinaryTarget): boolean =>
     isGhidraMipsGnuTarget(target) ||
     isGhidraMipsLegacyTarget(target) ||
     isGhidraMipsRelocatableTarget(target) ||
+    isGhidraMipsOlderTarget(target) ||
     isGhidraMipsSoftFloatTarget(target));
 
 const HEADER_PINNED_SELECTIONS = [
@@ -65,6 +69,7 @@ const HEADER_PINNED_SELECTIONS = [
   "mips-gnu-elf-declarations-v1",
   "mips-legacy-elf-assumption-v1",
   "mips-relocatable-elf-declarations-v1",
+  "mips-older-elf-declarations-v1",
   "mips-soft-float-elf-declarations-v1",
 ] as const;
 
@@ -85,6 +90,17 @@ export const ghidraHeaderPinnedElfProfile = (
   target: BinaryTarget,
 ): GhidraHeaderPinnedElfProfile | undefined => {
   if (target.kind !== "executable" || target.format !== "elf") return undefined;
+  if (isGhidraMipsOlderTarget(target)) {
+    const language = ghidraMipsOlderLanguage(target);
+    return language === undefined
+      ? undefined
+      : {
+          languageSelection: "mips-older-elf-declarations-v1",
+          language,
+          parameters: ghidraMipsProfileParameters(target),
+          limitations: ghidraMipsOlderLimitations(target),
+        };
+  }
   if (isGhidraMipsRelocatableTarget(target)) {
     const language = ghidraMipsRelocatableLanguage(target);
     return language === undefined

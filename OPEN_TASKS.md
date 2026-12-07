@@ -4,6 +4,23 @@ Open work on `main` following PR #1 and the field tests.
 
 ## Status
 
+- **Bounded older explicit-ABI MIPS integrated (2026-12-07, item62 partial):**
+  Modern-record ELF32 o32 MIPS-I double and MIPS32r1 double/FPXX ET_EXEC use
+  a separate stock32 pin with complete declarations and original ABI identity.
+  The decoder's ISA superset, load-delay scope and unknown prototypes/runtime
+  remain explicit.30 independent inputs yield245 real MCP calls/204 Evidence/
+  21 refusals;12 whole CLI pairs/all21 complete shared error pairs and actual
+  cache replay pass. Six compiler variants and292 unchanged function slices are
+  independently verified; compiler MIPS-I failures are retained and scoped out.
+  244 focused tests pass.98 historical/Arc calls preserve62 whole Evidence records
+  and one complete DOL refusal, including Arc's2518 instructions and exact ID.
+  Build/fast/docs/format/knip/architecture/discovery/package gates pass
+  (209 tools/six prompts). Native lineages are empty;1982 shipping/frozen files agree.
+  GNU MIPS as/ld and LLVM LLD are unavailable locally, so MIPS16 shared-image
+  qualification remains open; nothing was installed. Older/recordless soft-float,
+  other ISA/ABI modes, full prototypes/ISA conformance and broader upstream/Arc
+  work remain open. See [qualification](field-tests/upstream-mips-older-abi-2026-12-07.md).
+
 - **Bounded MIPS relocatable objects integrated (2026-12-06, item62 partial):**
   Modern-record ELF32 o32/MIPS32r2 ET_REL supports LE/BE hard, FPXX and private
   preanalysis soft-float models with complete declaration coverage. Coordinates,
@@ -19,7 +36,7 @@ Open work on `main` following PR #1 and the field tests.
   Evidence records and one whole DOL refusal, including Arc's2518-instruction
   reducer and exact Evidence ID. All final native lineages are empty;1982 live
   runtime files match the frozen qualification. PIC/shared/MIPS16, older
-  explicit-ABI, recordless soft and full original prototypes/ISA remain open,
+  explicit-ABI soft-float, recordless soft and full original prototypes/ISA remain open,
   alongside broader upstream/Arc work. See
   [qualification](field-tests/upstream-mips-relocatable-2026-12-06.md).
 
@@ -54,7 +71,7 @@ Open work on `main` following PR #1 and the field tests.
   RISC-V124, PowerPC28 and DOL15 whole Evidence records remain identical. Arc's
   complete 2,518-instruction reducer is preserved, with only measured checkpoint
   source/dependent digest changes. Native cleanup lineages are empty. Recordless
-  soft-float, older explicit-ABI, PIC/shared and other relocation forms remain open,
+  soft-float, older explicit-ABI soft-float, PIC/shared and other relocation forms remain open,
   along with broader Arc work. See
   [qualification](field-tests/upstream-mips-soft-float-2026-12-06.md).
 
@@ -2242,13 +2259,24 @@ numbered defect was reproduced, and full Arc feature recovery remains open.
             Independent complete modified-file hashes, existing import/Arc results
             and package gate pass. See
             [qualification](field-tests/upstream-mips-relocatable-2026-12-06.md).
-      - [ ] Remaining MIPS older explicit-ABI and recordless soft-float,
+      - [x] Bounded older modern-record explicit-o32 MIPS-I/MIPS32r1 hard-float
+            LE/BE ET_EXEC (2026-12-07): matching source ISA/ABI, complete coverage,
+            stock32 pin and honest decoder/load-delay/prototype limitations.
+            245 MCP calls/204 Evidence,12 whole CLI pairs,21 complete shared
+            refusals, actual cache replay and244 focused tests pass. Historical
+            imports/Arc preserve62 complete Evidence records and one whole DOL
+            refusal. See [qualification](field-tests/upstream-mips-older-abi-2026-12-07.md).
+      - [ ] Remaining MIPS older explicit-ABI soft-float and recordless soft-float,
             PIC and MIPS16 shared-image lanes; full original prototypes and ISA
             conformance remain unqualified. Existing carved modern-MIPS partial
             declarations remain deliberately supported. The stripped leaf control
             has readable Listing instructions with no recovered function; this
             is preserved rather than supplied as a fabricated CFG. Upstream raw
             ARM remains A32; Cortex-M/Thumb is not established.
+            The shared-image source-built verifier needs GNU MIPS assembler/linker;
+            no installed cross-as/ld or LLVM LLD was found in the December7 review.
+            Preserve its refusal and continue other offline integration slices
+            while that bring-your-own prerequisite is unavailable.
     - [ ] Review native diagnostics, APK signing/JNI/R8, standalone packages,
           language/data inspectors and network/browser/Electron additions against
           overlapping local tools.

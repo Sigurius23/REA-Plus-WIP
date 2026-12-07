@@ -1,4 +1,4 @@
-# Arc / REA+ handoff — updated 2026-12-06
+# Arc / REA+ handoff — updated 2026-12-07
 
 ## Start here
 
@@ -27,6 +27,44 @@ Do not depend on worker chat memory.
 URLs, use accounts/profiles, submit requests to its services, or collect live
 UI/runtime behavior.** Owned source fixtures were compiled/analyzed and, where explicitly stated,
 replayed inside the bounded emulator; they were never launched as host programs. The earlier HeyClicky UI permission does not authorize Arc execution.
+
+## Latest older explicit-ABI MIPS (completed 2026-12-07)
+
+Read `field-tests/upstream-mips-older-abi-2026-12-07.md` and its final receipts.
+Frozen30-input receipt SHA:
+`d44e8b06a2ab7fc14cb9ebcd9851864b0407003d5282bd7e1e04b6008748f539`.
+Runtime: `rea-local/.cache/upstream-mips-older-abi-runtime-2026-12-07-attempt01`,
+1982 files; source parent `5addd9c3f2203cf51f1a6406f5fe090b2f5c0e45`.
+
+New modern-record ET_EXEC lane: explicit o32/MIPS-I double or MIPS32r1
+double/FPXX, both byte orders, complete sources and captured identification0/0.
+Pin stock32/default with distinct declaration-bound selection. No Java bridge
+change. Generic decoder ISA superset/load-delay limitations, FPXX width, original
+prototypes/compiler and runtime state remain explicit unknowns. These compiler
+controls use authored relocation-free carriers, not source-linked executables.
+Six original compiler variants and292 function slices verify unchanged code/ABI
+bytes. Four failed compiler/harness attempts are retained and explained; MIPS-I
+double store and conditional controls are excluded after independent rejection.
+
+245 public MCP calls/204 Evidence/21 refusals,12 whole CLI pairs/all21 complete
+shared error pairs, snapshot35 Evidence/one actual primitive cache entry and
+explicit replay pass.244 focused tests and build/fast/docs/format/knip/architecture/
+discovery pass.98 historical/Arc calls preserve62 whole Evidence records and one
+whole DOL refusal. Arc retains2518 instructions/10072bytes and the exact whole ID.
+All final native lineages are empty;1982 shipping/frozen runtime files agree.
+Installed-package gate passes:209 tools/six prompts, full owned workspace cleanup
+and verified empty lineage. Source/docs/full captures are sealed by this study's
+snapshot manifest; binaries/caches/projects and the three intentional local
+exclusions remain outside Git. Existing historical seals stay unchanged.
+
+Next: native diagnostics/another inspector or workflow slice in item62. The
+upstream MIPS16 shared corpus needs GNU MIPS assembler/linker. No installed
+cross-as/ld or LLVM LLD was found; `shared-prerequisite-review.json` records
+searched locations and frozen upstream source hashes. Nothing was installed or
+downloaded. Shared/PIC, older and recordless soft-float, other ISA/ABI modes and
+full original prototype/hardware conformance remain unqualified. Do not retype
+an object as ET_DYN and claim shared-link proof. Arc persistence/features and
+Client unknown revision3 remain open. Preserve the offline authority boundary.
 
 ## Latest MIPS relocatable objects (completed 2026-12-06)
 
@@ -67,7 +105,7 @@ are sealed by snapshot-manifest.json; local binary/cache/project files and three
 intentional exclusions remain outside Git. Existing evidence is preserved.
 
 Continue item62 with PIC/shared/MIPS16 or another inspector/workflow slice.
-Older explicit-ABI, recordless soft-float, full ISA/ABI/prototype recovery and
+Older explicit-ABI soft-float, recordless soft-float, full ISA/ABI/prototype recovery and
 broader upstream additions remain unqualified. Full Arc persistence/features and
 Client unknown revision3 stay open. Preserve the offline authority boundary.
 
@@ -111,7 +149,7 @@ three intentional exclusions remain outside Git. Existing evidence is preserved.
 
 Relocatable MIPS is now qualified above. Continue item62 with PIC/shared MIPS
 or the next inspector/workflow
-slice. Older explicit-ABI and recordless soft-float remain unqualified. Full Arc
+slice. Older explicit-ABI soft-float and recordless soft-float remain unqualified. Full Arc
 persistence/features and Client unknown revision3 remain open. Keep offline
 Arc authority above; do not launch the app/helpers or use profiles/services.
 

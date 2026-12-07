@@ -1,0 +1,132 @@
+{
+  "runtime_root": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/rea-local/.cache/upstream-mips-older-abi-runtime-2026-12-07-attempt01",
+  "output_dir": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/field-tests/upstream-mips-older-abi-2026-12-07/mcp-legacy-regression",
+  "environment": {
+    "GHIDRA_INSTALL_DIR": "/opt/homebrew/Cellar/ghidra/12.1.4/libexec",
+    "JAVA_HOME": "/opt/homebrew/Cellar/openjdk/27/libexec/openjdk.jdk/Contents/Home",
+    "REA_GHIDRA_STARTUP_TIMEOUT_MS": "330000",
+    "REA_MCP_MAX_RESPONSE_BYTES": "10485760"
+  },
+  "timeout_ms": 390000,
+  "steps": [
+    {
+      "label": "mips1-little-recordless-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-mips-recordless-oracles-tpvix82c/mips1-little-recordless.elf",
+        "provider_id": "ghidra"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "open",
+        "fixture": "mips1-little-recordless"
+      }
+    },
+    {
+      "label": "mips1-little-recordless-return42-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x11000"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "mips1-little-recordless",
+        "function": "return42"
+      },
+      "reference_evidence": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/field-tests/upstream-mips-relocatable-2026-12-06/mcp-legacy-regression/mips1-little-recordless-return42-instructions.evidence.json"
+    },
+    {
+      "label": "mips1-little-recordless-return42-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x11000"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "pseudo",
+        "fixture": "mips1-little-recordless",
+        "function": "return42"
+      },
+      "reference_evidence": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/field-tests/upstream-mips-relocatable-2026-12-06/mcp-legacy-regression/mips1-little-recordless-return42-pseudo.evidence.json"
+    },
+    {
+      "label": "mips1-little-recordless-image",
+      "name": "inspect_native_load_image",
+      "arguments": {},
+      "expect_success": true,
+      "oracle": {
+        "category": "image",
+        "fixture": "mips1-little-recordless"
+      },
+      "reference_evidence": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/field-tests/upstream-mips-relocatable-2026-12-06/mcp-legacy-regression/mips1-little-recordless-image.evidence.json"
+    },
+    {
+      "label": "mips1-little-recordless-close",
+      "name": "close_binary",
+      "arguments": {},
+      "expect_success": true
+    },
+    {
+      "label": "mips32-big-recordless-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-mips-recordless-oracles-tpvix82c/mips32-big-recordless.elf",
+        "provider_id": "ghidra"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "open",
+        "fixture": "mips32-big-recordless"
+      }
+    },
+    {
+      "label": "mips32-big-recordless-return42-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x11000"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "instructions",
+        "fixture": "mips32-big-recordless",
+        "function": "return42"
+      },
+      "reference_evidence": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/field-tests/upstream-mips-relocatable-2026-12-06/mcp-legacy-regression/mips32-big-recordless-return42-instructions.evidence.json"
+    },
+    {
+      "label": "mips32-big-recordless-return42-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x11000"
+      },
+      "expect_success": true,
+      "oracle": {
+        "category": "pseudo",
+        "fixture": "mips32-big-recordless",
+        "function": "return42"
+      },
+      "reference_evidence": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/field-tests/upstream-mips-relocatable-2026-12-06/mcp-legacy-regression/mips32-big-recordless-return42-pseudo.evidence.json"
+    },
+    {
+      "label": "mips32-big-recordless-image",
+      "name": "inspect_native_load_image",
+      "arguments": {},
+      "expect_success": true,
+      "oracle": {
+        "category": "image",
+        "fixture": "mips32-big-recordless"
+      },
+      "reference_evidence": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/field-tests/upstream-mips-relocatable-2026-12-06/mcp-legacy-regression/mips32-big-recordless-image.evidence.json"
+    },
+    {
+      "label": "mips32-big-recordless-close",
+      "name": "close_binary",
+      "arguments": {},
+      "expect_success": true
+    }
+  ],
+  "target_executed": false,
+  "scope": "Representative positive regression for affected committed import modes",
+  "source_plan": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/field-tests/upstream-mips-recordless-2026-12-06/matrix-attempt02.plan.json"
+}

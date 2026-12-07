@@ -1,0 +1,32 @@
+Traceback (most recent call last):
+  File "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/field-tests/upstream-mips-older-abi-2026-12-07/build_fixtures.py", line 65, in <module>
+    add('refuse-partial-section-table',obj,base[:cut],False,'Unexamined section declarations cannot establish absent conflicts.')
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/field-tests/upstream-mips-older-abi-2026-12-07/build_fixtures.py", line 33, in add
+    'llvm_readelf':m.run([m.LLVM/'llvm-readelf','-h','-S','-s','-r','-A',path]),
+                   ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/field-tests/upstream-mips-recordless-2026-12-06/build_fixtures.py", line 37, in run
+    if require and p.returncode:raise RuntimeError(json.dumps(r,indent=2))
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: {
+  "argv": [
+    "/opt/homebrew/opt/llvm/bin/llvm-readelf",
+    "-h",
+    "-S",
+    "-s",
+    "-r",
+    "-A",
+    "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-mips-older-abi-oracles-vbw2yz87/refuse-partial-section-table.elf"
+  ],
+  "exit_code": 1,
+  "stdout": {
+    "text": "ELF Header:\n  Magic:   7f 45 4c 46 01 01 01 00 00 00 00 00 00 00 00 00\n  Class:                             ELF32\n  Data:                              2's complement, little endian\n  Version:                           1 (current)\n  OS/ABI:                            UNIX - System V\n  ABI Version:                       0\n  Type:                              EXEC (Executable file)\n  Machine:                           MIPS R3000\n  Version:                           0x1\n  Entry point address:               0x11000\n  Start of program headers:          52 (bytes into file)\n  Start of section headers:          12844 (bytes into file)\n  Flags:                             0x50001001, noreorder, o32, mips32\n  Size of this header:               52 (bytes)\n  Size of program headers:           32 (bytes)\n  Number of program headers:         3\n  Size of section headers:           40 (bytes)\n  Number of section headers:         8\n  Section header string table index: 7\n",
+    "bytes": 968,
+    "sha256": "ba41d66fc975a99a233e3d50d80d954276cca7d710740c7ac504a557d953a98f"
+  },
+  "stderr": {
+    "text": "/opt/homebrew/opt/llvm/bin/llvm-readelf: error: '/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-mips-older-abi-oracles-vbw2yz87/refuse-partial-section-table.elf': unable to continue dumping, the file is corrupt: section table goes past the end of file\n",
+    "bytes": 258,
+    "sha256": "1e89574e89185a606d9f70139465739242c9e2dba8cf7e5392421639e7fddb3a"
+  }
+}

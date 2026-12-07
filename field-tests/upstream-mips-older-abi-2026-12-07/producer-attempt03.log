@@ -1,0 +1,41 @@
+Traceback (most recent call last):
+  File "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/field-tests/upstream-mips-older-abi-2026-12-07/build_fixtures.py", line 22, in <module>
+    obj, producer = m.compile_variant(scratch, endian, march, fp)
+                    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/field-tests/upstream-mips-recordless-2026-12-06/build_fixtures.py", line 100, in compile_variant
+    commands.append(run(common+['-c',source,'-o',assembled]))
+                    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/field-tests/upstream-mips-recordless-2026-12-06/build_fixtures.py", line 37, in run
+    if require and p.returncode:raise RuntimeError(json.dumps(r,indent=2))
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: {
+  "argv": [
+    "/opt/homebrew/opt/llvm/bin/clang",
+    "--target=mipsel-linux-gnu",
+    "-march=mips1",
+    "-mabi=32",
+    "-mfp32",
+    "-mno-abicalls",
+    "-fno-pic",
+    "-G0",
+    "-O1",
+    "-fno-ident",
+    "-fno-unwind-tables",
+    "-fno-asynchronous-unwind-tables",
+    "-c",
+    "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-mips-older-abi-oracles-ozkv_nfx/little-mips1-mfp32-carrier-input.s",
+    "-o",
+    "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-mips-older-abi-oracles-ozkv_nfx/little-mips1-mfp32-carrier-input.o"
+  ],
+  "exit_code": 1,
+  "stdout": {
+    "text": "",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stderr": {
+    "text": "clang: warning: argument unused during compilation: '-G 0' [-Wunused-command-line-argument]\nclang: warning: argument unused during compilation: '-O1' [-Wunused-command-line-argument]\nclang: warning: argument unused during compilation: '-fno-ident' [-Wunused-command-line-argument]\nclang: warning: argument unused during compilation: '-fno-unwind-tables' [-Wunused-command-line-argument]\nclang: warning: argument unused during compilation: '-fno-asynchronous-unwind-tables' [-Wunused-command-line-argument]\n/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-mips-older-abi-oracles-ozkv_nfx/little-mips1-mfp32-carrier-input.s:159:2: error: instruction requires a CPU feature not currently enabled\n        ldc1    $f0, 16($sp)\n        ^\n",
+    "bytes": 736,
+    "sha256": "2e28f7ae6cc8aedfb70c261279aeeaffeb34961e8d501ebe244cc8c5415aea7e"
+  }
+}

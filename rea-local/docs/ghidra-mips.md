@@ -18,7 +18,7 @@ explicit o32 and `EF_MIPS_ARCH_32R2` flags and no machine-specific or ASE encodi
 These are header declarations, not proof that every instruction conforms to
 that ISA. ELF64, n32/n64, unspecified ABI, MIPS16/microMIPS, machine-specific
 variants, shared objects and PSP PRX are not covered by this executable lane.
-A separate bounded relocatable-object profile is described below.
+Separate bounded older explicit-ABI and relocatable-object profiles are described below.
 Their family may be identified, but provider selection returns the specific
 unsupported constraint rather than guessing a compatible profile.
 
@@ -53,6 +53,29 @@ interpretation changes invalidate profile-bound snapshots. The support-lane
 identity is versioned independently of file identity. Evidence, lifecycle
 outputs and saved snapshots preserve the `mips` family. Hopper and IDA adapters
 do not implicitly gain MIPS support. Windows Ghidra P0 remains PE x86/x86-64 only.
+
+## Older explicit-ABI executables
+
+A separate profile covers ELF32 LE/BE `ET_EXEC`, explicit o32 and modern ABI
+version0, with exactly matching MIPS-I (level1/revision0) or MIPS32r1
+(level32/revision1) declarations. Double precision requires 32-bit CPR1;
+MIPS32r1 also admits FPXX. MIPS-I FPXX, older soft-float, other ISA/ABI modes,
+PIC/CPIC and partial declaration coverage remain unqualified. Only NOREORDER
+is allowed beyond the selected ISA/o32 bits. Captured OSABI/ABIVERSION must be0/0.
+
+`mips-older-elf-declarations-v1` pins the endian-matched stock MIPS32/default
+analysis convention and commits the original header, identification, modern
+record and GNU source inspection. Its ABI basis is explicit source declarations,
+separate from the older recordless inferred-o32 convention. Caller overrides,
+extensions, existing projects, packed-Program checkpoints and Windows remain
+outside this profile; public result snapshots remain available.
+
+The generic decoder supports an ISA superset. Decoding and pseudocode do not
+prove complete ISA, load-delay or hardware conformance, original compiler identity
+or complete source prototypes. FPXX register width and runtime state remain
+unknown. Independent controls preserve all compiler code/ABI bytes in authored
+relocation-free carriers; they are not source-linked executables. No code runs.
+See [qualification](../../field-tests/upstream-mips-older-abi-2026-12-07.md).
 
 ## Relocatable object analysis
 

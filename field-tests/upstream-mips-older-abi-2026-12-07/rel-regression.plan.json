@@ -1,0 +1,171 @@
+{
+  "runtime_root": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/rea-local/.cache/upstream-mips-older-abi-runtime-2026-12-07-attempt01",
+  "output_dir": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/field-tests/upstream-mips-older-abi-2026-12-07/mcp-rel-regression",
+  "environment": {
+    "GHIDRA_INSTALL_DIR": "/opt/homebrew/Cellar/ghidra/12.1.4/libexec",
+    "JAVA_HOME": "/opt/homebrew/Cellar/openjdk/27/libexec/openjdk.jdk/Contents/Home",
+    "REA_GHIDRA_STARTUP_TIMEOUT_MS": "330000",
+    "REA_MCP_MAX_RESPONSE_BYTES": "10485760"
+  },
+  "timeout_ms": 390000,
+  "oracle_receipt": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/field-tests/upstream-mips-relocatable-2026-12-06/fixture-oracles.json",
+  "oracle_receipt_sha256": "5493efcf654915ea9565067d0e01088f70d74c5a56e3d178babccfa19f583b3c",
+  "snapshot": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/field-tests/upstream-mips-relocatable-2026-12-06/rel-soft-attempt01.snapshot.json",
+  "steps": [
+    {
+      "label": "mips32r2-little-hard-rel-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-mips-relocatable-oracles-h8w4sa4h/mips32r2-little-hard-rel.o",
+        "provider_id": "ghidra"
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-hard-rel",
+        "category": "open"
+      }
+    },
+    {
+      "label": "mips32r2-little-hard-rel-image",
+      "name": "inspect_native_load_image",
+      "arguments": {},
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-hard-rel",
+        "category": "image"
+      },
+      "reference_evidence": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/field-tests/upstream-mips-relocatable-2026-12-06/mcp-matrix-attempt01/mips32r2-little-hard-rel-image.evidence.json"
+    },
+    {
+      "label": "mips32r2-little-hard-rel-rel_leaf-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x10038"
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-hard-rel",
+        "category": "instructions",
+        "function": "rel_leaf"
+      },
+      "reference_evidence": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/field-tests/upstream-mips-relocatable-2026-12-06/mcp-matrix-attempt01/mips32r2-little-hard-rel-rel_leaf-instructions.evidence.json"
+    },
+    {
+      "label": "mips32r2-little-hard-rel-rel_leaf-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x10038"
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-hard-rel",
+        "category": "pseudo",
+        "function": "rel_leaf"
+      },
+      "reference_evidence": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/field-tests/upstream-mips-relocatable-2026-12-06/mcp-matrix-attempt01/mips32r2-little-hard-rel-rel_leaf-pseudo.evidence.json"
+    },
+    {
+      "label": "mips32r2-little-hard-rel-rel_leaf-bytes",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x10038",
+        "length": 36
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-hard-rel",
+        "category": "function-bytes",
+        "function": "rel_leaf"
+      },
+      "reference_evidence": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/field-tests/upstream-mips-relocatable-2026-12-06/mcp-matrix-attempt01/mips32r2-little-hard-rel-rel_leaf-bytes.evidence.json"
+    },
+    {
+      "label": "mips32r2-little-hard-rel-close",
+      "name": "close_binary",
+      "arguments": {},
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-little-hard-rel",
+        "category": "close"
+      }
+    },
+    {
+      "label": "mips32r2-big-soft-rel-open",
+      "name": "open_binary",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-mips-relocatable-oracles-h8w4sa4h/mips32r2-big-soft-rel.o",
+        "provider_id": "ghidra"
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-big-soft-rel",
+        "category": "open"
+      }
+    },
+    {
+      "label": "mips32r2-big-soft-rel-image",
+      "name": "inspect_native_load_image",
+      "arguments": {},
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-big-soft-rel",
+        "category": "image"
+      },
+      "reference_evidence": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/field-tests/upstream-mips-relocatable-2026-12-06/mcp-matrix-attempt01/mips32r2-big-soft-rel-image.evidence.json"
+    },
+    {
+      "label": "mips32r2-big-soft-rel-rel_leaf-instructions",
+      "name": "read_function_instructions",
+      "arguments": {
+        "procedure": "0x10038"
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-big-soft-rel",
+        "category": "instructions",
+        "function": "rel_leaf"
+      },
+      "reference_evidence": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/field-tests/upstream-mips-relocatable-2026-12-06/mcp-matrix-attempt01/mips32r2-big-soft-rel-rel_leaf-instructions.evidence.json"
+    },
+    {
+      "label": "mips32r2-big-soft-rel-rel_leaf-pseudo",
+      "name": "procedure_pseudo_code",
+      "arguments": {
+        "procedure": "0x10038"
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-big-soft-rel",
+        "category": "pseudo",
+        "function": "rel_leaf"
+      },
+      "reference_evidence": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/field-tests/upstream-mips-relocatable-2026-12-06/mcp-matrix-attempt01/mips32r2-big-soft-rel-rel_leaf-pseudo.evidence.json"
+    },
+    {
+      "label": "mips32r2-big-soft-rel-rel_leaf-bytes",
+      "name": "read_bytes",
+      "arguments": {
+        "address": "0x10038",
+        "length": 36
+      },
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-big-soft-rel",
+        "category": "function-bytes",
+        "function": "rel_leaf"
+      },
+      "reference_evidence": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/field-tests/upstream-mips-relocatable-2026-12-06/mcp-matrix-attempt01/mips32r2-big-soft-rel-rel_leaf-bytes.evidence.json"
+    },
+    {
+      "label": "mips32r2-big-soft-rel-close",
+      "name": "close_binary",
+      "arguments": {},
+      "expect_success": true,
+      "oracle": {
+        "fixture": "mips32r2-big-soft-rel",
+        "category": "close"
+      }
+    }
+  ],
+  "target_executed": false
+}
