@@ -1,0 +1,185 @@
+{
+  "runtime": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/rea-local/.cache/upstream-byte-entropy-runtime-2026-12-07-attempt01",
+  "mapper_sha256": "9e103b0e461ffc3002571970032c3ea0615435fb790a3816b0686f99e15bb964",
+  "scope": "Injected error-algebra probe only; not a native I/O/provider execution claim",
+  "records": [
+    {
+      "id": "native-eio",
+      "tag": "AnalysisInputError",
+      "cause_identity_preserved": true,
+      "cleanup": null,
+      "projection": {
+        "code": "invalid_request",
+        "category": "invalid_input",
+        "message": "Analysis input is invalid. Check the arguments and try again.",
+        "retryable": true,
+        "remediation": {
+          "action": "Correct the listed arguments and retry."
+        },
+        "details": {
+          "operation": "inspect_probe",
+          "issues": [
+            {
+              "path": [
+                "path"
+              ],
+              "reason": "invalid_value",
+              "message": "native descriptor read failed"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "wrapped-native-eio",
+      "tag": "AnalysisInputError",
+      "cause_identity_preserved": true,
+      "cleanup": {
+        "reason": "owned close unconfirmed",
+        "resources": [
+          "fixture descriptor"
+        ]
+      },
+      "projection": {
+        "code": "cleanup_incomplete",
+        "category": "invalid_input",
+        "message": "Analysis input is invalid. Check the arguments and try again.",
+        "retryable": false,
+        "remediation": {
+          "action": "Correct the listed arguments and retry."
+        },
+        "details": {
+          "operation": "inspect_probe",
+          "issues": [
+            {
+              "path": [
+                "path"
+              ],
+              "reason": "invalid_value",
+              "message": "Not a supported fixture: native descriptor read failed"
+            }
+          ],
+          "cleanup": "incomplete",
+          "resources": [
+            "fixture descriptor"
+          ],
+          "cleanup_reason": "owned close unconfirmed",
+          "execution_failure": "invalid_request"
+        }
+      }
+    },
+    {
+      "id": "native-path-miss",
+      "tag": "AnalysisInputError",
+      "cause_identity_preserved": true,
+      "cleanup": null,
+      "projection": {
+        "code": "invalid_request",
+        "category": "invalid_input",
+        "message": "Analysis input is invalid. Check the arguments and try again.",
+        "retryable": true,
+        "remediation": {
+          "action": "Correct the listed arguments and retry."
+        },
+        "details": {
+          "operation": "inspect_probe",
+          "issues": [
+            {
+              "path": [
+                "path"
+              ],
+              "reason": "invalid_value",
+              "message": "selected path missing"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "wrapped-permission",
+      "tag": "AnalysisAccessDeniedError",
+      "cause_identity_preserved": true,
+      "cleanup": {
+        "reason": "owned close unconfirmed",
+        "resources": [
+          "fixture descriptor"
+        ]
+      },
+      "projection": {
+        "code": "cleanup_incomplete",
+        "category": "unavailable",
+        "message": "Host filesystem permissions denied read access to the selected path.",
+        "retryable": false,
+        "remediation": {
+          "action": "Check the current process's read access to the selected path. Retry with a readable local file."
+        },
+        "details": {
+          "operation": "inspect_probe",
+          "path": "/owned/fixture",
+          "system_code": "EACCES",
+          "boundary": "filesystem-read",
+          "cleanup": "incomplete",
+          "resources": [
+            "fixture descriptor"
+          ],
+          "cleanup_reason": "owned close unconfirmed",
+          "execution_failure": "access_denied"
+        }
+      }
+    },
+    {
+      "id": "format",
+      "tag": "AnalysisInputError",
+      "cause_identity_preserved": true,
+      "cleanup": null,
+      "projection": {
+        "code": "invalid_request",
+        "category": "invalid_input",
+        "message": "Analysis input is invalid. Check the arguments and try again.",
+        "retryable": true,
+        "remediation": {
+          "action": "Correct the listed arguments and retry."
+        },
+        "details": {
+          "operation": "inspect_probe",
+          "issues": [
+            {
+              "path": [
+                "path"
+              ],
+              "reason": "invalid_value",
+              "message": "Not a supported fixture: bad bytes"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "ordinary-error",
+      "tag": "AnalysisInputError",
+      "cause_identity_preserved": true,
+      "cleanup": null,
+      "projection": {
+        "code": "invalid_request",
+        "category": "invalid_input",
+        "message": "Analysis input is invalid. Check the arguments and try again.",
+        "retryable": true,
+        "remediation": {
+          "action": "Correct the listed arguments and retry."
+        },
+        "details": {
+          "operation": "inspect_probe",
+          "issues": [
+            {
+              "path": [
+                "path"
+              ],
+              "reason": "invalid_value",
+              "message": "legacy generic failure"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

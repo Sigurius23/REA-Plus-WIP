@@ -28,6 +28,26 @@ URLs, use accounts/profiles, submit requests to its services, or collect live
 UI/runtime behavior.** Owned source fixtures were compiled/analyzed and, where explicitly stated,
 replayed inside the bounded emulator; they were never launched as host programs. The earlier HeyClicky UI permission does not authorize Arc execution.
 
+## Latest ELF note and shared-reader checkpoint (2026-12-07)
+
+Read `field-tests/upstream-elf-notes-2026-12-07.md` and the sealed receipts.
+The final runtime is `rea-local/.cache/upstream-elf-notes-runtime-2026-12-07-attempt02`.
+The fifty-source receipt SHA is
+`4a459e78a68ac74c118fa64c137ba119bb834a2efc47f3464062e083354e2579`.
+The standalone tool preserves PT/SHT aliases and explicit ABI/budget boundaries.
+All56 MCP cases and51 CLI cases pass, including31 complete source reports and
+621 occurrences; Arc reducer Evidence is unchanged. Item79 records shared
+mapper/completion/descriptor ownership repairs. Siginfo qualification is exact128
+bytes; the independently authored12-byte upstream-style prefix stays opaque.
+The first runtime's Arc/package/siginfo checks and final runtime's fifty-source
+CLI/MCP checks are distinguished in the receipts. No Arc process was launched.
+
+User also requested an on-request scope calculator and clarified **both human
+labor and AI/API costs, separately**. Item80 and
+`field-tests/project-scope-calculator-2026-12-07/research-and-requirements.json`
+retain researched requirements; implement it next, then continue item62/offline Arc.
+Use dated supplied rates, explicit work-package bases and honest unknowns.
+
 ## Latest byte-entropy inspector (completed 2026-12-07)
 
 Read `field-tests/upstream-byte-entropy-2026-12-07.md` and its final receipts.

@@ -1,3 +1,4 @@
+import { inspectElfNotesInputSchema } from "../domain/native/elfNotes.js";
 import { inspectByteEntropyInputSchema } from "../domain/native/byteEntropy.js";
 import { ProviderAdapterError } from "../domain/providerAdapterError.js";
 import { ArtifactReaderFailure } from "../artifacts/ArtifactReader.js";
@@ -12,6 +13,7 @@ import {
   createDevicetreeService,
   createRecordedCrashService,
   createBinaryLayoutService,
+  createElfNotesService,
   createPeResourcesService,
   createNativeTableDispatchService,
   createFunctionEmulationService,
@@ -34,6 +36,77 @@ export const registerBinaryDiagnosticsCommands = (
   logger: Logger,
   environment: Readonly<NodeJS.ProcessEnv>,
 ): void => {
+  const notesShape = inspectElfNotesInputSchema.shape;
+  cli.command(CLI_COMMANDS.inspectElfNotes, {
+    description:
+      "Inspect ELF note declarations, build IDs and qualified metadata without execution",
+    args: z.object({
+      path: z.string().describe("Local ELF image"),
+    }),
+    options: z.object({
+      maxFileBytes: notesShape.max_file_bytes,
+      maxEntries: notesShape.max_entries,
+      maxDecodedBytes: notesShape.max_decoded_bytes,
+      evidenceOutput: z
+        .string()
+        .min(1)
+        .optional()
+        .describe("New portable Evidence bundle for the complete note report"),
+    }),
+    run: ({ args, options }) =>
+      logCliCommand(logger, CLI_COMMANDS.inspectElfNotes, () =>
+        runCliRetainedAnalysis(
+          async (signal) => {
+            const service = createElfNotesService();
+            const result = await service.inspect(
+              {
+                path: resolve(args.path),
+                max_file_bytes: options.maxFileBytes,
+                max_entries: options.maxEntries,
+                max_decoded_bytes: options.maxDecodedBytes,
+              },
+              { signal },
+            );
+            try {
+              await service.close();
+            } catch (cause) {
+              const error = new ProviderAdapterError(
+                "elf-note-reader",
+                "inspect_elf_notes",
+                {
+                  cause,
+                  userMessage: "ELF note file cleanup remains incomplete.",
+                  cleanup:
+                    cause instanceof ArtifactReaderFailure &&
+                    cause.cleanup !== undefined
+                      ? cause.cleanup
+                      : ArtifactReaderFailure.cleanupObservation(
+                          cause,
+                          args.path,
+                        ),
+                  ...(result.ok
+                    ? { partialObservation: result.value }
+                    : {
+                        diagnostics: {
+                          primary_error: projectAnalysisError(result.error),
+                        },
+                      }),
+                },
+              );
+              return jsonValueSchema.parse(projectAnalysisError(error));
+            }
+            return jsonValueSchema.parse(
+              result.ok ? result.value : projectAnalysisError(result.error),
+            );
+          },
+          {
+            operation: "inspect_elf_notes",
+            detail: "complete",
+            evidenceOutput: options.evidenceOutput,
+          },
+        ),
+      ),
+  });
   const entropyShape = inspectByteEntropyInputSchema.shape;
   cli.command(CLI_COMMANDS.inspectByteEntropy, {
     description:

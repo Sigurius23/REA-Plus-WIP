@@ -1,0 +1,129 @@
+{
+  "evidence_id": "ev_056d4dae9e8b8323be03c8640394e8bb889c2b67cc6b2e774edd1f69bd23a12a",
+  "subject": {
+    "name": "signal.elf",
+    "digest": {
+      "sha256": "de47c6dd825417c576fb6a86f66436709f51708267821eaf9a90c0234cf678f8"
+    },
+    "format": "elf",
+    "architecture": "x86_64",
+    "local_path": "/private/tmp/rea-siginfo128-g79vn35n/signal.elf"
+  },
+  "provider": {
+    "id": "elf-note-reader",
+    "name": "REA+ ELF note reader",
+    "version": "1"
+  },
+  "analysis_profile": null,
+  "predicate_type": "rea.analysis",
+  "operation": "inspect_elf_notes",
+  "parameters": {
+    "path": "/private/tmp/rea-siginfo128-g79vn35n/signal.elf",
+    "max_file_bytes": 67108864,
+    "max_entries": 128,
+    "max_decoded_bytes": 16777216
+  },
+  "raw_result": null,
+  "normalized_result": {
+    "artifact": {
+      "path": "/private/tmp/rea-siginfo128-g79vn35n/signal.elf",
+      "sha256": "de47c6dd825417c576fb6a86f66436709f51708267821eaf9a90c0234cf678f8",
+      "bytes": 268
+    },
+    "format": "elf64",
+    "byte_order": "little",
+    "identification": {
+      "os_abi": 3,
+      "abi_version": 0
+    },
+    "core_abi": {
+      "profile": "linux-x86_64",
+      "basis": "declared-linux"
+    },
+    "machine": 62,
+    "type": 4,
+    "type_name": "core",
+    "tables": [
+      {
+        "kind": "program",
+        "index": 0,
+        "name": null,
+        "location": {
+          "offset": 120,
+          "bytes": 148
+        },
+        "alignment": 4
+      }
+    ],
+    "entries": [
+      {
+        "index": 0,
+        "table_kind": "program",
+        "table_index": 0,
+        "location": {
+          "offset": 120,
+          "bytes": 148
+        },
+        "namesz": 5,
+        "descsz": 128,
+        "type": 1397311305,
+        "type_name": "core_siginfo",
+        "owner": "CORE",
+        "owner_bytes_hex": "434f524500",
+        "descriptor": {
+          "location": {
+            "offset": 140,
+            "bytes": 128
+          },
+          "bytes": 128,
+          "sha256": "f2df96b626ec2b4a6bf592a265e53c8dd8da7c3c6344f17b77a3ea05aef238b9",
+          "hex": null
+        },
+        "gnu": null,
+        "core": {
+          "prpsinfo": null,
+          "file": null,
+          "siginfo": {
+            "signo": 11,
+            "code": 4660,
+            "errno": -7
+          },
+          "auxv": null
+        },
+        "android": null
+      }
+    ],
+    "coverage": {
+      "status": "complete",
+      "examined_tables": 1,
+      "examined_entries": 1
+    },
+    "limitations": [
+      "PT_NOTE and SHT_NOTE are examined independently; exact physical note aliases retain separate source occurrences.",
+      "This static workflow does not execute the image, validate runtime mappings or establish build-id uniqueness against package catalogs.",
+      "Descriptor hex is a complete preview only for descriptors of at most64 bytes; full descriptor ranges and SHA-256 remain retained.",
+      "Effective note padding uses4 bytes for declared alignment0/1/4 and8 bytes for declared alignment8; other layouts remain unqualified."
+    ]
+  },
+  "confidence": "observed",
+  "authority": "shipped-artifact",
+  "environment": null,
+  "limitations": [
+    "PT_NOTE and SHT_NOTE are examined independently; exact physical note aliases retain separate source occurrences.",
+    "This static workflow does not execute the image, validate runtime mappings or establish build-id uniqueness against package catalogs.",
+    "Descriptor hex is a complete preview only for descriptors of at most64 bytes; full descriptor ranges and SHA-256 remain retained.",
+    "Effective note padding uses4 bytes for declared alignment0/1/4 and8 bytes for declared alignment8; other layouts remain unqualified."
+  ],
+  "locations": [
+    {
+      "kind": "artifact-path",
+      "path": "/private/tmp/rea-siginfo128-g79vn35n/signal.elf"
+    },
+    {
+      "kind": "file-offset-range",
+      "start": 120,
+      "end": 268
+    }
+  ],
+  "evidence_links": []
+}

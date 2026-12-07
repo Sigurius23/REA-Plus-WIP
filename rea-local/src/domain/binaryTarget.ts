@@ -364,7 +364,7 @@ const machArchitecture = (
   return undefined;
 };
 
-const elfArchitecture = (
+export const elfArchitecture = (
   machine: number,
 ): Exclude<HeaderArchitecture, "dalvik"> | undefined => {
   switch (machine) {

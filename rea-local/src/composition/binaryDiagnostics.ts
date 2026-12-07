@@ -1,3 +1,5 @@
+import { ElfNotesService } from "../application/binaryDiagnostics/ElfNotesService.js";
+import { ElfNotesProvider } from "../native/elf/ElfNotesProvider.js";
 import { ByteEntropyService } from "../application/binaryDiagnostics/ByteEntropyService.js";
 import { DevicetreeService } from "../application/binaryDiagnostics/DevicetreeService.js";
 import { DevicetreeProvider } from "../firmware/devicetree/DevicetreeProvider.js";
@@ -64,3 +66,8 @@ export const createDevicetreeService = (
 export const createByteEntropyService = (
   resources?: ArtifactResourceScope,
 ): ByteEntropyService => new ByteEntropyService(resources);
+
+/** Note declarations use the existing shared stable-file resource owner. */
+export const createElfNotesService = (
+  resources?: ArtifactResourceScope,
+): ElfNotesService => new ElfNotesService(new ElfNotesProvider(resources));

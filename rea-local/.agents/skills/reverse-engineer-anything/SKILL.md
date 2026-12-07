@@ -66,6 +66,11 @@ explicit path or endpoint and do not need it.
   explicit `architecture`, `load_address` and independent `entry_point`; choose
   Ghidra. No CPU/board detection or device execution is implied. ARM is A32 LE;
   Thumb and alternate-endian variants need separate support.
+- ELF note declarations: `inspect_elf_notes` reads a stable explicit file without
+  an engine. Preserve PT/SHT aliases and exact owner bytes. CORE fields require
+  the recorded qualified profile; System V headers use an explicit Linux-layout
+  assumption. Unknown ABI, compression and overlapping reinterpretations remain
+  unqualified. Source/entry/decoded budgets are caller-selected.
 - MIPS ELF: use ordinary `open_binary` with Ghidra for the qualified modern
   ABI-record lane, the bounded modern-record integer-register soft-float profile,
   or explicit-o32/MIPS32r2 GNU double/FPXX lane. The bounded older recordless

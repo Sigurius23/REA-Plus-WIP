@@ -1,0 +1,170 @@
+{
+  "evidence_id": "ev_22b1f5dcfb39b1cb28e030ac84ecf4dbbac504062a69fd95112d3c6b5446b14a",
+  "subject": {
+    "name": "64-little-large-gnu-buildid.elf",
+    "digest": {
+      "sha256": "e02ad1b54f7b664e34df0523cfe18cd7de79eec9e6783cff6e4681662f15f13c"
+    },
+    "format": "elf",
+    "architecture": "x86_64",
+    "local_path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-elf-note-oracles-tiizy32t/64-little-large-gnu-buildid.elf"
+  },
+  "provider": {
+    "id": "elf-note-reader",
+    "name": "REA+ ELF note reader",
+    "version": "1"
+  },
+  "analysis_profile": null,
+  "predicate_type": "rea.analysis",
+  "operation": "inspect_elf_notes",
+  "parameters": {
+    "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-elf-note-oracles-tiizy32t/64-little-large-gnu-buildid.elf",
+    "max_file_bytes": 67108864,
+    "max_entries": 128,
+    "max_decoded_bytes": 16777216
+  },
+  "raw_result": null,
+  "normalized_result": {
+    "artifact": {
+      "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-elf-note-oracles-tiizy32t/64-little-large-gnu-buildid.elf",
+      "sha256": "e02ad1b54f7b664e34df0523cfe18cd7de79eec9e6783cff6e4681662f15f13c",
+      "bytes": 488
+    },
+    "format": "elf64",
+    "byte_order": "little",
+    "identification": {
+      "os_abi": 0,
+      "abi_version": 0
+    },
+    "core_abi": {
+      "profile": "linux-x86_64",
+      "basis": "assumed-linux-sysv"
+    },
+    "machine": 62,
+    "type": 2,
+    "type_name": "executable",
+    "tables": [
+      {
+        "kind": "program",
+        "index": 0,
+        "name": null,
+        "location": {
+          "offset": 120,
+          "bytes": 148
+        },
+        "alignment": 4
+      },
+      {
+        "kind": "section",
+        "index": 1,
+        "name": ".note.oracle",
+        "location": {
+          "offset": 120,
+          "bytes": 148
+        },
+        "alignment": 4
+      }
+    ],
+    "entries": [
+      {
+        "index": 0,
+        "table_kind": "program",
+        "table_index": 0,
+        "location": {
+          "offset": 120,
+          "bytes": 148
+        },
+        "namesz": 4,
+        "descsz": 129,
+        "type": 3,
+        "type_name": "gnu_build_id",
+        "owner": "GNU",
+        "owner_bytes_hex": "474e5500",
+        "descriptor": {
+          "location": {
+            "offset": 136,
+            "bytes": 129
+          },
+          "bytes": 129,
+          "sha256": "5099c6a56203f9687f7d33f4bfdf576d31dc91f6b695ecea38b2770c87631135",
+          "hex": null
+        },
+        "gnu": {
+          "build_id_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f80",
+          "abi_tag": null,
+          "gold_version": null
+        },
+        "core": null,
+        "android": null
+      },
+      {
+        "index": 1,
+        "table_kind": "section",
+        "table_index": 1,
+        "location": {
+          "offset": 120,
+          "bytes": 148
+        },
+        "namesz": 4,
+        "descsz": 129,
+        "type": 3,
+        "type_name": "gnu_build_id",
+        "owner": "GNU",
+        "owner_bytes_hex": "474e5500",
+        "descriptor": {
+          "location": {
+            "offset": 136,
+            "bytes": 129
+          },
+          "bytes": 129,
+          "sha256": "5099c6a56203f9687f7d33f4bfdf576d31dc91f6b695ecea38b2770c87631135",
+          "hex": null
+        },
+        "gnu": {
+          "build_id_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f80",
+          "abi_tag": null,
+          "gold_version": null
+        },
+        "core": null,
+        "android": null
+      }
+    ],
+    "coverage": {
+      "status": "complete",
+      "examined_tables": 2,
+      "examined_entries": 2
+    },
+    "limitations": [
+      "PT_NOTE and SHT_NOTE are examined independently; exact physical note aliases retain separate source occurrences.",
+      "This static workflow does not execute the image, validate runtime mappings or establish build-id uniqueness against package catalogs.",
+      "Descriptor hex is a complete preview only for descriptors of at most64 bytes; full descriptor ranges and SHA-256 remain retained.",
+      "Effective note padding uses4 bytes for declared alignment0/1/4 and8 bytes for declared alignment8; other layouts remain unqualified."
+    ]
+  },
+  "confidence": "observed",
+  "authority": "shipped-artifact",
+  "environment": null,
+  "limitations": [
+    "PT_NOTE and SHT_NOTE are examined independently; exact physical note aliases retain separate source occurrences.",
+    "This static workflow does not execute the image, validate runtime mappings or establish build-id uniqueness against package catalogs.",
+    "Descriptor hex is a complete preview only for descriptors of at most64 bytes; full descriptor ranges and SHA-256 remain retained.",
+    "Effective note padding uses4 bytes for declared alignment0/1/4 and8 bytes for declared alignment8; other layouts remain unqualified."
+  ],
+  "locations": [
+    {
+      "kind": "artifact-path",
+      "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-elf-note-oracles-tiizy32t/64-little-large-gnu-buildid.elf"
+    },
+    {
+      "kind": "file-offset-range",
+      "start": 120,
+      "end": 268
+    },
+    {
+      "kind": "file-offset-range",
+      "start": 120,
+      "end": 268
+    }
+  ],
+  "evidence_links": []
+}

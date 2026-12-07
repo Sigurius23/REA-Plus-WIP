@@ -1,0 +1,62 @@
+{
+  "scope": "LLVM readelf behavior for authored GNU-prefix controls; not a universal format-acceptance oracle",
+  "binary_directory": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-elf-owner-review-bqbh557c",
+  "records": [
+    {
+      "id": "canonical",
+      "owner_hex": "474e5500",
+      "file_sha256": "8fa78961699469c9344ab4163c0d4c4418c7b1fd8de79a2135c064eb704e197f",
+      "exit_code": 0,
+      "argv": [
+        "/opt/homebrew/opt/llvm/bin/llvm-readelf",
+        "-n",
+        "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-elf-owner-review-bqbh557c/canonical.elf"
+      ],
+      "stdout": "Displaying notes found at file offset 0x00000100 with length 0x00000014:\n  Owner                Data size \tDescription\n  GNU                  0x00000004\tNT_GNU_BUILD_ID (unique build ID bitstring)\n    Build ID: 01234567\n",
+      "stderr": "",
+      "target_executed": false
+    },
+    {
+      "id": "unterminated",
+      "owner_hex": "474e55",
+      "file_sha256": "220648befcb6591033b38fc6fe51727dfc66474eda6f331506eb81ae6e8db52a",
+      "exit_code": 0,
+      "argv": [
+        "/opt/homebrew/opt/llvm/bin/llvm-readelf",
+        "-n",
+        "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-elf-owner-review-bqbh557c/unterminated.elf"
+      ],
+      "stdout": "Displaying notes found at file offset 0x00000100 with length 0x00000014:\n  Owner                Data size \tDescription\n  GN                   0x00000004\tUnknown note type: (0x00000003)\n   description data: 01 23 45 67\n",
+      "stderr": "",
+      "target_executed": false
+    },
+    {
+      "id": "embedded-tail",
+      "owner_hex": "474e55004556494c00",
+      "file_sha256": "93d2b77418f19b22ee1f9368fa30862ded1997c1c83354e00ffd8dfb5bc7f87a",
+      "exit_code": 0,
+      "argv": [
+        "/opt/homebrew/opt/llvm/bin/llvm-readelf",
+        "-n",
+        "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-elf-owner-review-bqbh557c/embedded-tail.elf"
+      ],
+      "stdout": "Displaying notes found at file offset 0x00000100 with length 0x0000001c:\n  Owner                Data size \tDescription\n  GNU\u0000EVIL             0x00000004\tUnknown note type: (0x00000003)\n   description data: 01 23 45 67\n",
+      "stderr": "",
+      "target_executed": false
+    },
+    {
+      "id": "zero-tail",
+      "owner_hex": "474e550000",
+      "file_sha256": "3a36b91f1ee931b110eae8819922ddc310eb450fa4f523ddcc82322a05091076",
+      "exit_code": 0,
+      "argv": [
+        "/opt/homebrew/opt/llvm/bin/llvm-readelf",
+        "-n",
+        "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-elf-owner-review-bqbh557c/zero-tail.elf"
+      ],
+      "stdout": "Displaying notes found at file offset 0x00000100 with length 0x00000018:\n  Owner                Data size \tDescription\n  GNU\u0000                 0x00000004\tUnknown note type: (0x00000003)\n   description data: 01 23 45 67\n",
+      "stderr": "",
+      "target_executed": false
+    }
+  ]
+}

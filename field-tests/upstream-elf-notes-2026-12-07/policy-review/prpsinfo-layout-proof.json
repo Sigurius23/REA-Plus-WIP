@@ -1,0 +1,55 @@
+{
+  "scope": "Source-built type/alignment model only, not a Linux kernel/core producer run",
+  "source_sha256": "42996daa2e82af32cdda56524f9909245e3dd7cc0379274022bf906433af3320",
+  "clang_version": "Homebrew clang version 23.1.6\nTarget: arm64-apple-darwin27.2.0\nThread model: posix\nInstalledDir: /opt/homebrew/Cellar/llvm/23.1.6/bin\nConfiguration file: /opt/homebrew/Cellar/llvm/23.1.6/etc/clang/arm64-apple-darwin.cfg\n",
+  "records": [
+    {
+      "id": "mips32-generic-id32",
+      "argv": [
+        "/opt/homebrew/opt/llvm/bin/clang",
+        "--target=mipsel-linux-gnu",
+        "-mabi=32",
+        "-march=mips32r2",
+        "-Xclang",
+        "-fdump-record-layouts-complete",
+        "-fsyntax-only",
+        "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/field-tests/upstream-elf-notes-2026-12-07/policy-review/prpsinfo-layout.c"
+      ],
+      "exit_code": 0,
+      "stdout": "\n*** Dumping AST Record Layout\n         0 | struct __NSConstantString_tag\n         0 |   const int * isa\n         4 |   int flags\n         8 |   const char * str\n        12 |   long length\n           | [sizeof=16, align=4]\n\n*** Dumping AST Record Layout\n         0 | struct ProcessInfoLayout\n         0 |   unsigned char[4] status\n         4 |   unsigned long flags\n         8 |   Id uid\n        12 |   Id gid\n        16 |   int[4] process_ids\n        32 |   char[16] filename\n        48 |   char[80] arguments\n           | [sizeof=128, align=4]\n",
+      "stderr": "",
+      "target_executed": false
+    },
+    {
+      "id": "x86-32-id16",
+      "argv": [
+        "/opt/homebrew/opt/llvm/bin/clang",
+        "--target=i386-linux-gnu",
+        "-DUID16",
+        "-Xclang",
+        "-fdump-record-layouts-complete",
+        "-fsyntax-only",
+        "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/field-tests/upstream-elf-notes-2026-12-07/policy-review/prpsinfo-layout.c"
+      ],
+      "exit_code": 0,
+      "stdout": "\n*** Dumping AST Record Layout\n         0 | struct __NSConstantString_tag\n         0 |   const int * isa\n         4 |   int flags\n         8 |   const char * str\n        12 |   long length\n           | [sizeof=16, align=4]\n\n*** Dumping AST Record Layout\n         0 | struct ProcessInfoLayout\n         0 |   unsigned char[4] status\n         4 |   unsigned long flags\n         8 |   Id uid\n        10 |   Id gid\n        12 |   int[4] process_ids\n        28 |   char[16] filename\n        44 |   char[80] arguments\n           | [sizeof=124, align=4]\n",
+      "stderr": "",
+      "target_executed": false
+    },
+    {
+      "id": "x86-64-id32",
+      "argv": [
+        "/opt/homebrew/opt/llvm/bin/clang",
+        "--target=x86_64-linux-gnu",
+        "-Xclang",
+        "-fdump-record-layouts-complete",
+        "-fsyntax-only",
+        "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/field-tests/upstream-elf-notes-2026-12-07/policy-review/prpsinfo-layout.c"
+      ],
+      "exit_code": 0,
+      "stdout": "\n*** Dumping AST Record Layout\n         0 | struct __va_list_tag\n         0 |   unsigned int gp_offset\n         4 |   unsigned int fp_offset\n         8 |   void * overflow_arg_area\n        16 |   void * reg_save_area\n           | [sizeof=24, align=8]\n\n*** Dumping AST Record Layout\n         0 | struct __NSConstantString_tag\n         0 |   const int * isa\n         8 |   int flags\n        16 |   const char * str\n        24 |   long length\n           | [sizeof=32, align=8]\n\n*** Dumping AST Record Layout\n         0 | struct ProcessInfoLayout\n         0 |   unsigned char[4] status\n         8 |   unsigned long flags\n        16 |   Id uid\n        20 |   Id gid\n        24 |   int[4] process_ids\n        40 |   char[16] filename\n        56 |   char[80] arguments\n           | [sizeof=136, align=8]\n",
+      "stderr": "",
+      "target_executed": false
+    }
+  ]
+}

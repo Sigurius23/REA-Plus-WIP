@@ -1,0 +1,13 @@
+/* Owned note-only assembler source. Compiled to ELF objects, never executed. */
+.section .note.rea.oracle,"a",@note
+.p2align 2
+.long 4, 20, 3
+.asciz "GNU"
+.byte 0x01,0x23,0x45,0x67,0x89,0xab,0xcd,0xef,0x10,0x32
+.byte 0x54,0x76,0x98,0xba,0xdc,0xfe,0x55,0xaa,0x00,0xff
+.p2align 2
+.long 4, 16, 1
+.asciz "GNU"
+.long 0, 6, 8, 1
+.p2align 2
+.section .note.GNU-stack,"",@progbits

@@ -4,6 +4,23 @@ Open work on `main` following PR #1 and the field tests.
 
 ## Status
 
+- **ELF notes integrated (2026-12-07, item62 partial / #79):**
+  New `inspect_elf_notes` / CLI `inspect-elf-notes` preserves ELF32/64 LE/BE
+  note ranges, owner bytes, descriptor hashes, table aliases and qualified
+  GNU/Android/Linux-x86 fields. Source/occurrence/decoded budgets are explicit;
+  unqualified ABI/compressed/overlapping interpretations remain opaque or refuse.
+  The 50-source oracle verifies621 occurrences in31 complete reports;56 MCP
+  calls and51 CLI calls establish complete Evidence/error parity and portability.
+  A separate full128-byte siginfo control is positive;12-byte prefixes stay
+  opaque. The saved Arc reducer remains whole-Evidence-identical. Shared I/O,
+  cancellation and descriptor ownership repairs are recorded in #79.
+  Package verification advertises211 tools/six prompts. Debug links, dependency
+  and unwind inspection, remaining upstream groups and full Arc stay open.
+  See [qualification](field-tests/upstream-elf-notes-2026-12-07.md).
+- **Requested scope calculator (2026-12-07, #80):** Human labor and AI/API cost
+  must be separate, on-request estimates. Research requirements are retained;
+  implementation and public qualification are next.
+
 - **Byte-entropy inspection integrated (2026-12-07, item62 partial / #78):**
   New standalone `inspect_byte_entropy` / CLI `inspect-byte-entropy` preserves
   whole-file identity/entropy and selected-window block/run measurements without
@@ -2943,3 +2960,32 @@ production defect or helper-global typed domain is claimed.
     early/late cancellation and transient/sticky cleanup. This records findings
     in the integration draft, not an earlier-release regression. See
     [qualification](field-tests/upstream-byte-entropy-2026-12-07.md).
+
+79. **Preserve native read failures, late cancellation and file ownership in shared inspectors.**
+    Fixed and qualified during ELF note integration (2026-12-07).
+    The shared artifact mapper classified direct/wrapped native EIO as invalid
+    input; broad reader-error classes could additionally call I/O a bad format.
+    The mapper now preserves typed host/output failures, permission, caller-path
+    and actual format categories. The inline completion boundary discarded both
+    exact abort cause and qualified completed Evidence; valid late-aborted
+    results now remain partial Evidence while foreign/malformed outputs do not.
+    `readStableArtifact` also used a file-bound stream whose error destruction
+    conflicted with its explicit descriptor owner. Positional chunk reads now
+    leave one owner and preserve null/non-Error cancellation reasons. Real
+    filesystem tests exercise native EIO, abort and sticky close cleanup;
+   50 focused tests and eight shared devicetree/PE regression tests pass. Prior
+    compiled before probes and after probes retain category/cause/partial facts.
+    Upstream canonical-owner truncation and class-only CORE ABI assumptions were
+    independently demonstrated and avoided in the new local parser; they are
+    not reported as regressions in a previously shipped local note tool.
+    See [qualification](field-tests/upstream-elf-notes-2026-12-07.md).
+
+80. **On-request project scope and separate labor/API cost estimates.**
+    Requested; research completed (2026-12-07), implementation next.
+    Use explicit work packages, pilot/analogy/assumption bases, low/central/high
+    scenarios and dated caller rates. Missing effort, usage or rates remain
+    unknown with known subtotals; no fabricated complete total, fixed model price,
+    binary-size effort prediction or statistical confidence claim. Count cache
+    buckets once, reasoning inside output, and all planned calls/retries/agents.
+    Preserve inputs and conditional derivations in shared CLI/MCP Evidence.
+    See `field-tests/project-scope-calculator-2026-12-07/research-and-requirements.json`.

@@ -1,3 +1,4 @@
+import { registerElfNotesTool } from "./registerElfNotesTool.js";
 import { registerByteEntropyTool } from "./registerByteEntropyTool.js";
 import { registerDevicetreeTool } from "./registerDevicetreeTool.js";
 import { registerChromiumResourceSearchTool } from "./registerChromiumResourceSearchTool.js";
@@ -53,6 +54,7 @@ import { snapshotEnvironment } from "../process/snapshotEnvironment.js";
 import {
   createByteEntropyService,
   createDevicetreeService,
+  createElfNotesService,
   createPeResourcesService,
   createNativeTableDispatchService,
   createChromiumResourcesService,
@@ -564,6 +566,13 @@ const registerConfiguredAnalysisTools = (
   registerNativeTableDispatchTool(
     server,
     createNativeTableDispatchService(),
+    toolLogger,
+    recordEvidence,
+    withAdmittedAnalysis,
+  );
+  registerElfNotesTool(
+    server,
+    createElfNotesService(artifactResources),
     toolLogger,
     recordEvidence,
     withAdmittedAnalysis,

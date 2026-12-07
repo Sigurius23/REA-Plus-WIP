@@ -2,6 +2,7 @@ import { createHash } from "node:crypto";
 import { constants, type BigIntStats } from "node:fs";
 import { lstat, open, type FileHandle } from "node:fs/promises";
 import { OwnedFileHandle } from "../filesystem/OwnedFileHandle.js";
+import { readFileHandleChunks } from "../filesystem/readFileHandleChunks.js";
 import { ArtifactReaderFailure } from "./ArtifactReader.js";
 import type {
   ArtifactCleanupAttempt,
@@ -90,9 +91,11 @@ export const readStableArtifact = async (
     };
   } catch (cause: unknown) {
     const primary =
-      signal?.aborted === true && cause === signal.reason
+      signal?.aborted === true &&
+      (cause === signal.reason ||
+        (cause instanceof Error && cause.name === "AbortError"))
         ? new ArtifactReaderFailure("cancelled", "Artifact read cancelled", {
-            cause,
+            cause: signal.reason,
           })
         : cause;
     outcome = { kind: "failed", cause: primary };
@@ -144,10 +147,9 @@ const readOpenedArtifact = async (
     );
   const chunks: Buffer[] = [];
   let count = 0;
-  for await (const chunk of file.createReadStream({
-    autoClose: false,
-    highWaterMark: 65536,
-  })) {
+  // A FileHandle-bound ReadStream may close the descriptor from destroy/error
+  // handling even with autoClose:false. Positional reads leave one close owner.
+  for await (const chunk of readFileHandleChunks(file, { signal })) {
     signal?.throwIfAborted();
     const value: unknown = chunk;
     if (!Buffer.isBuffer(value))

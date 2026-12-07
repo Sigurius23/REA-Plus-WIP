@@ -129,13 +129,15 @@ export const inspectInlineReport = async <
   options?: ExecutionOptions,
 ): Promise<Result<Evidence, AnalysisError>> => {
   if (options?.signal?.aborted)
-    return err(new AnalysisCancelledError(contract.operation));
+    return err(
+      new AnalysisCancelledError(contract.operation, {
+        cause: options.signal.reason,
+      }),
+    );
   const input = contract.parseInput(rawInput);
   if (!input.ok) return input;
   const inspected = await load(input.value, options);
   if (!inspected.ok) return inspected;
-  if (options?.signal?.aborted)
-    return err(new AnalysisCancelledError(contract.operation));
   const execution = inspected.value;
   const report = contract.reportSchema.safeParse(execution.result);
   if (
@@ -144,17 +146,30 @@ export const inspectInlineReport = async <
     !contract.matchesSelection(report.data, input.value) ||
     execution.subject?.path !== contract.inputPath(input.value) ||
     execution.subject.sha256 !== contract.reportSha256(report.data)
-  )
+  ) {
+    if (options?.signal?.aborted)
+      return err(
+        new AnalysisCancelledError(contract.operation, {
+          cause: options.signal.reason,
+        }),
+      );
     return err(
       new AnalysisOutputError(contract.operation, contract.malformedMessage),
     );
-  return ok(
-    inlineReportEvidence(
-      contract.operation,
-      execution,
-      input.value,
-      report.data,
-      contract.confidence,
-    ),
+  }
+  const completed = inlineReportEvidence(
+    contract.operation,
+    execution,
+    input.value,
+    report.data,
+    contract.confidence,
   );
+  return options?.signal?.aborted
+    ? err(
+        new AnalysisCancelledError(contract.operation, {
+          cause: options.signal.reason,
+          partialObservation: completed,
+        }),
+      )
+    : ok(completed);
 };

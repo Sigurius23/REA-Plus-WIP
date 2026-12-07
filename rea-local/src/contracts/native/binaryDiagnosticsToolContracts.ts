@@ -1,4 +1,8 @@
 import {
+  inspectElfNotesInputSchema,
+  elfNotesSchema,
+} from "../../domain/native/elfNotes.js";
+import {
   inspectByteEntropyInputSchema,
   byteEntropySchema,
 } from "../../domain/native/byteEntropy.js";
@@ -52,6 +56,21 @@ export const inspectDevicetreeRequestSchema =
 
 /** Offline binary diagnostics are independent of macOS process/UI providers. */
 export const BINARY_DIAGNOSTICS_TOOL_CONTRACTS = [
+  {
+    name: "inspect_elf_notes",
+    ...toolContractMetadata("inspect_elf_notes"),
+    kind: "native-provider",
+    description:
+      "Inspect an explicit stable local ELF32/ELF64 file's PT_NOTE and SHT_NOTE declarations without executing it or opening an engine. Preserves source ranges, raw owner bytes, descriptor SHA-256/full hex up to64bytes, distinct table aliases and complete occurrence coverage. Decodes qualified GNU build-id/ABI/gold, Android identification and Linux x86 CORE process/mapping/signal/auxv layouts; other CORE ABI profiles remain opaque with raw provenance. Extended table numbering is inspected. Compressed note/name sections, unknown alignment or non-identical overlapping record interpretations refuse unqualified decoding. Caller max_file_bytes, max_entries and max_decoded_bytes admit retained source, occurrences and expanded representation before allocation; increasing budgets does not raise transport capacity. No external debug file lookup or runtime-state inference; no active binary or external tool is required.",
+    inputSchema: inspectElfNotesInputSchema,
+    outputSchema: evidenceResultOf(elfNotesSchema),
+    examples: [
+      {
+        title: "Inspect ELF build and ABI declarations",
+        input: { path: "/artifacts/program" },
+      },
+    ],
+  },
   {
     name: "inspect_byte_entropy",
     ...toolContractMetadata("inspect_byte_entropy"),

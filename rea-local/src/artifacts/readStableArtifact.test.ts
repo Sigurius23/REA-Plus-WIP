@@ -11,7 +11,6 @@ import { join } from "node:path";
 import { tmpdir } from "node:os";
 import type { BigIntStats } from "node:fs";
 import type { FileHandle } from "node:fs/promises";
-import { Readable } from "node:stream";
 import { expect, it } from "vitest";
 import { readStableArtifact } from "./readStableArtifact.js";
 import { ArtifactResourceScope } from "./ArtifactResourceScope.js";
@@ -90,9 +89,19 @@ const scopedFileSystem = (
         });
       return stage === "admission" ? { ...initial, ino: 9n } : initial;
     },
-    createReadStream() {
+    async read(
+      buffer: Buffer,
+      offset: number,
+      length: number,
+      position: number,
+    ) {
       if (stage === "cancelled") controller.abort();
-      return Readable.from([contents]);
+      const bytesRead = Math.min(
+        length,
+        Math.max(0, contents.length - position),
+      );
+      contents.copy(buffer, offset, position, position + bytesRead);
+      return { bytesRead, buffer };
     },
     async close() {
       closeAttempts++;

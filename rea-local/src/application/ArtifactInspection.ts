@@ -12,6 +12,7 @@ import {
   AnalysisArtifactChangedError,
   AnalysisCancelledError,
   AnalysisInputError,
+  AnalysisOutputError,
 } from "../domain/analysisErrorCore.js";
 import { err, ok, type Result } from "../domain/result.js";
 
@@ -54,7 +55,7 @@ export interface ArtifactInspectorSpec {
   readonly reportLimitations?: boolean;
 }
 
-const nativePermissionCode = (cause: unknown): "EACCES" | "EPERM" | null => {
+const nativeArtifactCode = (cause: unknown): string | null => {
   // Cleanup attachment retains the typed primary wrapper. Native permission
   // identity still belongs to the underlying acquisition failure.
   let current = cause;
@@ -69,7 +70,7 @@ const nativePermissionCode = (cause: unknown): "EACCES" | "EPERM" | null => {
   }
   return current instanceof Error &&
     "code" in current &&
-    (current.code === "EACCES" || current.code === "EPERM")
+    typeof current.code === "string"
     ? current.code
     : null;
 };
@@ -91,6 +92,10 @@ export const artifactInspectorFailure =
       ...(cause instanceof ArtifactReaderFailure && cause.cleanup !== undefined
         ? { cleanup: cause.cleanup }
         : {}),
+      ...(cause instanceof ArtifactReaderFailure &&
+      cause.partialObservation !== undefined
+        ? { partialObservation: cause.partialObservation }
+        : {}),
     };
     if (
       (cause instanceof ArtifactReaderFailure &&
@@ -98,6 +103,35 @@ export const artifactInspectorFailure =
       (cause instanceof Error && cause.name === "AbortError")
     )
       return new AnalysisCancelledError(spec.operation, options);
+    const systemCode = nativeArtifactCode(cause);
+    if (systemCode === "EACCES" || systemCode === "EPERM")
+      return new AnalysisAccessDeniedError(
+        spec.operation,
+        path,
+        systemCode,
+        options,
+      );
+    // A broad decoder class must not turn a failed host read or retained
+    // cleanup owner into malformed caller bytes. Known path-acquisition
+    // errors still follow the existing caller-field attribution below.
+    const pathCode =
+      systemCode !== null &&
+      [
+        "ENOENT",
+        "ENOTDIR",
+        "ELOOP",
+        "ENAMETOOLONG",
+        "EISDIR",
+        "ENOTFILE",
+      ].includes(systemCode);
+    if (
+      (cause instanceof ArtifactReaderFailure &&
+        ((cause.reason === "io" && !pathCode) ||
+          cause.reason === "unavailable")) ||
+      (systemCode !== null &&
+        ["EIO", "EBADF", "EMFILE", "ENFILE", "ENOMEM"].includes(systemCode))
+    )
+      return new AnalysisOutputError(spec.operation, reason, options);
     for (const entry of spec.fieldErrors ?? []) {
       if ("field" in entry) {
         if (cause instanceof entry.error)
@@ -122,21 +156,16 @@ export const artifactInspectorFailure =
         reason,
         options,
       );
-    const systemCode = nativePermissionCode(cause);
-    if (systemCode !== null)
-      return new AnalysisAccessDeniedError(
-        spec.operation,
-        path,
-        systemCode,
-        options,
-      );
     return new AnalysisInputError(spec.operation, options, [
       {
         path: ["path"],
         reason: "invalid_value",
-        message: spec.formatErrors.some((error) => cause instanceof error)
-          ? `${spec.notReadable}: ${reason}`
-          : reason,
+        message:
+          spec.formatErrors.some((error) => cause instanceof error) &&
+          (!(cause instanceof ArtifactReaderFailure) ||
+            cause.reason === "format")
+            ? `${spec.notReadable}: ${reason}`
+            : reason,
       },
     ]);
   };
