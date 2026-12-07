@@ -46,7 +46,12 @@ interface RawNote {
 }
 
 class Budget {
-  used = 0;
+  get used(): number {
+    return this.accounting.used;
+  }
+  set used(value: number) {
+    this.accounting.used = value;
+  }
   readonly hashes = new Map<string, string>();
   readonly #decoded = new Map<
     string,
@@ -55,6 +60,7 @@ class Budget {
   constructor(
     readonly limit: number,
     readonly signal?: AbortSignal,
+    readonly accounting = { used: 0 },
   ) {}
   active(): void {
     if (this.signal?.aborted)
@@ -482,9 +488,10 @@ export const parseElfNotes = (
   artifact: ElfNotes["artifact"],
   input: InspectElfNotesInput,
   signal?: AbortSignal,
+  accounting?: { used: number },
 ): Result<ElfNotes, ElfNotesParseError> => {
   try {
-    const budget = new Budget(input.max_decoded_bytes, signal);
+    const budget = new Budget(input.max_decoded_bytes, signal, accounting);
     budget.active();
     const framed = readElfStructure(bytes);
     if (!framed.ok)
@@ -727,7 +734,9 @@ export const parseElfNotes = (
           undefined,
           undefined,
           undefined,
-          { cause },
+          {
+            cause,
+          },
         ),
       );
     throw cause;

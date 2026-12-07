@@ -71,6 +71,12 @@ explicit path or endpoint and do not need it.
   the recorded qualified profile; System V headers use an explicit Linux-layout
   assumption. Unknown ABI, compression and overlapping reinterpretations remain
   unqualified. Source/entry/decoded budgets are caller-selected.
+- ELF separate-debug declarations: `inspect_elf_debug_link` preserves named
+  debuglink/altlink/debugdata sections and qualified GNU build IDs. Optionally
+  compare one explicit `candidate_path`; derived paths are never followed.
+  Unavailable checks stay explicit; `partial_match` is not a full identity match.
+  XZ magic and named debug sections do not establish recovered/usable DWARF.
+  Candidate acquisition failures retain completed image-only partial Evidence.
 - MIPS ELF: use ordinary `open_binary` with Ghidra for the qualified modern
   ABI-record lane, the bounded modern-record integer-register soft-float profile,
   or explicit-o32/MIPS32r2 GNU double/FPXX lane. The bounded older recordless

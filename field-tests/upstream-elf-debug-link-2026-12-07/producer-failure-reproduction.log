@@ -1,0 +1,66 @@
+
+> rea-agents@6.4.0 test:focused
+> node scripts/run-development-tests.mjs focused tests/boundary/filesystem/elfDebugLinkRead.test.ts
+
+Focused tests: tests/boundary/filesystem/elfDebugLinkRead.test.ts
+
+   • turbo 2.11.7
+   • Running artifacts:skills
+   • Remote caching disabled
+
+metadata:check: cache hit, replaying logs e8e7d26ce608614d
+metadata:check: 
+metadata:check: > rea-agents@6.4.0 metadata:check
+metadata:check: > node scripts/generate-package-metadata.mjs --check
+metadata:check: 
+compile: cache hit, replaying logs 81030e663519a481
+compile: 
+compile: > rea-agents@6.4.0 compile
+compile: > node scripts/clean-build-output.mjs && tsc -p tsconfig.build.json
+compile: 
+artifacts:skills: cache hit, replaying logs a3ca6390b0f03f61
+artifacts:skills: 
+artifacts:skills: > rea-agents@6.4.0 artifacts:skills
+artifacts:skills: > node scripts/generate-skill-metadata.mjs
+artifacts:skills: 
+
+ Tasks:    3 successful, 3 total
+Cached:    3 cached, 3 total
+  Time:    799ms >>> FULL TURBO
+
+
+ RUN  v5.0.3 /Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/rea-local
+
+ ❯ |boundary| tests/boundary/filesystem/elfDebugLinkRead.test.ts (6 tests | 2 failed) 40ms
+   ✓ retains qualified image-only Evidence and candidate-field attribution when the selected candidate is missing 17ms
+   ✓ preserves real candidate-read EIO as output failure with the source Evidence and closed descriptor 6ms
+   ✓ preserves a null cancellation reason and completed image facts during real candidate acquisition 4ms
+   ✓ retains sticky candidate-close ownership and blocks another read until cleanup succeeds 4ms
+   × does not turn a bad producer schema into caller blame or false partial image Evidence 5ms
+   × does not turn a bad producer identity into caller blame or false partial image Evidence 3ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |boundary| tests/boundary/filesystem/elfDebugLinkRead.test.ts > does not turn a bad producer schema into caller blame or false partial image Evidence
+ FAIL  |boundary| tests/boundary/filesystem/elfDebugLinkRead.test.ts > does not turn a bad producer identity into caller blame or false partial image Evidence
+AssertionError: expected 'AnalysisInputError' to be 'AnalysisOutputError' // Object.is equality
+
+Expected: "AnalysisOutputError"
+Received: "AnalysisInputError"
+
+ ❯ tests/boundary/filesystem/elfDebugLinkRead.test.ts:186:33
+    184|       const result=await f.provider.inspect(selected(f.path,f.candidat…
+    185|       if(result.ok)throw Error('Bad producer report became success');
+    186|       expect(result.error._tag).toBe('AnalysisOutputError');
+       |                                 ^
+    187|       expect(result.error.partialObservation).toBeUndefined();
+    188|     }finally{spy.mockRestore();}
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 4 passed (6)
+   Start at  21:09:38
+   Duration  399ms (transform 52%, import 24%, tests 15%, worker 8%)
+

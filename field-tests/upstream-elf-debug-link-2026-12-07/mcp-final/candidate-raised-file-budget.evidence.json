@@ -1,0 +1,237 @@
+{
+  "evidence_id": "ev_fced831dc94e86f8866a11c0871349799210609b58ba9dd674ab0edfbd42fe54",
+  "subject": {
+    "name": "sparse-candidate-link.elf",
+    "digest": {
+      "sha256": "89a83eb944f13492e0021851d7cc38169ef2638a463bcd7b7cff85a63b47e783"
+    },
+    "format": "elf",
+    "architecture": "x86_64",
+    "local_path": "/private/tmp/rea-elf-debug-link-oracles-erqf4rcs/sparse-candidate-link.elf"
+  },
+  "provider": {
+    "id": "elf-debug-link-reader",
+    "name": "REA+ ELF debug-link reader",
+    "version": "1"
+  },
+  "analysis_profile": null,
+  "predicate_type": "rea.analysis",
+  "operation": "inspect_elf_debug_link",
+  "parameters": {
+    "path": "/private/tmp/rea-elf-debug-link-oracles-erqf4rcs/sparse-candidate-link.elf",
+    "candidate_path": "/private/tmp/rea-elf-debug-link-oracles-erqf4rcs/sparse-candidate.debug",
+    "max_file_bytes": 67108864,
+    "max_candidate_file_bytes": 67108865,
+    "max_entries": 128,
+    "max_decoded_bytes": 16777216
+  },
+  "raw_result": null,
+  "normalized_result": {
+    "artifact": {
+      "path": "/private/tmp/rea-elf-debug-link-oracles-erqf4rcs/sparse-candidate-link.elf",
+      "sha256": "89a83eb944f13492e0021851d7cc38169ef2638a463bcd7b7cff85a63b47e783",
+      "bytes": 488
+    },
+    "format": "elf64",
+    "byte_order": "little",
+    "machine": 62,
+    "type": 1,
+    "type_name": "relocatable",
+    "sections": [
+      {
+        "index": 1,
+        "name": ".gnu_debuglink",
+        "type": 1,
+        "flags_hex": "0x0",
+        "declared_location": {
+          "offset_hex": "0x78",
+          "bytes_hex": "0x1c"
+        },
+        "location": {
+          "offset": 120,
+          "bytes": 28
+        },
+        "sha256": "ab2a01d10a07fefd9a59b7148535b888a69c5fb2baec332643ec2b8c369c4e22"
+      }
+    ],
+    "debuglink": {
+      "status": "present",
+      "section_indices": [
+        1
+      ],
+      "location": {
+        "offset": 120,
+        "bytes": 28
+      },
+      "reason": null,
+      "filename": {
+        "text": "sparse-candidate.debug",
+        "bytes_hex": "7370617273652d63616e6469646174652e6465627567",
+        "encoding": "latin1",
+        "trust": "observed-untrusted"
+      },
+      "crc32_hex": "7c9b86a5"
+    },
+    "debugaltlink": {
+      "status": "absent",
+      "section_indices": [],
+      "location": null,
+      "reason": null,
+      "filename": null,
+      "build_id_hex": null
+    },
+    "debugdata": {
+      "status": "absent",
+      "section_indices": [],
+      "location": null,
+      "reason": null,
+      "xz_magic": null
+    },
+    "build_id": {
+      "status": "observed",
+      "hex": "0102030405060708090a0b0c0d0e0f1011121314",
+      "ids": [
+        "0102030405060708090a0b0c0d0e0f1011121314"
+      ],
+      "sources": [
+        {
+          "hex": "0102030405060708090a0b0c0d0e0f1011121314",
+          "table_kind": "program",
+          "table_index": 0,
+          "note": {
+            "offset": 148,
+            "bytes": 36
+          },
+          "descriptor": {
+            "offset": 164,
+            "bytes": 20
+          }
+        },
+        {
+          "hex": "0102030405060708090a0b0c0d0e0f1011121314",
+          "table_kind": "section",
+          "table_index": 2,
+          "note": {
+            "offset": 148,
+            "bytes": 36
+          },
+          "descriptor": {
+            "offset": 164,
+            "bytes": 20
+          }
+        }
+      ],
+      "reason": null,
+      "examined_entries": 2
+    },
+    "lookup_paths": [
+      {
+        "kind": "build_id",
+        "path": "/usr/lib/debug/.build-id/01/02030405060708090a0b0c0d0e0f1011121314.debug",
+        "origin": "conventional-gnu",
+        "trust": "untrusted-derived"
+      },
+      {
+        "kind": "same_directory",
+        "path": "/private/tmp/rea-elf-debug-link-oracles-erqf4rcs/sparse-candidate.debug",
+        "origin": "conventional-gnu",
+        "trust": "untrusted-derived"
+      },
+      {
+        "kind": "debug_subdirectory",
+        "path": "/private/tmp/rea-elf-debug-link-oracles-erqf4rcs/.debug/sparse-candidate.debug",
+        "origin": "conventional-gnu",
+        "trust": "untrusted-derived"
+      },
+      {
+        "kind": "global_debug_directory",
+        "path": "/usr/lib/debug/private/tmp/rea-elf-debug-link-oracles-erqf4rcs/sparse-candidate.debug",
+        "origin": "conventional-gnu",
+        "trust": "untrusted-derived"
+      }
+    ],
+    "candidate": {
+      "artifact": {
+        "path": "/private/tmp/rea-elf-debug-link-oracles-erqf4rcs/sparse-candidate.debug",
+        "sha256": "02c11eb6e2ea96f8e91c271a85a5c064e672992122f55ada7c73c65c3ae6bc6b",
+        "bytes": 67108865
+      },
+      "crc32_hex": "7c9b86a5",
+      "elf_status": "not_elf",
+      "format": null,
+      "byte_order": null,
+      "debug_info": "not_elf",
+      "symtab": "not_elf",
+      "build_id": {
+        "status": "unknown",
+        "hex": null,
+        "ids": [],
+        "sources": [],
+        "reason": "candidate_not_elf",
+        "examined_entries": null
+      },
+      "limitations": [
+        "The candidate is not an ELF file; whole-file CRC/SHA remain observed but ELF declarations are unavailable."
+      ]
+    },
+    "verification": {
+      "candidate_path": "/private/tmp/rea-elf-debug-link-oracles-erqf4rcs/sparse-candidate.debug",
+      "status": "partial_match",
+      "reason": "one_check_unavailable",
+      "crc32": {
+        "status": "match",
+        "expected_hex": "7c9b86a5",
+        "observed_hex": "7c9b86a5",
+        "reason": null
+      },
+      "build_id": {
+        "status": "unavailable",
+        "binary_hex": "0102030405060708090a0b0c0d0e0f1011121314",
+        "candidate_hex": null,
+        "reason": "candidate_build_id_unknown"
+      }
+    },
+    "coverage": {
+      "status": "complete",
+      "examined_sections": 4,
+      "section_names": "complete",
+      "examined_note_entries": 2
+    },
+    "limitations": [
+      "This workflow observes serialized ELF declarations and conditional identity checks; matching CRC/build-id values do not prove semantic equivalence, authenticity or usable debug information.",
+      "Lookup paths are untrusted conventional GNU strings only. They are never opened, searched, normalized through the filesystem or fetched from the network.",
+      "Names are byte-preserving Latin1 projections; their original character encoding is unknown. Malformed declarations retain their named section ranges and hashes when file-backed.",
+      "The .gnu_debugdata payload is not decompressed or validated as an XZ stream. Only its stored range, hash and six-byte magic are inspected.",
+      "Build-id absence requires complete qualified note framing. Exact PT/SHT aliases remain separate source occurrences. Empty, conflicting or unqualified declarations do not select an identity.",
+      "The shared note parser also accounts for unrelated qualified note fields, including CORE fields, under max_decoded_bytes; this workflow does not claim their contents as debug-link facts.",
+      "Candidate debug_info and symtab report named section-declaration presence only; content, section type, usability and DWARF/symbol validity are not checked.",
+      "Candidate verification uses this image's GNU build-id and valid .gnu_debuglink CRC, not the .gnu_debugaltlink build-id. An unavailable check is never a match.",
+      "The candidate is not an ELF file; whole-file CRC/SHA remain observed but ELF declarations are unavailable."
+    ]
+  },
+  "confidence": "derived",
+  "authority": "shipped-artifact",
+  "environment": null,
+  "limitations": [
+    "This workflow observes serialized ELF declarations and conditional identity checks; matching CRC/build-id values do not prove semantic equivalence, authenticity or usable debug information.",
+    "Lookup paths are untrusted conventional GNU strings only. They are never opened, searched, normalized through the filesystem or fetched from the network.",
+    "Names are byte-preserving Latin1 projections; their original character encoding is unknown. Malformed declarations retain their named section ranges and hashes when file-backed.",
+    "The .gnu_debugdata payload is not decompressed or validated as an XZ stream. Only its stored range, hash and six-byte magic are inspected.",
+    "Build-id absence requires complete qualified note framing. Exact PT/SHT aliases remain separate source occurrences. Empty, conflicting or unqualified declarations do not select an identity.",
+    "The shared note parser also accounts for unrelated qualified note fields, including CORE fields, under max_decoded_bytes; this workflow does not claim their contents as debug-link facts.",
+    "Candidate debug_info and symtab report named section-declaration presence only; content, section type, usability and DWARF/symbol validity are not checked.",
+    "Candidate verification uses this image's GNU build-id and valid .gnu_debuglink CRC, not the .gnu_debugaltlink build-id. An unavailable check is never a match.",
+    "The candidate is not an ELF file; whole-file CRC/SHA remain observed but ELF declarations are unavailable."
+  ],
+  "locations": [
+    {
+      "kind": "artifact-path",
+      "path": "/private/tmp/rea-elf-debug-link-oracles-erqf4rcs/sparse-candidate-link.elf"
+    },
+    {
+      "kind": "artifact-path",
+      "path": "/private/tmp/rea-elf-debug-link-oracles-erqf4rcs/sparse-candidate.debug"
+    }
+  ],
+  "evidence_links": []
+}

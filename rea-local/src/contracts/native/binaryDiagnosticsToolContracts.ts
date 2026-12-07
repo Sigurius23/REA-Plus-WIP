@@ -1,4 +1,8 @@
 import {
+  inspectElfDebugLinkInputSchema,
+  elfDebugLinkSchema,
+} from "../../domain/native/elfDebugLink.js";
+import {
   inspectElfNotesInputSchema,
   elfNotesSchema,
 } from "../../domain/native/elfNotes.js";
@@ -56,6 +60,28 @@ export const inspectDevicetreeRequestSchema =
 
 /** Offline binary diagnostics are independent of macOS process/UI providers. */
 export const BINARY_DIAGNOSTICS_TOOL_CONTRACTS = [
+  {
+    name: "inspect_elf_debug_link",
+    ...toolContractMetadata("inspect_elf_debug_link"),
+    kind: "native-provider",
+    description:
+      "Inspect an explicit stable local ELF32/ELF64 image's separate-debug declarations and optionally compare one caller-selected candidate without executing either or opening an engine. Preserves .gnu_debuglink/.gnu_debugaltlink/.gnu_debugdata sections, raw ranges/hash/name bytes, qualified GNU build-ID notes, aliases, conflicts and unknowns. Derives conventional same-directory/.debug/global/build-ID strings but never opens them, searches files or fetches URLs. A candidate is read only from explicit candidate_path, fully hashed and CRC32 checked; its named debug_info/symtab presence does not validate DWARF or symbol usability. Both comparable identity matches yield matches; one match with the other unavailable yields partial_match, any mismatch does_not_match, neither cannot_verify. Empty or unqualified IDs never establish absence. XZ magic is not decompression. Caller max_file_bytes and max_candidate_file_bytes independently bound fully retained reads; max_entries bounds note occurrences per file; shared max_decoded_bytes admits expanded fields/names/paths. Candidate read/budget failures retain completed image-only partial Evidence with the typed failure. Raising budgets does not change transport capacity. No active binary, network or external tool is required.",
+    inputSchema: inspectElfDebugLinkInputSchema,
+    outputSchema: evidenceResultOf(elfDebugLinkSchema),
+    examples: [
+      {
+        title: "Inspect separate-debug declarations",
+        input: { path: "/artifacts/program" },
+      },
+      {
+        title: "Compare an explicitly chosen debug file",
+        input: {
+          path: "/artifacts/program",
+          candidate_path: "/artifacts/program.debug",
+        },
+      },
+    ],
+  },
   {
     name: "inspect_elf_notes",
     ...toolContractMetadata("inspect_elf_notes"),

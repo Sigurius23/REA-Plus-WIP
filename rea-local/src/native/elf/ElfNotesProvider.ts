@@ -91,7 +91,9 @@ export class ElfNotesProvider implements ElfNotesPort {
                   operation,
                   input.path,
                   issue.message,
-                  { cause: issue },
+                  {
+                    cause: issue,
+                  },
                 )
               : new AnalysisInputError(operation, { cause: issue }, [
                   {

@@ -18,6 +18,13 @@ export const ELF_NOTES_PROVIDER = {
   version: "1",
 } as const;
 
+/** Provider identity for declarations and explicitly selected debug-file checks. */
+export const ELF_DEBUG_LINK_PROVIDER = {
+  id: "elf-debug-link-reader",
+  name: "REA+ ELF debug-link reader",
+  version: "1",
+} as const;
+
 /** Provider identity shared by execution Evidence and the public catalog. */
 export const BYTE_ENTROPY_PROVIDER = {
   id: "byte-entropy-reader",

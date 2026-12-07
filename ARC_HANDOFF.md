@@ -28,6 +28,40 @@ URLs, use accounts/profiles, submit requests to its services, or collect live
 UI/runtime behavior.** Owned source fixtures were compiled/analyzed and, where explicitly stated,
 replayed inside the bounded emulator; they were never launched as host programs. The earlier HeyClicky UI permission does not authorize Arc execution.
 
+## Latest ELF separate-debug checkpoint (2026-12-07)
+
+Read `rea-local/docs/elf-debug-links.md` and
+`field-tests/upstream-elf-debug-link-2026-12-07.md`.
+`inspect_elf_debug_link` / CLI `inspect-elf-debug-link` preserves declarations and
+optionally compares one explicit candidate; no derived filename is opened.
+Identity comparisons are conditional, with explicit partial/unavailable outcomes.
+No XZ/DWARF decoding, debugger loading or target execution is implied.
+
+Frozen independent receipt SHA:
+`8702a4750bd02c893eaa8f1ed038de61665f113bb2874528a0791d873814368f`.
+70 fixtures /64 cases include four real Clang/llvm-objcopy pairs across ELF class
+and byte order. Final runtime:
+`rea-local/.cache/upstream-elf-debug-link-runtime-2026-12-07-attempt02`
+(2007 files). Final77 MCP /68 CLI calls,19 tests and the package gate pass
+(213 tools/six prompts). Item82 records qualified trailing CRC/empty ID policy
+and prepublication producer schema/identity repairs. Earlier failed harness/gate
+attempts are retained separately; shipping captures are explicitly named.
+
+Arc was checked statically on attempt01: whole reducer Evidence remains
+`ev_4d4eff0f1c07bb83a4506957bba7c9de748d5e8a7ccf7d12c476e9cf940eed00`.
+Attempt02 changes only the debug provider's output fence and formatting of two
+note modules; the full matrix is repeated, and old reader whole Evidence matches.
+All bridge/program-loader bytes stay unchanged. No Arc process/UI was launched.
+
+Continue item62 with ELF dependency/unwind and remaining native/workflow groups,
+then the saved offline Arc investigation. The scope calculator is already done;
+remaining broader Arc persistence/features and runtime unknowns are still open.
+The three independent workers left useful parser/oracle/review files before
+becoming unavailable; root completed qualification. Do not rely on their chat
+state or repeatedly respawn unavailable workers. Original frozen drafts and
+receipts remain unchanged; `oracles/materialize_oracles.py` restores owned inert
+bytes/recipes to new scratch paths without executing them.
+
 ## Latest scope calculator checkpoint (2026-12-07)
 
 The requested **separate human labor and AI/API estimates** are implemented and

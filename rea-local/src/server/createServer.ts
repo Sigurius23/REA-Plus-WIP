@@ -1,3 +1,4 @@
+import { registerElfDebugLinkTool } from "./registerElfDebugLinkTool.js";
 import { registerProjectScopeTool } from "./registerProjectScopeTool.js";
 import { registerElfNotesTool } from "./registerElfNotesTool.js";
 import { registerByteEntropyTool } from "./registerByteEntropyTool.js";
@@ -56,6 +57,7 @@ import {
   createByteEntropyService,
   createDevicetreeService,
   createElfNotesService,
+  createElfDebugLinkService,
   createPeResourcesService,
   createNativeTableDispatchService,
   createChromiumResourcesService,
@@ -573,6 +575,13 @@ const registerConfiguredAnalysisTools = (
   );
   registerProjectScopeTool(
     server,
+    toolLogger,
+    recordEvidence,
+    withAdmittedAnalysis,
+  );
+  registerElfDebugLinkTool(
+    server,
+    createElfDebugLinkService(artifactResources),
     toolLogger,
     recordEvidence,
     withAdmittedAnalysis,

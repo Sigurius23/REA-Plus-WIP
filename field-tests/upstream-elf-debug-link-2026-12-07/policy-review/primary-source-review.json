@@ -1,0 +1,57 @@
+{
+  "checked_client_date": "2026-12-07",
+  "sources": [
+    {
+      "title": "GDB Separate Debug Files",
+      "url": "https://sourceware.org/gdb/current/onlinedocs/gdb.html/Separate-Debug-Files.html",
+      "supports": [
+        "CRC storage uses executable endianness; CRC covers whole separate file.",
+        "Name is NUL terminated;0..3 padding bytes reach a section-relative four-byte boundary.",
+        "Debuglink same-directory/.debug/global paths and build-ID directory conventions are lookups, not discovered files.",
+        "Debug-file section names/addresses/sizes are relevant compatibility context; matching a checksum is not decoded DWARF."
+      ],
+      "qualification": "Current manual checked2026-12-07; implementation should not search filesystem or contact debuginfod."
+    },
+    {
+      "title": "Pinned binutils dwarf.c",
+      "url": "https://gnu.googlesource.com/binutils-gdb/+/fc9fb2983d1953f2b2984f8d3c498966cd592312/binutils/dwarf.c",
+      "supports": [
+        "The debuglink display decoder rejects bytes beyond the four CRC bytes as extraneous.",
+        "The altlink decoder starts build-ID immediately after the filename NUL.",
+        "Consumer-specific minimum build-ID lengths in this code are not asserted as a universal ELF-note limit."
+      ],
+      "short_quote": "extraneous bytes at the end of the section",
+      "qualification": "Static pinned-source review, not an installed GNU readelf execution.",
+      "git_blob": "a30c3a6f7348b1f92d876c8b99637240e48ef1cf"
+    },
+    {
+      "title": "GNU PR15597 fix description",
+      "url": "https://sourceware.org/pipermail/binutils/2013-August/082203.html",
+      "supports": [
+        "Debugaltlink is not debuglink CRC layout.",
+        "The alternate build-ID follows the filename without alignment and identifies the alternate file."
+      ],
+      "qualification": "Historical implementation discussion supports the established layout; not used as a claim about a new current bug."
+    },
+    {
+      "title": "GDB MiniDebugInfo",
+      "url": "https://sourceware.org/gdb/current/onlinedocs/gdb.html/MiniDebugInfo.html",
+      "supports": [
+        "The section is an xz/LZMA-compressed object intended for extra symbols.",
+        "Magic detection alone does not establish a valid decoded compressed stream or recovered debug data."
+      ],
+      "qualification": "Local capability inventories stored magic/ranges only and does not decompress."
+    },
+    {
+      "title": "BFD opening/closing documentation",
+      "url": "https://sourceware.org/binutils/docs-2.45/bfd/Opening-and-Closing.html",
+      "supports": [
+        "GNU debuglink CRC32 is incrementally updated over each supplied byte chunk.",
+        "Debuglink and alternate-debug identity readers are separate operations."
+      ],
+      "qualification": "Primary API/format guidance; no BFD library execution claimed."
+    }
+  ],
+  "target_urls_opened": false,
+  "target_executed": false
+}

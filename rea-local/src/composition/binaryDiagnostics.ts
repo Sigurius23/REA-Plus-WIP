@@ -1,3 +1,5 @@
+import { ElfDebugLinkService } from "../application/binaryDiagnostics/ElfDebugLinkService.js";
+import { ElfDebugLinkProvider } from "../native/elf/ElfDebugLinkProvider.js";
 import { ElfNotesService } from "../application/binaryDiagnostics/ElfNotesService.js";
 import { ElfNotesProvider } from "../native/elf/ElfNotesProvider.js";
 import { ByteEntropyService } from "../application/binaryDiagnostics/ByteEntropyService.js";
@@ -71,3 +73,9 @@ export const createByteEntropyService = (
 export const createElfNotesService = (
   resources?: ArtifactResourceScope,
 ): ElfNotesService => new ElfNotesService(new ElfNotesProvider(resources));
+
+/** Explicit-file debug identities; never searches paths declared by the target. */
+export const createElfDebugLinkService = (
+  resources = new ArtifactResourceScope(),
+): ElfDebugLinkService =>
+  new ElfDebugLinkService(new ElfDebugLinkProvider(resources));

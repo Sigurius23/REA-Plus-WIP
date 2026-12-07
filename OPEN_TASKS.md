@@ -4,6 +4,20 @@ Open work on `main` following PR #1 and the field tests.
 
 ## Status
 
+- **ELF separate-debug inspection integrated (2026-12-07, item62 partial / #82):**
+  New `inspect_elf_debug_link` / CLI `inspect-elf-debug-link` preserves debuglink,
+  altlink, debugdata and GNU build-ID declarations, ranges, hashes and raw names.
+  It optionally compares one explicit candidate by full-file CRC/build ID;
+  unavailable checks stay explicit and derived lookup paths are never followed.
+  Shared expanded and independent source/candidate byte budgets replace hidden
+  name/ID caps. Candidate acquisition failures retain qualified image-only
+  partial Evidence. The 64-case independent corpus includes four LLVM-produced
+  pairs; 77 MCP calls /68 CLI calls, 19 tests and the 213-tool/six-prompt package
+  gate pass. Three old readers and the saved Arc reducer preserve whole Evidence.
+  Item82 records qualified declaration and producer-boundary repairs.
+  Dependency/unwind inspection and broader upstream/Arc work remain open.
+  See [qualification](field-tests/upstream-elf-debug-link-2026-12-07.md).
+
 - **Scope/cost calculator delivered (2026-12-07, #80 / #81):**
   New on-request `estimate_project_scope` / CLI `estimate-project-scope` separates
   human person-hours/labor cost, AI/API and other charges. Explicit work packages,
@@ -2328,6 +2342,16 @@ numbered defect was reproduced, and full Arc feature recovery remains open.
           calls and50 focused tests pass; source-built/analytic oracles, all Arc
           block rows and existing reducer Evidence are independently verified.
           See [qualification](field-tests/upstream-byte-entropy-2026-12-07.md).
+    - [x] ELF note metadata (2026-12-07): explicit-file PT/SHT aliases, qualified
+          GNU/Android/Linux-x86 fields, raw owner/descriptor identity, caller
+          budgets and shared read/completion ownership. See
+          [qualification](field-tests/upstream-elf-notes-2026-12-07.md).
+    - [x] ELF separate-debug declarations and explicit candidate comparison
+          (2026-12-07): full source provenance, complete/partial identity states,
+          no automatic lookup, caller budgets and qualified partial failures.
+          77 MCP calls,68 CLI calls,19 tests and the package gate pass. See
+          [qualification](field-tests/upstream-elf-debug-link-2026-12-07.md).
+
     - [ ] Review remaining native diagnostics, APK signing/JNI/R8, standalone packages,
           language/data inspectors and network/browser/Electron additions against
           overlapping local tools.
@@ -3020,3 +3044,24 @@ production defect or helper-global typed domain is claimed.
     three prior reader Evidence records remain whole-identical, and existing
     Chromium MCP/CLI acceptance tests pass. This is capability metadata, not new
     provider execution coverage. See the calculator qualification's catalog receipts.
+
+82. **Qualify complete debuglink declarations and producer failures before partial Evidence.**
+    Fixed and verified in the new ELF debug-link integration (2026-12-07).
+    Independent source-extracted probes show frozen upstream accepting extra bytes
+    after the aligned four-byte CRC, while the pinned binutils decoder rejects
+    that shape. Local inspection retains the raw section but reports malformed
+    trailing data and does not compare that CRC. Nonzero alignment padding is
+    valid; the GDB manual specifies a count of padding bytes, not zero values.
+    Exact GNU owner qualification is reused, and an empty canonical build-ID note
+    remains unknown with source provenance instead of becoming absence. No blanket
+    minimum or fixed4096/256-byte maximum is inferred from consumer conventions.
+    One-check matches are explicitly `partial_match`; this is a clearer local
+    qualification, not a claim upstream hid its limitation.
+    Final prepublication producer-double tests also caught bad schema output
+    blamed on the caller and foreign source identity admitted into an image-only
+    partial record. The producing boundary now validates schema/captured identity
+    and returns AnalysisOutputError before admitting that partial Evidence.
+    Two reproductions fail before and pass after; four real candidate I/O/cleanup
+    tests and13 existing read/completion tests pass as well. This describes the
+    integration draft, not a previously shipped local debug-link regression.
+    See [qualification](field-tests/upstream-elf-debug-link-2026-12-07.md).
