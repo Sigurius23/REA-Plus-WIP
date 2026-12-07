@@ -1,4 +1,8 @@
 import {
+  inspectByteEntropyInputSchema,
+  byteEntropySchema,
+} from "../../domain/native/byteEntropy.js";
+import {
   inspectDevicetreeInputSchema,
   devicetreeSchema,
 } from "../../domain/firmware/devicetree.js";
@@ -48,6 +52,32 @@ export const inspectDevicetreeRequestSchema =
 
 /** Offline binary diagnostics are independent of macOS process/UI providers. */
 export const BINARY_DIAGNOSTICS_TOOL_CONTRACTS = [
+  {
+    name: "inspect_byte_entropy",
+    ...toolContractMetadata("inspect_byte_entropy"),
+    kind: "native-provider",
+    description:
+      "Inspect Shannon byte entropy for an explicit local file without executing it or using external tools. Reads the entire stable file for SHA-256 and file_entropy even with an offset/length window. Blocks start at the selected offset; rounded four-decimal values classify adjacent high (>=7.2) and low (<=1.0) runs. Block resolution is an exact power of two from 256 to 65536, default4096. max_blocks is a caller-adjustable retained-row budget, checked before reading bytes; increasing it increases memory/output, not transport capacity. Shorten length, enlarge block_size or request summary when full delivery is too large. Summary retains complete Evidence and returns counts and ten longest runs; get_evidence_bundle/export_evidence_bundle preserve the full series. Entropy cannot identify encryption, compression or runtime behavior. Empty input has entropy0 by convention. No active binary or engine is required.",
+    inputSchema: inspectByteEntropyInputSchema.extend({
+      detail: analysisDetailSchema,
+    }),
+    outputSchema: analysisDetailOutputSchemaOf(byteEntropySchema),
+    examples: [
+      {
+        title: "Profile local firmware bytes",
+        input: { path: "/artifacts/firmware.bin" },
+      },
+      {
+        title: "Summarize a selected byte window",
+        input: {
+          path: "/artifacts/program",
+          offset: 4096,
+          length: 65536,
+          detail: "summary",
+        },
+      },
+    ],
+  },
   {
     name: "inspect_devicetree",
     ...toolContractMetadata("inspect_devicetree"),

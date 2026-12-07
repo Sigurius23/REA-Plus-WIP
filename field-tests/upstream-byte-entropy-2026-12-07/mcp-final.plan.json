@@ -1,0 +1,409 @@
+{
+  "runtime_root": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/rea-local/.cache/upstream-byte-entropy-runtime-2026-12-07-attempt01",
+  "output_dir": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/field-tests/upstream-byte-entropy-2026-12-07/mcp-final",
+  "environment": {
+    "REA_MCP_MAX_RESPONSE_BYTES": "10485760"
+  },
+  "steps": [
+    {
+      "label": "raised-block-cap-summary",
+      "name": "inspect_byte_entropy",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-byte-entropy-oracles-f5zmq3x6/over-default-cap.bin",
+        "block_size": 256,
+        "max_blocks": 32769,
+        "detail": "summary"
+      },
+      "expect_success": true,
+      "oracle": {
+        "case": "raised-block-cap",
+        "kind": "summary"
+      }
+    },
+    {
+      "label": "retained-summary",
+      "name": "inspect_analysis_view",
+      "arguments": {
+        "source": {
+          "kind": "retained-evidence",
+          "evidence_id": {
+            "$json_file": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/field-tests/upstream-byte-entropy-2026-12-07/mcp-final/raised-block-cap-summary.evidence.json",
+            "select": [
+              "normalized_result",
+              "parent_evidence_id"
+            ]
+          }
+        },
+        "view": {
+          "kind": "summary"
+        }
+      },
+      "expect_success": true,
+      "oracle": {
+        "case": "raised-block-cap",
+        "kind": "replay-summary"
+      }
+    },
+    {
+      "label": "unsupported-facet",
+      "name": "inspect_analysis_view",
+      "arguments": {
+        "source": {
+          "kind": "retained-evidence",
+          "evidence_id": {
+            "$json_file": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/field-tests/upstream-byte-entropy-2026-12-07/mcp-final/raised-block-cap-summary.evidence.json",
+            "select": [
+              "normalized_result",
+              "parent_evidence_id"
+            ]
+          }
+        },
+        "view": {
+          "kind": "facet",
+          "facet": "linkage"
+        }
+      },
+      "expect_success": false,
+      "oracle": {
+        "kind": "view-refusal"
+      }
+    },
+    {
+      "label": "empty-default",
+      "name": "inspect_byte_entropy",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-byte-entropy-oracles-f5zmq3x6/empty.bin"
+      },
+      "expect_success": true,
+      "oracle": {
+        "case": "empty-default",
+        "kind": "complete"
+      }
+    },
+    {
+      "label": "constant-short-tail",
+      "name": "inspect_byte_entropy",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-byte-entropy-oracles-f5zmq3x6/constant.bin",
+        "block_size": 256
+      },
+      "expect_success": true,
+      "oracle": {
+        "case": "constant-short-tail",
+        "kind": "complete"
+      }
+    },
+    {
+      "label": "whole-file-versus-low-window",
+      "name": "inspect_byte_entropy",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-byte-entropy-oracles-f5zmq3x6/binary.bin",
+        "block_size": 256,
+        "length": 512
+      },
+      "expect_success": true,
+      "oracle": {
+        "case": "whole-file-versus-low-window",
+        "kind": "complete"
+      }
+    },
+    {
+      "label": "uniform-unaligned-start",
+      "name": "inspect_byte_entropy",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-byte-entropy-oracles-f5zmq3x6/uniform \u03b4 with space.bin",
+        "block_size": 256,
+        "offset": 17,
+        "length": 65793
+      },
+      "expect_success": true,
+      "oracle": {
+        "case": "uniform-unaligned-start",
+        "kind": "complete"
+      }
+    },
+    {
+      "label": "uniform-short-final-block",
+      "name": "inspect_byte_entropy",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-byte-entropy-oracles-f5zmq3x6/uniform \u03b4 with space.bin",
+        "block_size": 65536
+      },
+      "expect_success": true,
+      "oracle": {
+        "case": "uniform-short-final-block",
+        "kind": "complete"
+      }
+    },
+    {
+      "label": "tiny-short-block",
+      "name": "inspect_byte_entropy",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-byte-entropy-oracles-f5zmq3x6/tiny-seven.bin"
+      },
+      "expect_success": true,
+      "oracle": {
+        "case": "tiny-short-block",
+        "kind": "complete"
+      }
+    },
+    {
+      "label": "exact-four-bit-alphabet",
+      "name": "inspect_byte_entropy",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-byte-entropy-oracles-f5zmq3x6/alphabet-sixteen.bin",
+        "block_size": 256
+      },
+      "expect_success": true,
+      "oracle": {
+        "case": "exact-four-bit-alphabet",
+        "kind": "complete"
+      }
+    },
+    {
+      "label": "unaligned-window-crosses-physical-read",
+      "name": "inspect_byte_entropy",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-byte-entropy-oracles-f5zmq3x6/nonaligned.bin",
+        "block_size": 65536,
+        "offset": 17,
+        "length": 131113
+      },
+      "expect_success": true,
+      "oracle": {
+        "case": "unaligned-window-crosses-physical-read",
+        "kind": "complete"
+      }
+    },
+    {
+      "label": "unaligned-4096-series",
+      "name": "inspect_byte_entropy",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-byte-entropy-oracles-f5zmq3x6/nonaligned.bin",
+        "block_size": 4096,
+        "offset": 65533,
+        "length": 131077
+      },
+      "expect_success": true,
+      "oracle": {
+        "case": "unaligned-4096-series",
+        "kind": "complete"
+      }
+    },
+    {
+      "label": "offset-past-64k-then-tail",
+      "name": "inspect_byte_entropy",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-byte-entropy-oracles-f5zmq3x6/nonaligned.bin",
+        "block_size": 256,
+        "offset": 70003,
+        "length": 192398
+      },
+      "expect_success": true,
+      "oracle": {
+        "case": "offset-past-64k-then-tail",
+        "kind": "complete"
+      }
+    },
+    {
+      "label": "threshold-classification-after-rounding",
+      "name": "inspect_byte_entropy",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-byte-entropy-oracles-f5zmq3x6/thresholds.bin",
+        "block_size": 65536
+      },
+      "expect_success": true,
+      "oracle": {
+        "case": "threshold-classification-after-rounding",
+        "kind": "complete"
+      }
+    },
+    {
+      "label": "explicit-zero-length-interior",
+      "name": "inspect_byte_entropy",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-byte-entropy-oracles-f5zmq3x6/nonaligned.bin",
+        "offset": 12345,
+        "length": 0
+      },
+      "expect_success": true,
+      "oracle": {
+        "case": "explicit-zero-length-interior",
+        "kind": "complete"
+      }
+    },
+    {
+      "label": "implicit-zero-length-eof",
+      "name": "inspect_byte_entropy",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-byte-entropy-oracles-f5zmq3x6/uniform \u03b4 with space.bin",
+        "offset": 76837
+      },
+      "expect_success": true,
+      "oracle": {
+        "case": "implicit-zero-length-eof",
+        "kind": "complete"
+      }
+    },
+    {
+      "label": "explicit-zero-length-eof",
+      "name": "inspect_byte_entropy",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-byte-entropy-oracles-f5zmq3x6/uniform \u03b4 with space.bin",
+        "offset": 76837,
+        "length": 0
+      },
+      "expect_success": true,
+      "oracle": {
+        "case": "explicit-zero-length-eof",
+        "kind": "complete"
+      }
+    },
+    {
+      "label": "over-default-block-cap",
+      "name": "inspect_byte_entropy",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-byte-entropy-oracles-f5zmq3x6/over-default-cap.bin",
+        "block_size": 256
+      },
+      "expect_success": false,
+      "oracle": {
+        "case": "over-default-block-cap",
+        "kind": "refusal"
+      }
+    },
+    {
+      "label": "offset-beyond-file",
+      "name": "inspect_byte_entropy",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-byte-entropy-oracles-f5zmq3x6/uniform \u03b4 with space.bin",
+        "offset": 76838,
+        "length": 0
+      },
+      "expect_success": false,
+      "oracle": {
+        "case": "offset-beyond-file",
+        "kind": "refusal"
+      }
+    },
+    {
+      "label": "length-beyond-file",
+      "name": "inspect_byte_entropy",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-byte-entropy-oracles-f5zmq3x6/uniform \u03b4 with space.bin",
+        "offset": 76836,
+        "length": 2
+      },
+      "expect_success": false,
+      "oracle": {
+        "case": "length-beyond-file",
+        "kind": "refusal"
+      }
+    },
+    {
+      "label": "inline-summary",
+      "name": "inspect_analysis_view",
+      "arguments": {
+        "source": {
+          "kind": "inline",
+          "evidence": {
+            "$json_file": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/field-tests/upstream-byte-entropy-2026-12-07/mcp-final/threshold-classification-after-rounding.evidence.json"
+          }
+        },
+        "view": {
+          "kind": "summary"
+        }
+      },
+      "expect_success": true,
+      "oracle": {
+        "case": "threshold-classification-after-rounding",
+        "kind": "inline-summary"
+      }
+    },
+    {
+      "label": "nonpower-block",
+      "name": "inspect_byte_entropy",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-byte-entropy-oracles-f5zmq3x6/empty.bin",
+        "block_size": 257
+      },
+      "expect_success": false,
+      "expect_input_valid": false,
+      "oracle": {
+        "kind": "schema-refusal"
+      }
+    },
+    {
+      "label": "negative-offset",
+      "name": "inspect_byte_entropy",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-byte-entropy-oracles-f5zmq3x6/empty.bin",
+        "offset": -1
+      },
+      "expect_success": false,
+      "expect_input_valid": false,
+      "oracle": {
+        "kind": "schema-refusal"
+      }
+    },
+    {
+      "label": "fractional-length",
+      "name": "inspect_byte_entropy",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-byte-entropy-oracles-f5zmq3x6/empty.bin",
+        "length": 1.5
+      },
+      "expect_success": false,
+      "expect_input_valid": false,
+      "oracle": {
+        "kind": "schema-refusal"
+      }
+    },
+    {
+      "label": "zero-budget",
+      "name": "inspect_byte_entropy",
+      "arguments": {
+        "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-byte-entropy-oracles-f5zmq3x6/empty.bin",
+        "max_blocks": 0
+      },
+      "expect_success": false,
+      "expect_input_valid": false,
+      "oracle": {
+        "kind": "schema-refusal"
+      }
+    },
+    {
+      "label": "relative-path",
+      "name": "inspect_byte_entropy",
+      "arguments": {
+        "path": "relative.bin"
+      },
+      "expect_success": false,
+      "oracle": {
+        "kind": "path-refusal"
+      }
+    },
+    {
+      "label": "retained-bundle",
+      "name": "get_evidence_bundle",
+      "arguments": {},
+      "expect_success": true,
+      "oracle": {
+        "kind": "bundle"
+      }
+    },
+    {
+      "label": "export",
+      "name": "export_evidence_bundle",
+      "arguments": {
+        "path": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/field-tests/upstream-byte-entropy-2026-12-07/entropy-evidence.json"
+      },
+      "expect_success": true,
+      "oracle": {
+        "kind": "export"
+      }
+    }
+  ],
+  "oracle_receipt_sha256": "c3e0fed8d0f372cc1a6150f575d2479e9a6a820814321f8851d0fbee190e1931",
+  "target_executed": false
+}

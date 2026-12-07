@@ -1,4 +1,9 @@
 import { devicetreeSchema } from "../firmware/devicetree.js";
+import { byteEntropySchema } from "../native/byteEntropy.js";
+import {
+  byteEntropySummarySchema,
+  projectByteEntropyView,
+} from "./byteEntropyView.js";
 import {
   devicetreeViewRequestSchema,
   devicetreeSummarySchema,
@@ -334,6 +339,7 @@ const viewResultBase = {
   parent_operation: z.enum([
     "inspect_binary_layout",
     "inspect_devicetree",
+    "inspect_byte_entropy",
     "analyze_javascript_application",
     "analyze_function",
     ...NATIVE_INVENTORY_OPERATIONS,
@@ -370,6 +376,7 @@ export const analysisViewResultSchema = z.discriminatedUnion("kind", [
     items: nativeObservationItemsSchema.optional(),
     summary: z.union([
       devicetreeSummarySchema,
+      byteEntropySummarySchema,
       layoutSummarySchema,
       javascriptSummarySchema,
       nativeFunctionSummarySchema,
@@ -582,6 +589,22 @@ export const projectAnalysisView = (
   }
   if (parent.operation === "batch_decompile") {
     const projected = projectBatchDecompileView(parent, view);
+    return projected.ok ? ok(sealAnalysisView(projected.value)) : projected;
+  }
+  if (parent.operation === "inspect_byte_entropy") {
+    const report = byteEntropySchema.safeParse(parent.normalizedResult);
+    if (!report.success)
+      return err(
+        analysisViewInputError([
+          {
+            path: ["source"],
+            reason: "invalid_value",
+            message:
+              "Parent Evidence result does not match inspect_byte_entropy.",
+          },
+        ]),
+      );
+    const projected = projectByteEntropyView(parent, report.data, view);
     return projected.ok ? ok(sealAnalysisView(projected.value)) : projected;
   }
   if (parent.operation === "inspect_devicetree") {

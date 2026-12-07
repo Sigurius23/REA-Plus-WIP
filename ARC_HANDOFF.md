@@ -28,6 +28,46 @@ URLs, use accounts/profiles, submit requests to its services, or collect live
 UI/runtime behavior.** Owned source fixtures were compiled/analyzed and, where explicitly stated,
 replayed inside the bounded emulator; they were never launched as host programs. The earlier HeyClicky UI permission does not authorize Arc execution.
 
+## Latest byte-entropy inspector (completed 2026-12-07)
+
+Read `field-tests/upstream-byte-entropy-2026-12-07.md` and its final receipts.
+Main oracle SHA:
+`c3e0fed8d0f372cc1a6150f575d2479e9a6a820814321f8851d0fbee190e1931`;
+supplemental tied-run SHA:
+`dc8035b68157bc7c77832b4385cdc0c4a26a013d034b31cf50f99e9f76d1a4c8`.
+Runtime: `rea-local/.cache/upstream-byte-entropy-runtime-2026-12-07-attempt01`,
+1986 files; source parent `86c65c2ee2e3cbbbebd170b6a8c11bbc3c0415fb`.
+
+New standalone byte inspector reads the whole stable regular file in bounded
+chunks for identity/entropy, while offset/length controls block/run reporting.
+Caller max_blocks defaults32768 and is checked before byte reads; it is a
+memory/output budget, not a byte-format or transport maximum. Summary retains
+the full parent and reports the ten longest runs; actual tied cutoffs and
+portable CLI/full-parent parity are verified. Confidence is derived; entropy
+does not identify encryption/compression or additional Arc feature behavior.
+
+Independent main/supplemental corpus: ten sources,16 numerical reports/33978
+block rows.30 MCP calls/19 CLI calls and50 tests pass, including14 real filesystem
+boundaries. Late cancellation and EIO projection findings are fixed as item78.
+Source/docs/package gates pass (210 tools/six prompts) with complete cleanup.
+All1986 runtime file bytes equal shipping; only one erased unused TypeScript
+type was removed after freeze, with before/after source hashes separately pinned.
+The original runtime manifest and source oracles stay unchanged.
+
+Five offline Arc calls verify80498448 source bytes,19653 entropy blocks and47
+runs; entropy6.732bits/byte is distribution evidence only. Exact whole reducer
+Evidence ID remains `ev_4d4eff0f1c07bb83a4506957bba7c9de748d5e8a7ccf7d12c476e9cf940eed00`,
+all2518 instructions/10072bytes. All final native lineages are verified empty.
+Source/docs/full UTF-8 captures are sealed; binaries/caches/provider projects and
+the three intentional local DMG/Rize exclusions remain outside Git.
+
+Continue item62 with remaining native diagnostics, especially ELF notes,
+dependencies/debug links/unwind or another inspector after comparing existing
+local coverage. The GNU MIPS shared-image prerequisite remains unavailable;
+do not install tools or claim object retyping proves a shared link. Broader
+upstream additions, Arc persistence/features and Client unknown revision3 remain
+open. Preserve the offline authority boundary above.
+
 ## Latest older explicit-ABI MIPS (completed 2026-12-07)
 
 Read `field-tests/upstream-mips-older-abi-2026-12-07.md` and its final receipts.

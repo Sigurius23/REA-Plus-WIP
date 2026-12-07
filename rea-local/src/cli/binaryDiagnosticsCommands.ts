@@ -1,3 +1,4 @@
+import { inspectByteEntropyInputSchema } from "../domain/native/byteEntropy.js";
 import { ProviderAdapterError } from "../domain/providerAdapterError.js";
 import { ArtifactReaderFailure } from "../artifacts/ArtifactReader.js";
 import { inspectDevicetreeInputSchema } from "../domain/firmware/devicetree.js";
@@ -7,6 +8,7 @@ import { searchChromiumResourcesInputSchema } from "../domain/native/chromiumRes
 import { z } from "incur";
 import { resolve } from "node:path";
 import {
+  createByteEntropyService,
   createDevicetreeService,
   createRecordedCrashService,
   createBinaryLayoutService,
@@ -32,6 +34,80 @@ export const registerBinaryDiagnosticsCommands = (
   logger: Logger,
   environment: Readonly<NodeJS.ProcessEnv>,
 ): void => {
+  const entropyShape = inspectByteEntropyInputSchema.shape;
+  cli.command(CLI_COMMANDS.inspectByteEntropy, {
+    description:
+      "Inspect file-wide and selected-window byte entropy without executing the input",
+    args: z.object({
+      path: z.string().describe("Local file for byte distribution analysis"),
+    }),
+    options: z.object({
+      blockSize: z.number().int().default(4096),
+      offset: entropyShape.offset,
+      length: entropyShape.length,
+      maxBlocks: entropyShape.max_blocks,
+      detail: z.enum(["complete", "summary"]).default("complete"),
+      evidenceOutput: z
+        .string()
+        .min(1)
+        .optional()
+        .describe("New portable Evidence bundle; required for summary"),
+    }),
+    run: ({ args, options }) =>
+      logCliCommand(logger, CLI_COMMANDS.inspectByteEntropy, () =>
+        runCliRetainedAnalysis(
+          async (signal) => {
+            const service = createByteEntropyService();
+            const result = await service.inspect(
+              {
+                path: resolve(args.path),
+                block_size: options.blockSize,
+                offset: options.offset,
+                length: options.length,
+                max_blocks: options.maxBlocks,
+              },
+              { signal },
+            );
+            try {
+              await service.close();
+            } catch (cause) {
+              const error = new ProviderAdapterError(
+                "byte-entropy-reader",
+                "inspect_byte_entropy",
+                {
+                  cause,
+                  userMessage: "Byte entropy file cleanup remains incomplete.",
+                  cleanup:
+                    cause instanceof ArtifactReaderFailure &&
+                    cause.cleanup !== undefined
+                      ? cause.cleanup
+                      : ArtifactReaderFailure.cleanupObservation(
+                          cause,
+                          args.path,
+                        ),
+                  ...(result.ok
+                    ? { partialObservation: result.value }
+                    : {
+                        diagnostics: {
+                          primary_error: projectAnalysisError(result.error),
+                        },
+                      }),
+                },
+              );
+              return jsonValueSchema.parse(projectAnalysisError(error));
+            }
+            return jsonValueSchema.parse(
+              result.ok ? result.value : projectAnalysisError(result.error),
+            );
+          },
+          {
+            operation: "inspect_byte_entropy",
+            detail: options.detail,
+            evidenceOutput: options.evidenceOutput,
+          },
+        ),
+      ),
+  });
   const treeShape = inspectDevicetreeInputSchema.shape;
   cli.command(CLI_COMMANDS.inspectDevicetree, {
     description:

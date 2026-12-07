@@ -4,6 +4,23 @@ Open work on `main` following PR #1 and the field tests.
 
 ## Status
 
+- **Byte-entropy inspection integrated (2026-12-07, item62 partial / #78):**
+  New standalone `inspect_byte_entropy` / CLI `inspect-byte-entropy` preserves
+  whole-file identity/entropy and selected-window block/run measurements without
+  execution. Caller max_blocks replaces the inaccessible fixed row cap, with
+  truthful remediation and retained summary/full-series delivery. Independent
+  oracles verify16 reports/33978 blocks across ten inert sources;30 public MCP
+  calls cover source, schema/range/budget refusals, retention and tied top-ten
+  ordering.19 CLI calls preserve15 whole parents, three whole shared errors and
+  a whole portable summary/parent.50 tests pass, including14 actual filesystem
+  ownership/error/cancellation cases. Five offline Arc calls independently verify
+  all19653 byte-profile blocks and preserve the whole2518-instruction reducer ID.
+  Source/docs/package gates pass (210 tools/six prompts), native lineages are empty
+  and1986 shipping/frozen runtime files agree. One erased unused TypeScript type
+  follow-up is separately pinned. Native ELF diagnostics and broader upstream/Arc
+  investigation remain open; the missing GNU MIPS toolchain remains recorded.
+  See [qualification](field-tests/upstream-byte-entropy-2026-12-07.md).
+
 - **Bounded older explicit-ABI MIPS integrated (2026-12-07, item62 partial):**
   Modern-record ELF32 o32 MIPS-I double and MIPS32r1 double/FPXX ET_EXEC use
   a separate stock32 pin with complete declarations and original ABI identity.
@@ -2277,7 +2294,13 @@ numbered defect was reproduced, and full Arc feature recovery remains open.
             no installed cross-as/ld or LLVM LLD was found in the December7 review.
             Preserve its refusal and continue other offline integration slices
             while that bring-your-own prerequisite is unavailable.
-    - [ ] Review native diagnostics, APK signing/JNI/R8, standalone packages,
+    - [x] Byte-entropy diagnostics (2026-12-07): bounded streaming, whole-file
+          versus selected-window semantics, caller row budget, retained/portable
+          summaries and native error/cleanup ownership.30 real MCP calls,19 CLI
+          calls and50 focused tests pass; source-built/analytic oracles, all Arc
+          block rows and existing reducer Evidence are independently verified.
+          See [qualification](field-tests/upstream-byte-entropy-2026-12-07.md).
+    - [ ] Review remaining native diagnostics, APK signing/JNI/R8, standalone packages,
           language/data inspectors and network/browser/Electron additions against
           overlapping local tools.
     - [ ] Prioritize optional persistent debugger/Frida sessions, desktop/agent
@@ -2906,3 +2929,17 @@ production defect or helper-global typed domain is claimed.
     separate coverage. See [qualification](field-tests/upstream-mips-recordless-2026-12-06.md)
     and its `policy-review/` receipts. Real import/package completion checks are
     recorded with that integration rather than inferred from the constructor probes.
+
+78. **Keep byte-inspection completion and native read failures truthful.**
+    Fixed and verified during the new byte-entropy integration (2026-12-07).
+    Prepublication review found successful completion after late cancellation
+    during final stat/close or successful cleanup retry, plus EIO incorrectly
+    projected as invalid caller input. The operation completion owner now checks
+    late abort, retains qualified completed Evidence and the caller's exact
+    cancellation cause; native read failures stay output failures. Persistent
+    close failures retain the descriptor owner and original typed primary error
+    or completed Evidence.14 real filesystem tests cover short reads, early
+    admission, mutation/replacement, permissions, symlink identity, native EIO,
+    early/late cancellation and transient/sticky cleanup. This records findings
+    in the integration draft, not an earlier-release regression. See
+    [qualification](field-tests/upstream-byte-entropy-2026-12-07.md).

@@ -1,3 +1,4 @@
+import { ByteEntropyService } from "../application/binaryDiagnostics/ByteEntropyService.js";
 import { DevicetreeService } from "../application/binaryDiagnostics/DevicetreeService.js";
 import { DevicetreeProvider } from "../firmware/devicetree/DevicetreeProvider.js";
 import { ArtifactResourceScope } from "../artifacts/ArtifactResourceScope.js";
@@ -58,3 +59,8 @@ export const createDevicetreeService = (
   resources?: ArtifactResourceScope,
 ): DevicetreeService =>
   new DevicetreeService(new DevicetreeProvider(resources));
+
+/** Streaming file distribution measurements share the caller-owned resource scope. */
+export const createByteEntropyService = (
+  resources?: ArtifactResourceScope,
+): ByteEntropyService => new ByteEntropyService(resources);

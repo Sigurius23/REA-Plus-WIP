@@ -1,0 +1,220 @@
+{
+  "status": "passed",
+  "oracle_receipt_sha256": "c3e0fed8d0f372cc1a6150f575d2479e9a6a820814321f8851d0fbee190e1931",
+  "fixtures": 9,
+  "cases": 18,
+  "independently_read_blocks": 33863,
+  "threshold_checks": [
+    {
+      "offset": 0,
+      "unrounded_entropy": 0.0,
+      "rounded_entropy": 0.0,
+      "classification": "low"
+    },
+    {
+      "offset": 65536,
+      "unrounded_entropy": 1.0000252737708437,
+      "rounded_entropy": 1.0,
+      "classification": "low"
+    },
+    {
+      "offset": 131072,
+      "unrounded_entropy": 1.00010026721406,
+      "rounded_entropy": 1.0001,
+      "classification": null
+    },
+    {
+      "offset": 196608,
+      "unrounded_entropy": 7.19986594735178,
+      "rounded_entropy": 7.1999,
+      "classification": null
+    },
+    {
+      "offset": 262144,
+      "unrounded_entropy": 7.199955413541707,
+      "rounded_entropy": 7.2,
+      "classification": "high"
+    },
+    {
+      "offset": 327680,
+      "unrounded_entropy": 8.0,
+      "rounded_entropy": 8.0,
+      "classification": "high"
+    },
+    {
+      "offset": 393216,
+      "unrounded_entropy": 7.199955413541707,
+      "rounded_entropy": 7.2,
+      "classification": "high"
+    },
+    {
+      "offset": 458752,
+      "unrounded_entropy": 0.0,
+      "rounded_entropy": 0.0,
+      "classification": "low"
+    }
+  ],
+  "source_readbacks": [
+    {
+      "fixture": "empty",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "file_entropy": 0.0
+    },
+    {
+      "fixture": "constant",
+      "bytes": 513,
+      "sha256": "08fb50150abaf34857f680fe89eabc36b8117b368006ba82e55ae0f6b67a8d2c",
+      "file_entropy": 0.0
+    },
+    {
+      "fixture": "binary",
+      "bytes": 1024,
+      "sha256": "f05497f08ed2b621f66e5ec23d9489e69a69829c97e91a53d9c3115146d00dd5",
+      "file_entropy": 1.0
+    },
+    {
+      "fixture": "uniform",
+      "bytes": 76837,
+      "sha256": "91bf5b186c0552c19443f0e39f616e8c7fac75820c35af02f4e6429975edce6e",
+      "file_entropy": 8.0
+    },
+    {
+      "fixture": "tiny-seven",
+      "bytes": 7,
+      "sha256": "57355ac3303c148f11aef7cb179456b9232cde33a818dfda2c2fcb9325749a6b",
+      "file_entropy": 2.8074
+    },
+    {
+      "fixture": "alphabet-sixteen",
+      "bytes": 8192,
+      "sha256": "198021202c586b4378f38d9c5abb86529381d284c35bd99083c91cc422fe9ac5",
+      "file_entropy": 4.0
+    },
+    {
+      "fixture": "nonaligned",
+      "bytes": 262401,
+      "sha256": "0988072e32dc67beca2b7df41b341b7526c21740ca9847bffc762b560dfc0f69",
+      "file_entropy": 5.3767
+    },
+    {
+      "fixture": "thresholds",
+      "bytes": 458880,
+      "sha256": "26cbb023367c9a216de24f9a1d796c97e1512fdde801b9ccce02f1d850c69846",
+      "file_entropy": 5.351
+    },
+    {
+      "fixture": "over-default-cap",
+      "bytes": 8388864,
+      "sha256": "3b5013c594c83f64be0f38fb5a63c21f4e59141933c56b26d4dd2e480be6fddb",
+      "file_entropy": 8.0
+    }
+  ],
+  "case_checks": [
+    {
+      "case": "empty-default",
+      "blocks": 0,
+      "runs": 0,
+      "selected_bytes": 0
+    },
+    {
+      "case": "constant-short-tail",
+      "blocks": 3,
+      "runs": 1,
+      "selected_bytes": 513
+    },
+    {
+      "case": "whole-file-versus-low-window",
+      "blocks": 2,
+      "runs": 1,
+      "selected_bytes": 512
+    },
+    {
+      "case": "uniform-unaligned-start",
+      "blocks": 258,
+      "runs": 2,
+      "selected_bytes": 65793
+    },
+    {
+      "case": "uniform-short-final-block",
+      "blocks": 2,
+      "runs": 1,
+      "selected_bytes": 76837
+    },
+    {
+      "case": "tiny-short-block",
+      "blocks": 1,
+      "runs": 0,
+      "selected_bytes": 7
+    },
+    {
+      "case": "exact-four-bit-alphabet",
+      "blocks": 32,
+      "runs": 0,
+      "selected_bytes": 8192
+    },
+    {
+      "case": "unaligned-window-crosses-physical-read",
+      "blocks": 3,
+      "runs": 2,
+      "selected_bytes": 131113
+    },
+    {
+      "case": "unaligned-4096-series",
+      "blocks": 33,
+      "runs": 1,
+      "selected_bytes": 131077
+    },
+    {
+      "case": "offset-past-64k-then-tail",
+      "blocks": 752,
+      "runs": 3,
+      "selected_bytes": 192398
+    },
+    {
+      "case": "threshold-classification-after-rounding",
+      "blocks": 8,
+      "runs": 3,
+      "selected_bytes": 458880
+    },
+    {
+      "case": "explicit-zero-length-interior",
+      "blocks": 0,
+      "runs": 0,
+      "selected_bytes": 0
+    },
+    {
+      "case": "implicit-zero-length-eof",
+      "blocks": 0,
+      "runs": 0,
+      "selected_bytes": 0
+    },
+    {
+      "case": "explicit-zero-length-eof",
+      "blocks": 0,
+      "runs": 0,
+      "selected_bytes": 0
+    },
+    {
+      "case": "over-default-block-cap",
+      "expected_failure_kind": "max_blocks"
+    },
+    {
+      "case": "raised-block-cap",
+      "blocks": 32769,
+      "runs": 1,
+      "selected_bytes": 8388864
+    },
+    {
+      "case": "offset-beyond-file",
+      "expected_failure_kind": "range"
+    },
+    {
+      "case": "length-beyond-file",
+      "expected_failure_kind": "range"
+    }
+  ],
+  "producer_imported": false,
+  "production_or_upstream_imported": false,
+  "target_executed": false
+}

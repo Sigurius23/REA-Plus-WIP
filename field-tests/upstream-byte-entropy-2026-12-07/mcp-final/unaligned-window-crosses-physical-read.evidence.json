@@ -1,0 +1,96 @@
+{
+  "evidence_id": "ev_939c4aab55cde7a9bffcbdb9b48eadca72bdb8a657cc191f4e3bbed7a85c0a81",
+  "subject": {
+    "name": "nonaligned.bin",
+    "digest": {
+      "sha256": "0988072e32dc67beca2b7df41b341b7526c21740ca9847bffc762b560dfc0f69"
+    },
+    "format": "file",
+    "architecture": null,
+    "local_path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-byte-entropy-oracles-f5zmq3x6/nonaligned.bin"
+  },
+  "provider": {
+    "id": "byte-entropy-reader",
+    "name": "REA+ byte entropy reader",
+    "version": "1"
+  },
+  "analysis_profile": null,
+  "predicate_type": "rea.analysis",
+  "operation": "inspect_byte_entropy",
+  "parameters": {
+    "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-byte-entropy-oracles-f5zmq3x6/nonaligned.bin",
+    "block_size": 65536,
+    "offset": 17,
+    "max_blocks": 32768,
+    "length": 131113
+  },
+  "raw_result": null,
+  "normalized_result": {
+    "artifact": {
+      "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-byte-entropy-oracles-f5zmq3x6/nonaligned.bin",
+      "bytes": 262401,
+      "sha256": "0988072e32dc67beca2b7df41b341b7526c21740ca9847bffc762b560dfc0f69"
+    },
+    "block_size": 65536,
+    "window": {
+      "offset": 17,
+      "length": 131113
+    },
+    "file_entropy": 5.3767,
+    "thresholds": {
+      "high": 7.2,
+      "low": 1
+    },
+    "blocks": [
+      {
+        "offset": 17,
+        "length": 65536,
+        "entropy": 0.0043
+      },
+      {
+        "offset": 65553,
+        "length": 65536,
+        "entropy": 8
+      },
+      {
+        "offset": 131089,
+        "length": 41,
+        "entropy": 5.3576
+      }
+    ],
+    "runs": [
+      {
+        "offset": 17,
+        "length": 65536,
+        "classification": "low"
+      },
+      {
+        "offset": 65553,
+        "length": 65536,
+        "classification": "high"
+      }
+    ],
+    "limitations": [
+      "Shannon byte entropy is a derived distribution measure, not proof of encryption, compression, format or executable behavior.",
+      "Entropy is rounded to four decimal places; high/low thresholds classify the reported rounded values. Small blocks can underestimate entropy.",
+      "Hash and file_entropy cover the entire stable file; blocks and runs cover only the selected window, starting at its offset. Empty input has entropy 0 by convention.",
+      "The entire file is read even for an empty or short window. max_blocks bounds retained rows, not source-file size, elapsed time or transport capacity; cancellation can stop the scan."
+    ]
+  },
+  "confidence": "derived",
+  "authority": "shipped-artifact",
+  "environment": null,
+  "limitations": [
+    "Shannon byte entropy is a derived distribution measure, not proof of encryption, compression, format or executable behavior.",
+    "Entropy is rounded to four decimal places; high/low thresholds classify the reported rounded values. Small blocks can underestimate entropy.",
+    "Hash and file_entropy cover the entire stable file; blocks and runs cover only the selected window, starting at its offset. Empty input has entropy 0 by convention.",
+    "The entire file is read even for an empty or short window. max_blocks bounds retained rows, not source-file size, elapsed time or transport capacity; cancellation can stop the scan."
+  ],
+  "locations": [
+    {
+      "kind": "artifact-path",
+      "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-byte-entropy-oracles-f5zmq3x6/nonaligned.bin"
+    }
+  ],
+  "evidence_links": []
+}

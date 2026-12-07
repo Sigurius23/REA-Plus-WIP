@@ -57,6 +57,11 @@ explicit path or endpoint and do not need it.
   local path. Complete property bytes and qualified interpretations are preserved;
   use summary and retained devicetree pages for large results. This does not
   establish binding semantics, applied overlays or actual hardware state.
+- Byte-distribution triage: `inspect_byte_entropy` reads an explicit local file
+  for whole-file SHA/entropy and optional selected-window block/run measurements.
+  Entropy does not identify encryption or compression. Use summary for counts and
+  ten longest runs; its complete parent remains in retained Evidence. `max_blocks`
+  bounds retained rows; even a short window still reads the entire file.
 - Headerless CPU image with known mapping: `open_binary` with `format: raw-binary`,
   explicit `architecture`, `load_address` and independent `entry_point`; choose
   Ghidra. No CPU/board detection or device execution is implied. ARM is A32 LE;

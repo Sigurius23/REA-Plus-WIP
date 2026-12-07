@@ -1,3 +1,4 @@
+import { registerByteEntropyTool } from "./registerByteEntropyTool.js";
 import { registerDevicetreeTool } from "./registerDevicetreeTool.js";
 import { registerChromiumResourceSearchTool } from "./registerChromiumResourceSearchTool.js";
 import type { WasmArtifactService } from "../application/wasm/WasmArtifactService.js";
@@ -50,6 +51,7 @@ import { registerBinaryDiffTools } from "./registerBinaryDiffTools.js";
 import { registerLibraryIdentificationTools } from "./registerLibraryIdentificationTools.js";
 import { snapshotEnvironment } from "../process/snapshotEnvironment.js";
 import {
+  createByteEntropyService,
   createDevicetreeService,
   createPeResourcesService,
   createNativeTableDispatchService,
@@ -531,6 +533,14 @@ const registerConfiguredAnalysisTools = (
   registerBinaryDiagnosticsTools(
     server,
     options.binaryLayout ?? createBinaryLayoutService(environment),
+    toolLogger,
+    recordEvidence,
+    evidenceById,
+    withAdmittedAnalysis,
+  );
+  registerByteEntropyTool(
+    server,
+    createByteEntropyService(artifactResources),
     toolLogger,
     recordEvidence,
     evidenceById,
