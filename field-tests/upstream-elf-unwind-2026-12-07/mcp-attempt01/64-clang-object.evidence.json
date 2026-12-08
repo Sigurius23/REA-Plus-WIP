@@ -1,0 +1,230 @@
+{
+  "evidence_id": "ev_04220aeefb2d19dae5662d1a0bb477f4284628f58883231b22727193ea7307c3",
+  "subject": {
+    "name": "functions-64.o",
+    "digest": {
+      "sha256": "aa74e131a85a12ca4bb22de072643c1187035b07f942067bc07cabba4c587874"
+    },
+    "format": "elf",
+    "architecture": "x86_64",
+    "local_path": "/private/tmp/rea-elf-unwind-clang-vsfcz8t2/functions-64.o"
+  },
+  "provider": {
+    "id": "elf-unwind-reader",
+    "name": "REA+ ELF unwind reader",
+    "version": "1"
+  },
+  "analysis_profile": null,
+  "predicate_type": "rea.analysis",
+  "operation": "inspect_elf_unwind_ranges",
+  "parameters": {
+    "path": "/private/tmp/rea-elf-unwind-clang-vsfcz8t2/functions-64.o",
+    "max_file_bytes": 67108864,
+    "max_ranges": 8192,
+    "max_records": 16384,
+    "max_symbols": 131072,
+    "max_header_entries": 8192,
+    "max_dynamic_entries": 4096,
+    "max_decoded_bytes": 16777216,
+    "offset": 0,
+    "limit": 256
+  },
+  "raw_result": null,
+  "normalized_result": {
+    "artifact": {
+      "path": "/private/tmp/rea-elf-unwind-clang-vsfcz8t2/functions-64.o",
+      "sha256": "aa74e131a85a12ca4bb22de072643c1187035b07f942067bc07cabba4c587874",
+      "bytes": 1176
+    },
+    "format": "elf64",
+    "byte_order": "little",
+    "machine": 62,
+    "type": 1,
+    "section_names": "complete",
+    "declarations": [
+      {
+        "id": 0,
+        "kind": "eh_frame",
+        "source": "section",
+        "source_index": 6,
+        "address_hex": "0x0",
+        "offset_hex": "0x90",
+        "bytes_hex": "0x58",
+        "flags_hex": "0x2",
+        "location": {
+          "offset": 144,
+          "bytes": 88
+        },
+        "encoded": false,
+        "nobits": false,
+        "reason": null
+      }
+    ],
+    "bases": {
+      "text": {
+        "status": "selected",
+        "address_hex": "0x0",
+        "candidates": [
+          {
+            "address_hex": "0x0",
+            "source": "section:.text:2",
+            "location": {
+              "offset": 64,
+              "bytes": 47
+            }
+          }
+        ]
+      },
+      "got": {
+        "status": "absent",
+        "address_hex": null,
+        "candidates": []
+      }
+    },
+    "eh_frame": {
+      "status": "present",
+      "source": "section",
+      "source_ids": [
+        0
+      ],
+      "address_hex": "0x0",
+      "location": {
+        "offset": 144,
+        "bytes": 88
+      },
+      "extent": "section",
+      "terminated": false,
+      "examined_bytes": 88,
+      "stop_reason": "section-end"
+    },
+    "eh_frame_hdr": {
+      "status": "absent",
+      "source_ids": [],
+      "location": null,
+      "version": null,
+      "eh_frame_pointer": null,
+      "fde_count": null,
+      "table_encoding": null,
+      "declared_fde_count": null,
+      "table_complete": false,
+      "search_order": "unavailable",
+      "rows": [],
+      "agreement": "unavailable"
+    },
+    "debug_frame": {
+      "status": "absent",
+      "source_ids": [],
+      "location": null
+    },
+    "records": [
+      {
+        "index": 0,
+        "kind": "cie",
+        "location": {
+          "offset": 144,
+          "bytes": 24
+        },
+        "sha256": "78b6da08ece7423d48f0be866ea3d8c0b62f6b7053852a71a7672b490842354f",
+        "length_format": "32-bit",
+        "length_hex": "0x14",
+        "cie_pointer_hex": null,
+        "cie_offset": null,
+        "status": "decoded",
+        "reason": null
+      },
+      {
+        "index": 1,
+        "kind": "fde",
+        "location": {
+          "offset": 168,
+          "bytes": 32
+        },
+        "sha256": "3a5af4f6a99690ab532f6a02bca2487c91a20479b265cbe21d5c24e65c399af3",
+        "length_format": "32-bit",
+        "length_hex": "0x1c",
+        "cie_pointer_hex": "0x1c",
+        "cie_offset": 144,
+        "status": "discarded",
+        "reason": "Zero initial location after native pointer-width conversion is skipped under the GNU discarded/unrelocated-entry profile."
+      },
+      {
+        "index": 2,
+        "kind": "fde",
+        "location": {
+          "offset": 200,
+          "bytes": 32
+        },
+        "sha256": "559067d22fca92923c1c0d0a25b438f78b8bc7074ec409400e1dd2b7937a8035",
+        "length_format": "32-bit",
+        "length_hex": "0x1c",
+        "cie_pointer_hex": "0x3c",
+        "cie_offset": 144,
+        "status": "discarded",
+        "reason": "Zero initial location after native pointer-width conversion is skipped under the GNU discarded/unrelocated-entry profile."
+      }
+    ],
+    "cies": [],
+    "ranges": [],
+    "page": {
+      "offset": 0,
+      "limit": 256,
+      "returned": 0,
+      "total": 0,
+      "next_offset": null
+    },
+    "coverage": {
+      "profile": "gnu-lsb-eh-frame",
+      "status": "partial",
+      "total_cies": 1,
+      "total_ranges": 0,
+      "examined_records": 3,
+      "examined_cie_records": 1,
+      "examined_fde_records": 2,
+      "examined_symbols": 0,
+      "examined_dynamic_entries": 0,
+      "examined_header_entries": 0,
+      "ranges_with_symbols": 0,
+      "ranges_without_symbols": 0,
+      "zero_initial_fdes": 2,
+      "indirect_initial_fdes": 0
+    },
+    "issues": [
+      {
+        "code": "relocations_unapplied",
+        "facet": "frame",
+        "location": null,
+        "message": "ET_REL relocations are not applied; decoded values are serialized/unrelocated coordinates, not runtime function locations."
+      }
+    ],
+    "limitations": [
+      "This is a serialized .eh_frame declaration inventory with conditional address derivation, not executed stack unwinding, a CFA evaluator, executable validation or complete function discovery.",
+      "Only the explicit stable local source is read. No target code, loader, interpreter, indirect pointer, external debug file, filesystem search path or network endpoint is executed or followed.",
+      "CIE versions1/3 and the recorded GNU/LSB EH encoding profile are qualified. CFA programs and LSDA contents are preserved by range/hash but not evaluated. .debug_frame, ARM EHABI, SFrame and other unwind formats are not decoded.",
+      "Relative bases come from explicit declarations under the recorded selection profile. Missing or conflicting bases and file mappings remain unresolved. The GNU pointer profile preserves raw zero and wraps resolved addresses at the ELF width.",
+      "FDE ranges can overlap, split functions or describe discarded/indirect entries. Their absence does not prove that no code/function exists. Header agreement concerns decoded declarations, not runtime unwinder behavior.",
+      "Section/symbol/augmentation text is a reversible Latin1 projection of untrusted original bytes; its original encoding is unknown. Symbol annotations are exact-start candidates, with FUNC preferred to IFUNC resolver then NOTYPE and .symtab breaking ties.",
+      "Only the first distinct named frame/header declaration is decoded; all selected/ignored declaration sources are retained. Matching aliases do not require a second decode; distinct duplicates make coverage partial.",
+      "All records are examined before paging. Returned CIEs are exactly those referenced by this page; totals and raw record provenance describe the whole admitted frame scan. Raising a parser budget does not raise transport capacity."
+    ]
+  },
+  "confidence": "derived",
+  "authority": "shipped-artifact",
+  "environment": null,
+  "limitations": [
+    "This is a serialized .eh_frame declaration inventory with conditional address derivation, not executed stack unwinding, a CFA evaluator, executable validation or complete function discovery.",
+    "Only the explicit stable local source is read. No target code, loader, interpreter, indirect pointer, external debug file, filesystem search path or network endpoint is executed or followed.",
+    "CIE versions1/3 and the recorded GNU/LSB EH encoding profile are qualified. CFA programs and LSDA contents are preserved by range/hash but not evaluated. .debug_frame, ARM EHABI, SFrame and other unwind formats are not decoded.",
+    "Relative bases come from explicit declarations under the recorded selection profile. Missing or conflicting bases and file mappings remain unresolved. The GNU pointer profile preserves raw zero and wraps resolved addresses at the ELF width.",
+    "FDE ranges can overlap, split functions or describe discarded/indirect entries. Their absence does not prove that no code/function exists. Header agreement concerns decoded declarations, not runtime unwinder behavior.",
+    "Section/symbol/augmentation text is a reversible Latin1 projection of untrusted original bytes; its original encoding is unknown. Symbol annotations are exact-start candidates, with FUNC preferred to IFUNC resolver then NOTYPE and .symtab breaking ties.",
+    "Only the first distinct named frame/header declaration is decoded; all selected/ignored declaration sources are retained. Matching aliases do not require a second decode; distinct duplicates make coverage partial.",
+    "All records are examined before paging. Returned CIEs are exactly those referenced by this page; totals and raw record provenance describe the whole admitted frame scan. Raising a parser budget does not raise transport capacity."
+  ],
+  "locations": [
+    {
+      "kind": "artifact-path",
+      "path": "/private/tmp/rea-elf-unwind-clang-vsfcz8t2/functions-64.o"
+    }
+  ],
+  "evidence_links": []
+}

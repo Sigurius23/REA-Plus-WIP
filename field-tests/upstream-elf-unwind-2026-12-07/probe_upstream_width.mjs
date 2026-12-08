@@ -1,0 +1,14 @@
+// Run the saved upstream parser on independently frozen inert byte carriers.
+// This neither fetches upstream nor executes code from an analyzed artifact.
+import fs from 'node:fs/promises';import path from 'node:path';import {pathToFileURL,fileURLToPath} from 'node:url';import {createRequire} from 'node:module';import {createHash} from 'node:crypto';import assert from 'node:assert/strict';
+const out=path.dirname(fileURLToPath(import.meta.url)),root=path.resolve(out,'../..'),pkg=path.join(root,'rea-local');
+const source=path.join(pkg,'.cache/upstream-integration-2026-11-24');const req=createRequire(pkg+'/package.json'),ts=req('typescript-termux');
+const scratch=await fs.mkdtemp('/private/tmp/rea-upstream-elf-dependencies-');await fs.writeFile(scratch+'/package.json','{"type":"module"}\n');await fs.symlink(pkg+'/node_modules',scratch+'/node_modules','dir');const files=[];const seen=new Set();
+const sha=b=>createHash('sha256').update(b).digest('hex');
+async function compile(relative){if(seen.has(relative))return;seen.add(relative);const raw=await fs.readFile(source+'/'+relative),text=raw.toString('utf8');const js=ts.transpileModule(text,{compilerOptions:{module:ts.ModuleKind.ESNext,target:ts.ScriptTarget.ES2023,verbatimModuleSyntax:true}}).outputText;const dest=path.join(scratch,relative.replace(/\.ts$/,'.js'));await fs.mkdir(path.dirname(dest),{recursive:true});await fs.writeFile(dest,js);files.push({path:relative,sha256:sha(raw),bytes:raw.length});for(const {fileName} of ts.preProcessFile(js).importedFiles)if(fileName.startsWith('.')){assert.ok(fileName.endsWith('.js'));await compile(path.normalize(path.join(path.dirname(relative),fileName.replace(/\.js$/,'.ts'))));}}
+await compile('src/native/elf/ElfUnwindTables.ts');await compile('src/domain/native/elfUnwindRanges.ts');
+const {parseElfUnwindRanges}=await import(pathToFileURL(scratch+'/src/native/elf/ElfUnwindTables.js'));
+const {inspectElfUnwindRangesInputSchema}=await import(pathToFileURL(scratch+'/src/domain/native/elfUnwindRanges.js'));
+const receipt=JSON.parse(await fs.readFile(out+'/width-oracles.json','utf8')),results=[];
+for(const id of ['elf32-udata8-native-null','elf32-sdata8-native-null','elf32-indirect-native-null']){const f=receipt.fixtures.find(x=>x.id===id);const bytes=Buffer.from(f.hex,'hex');assert.equal(sha(bytes),f.sha256);const result=parseElfUnwindRanges(bytes,{path:f.path,sha256:f.sha256,bytes:f.bytes},inspectElfUnwindRangesInputSchema.parse({path:f.path}));results.push({id,result});}
+const result={source_root:source,source_files:files.sort((a,b)=>a.path.localeCompare(b.path)),scratch,target_executed:false,fixture_receipt_sha256:sha(await fs.readFile(out+'/width-oracles.json')),results};await fs.writeFile(out+'/upstream-width-probe.json',JSON.stringify(result,null,2)+'\n');console.log(JSON.stringify({modules:files.length,cases:results.map(r=>({id:r.id,keys:Object.keys(r.result)}))}));

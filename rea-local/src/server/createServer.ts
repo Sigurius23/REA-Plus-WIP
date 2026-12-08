@@ -1,3 +1,4 @@
+import { registerElfUnwindRangesTool } from "./registerElfUnwindRangesTool.js";
 import { registerElfDependenciesTool } from "./registerElfDependenciesTool.js";
 import { registerElfDebugLinkTool } from "./registerElfDebugLinkTool.js";
 import { registerProjectScopeTool } from "./registerProjectScopeTool.js";
@@ -58,6 +59,7 @@ import {
   createByteEntropyService,
   createDevicetreeService,
   createElfNotesService,
+  createElfUnwindRangesService,
   createElfDependenciesService,
   createElfDebugLinkService,
   createPeResourcesService,
@@ -577,6 +579,13 @@ const registerConfiguredAnalysisTools = (
   );
   registerProjectScopeTool(
     server,
+    toolLogger,
+    recordEvidence,
+    withAdmittedAnalysis,
+  );
+  registerElfUnwindRangesTool(
+    server,
+    createElfUnwindRangesService(artifactResources),
     toolLogger,
     recordEvidence,
     withAdmittedAnalysis,

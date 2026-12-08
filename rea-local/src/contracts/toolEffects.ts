@@ -98,6 +98,7 @@ export const TOOL_EFFECTS: Readonly<Record<string, ToolEffects>> = {
   }),
   inspect_byte_entropy: evidence,
   inspect_devicetree: evidence,
+  inspect_elf_unwind_ranges: evidence,
   inspect_elf_dependencies: evidence,
   inspect_elf_debug_link: evidence,
   inspect_elf_notes: evidence,

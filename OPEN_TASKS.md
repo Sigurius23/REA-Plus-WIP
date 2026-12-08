@@ -2360,6 +2360,14 @@ numbered defect was reproduced, and full Arc feature recovery remains open.
           Saved Arc reducer Evidence remains identical. See
           [qualification](field-tests/upstream-elf-dependencies-2026-12-07.md).
 
+    - [x] ELF EH unwind ranges (2026-12-08): source-bound CIE/FDE records,
+          exact pointer operands/bases, paged ranges and sorted header agreement;
+          explicit unknown/indirect/unrelocated cases.97 MCP calls,90 CLI calls,
+          34 boundary/completion tests and installed-package verification pass.
+          Compiler-produced/independently relocated EH controls qualify both ELF
+          widths; saved Arc reducer Evidence stays identical. See
+          [qualification](field-tests/upstream-elf-unwind-2026-12-07.md).
+
     - [ ] Review remaining native diagnostics, APK signing/JNI/R8, standalone packages,
           language/data inspectors and network/browser/Electron additions against
           overlapping local tools.
@@ -3103,3 +3111,38 @@ production defect or helper-global typed domain is claimed.
     All288 imports of three supplied WHOOP native libraries agree with captured
     LLVM output. Whole prior-reader and saved Arc reducer Evidence is unchanged.
     See [qualification](field-tests/upstream-elf-dependencies-2026-12-07.md).
+
+
+84. **Validate EH search order, native-width nulls and source-address ownership.**
+    Fixed and qualified during the new unwind integration (2026-12-08).
+    The saved November24 upstream parser reports complete/agree for a reversed
+    `.eh_frame_hdr` search table because it sorts the starts before comparison.
+    Local agreement now requires actual nondecreasing search order, counts,
+    distinct FDE identities, starts and the same frame pointer. The independent
+    corpus and full saved parser probe preserve the before/after distinction.
+
+    GCC13.3.0's pointer-mode accumulator converts a stored operand before its
+    null test. Three ELF32 wide-operand controls show both the saved upstream
+    and local draft producing spurious PC-relative ranges or indirect entries
+    when conversion to zero was delayed. Native-width null handling now runs
+    before base addition/indirection; exact stored operands remain evidence.
+    Unsafely wide CIE numeric operands are separately preserved as exact decimal
+    strings; the upstream's explicit conservative refusal is not labeled a bug.
+
+    Local draft review also caught non-ALLOC `sh_addr` being treated as an
+    address conflict or missing base despite an admitted PT_LOAD mapping.
+    One table-view owner now derives its usable address from that mapping,
+    preserves the raw section address and recognizes physical header aliases.
+    Two controls change from false partial/disagreement to complete/agree.
+    Source spans share one validated inline-report helper with dependency
+    inspection. These draft repairs are not regressions in a previously shipped
+    local unwind tool, which did not exist before this integration.
+
+    Final97 real MCP /90 CLI calls qualify81 fixture cases plus three real
+    supplied ARM-library scope controls, five whole prior-reader regressions,
+    retention/portable export and malformed public inputs.34 filesystem and
+    completion tests, independent byte checks, installed-package verification
+    (215 tools/six prompts) and saved offline Arc checks pass. CFA/LSDA evaluation,
+    `.debug_frame`, ARM EHABI, SFrame, runtime unwinding and broad Arc feature
+    completeness remain outside this slice. See
+    [qualification](field-tests/upstream-elf-unwind-2026-12-07.md).

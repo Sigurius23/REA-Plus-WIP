@@ -77,6 +77,12 @@ explicit path or endpoint and do not need it.
   Missing DT pointers never select section-only metadata. Hash bounds and version
   maxima are qualified derivations; partial coverage does not prove import absence
   or runtime compatibility. Source-read-only failure Evidence is not an inventory.
+- ELF EH range metadata: `inspect_elf_unwind_ranges` inventories serialized
+  `.eh_frame`/`.eh_frame_hdr` declarations and pages conditional ranges. Inspect
+  `coverage.profile`, raw record provenance, header search order, pointer bases
+  and stop reasons. Unknown/indirect starts remain unresolved; ET_REL relocations
+  are not applied. CFA/LSDA evaluation, ARM EHABI, SFrame and live stack unwinding
+  remain separate qualifications. Compare artifact digests when paging.
 - ELF separate-debug declarations: `inspect_elf_debug_link` preserves named
   debuglink/altlink/debugdata sections and qualified GNU build IDs. Optionally
   compare one explicit `candidate_path`; derived paths are never followed.

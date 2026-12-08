@@ -1,4 +1,4 @@
-# Arc / REA+ handoff — updated 2026-12-07
+# Arc / REA+ handoff — updated 2026-12-08
 
 ## Start here
 
@@ -27,6 +27,43 @@ Do not depend on worker chat memory.
 URLs, use accounts/profiles, submit requests to its services, or collect live
 UI/runtime behavior.** Owned source fixtures were compiled/analyzed and, where explicitly stated,
 replayed inside the bounded emulator; they were never launched as host programs. The earlier HeyClicky UI permission does not authorize Arc execution.
+
+## Latest ELF unwind checkpoint (2026-12-08)
+
+Read `rea-local/docs/elf-unwind-ranges.md` and
+`field-tests/upstream-elf-unwind-2026-12-07.md` (study started December7).
+`inspect_elf_unwind_ranges` / CLI `inspect-elf-unwind-ranges` inventories
+serialized `.eh_frame`/`.eh_frame_hdr` under `gnu-lsb-eh-frame`, with exact
+pointer operands/bases, CIE1/3 metadata, record/CFI hashes and paged ranges.
+Coverage is scoped to that profile. CFA/LSDA evaluation, `.debug_frame`, ARM
+EHABI, SFrame, actual runtime unwind behavior and complete function discovery
+remain unqualified. Indirect pointers are not followed; ET_REL stays partial.
+
+Main independent receipt SHA:
+`b44ac6241122e096e9cae91d25855642c2f450de6a1685286b6c7d2121ef5908`.
+81 fixture cases include77 authored carriers and four Clang source/object or
+independently EH-relocated controls; three supplied ARM libraries additionally
+show EHABI declarations without decoded EH ranges. The compiler carriers are
+not full linked/loadable-program controls. Seven full saved-upstream parser
+probes establish unsorted-table agreement and native-width-null defects; local
+prepublication mapping fixes and exact wide CIE operands are qualified too.
+Item84 records the distinctions. Immutable receipts and restore scripts survive.
+
+Final runtime:
+`rea-local/.cache/upstream-elf-unwind-runtime-2026-12-07-attempt02`
+(2019 files).97 MCP calls /90 CLI calls,34 boundary/completion tests and the
+installed package gate pass (215 tools/six prompts).75 successful page Evidence
+pairs, nine typed CLI/MCP refusal pairs and five whole prior-reader regressions
+are verified. Independent source checks cover2516 spans,728 pointer fields,
+263 records,57 returned CIEs and106 returned ranges.81 retained records survive
+whole get/export equality. Earlier attempts stay separately named.
+
+Final `mcp-arc/` reproduces whole reducer Evidence
+`ev_4d4eff0f1c07bb83a4506957bba7c9de748d5e8a7ccf7d12c476e9cf940eed00`
+(2518 instructions /10072 bytes). Arc, helpers, UI and services were not launched.
+Continue item62 with the remaining native diagnostics and audited groups, then
+saved offline Arc persistence/features. The scope calculator is complete;
+workers remain unavailable, so continue sequentially.
 
 ## Latest ELF dependency checkpoint (2026-12-07)
 
@@ -57,7 +94,7 @@ original supplied WHOOP XAPK, without executing any target.
 The final runtime reproduces whole reducer Evidence
 `ev_4d4eff0f1c07bb83a4506957bba7c9de748d5e8a7ccf7d12c476e9cf940eed00`
 (2518 instructions /10072 bytes). Arc was not launched. Full Arc persistence,
-features and runtime unknowns remain open. Next in item62: unwind/remaining
+features and runtime unknowns remain open. Next in item62: remaining
 native diagnostics, then other audited groups, then the saved offline Arc work.
 The scope calculator is complete. Workers remain unavailable; work sequentially
 rather than repeatedly respawning them.
@@ -87,7 +124,7 @@ Attempt02 changes only the debug provider's output fence and formatting of two
 note modules; the full matrix is repeated, and old reader whole Evidence matches.
 All bridge/program-loader bytes stay unchanged. No Arc process/UI was launched.
 
-Continue item62 with ELF unwind and remaining native/workflow groups,
+Continue item62 with remaining native/workflow groups,
 then the saved offline Arc investigation. The scope calculator is already done;
 remaining broader Arc persistence/features and runtime unknowns are still open.
 The three independent workers left useful parser/oracle/review files before

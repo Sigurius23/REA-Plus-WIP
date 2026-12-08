@@ -1,4 +1,8 @@
 import {
+  inspectElfUnwindRangesInputSchema,
+  elfUnwindRangesSchema,
+} from "../../domain/native/elfUnwindRanges.js";
+import {
   inspectElfDependenciesInputSchema,
   elfDependenciesSchema,
 } from "../../domain/native/elfDependencies.js";
@@ -64,6 +68,25 @@ export const inspectDevicetreeRequestSchema =
 
 /** Offline binary diagnostics are independent of macOS process/UI providers. */
 export const BINARY_DIAGNOSTICS_TOOL_CONTRACTS = [
+  {
+    name: "inspect_elf_unwind_ranges",
+    ...toolContractMetadata("inspect_elf_unwind_ranges"),
+    kind: "native-provider",
+    description:
+      "Inspect serialized .eh_frame/.eh_frame_hdr declarations in an explicit stable local ELF32/ELF64 without executing code, following indirect pointers or opening an engine. Returns paged conditional FDE ranges with exact pointer operands/bases, width wrapping, CIE1/3 metadata, CFA byte ranges/hashes, exact-start symbol candidates and source record provenance. All admitted records are scanned before paging; the page returns only its referenced CIEs. Preserves named/PT aliases and unknown/compressed/truncated/duplicate declarations. Header agreement requires sorted search rows, matching counts/starts, distinct FDE identities and the same frame pointer. Header-only frames use an explicit load window, terminator or qualified index bound. Missing/conflicting bases remain unresolved; relocations in ET_REL are not applied. .debug_frame/ARM EHABI/SFrame and CFA/LSDA semantics remain undecoded; ranges do not prove complete function discovery or runtime unwind behavior. Caller budgets separately admit file bytes, CIE and FDE attempts, all records, symbol slots, header rows, dynamic rows and expanded representation. Failures after a stable read retain source-only partial Evidence, not an empty inventory. No active binary, network or external tool is required.",
+    inputSchema: inspectElfUnwindRangesInputSchema,
+    outputSchema: evidenceResultOf(elfUnwindRangesSchema),
+    examples: [
+      {
+        title: "Inspect unwind range declarations",
+        input: { path: "/artifacts/program" },
+      },
+      {
+        title: "Read a second range page",
+        input: { path: "/artifacts/program", offset: 256, limit: 256 },
+      },
+    ],
+  },
   {
     name: "inspect_elf_dependencies",
     ...toolContractMetadata("inspect_elf_dependencies"),

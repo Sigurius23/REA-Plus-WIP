@@ -1,3 +1,5 @@
+import { ElfUnwindRangesService } from "../application/binaryDiagnostics/ElfUnwindRangesService.js";
+import { ElfUnwindRangesProvider } from "../native/elf/ElfUnwindRangesProvider.js";
 import { ElfDependenciesService } from "../application/binaryDiagnostics/ElfDependenciesService.js";
 import { ElfDependenciesProvider } from "../native/elf/ElfDependenciesProvider.js";
 import { ElfDebugLinkService } from "../application/binaryDiagnostics/ElfDebugLinkService.js";
@@ -87,3 +89,9 @@ export const createElfDependenciesService = (
   resources = new ArtifactResourceScope(),
 ): ElfDependenciesService =>
   new ElfDependenciesService(new ElfDependenciesProvider(resources));
+
+/** Serialized EH ranges without target or indirect-pointer execution. */
+export const createElfUnwindRangesService = (
+  resources = new ArtifactResourceScope(),
+): ElfUnwindRangesService =>
+  new ElfUnwindRangesService(new ElfUnwindRangesProvider(resources));

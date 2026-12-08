@@ -173,3 +173,24 @@ export const inspectInlineReport = async <
       )
     : ok(completed);
 };
+
+/** Every decoded source span is checked after schema validation, including nested names. */
+export const inlineReportSpansWithinArtifact = (
+  value: JsonValue,
+  bytes: number,
+): boolean => {
+  if (value === null || typeof value !== "object") return true;
+  if (Array.isArray(value))
+    return value.every((v) => inlineReportSpansWithinArtifact(v, bytes));
+  if (
+    "offset" in value &&
+    "bytes" in value &&
+    (typeof value.offset !== "number" ||
+      typeof value.bytes !== "number" ||
+      value.offset > bytes - value.bytes)
+  )
+    return false;
+  return Object.values(value).every((v) =>
+    inlineReportSpansWithinArtifact(v, bytes),
+  );
+};

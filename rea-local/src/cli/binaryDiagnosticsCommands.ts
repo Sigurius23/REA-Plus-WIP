@@ -1,3 +1,4 @@
+import { inspectElfUnwindRangesInputSchema } from "../domain/native/elfUnwindRanges.js";
 import { inspectElfDependenciesInputSchema } from "../domain/native/elfDependencies.js";
 import { completeLocalInspection } from "./localInspection.js";
 import { inspectElfDebugLinkInputSchema } from "../domain/native/elfDebugLink.js";
@@ -15,6 +16,7 @@ import {
   createRecordedCrashService,
   createBinaryLayoutService,
   createElfNotesService,
+  createElfUnwindRangesService,
   createElfDependenciesService,
   createElfDebugLinkService,
   createPeResourcesService,
@@ -39,6 +41,62 @@ export const registerBinaryDiagnosticsCommands = (
   logger: Logger,
   environment: Readonly<NodeJS.ProcessEnv>,
 ): void => {
+  const unwindShape = inspectElfUnwindRangesInputSchema.shape;
+  cli.command(CLI_COMMANDS.inspectElfUnwindRanges, {
+    description:
+      "Inspect serialized ELF unwind ranges without executing the target",
+    args: z.object({ path: z.string().describe("Local ELF image") }),
+    options: z.object({
+      maxFileBytes: unwindShape.max_file_bytes,
+      maxRanges: unwindShape.max_ranges,
+      maxRecords: unwindShape.max_records,
+      maxSymbols: unwindShape.max_symbols,
+      maxHeaderEntries: unwindShape.max_header_entries,
+      maxDynamicEntries: unwindShape.max_dynamic_entries,
+      maxDecodedBytes: unwindShape.max_decoded_bytes,
+      offset: unwindShape.offset,
+      limit: unwindShape.limit,
+      evidenceOutput: z
+        .string()
+        .min(1)
+        .optional()
+        .describe("New portable complete Evidence bundle"),
+    }),
+    run: ({ args, options }) =>
+      logCliCommand(logger, CLI_COMMANDS.inspectElfUnwindRanges, () =>
+        runCliRetainedAnalysis(
+          async (signal) => {
+            const service = createElfUnwindRangesService();
+            const result = await service.inspect(
+              {
+                path: resolve(args.path),
+                max_file_bytes: options.maxFileBytes,
+                max_ranges: options.maxRanges,
+                max_records: options.maxRecords,
+                max_symbols: options.maxSymbols,
+                max_header_entries: options.maxHeaderEntries,
+                max_dynamic_entries: options.maxDynamicEntries,
+                max_decoded_bytes: options.maxDecodedBytes,
+                offset: options.offset,
+                limit: options.limit,
+              },
+              { signal },
+            );
+            return completeLocalInspection(service, result, {
+              provider: "elf-unwind-reader",
+              operation: "inspect_elf_unwind_ranges",
+              path: args.path,
+              cleanupMessage: "ELF unwind file cleanup remains incomplete.",
+            });
+          },
+          {
+            operation: "inspect_elf_unwind_ranges",
+            detail: "complete",
+            evidenceOutput: options.evidenceOutput,
+          },
+        ),
+      ),
+  });
   const dependencyShape = inspectElfDependenciesInputSchema.shape;
   cli.command(CLI_COMMANDS.inspectElfDependencies, {
     description:

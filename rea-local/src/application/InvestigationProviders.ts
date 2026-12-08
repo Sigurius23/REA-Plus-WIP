@@ -18,6 +18,13 @@ export const ELF_NOTES_PROVIDER = {
   version: "1",
 } as const;
 
+/** Provider identity for serialized EH function-range declarations. */
+export const ELF_UNWIND_RANGES_PROVIDER = {
+  id: "elf-unwind-reader",
+  name: "REA+ ELF unwind reader",
+  version: "1",
+} as const;
+
 /** Provider identity for explicit-file load-time dependency declarations. */
 export const ELF_DEPENDENCIES_PROVIDER = {
   id: "elf-dependency-reader",

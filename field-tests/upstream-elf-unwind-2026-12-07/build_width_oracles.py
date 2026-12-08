@@ -1,0 +1,10 @@
+"""Independent native-pointer-width/null controls, preserving all stored operands."""
+from pathlib import Path
+import hashlib,json,struct,tempfile
+O=Path(__file__).resolve().parent;source=O/'build_oracles.py';context={'__file__':str(source)};exec(compile(source.read_text().split('fixtures=[];cases=[]')[0],str(source),'exec'),context);D=Path(tempfile.mkdtemp(prefix='rea-elf-unwind-width-',dir='/private/tmp'));fixtures=[];cases=[];sha=lambda b:hashlib.sha256(b).hexdigest()
+for id,encoding,stored in [('elf32-udata8-native-null',0x14,1<<32),('elf32-sdata8-native-null',0x1c,-(1<<32)),('elf32-indirect-native-null',0x94,1<<32)]:
+ b,f=context['make'](32,True,{'encoding':4});b=bytearray(b);cie_end=f['cie_offset']+4+struct.unpack_from('<I',b,f['cie_offset'])[0];b[cie_end-4]=encoding
+ for index,fde in enumerate(f['fdes']):
+  at=fde['offset']+8;value=stored if index==0 else int(fde['start'],16)-(int(f['base'],16)+at);struct.pack_into('<Q',b,at,value&((1<<64)-1))
+ p=D/(id+'.elf');p.write_bytes(b);fixtures.append({'id':id,'path':str(p),'bytes':len(b),'sha256':sha(b),'hex':b.hex(),'origin':'independent frozen-recipe mutation','expected_native_first_value':'0','first_stored_signed_decimal':str(stored),'pointer_bits':32});cases.append({'id':id,'fixture':id,'input':{'path':str(p)},'expected_success':True,'policy':{'partial':True,'zero_initial_fdes':1,'ranges':0 if encoding&128 else 1,'no_spurious_first_range':True}})
+r={'version':1,'target_executed':False,'product_imported':False,'producer':'Independent Python modulo-2^32 arithmetic, based on the pointer-mode accumulator in GCC13.3.0 unwind-generic.h and conversion-before-null check in unwind-pe.h','fixtures':fixtures,'cases':cases,'sources':['https://gnu.googlesource.com/gcc/+/refs/tags/releases/gcc-13.3.0/libgcc/unwind-generic.h','https://gnu.googlesource.com/gcc/+/refs/tags/releases/gcc-13.3.0/libgcc/unwind-pe.h']};p=O/'width-oracles.json';assert not p.exists();p.write_text(json.dumps(r,indent=2)+'\n');print({'cases':len(cases),'sha256':sha(p.read_bytes())})

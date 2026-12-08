@@ -1,0 +1,59 @@
+{
+  "status": "reproduced",
+  "records": [
+    {
+      "case": "nonalloc-frame-load-address",
+      "coverage": "partial",
+      "agreement": "disagree",
+      "issues": [
+        {
+          "code": "header_frame_disagreement",
+          "facet": "header",
+          "location": {
+            "offset": 1616,
+            "bytes": 28
+          },
+          "message": "Search order, count, starts, distinct FDE identities or the frame pointer disagree with the decoded frame inventory."
+        }
+      ],
+      "header_rows": 2,
+      "frame_address": null
+    },
+    {
+      "case": "nonalloc-header-load-address",
+      "coverage": "partial",
+      "agreement": "unavailable",
+      "issues": [
+        {
+          "code": "header_section_segment_conflict",
+          "facet": "header",
+          "location": {
+            "offset": 1616,
+            "bytes": 28
+          },
+          "message": "The named header and PT_GNU_EH_FRAME disagree on address, bytes or storage interpretation; the section is selected."
+        },
+        {
+          "code": "header_row_indirect",
+          "facet": "header",
+          "location": {
+            "offset": 1628,
+            "bytes": 8
+          },
+          "message": "An encoded search row is indirect or unresolved; pointer slots do not establish starts or FDE identity."
+        },
+        {
+          "code": "header_row_indirect",
+          "facet": "header",
+          "location": {
+            "offset": 1636,
+            "bytes": 8
+          },
+          "message": "An encoded search row is indirect or unresolved; pointer slots do not establish starts or FDE identity."
+        }
+      ],
+      "header_rows": 2,
+      "frame_address": "0x1234000000000600"
+    }
+  ]
+}

@@ -1,26 +1,14 @@
 import type { ExecutionOptions } from "../AnalysisProvider.js";
-import { inspectInlineReport, parsePathInput } from "../InlineReportService.js";
+import {
+  inspectInlineReport,
+  parsePathInput,
+  inlineReportSpansWithinArtifact,
+} from "../InlineReportService.js";
 import type { ElfDependenciesPort } from "./ElfDependenciesPort.js";
 import {
   elfDependenciesSchema,
   inspectElfDependenciesInputSchema,
 } from "../../domain/native/elfDependencies.js";
-import type { JsonValue } from "../../domain/jsonValue.js";
-
-/** Every decoded source span is checked after schema validation, including nested names. */
-const spansWithin = (value: JsonValue, bytes: number): boolean => {
-  if (value === null || typeof value !== "object") return true;
-  if (Array.isArray(value)) return value.every((v) => spansWithin(v, bytes));
-  if (
-    "offset" in value &&
-    "bytes" in value &&
-    (typeof value.offset !== "number" ||
-      typeof value.bytes !== "number" ||
-      value.offset > bytes - value.bytes)
-  )
-    return false;
-  return Object.values(value).every((v) => spansWithin(v, bytes));
-};
 
 /** Selection, coverage and identity checks shared by both public adapters. */
 export class ElfDependenciesService {
@@ -44,7 +32,7 @@ export class ElfDependenciesService {
         reportSha256: (r) => r.artifact.sha256,
         matchesSelection: (r, i) =>
           r.artifact.bytes <= i.max_file_bytes &&
-          spansWithin(r, r.artifact.bytes) &&
+          inlineReportSpansWithinArtifact(r, r.artifact.bytes) &&
           r.dynamic.entries.length <= i.max_dynamic_entries &&
           r.needed.length <= i.max_needed &&
           r.imports.length <= i.max_imports &&

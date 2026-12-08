@@ -1,0 +1,415 @@
+{
+  "evidence_id": "ev_6d40701e780ac50f4bb02a66bb3f9067a5040849fee800ff37dff073e277dbe1",
+  "subject": {
+    "name": "functions-64-relocated.elf",
+    "digest": {
+      "sha256": "83e2e298ccc5b47fc1dc801a70463000328f36cac9c888eb67fa756136a204c9"
+    },
+    "format": "elf",
+    "architecture": "x86_64",
+    "local_path": "/private/tmp/rea-elf-unwind-clang-vsfcz8t2/functions-64-relocated.elf"
+  },
+  "provider": {
+    "id": "elf-unwind-reader",
+    "name": "REA+ ELF unwind reader",
+    "version": "1"
+  },
+  "analysis_profile": null,
+  "predicate_type": "rea.analysis",
+  "operation": "inspect_elf_unwind_ranges",
+  "parameters": {
+    "path": "/private/tmp/rea-elf-unwind-clang-vsfcz8t2/functions-64-relocated.elf",
+    "max_file_bytes": 67108864,
+    "max_ranges": 8192,
+    "max_records": 16384,
+    "max_symbols": 131072,
+    "max_header_entries": 8192,
+    "max_dynamic_entries": 4096,
+    "max_decoded_bytes": 16777216,
+    "offset": 0,
+    "limit": 256
+  },
+  "raw_result": null,
+  "normalized_result": {
+    "artifact": {
+      "path": "/private/tmp/rea-elf-unwind-clang-vsfcz8t2/functions-64-relocated.elf",
+      "sha256": "83e2e298ccc5b47fc1dc801a70463000328f36cac9c888eb67fa756136a204c9",
+      "bytes": 1176
+    },
+    "format": "elf64",
+    "byte_order": "little",
+    "machine": 62,
+    "type": 2,
+    "section_names": "complete",
+    "declarations": [
+      {
+        "id": 0,
+        "kind": "eh_frame",
+        "source": "section",
+        "source_index": 6,
+        "address_hex": "0x401000",
+        "offset_hex": "0x90",
+        "bytes_hex": "0x58",
+        "flags_hex": "0x2",
+        "location": {
+          "offset": 144,
+          "bytes": 88
+        },
+        "encoded": false,
+        "nobits": false,
+        "reason": null
+      }
+    ],
+    "bases": {
+      "text": {
+        "status": "selected",
+        "address_hex": "0x400000",
+        "candidates": [
+          {
+            "address_hex": "0x400000",
+            "source": "section:.text:2",
+            "location": {
+              "offset": 64,
+              "bytes": 47
+            }
+          }
+        ]
+      },
+      "got": {
+        "status": "absent",
+        "address_hex": null,
+        "candidates": []
+      }
+    },
+    "eh_frame": {
+      "status": "present",
+      "source": "section",
+      "source_ids": [
+        0
+      ],
+      "address_hex": "0x401000",
+      "location": {
+        "offset": 144,
+        "bytes": 88
+      },
+      "extent": "section",
+      "terminated": false,
+      "examined_bytes": 88,
+      "stop_reason": "section-end"
+    },
+    "eh_frame_hdr": {
+      "status": "absent",
+      "source_ids": [],
+      "location": null,
+      "version": null,
+      "eh_frame_pointer": null,
+      "fde_count": null,
+      "table_encoding": null,
+      "declared_fde_count": null,
+      "table_complete": false,
+      "search_order": "unavailable",
+      "rows": [],
+      "agreement": "unavailable"
+    },
+    "debug_frame": {
+      "status": "absent",
+      "source_ids": [],
+      "location": null
+    },
+    "records": [
+      {
+        "index": 0,
+        "kind": "cie",
+        "location": {
+          "offset": 144,
+          "bytes": 24
+        },
+        "sha256": "78b6da08ece7423d48f0be866ea3d8c0b62f6b7053852a71a7672b490842354f",
+        "length_format": "32-bit",
+        "length_hex": "0x14",
+        "cie_pointer_hex": null,
+        "cie_offset": null,
+        "status": "decoded",
+        "reason": null
+      },
+      {
+        "index": 1,
+        "kind": "fde",
+        "location": {
+          "offset": 168,
+          "bytes": 32
+        },
+        "sha256": "fc6ad347a1b4d41108aed2f93372305fd283bec485768e2c37873a469661dc3e",
+        "length_format": "32-bit",
+        "length_hex": "0x1c",
+        "cie_pointer_hex": "0x1c",
+        "cie_offset": 144,
+        "status": "decoded",
+        "reason": null
+      },
+      {
+        "index": 2,
+        "kind": "fde",
+        "location": {
+          "offset": 200,
+          "bytes": 32
+        },
+        "sha256": "370ca18083d61c0cc4503afa852e50b5a98333440abd0f0cff584eba1b7b0721",
+        "length_format": "32-bit",
+        "length_hex": "0x1c",
+        "cie_pointer_hex": "0x3c",
+        "cie_offset": 144,
+        "status": "decoded",
+        "reason": null
+      }
+    ],
+    "cies": [
+      {
+        "index": 0,
+        "record_index": 0,
+        "location": {
+          "offset": 144,
+          "bytes": 24
+        },
+        "version": 1,
+        "augmentation": {
+          "text": "zR",
+          "bytes_hex": "7a52",
+          "encoding": "latin1",
+          "location": {
+            "offset": 153,
+            "bytes": 3
+          }
+        },
+        "code_alignment": "1",
+        "data_alignment": "-8",
+        "return_address_register": "16",
+        "pointer_encoding": {
+          "raw": 27,
+          "name": "pcrel|sdata4"
+        },
+        "lsda_encoding": null,
+        "personality": null,
+        "signal_frame": false,
+        "b_key": false,
+        "instructions": {
+          "location": {
+            "offset": 161,
+            "bytes": 7
+          },
+          "sha256": "c4e3e2670ea6f0b8f648adafc6fac601296a472f3d26d35ecd67887781922e96"
+        }
+      }
+    ],
+    "ranges": [
+      {
+        "index": 0,
+        "record_index": 1,
+        "cie_index": 0,
+        "location": {
+          "offset": 168,
+          "bytes": 32
+        },
+        "initial_location": {
+          "encoding": {
+            "raw": 27,
+            "name": "pcrel|sdata4"
+          },
+          "location": {
+            "offset": 176,
+            "bytes": 4
+          },
+          "stored_hex": "e0efffff",
+          "raw_value_decimal": "-4128",
+          "address_hex": "0x400000",
+          "status": "resolved",
+          "base": "pc",
+          "base_address_hex": "0x401020",
+          "wrapped": false,
+          "reason": null
+        },
+        "start": "0x400000",
+        "end": "0x400016",
+        "size": "22",
+        "wraps_address_space": false,
+        "size_location": {
+          "offset": 180,
+          "bytes": 4
+        },
+        "size_stored_hex": "16000000",
+        "lsda": null,
+        "personality": null,
+        "instructions": {
+          "location": {
+            "offset": 185,
+            "bytes": 15
+          },
+          "sha256": "7be57acc09904f854c4985173f81c188dfd0633b1dfcbce3fe8df9b1f3707c6e"
+        },
+        "section": {
+          "index": 2,
+          "name": {
+            "text": ".text",
+            "bytes_hex": "2e74657874",
+            "encoding": "latin1",
+            "location": {
+              "offset": 430,
+              "bytes": 6
+            }
+          }
+        },
+        "symbol": {
+          "table_index": 9,
+          "symbol_index": 3,
+          "location": {
+            "offset": 304,
+            "bytes": 24
+          },
+          "name": {
+            "text": "alpha",
+            "bytes_hex": "616c706861",
+            "encoding": "latin1",
+            "location": {
+              "offset": 523,
+              "bytes": 6
+            }
+          },
+          "type": 2,
+          "binding": 1,
+          "is_ifunc_resolver": false
+        }
+      },
+      {
+        "index": 1,
+        "record_index": 2,
+        "cie_index": 0,
+        "location": {
+          "offset": 200,
+          "bytes": 32
+        },
+        "initial_location": {
+          "encoding": {
+            "raw": 27,
+            "name": "pcrel|sdata4"
+          },
+          "location": {
+            "offset": 208,
+            "bytes": 4
+          },
+          "stored_hex": "e0efffff",
+          "raw_value_decimal": "-4128",
+          "address_hex": "0x400020",
+          "status": "resolved",
+          "base": "pc",
+          "base_address_hex": "0x401040",
+          "wrapped": false,
+          "reason": null
+        },
+        "start": "0x400020",
+        "end": "0x40002f",
+        "size": "15",
+        "wraps_address_space": false,
+        "size_location": {
+          "offset": 212,
+          "bytes": 4
+        },
+        "size_stored_hex": "0f000000",
+        "lsda": null,
+        "personality": null,
+        "instructions": {
+          "location": {
+            "offset": 217,
+            "bytes": 15
+          },
+          "sha256": "cc628eff7e337d0ddfe881992d6805fc753cf866e45cb435eac5124e68b47cfb"
+        },
+        "section": {
+          "index": 2,
+          "name": {
+            "text": ".text",
+            "bytes_hex": "2e74657874",
+            "encoding": "latin1",
+            "location": {
+              "offset": 430,
+              "bytes": 6
+            }
+          }
+        },
+        "symbol": {
+          "table_index": 9,
+          "symbol_index": 4,
+          "location": {
+            "offset": 328,
+            "bytes": 24
+          },
+          "name": {
+            "text": "beta",
+            "bytes_hex": "62657461",
+            "encoding": "latin1",
+            "location": {
+              "offset": 518,
+              "bytes": 5
+            }
+          },
+          "type": 2,
+          "binding": 1,
+          "is_ifunc_resolver": false
+        }
+      }
+    ],
+    "page": {
+      "offset": 0,
+      "limit": 256,
+      "returned": 2,
+      "total": 2,
+      "next_offset": null
+    },
+    "coverage": {
+      "profile": "gnu-lsb-eh-frame",
+      "status": "complete",
+      "total_cies": 1,
+      "total_ranges": 2,
+      "examined_records": 3,
+      "examined_cie_records": 1,
+      "examined_fde_records": 2,
+      "examined_symbols": 5,
+      "examined_dynamic_entries": 0,
+      "examined_header_entries": 0,
+      "ranges_with_symbols": 2,
+      "ranges_without_symbols": 0,
+      "zero_initial_fdes": 0,
+      "indirect_initial_fdes": 0
+    },
+    "issues": [],
+    "limitations": [
+      "This is a serialized .eh_frame declaration inventory with conditional address derivation, not executed stack unwinding, a CFA evaluator, executable validation or complete function discovery.",
+      "Only the explicit stable local source is read. No target code, loader, interpreter, indirect pointer, external debug file, filesystem search path or network endpoint is executed or followed.",
+      "CIE versions1/3 and the recorded GNU/LSB EH encoding profile are qualified. CFA programs and LSDA contents are preserved by range/hash but not evaluated. .debug_frame, ARM EHABI, SFrame and other unwind formats are not decoded.",
+      "Relative bases come from explicit declarations under the recorded selection profile. Missing or conflicting bases and file mappings remain unresolved. The GNU pointer profile preserves raw zero and wraps resolved addresses at the ELF width.",
+      "FDE ranges can overlap, split functions or describe discarded/indirect entries. Their absence does not prove that no code/function exists. Header agreement concerns decoded declarations, not runtime unwinder behavior.",
+      "Section/symbol/augmentation text is a reversible Latin1 projection of untrusted original bytes; its original encoding is unknown. Symbol annotations are exact-start candidates, with FUNC preferred to IFUNC resolver then NOTYPE and .symtab breaking ties.",
+      "Only the first distinct named frame/header declaration is decoded; all selected/ignored declaration sources are retained. Matching aliases do not require a second decode; distinct duplicates make coverage partial.",
+      "All records are examined before paging. Returned CIEs are exactly those referenced by this page; totals and raw record provenance describe the whole admitted frame scan. Raising a parser budget does not raise transport capacity."
+    ]
+  },
+  "confidence": "derived",
+  "authority": "shipped-artifact",
+  "environment": null,
+  "limitations": [
+    "This is a serialized .eh_frame declaration inventory with conditional address derivation, not executed stack unwinding, a CFA evaluator, executable validation or complete function discovery.",
+    "Only the explicit stable local source is read. No target code, loader, interpreter, indirect pointer, external debug file, filesystem search path or network endpoint is executed or followed.",
+    "CIE versions1/3 and the recorded GNU/LSB EH encoding profile are qualified. CFA programs and LSDA contents are preserved by range/hash but not evaluated. .debug_frame, ARM EHABI, SFrame and other unwind formats are not decoded.",
+    "Relative bases come from explicit declarations under the recorded selection profile. Missing or conflicting bases and file mappings remain unresolved. The GNU pointer profile preserves raw zero and wraps resolved addresses at the ELF width.",
+    "FDE ranges can overlap, split functions or describe discarded/indirect entries. Their absence does not prove that no code/function exists. Header agreement concerns decoded declarations, not runtime unwinder behavior.",
+    "Section/symbol/augmentation text is a reversible Latin1 projection of untrusted original bytes; its original encoding is unknown. Symbol annotations are exact-start candidates, with FUNC preferred to IFUNC resolver then NOTYPE and .symtab breaking ties.",
+    "Only the first distinct named frame/header declaration is decoded; all selected/ignored declaration sources are retained. Matching aliases do not require a second decode; distinct duplicates make coverage partial.",
+    "All records are examined before paging. Returned CIEs are exactly those referenced by this page; totals and raw record provenance describe the whole admitted frame scan. Raising a parser budget does not raise transport capacity."
+  ],
+  "locations": [
+    {
+      "kind": "artifact-path",
+      "path": "/private/tmp/rea-elf-unwind-clang-vsfcz8t2/functions-64-relocated.elf"
+    }
+  ],
+  "evidence_links": []
+}
