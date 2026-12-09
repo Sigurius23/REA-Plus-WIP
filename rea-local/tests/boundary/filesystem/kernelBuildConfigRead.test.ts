@@ -1,3 +1,3 @@
-import { defineStableElfReadContract } from "../../support/stableElfReadContract.js";
+import { defineStableSourceReadContract } from "../../support/stableSourceReadContract.js";
 
-defineStableElfReadContract("kernel-config");
+defineStableSourceReadContract("kernel-config");

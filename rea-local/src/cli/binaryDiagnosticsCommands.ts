@@ -1,3 +1,4 @@
+import { inspectMachoFunctionStartsInputSchema } from "../domain/native/machoFunctionStarts.js";
 import { inspectKernelBuildConfigInputSchema } from "../domain/native/kernelBuildConfig.js";
 import { inspectKernelModuleInputSchema } from "../domain/native/kernelModule.js";
 import { inspectElfUnwindRangesInputSchema } from "../domain/native/elfUnwindRanges.js";
@@ -21,6 +22,7 @@ import {
   createElfUnwindRangesService,
   createKernelModuleService,
   createKernelBuildConfigService,
+  createMachoFunctionStartsService,
   createElfDependenciesService,
   createElfDebugLinkService,
   createPeResourcesService,
@@ -45,6 +47,72 @@ export const registerBinaryDiagnosticsCommands = (
   logger: Logger,
   environment: Readonly<NodeJS.ProcessEnv>,
 ): void => {
+  const machoShape = inspectMachoFunctionStartsInputSchema.shape;
+  cli.command(CLI_COMMANDS.inspectMachoFunctionStarts, {
+    description:
+      "Inspect serialized Mach-O function starts and inline-data declarations",
+    args: z.object({
+      path: z.string().describe("Local thin or universal Mach-O"),
+    }),
+    options: z.object({
+      architecture: machoShape.architecture,
+      sliceIndex: machoShape.slice_index,
+      maxFileBytes: machoShape.max_file_bytes,
+      maxReadBytes: machoShape.max_read_bytes,
+      maxStructureBytes: machoShape.max_structure_bytes,
+      maxMetadataEntries: machoShape.max_metadata_entries,
+      maxEntries: machoShape.max_entries,
+      maxOutputBytes: machoShape.max_output_bytes,
+      kind: machoShape.kind,
+      offset: machoShape.offset,
+      limit: machoShape.limit,
+      evidenceOutput: z
+        .string()
+        .min(1)
+        .optional()
+        .describe("New portable complete Evidence bundle"),
+    }),
+    run: ({ args, options: o }) =>
+      logCliCommand(logger, CLI_COMMANDS.inspectMachoFunctionStarts, () =>
+        runCliRetainedAnalysis(
+          async (signal) => {
+            const service = createMachoFunctionStartsService();
+            const result = await service.inspect(
+              {
+                path: resolve(args.path),
+                ...(o.architecture === undefined
+                  ? {}
+                  : { architecture: o.architecture }),
+                ...(o.sliceIndex === undefined
+                  ? {}
+                  : { slice_index: o.sliceIndex }),
+                max_file_bytes: o.maxFileBytes,
+                max_read_bytes: o.maxReadBytes,
+                max_structure_bytes: o.maxStructureBytes,
+                max_metadata_entries: o.maxMetadataEntries,
+                max_entries: o.maxEntries,
+                max_output_bytes: o.maxOutputBytes,
+                kind: o.kind,
+                offset: o.offset,
+                limit: o.limit,
+              },
+              { signal },
+            );
+            return completeLocalInspection(service, result, {
+              provider: "macho-function-starts-reader",
+              operation: "inspect_macho_function_starts",
+              path: args.path,
+              cleanupMessage: "Mach-O source cleanup remains incomplete.",
+            });
+          },
+          {
+            operation: "inspect_macho_function_starts",
+            detail: "complete",
+            evidenceOutput: o.evidenceOutput,
+          },
+        ),
+      ),
+  });
   const configShape = inspectKernelBuildConfigInputSchema.shape;
   cli.command(CLI_COMMANDS.inspectKernelBuildConfig, {
     description:

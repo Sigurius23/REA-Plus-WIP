@@ -428,6 +428,18 @@ only over retained observations. Read source caveats before interpretation.
 Missing profiles have null rows and unavailable coverage, not an empty proof.
 `rea native-observation` provides the same reads and portable summary bundles.
 
+Use `inspect_macho_function_starts` on an explicit file for serialized
+LC_FUNCTION_STARTS and LC_DATA_IN_CODE. A universal file needs architecture or
+its original slice_index; repeated families require an index. Preserve exact
+VM addresses/Thumb tags, raw delta and entry ranges, table counts, partial
+coverage, selected source identity and separate page offsets. Counts are over
+decoded starts, not all app functions; stopped decodes leave unknown suffixes.
+An inline-data owner is only the greatest valid decoded preceding start.
+Resource limits separately admit hashing, parse reads, structures, metadata,
+entries and output. No disassembly or execution occurs. CLI
+`inspect-macho-function-starts` shares the workflow; see
+`docs/macho-function-starts.md` for coordinate and base qualifications.
+
 Use `search_instructions` to find Ghidra Listing instructions by mnemonic,
 operand text or an exact scalar string. All criteria match one instruction;
 text and scalar may match different operands. Preserve matched operand indices,

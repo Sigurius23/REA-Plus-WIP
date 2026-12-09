@@ -1,4 +1,8 @@
 import {
+  inspectMachoFunctionStartsInputSchema,
+  machoFunctionStartsSchema,
+} from "../../domain/native/machoFunctionStarts.js";
+import {
   inspectKernelBuildConfigInputSchema,
   kernelBuildConfigSchema,
 } from "../../domain/native/kernelBuildConfig.js";
@@ -76,6 +80,21 @@ export const inspectDevicetreeRequestSchema =
 
 /** Offline binary diagnostics are independent of macOS process/UI providers. */
 export const BINARY_DIAGNOSTICS_TOOL_CONTRACTS = [
+  {
+    name: "inspect_macho_function_starts",
+    ...toolContractMetadata("inspect_macho_function_starts"),
+    kind: "native-provider",
+    description:
+      "Read LC_FUNCTION_STARTS and LC_DATA_IN_CODE declarations from an explicit stable local thin Mach-O or selected universal slice, without an engine or execution. Returns paged linker-recorded starts, encoded delta/source ranges, ARM32 Thumb tags, inline-data kinds/locations and greatest-valid-decoded-preceding-start candidates. Candidates do not establish function extent or runtime ownership. Counts and issue coverage scan all admitted entries independently of the page; malformed tails, duplicate commands, disputed bases and partial decoding remain explicit. Unknown encodings after a stopped decode are not absence. Select architecture or original slice_index for a universal file; repeated CPU families require an index. Source identity streams in full; separate caller budgets admit source size, positional parse reads, structures, metadata, entries and output. FAT64 container coordinates may exceed 4 GiB; uint32 link-edit fields do not cap the container. Post-hash failures preserve only source facts unless a complete report was validated before failed cleanup. No active binary, lookup or external tools required.",
+    inputSchema: inspectMachoFunctionStartsInputSchema,
+    outputSchema: evidenceResultOf(machoFunctionStartsSchema),
+    examples: [
+      {
+        title: "Inspect serialized linker starts without executing code",
+        input: { path: "/artifacts/program" },
+      },
+    ],
+  },
   {
     name: "inspect_kernel_build_config",
     ...toolContractMetadata("inspect_kernel_build_config"),

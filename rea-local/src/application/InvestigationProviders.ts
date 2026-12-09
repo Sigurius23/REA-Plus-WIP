@@ -4,6 +4,13 @@ import {
   type AnalysisProfileCommitment,
 } from "../domain/analysisProfile.js";
 
+/** Offline serialized Mach-O linker declarations. */
+export const MACHO_FUNCTION_STARTS_PROVIDER = {
+  id: "macho-function-starts-reader",
+  name: "REA+ Mach-O function-starts reader",
+  version: "1",
+} as const;
+
 /** Provider identity shared by execution Evidence and the public catalog. */
 export const PROJECT_SCOPE_PROVIDER = {
   id: "project-scope-calculator",

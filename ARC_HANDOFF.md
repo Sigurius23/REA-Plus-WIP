@@ -16,7 +16,7 @@ Repository root:
 ```
 
 Read `rea-local/AGENTS.md`,
-`rea-local/.agents/skills/reverse-engineer-anything/SKILL.md` (current version 45),
+`rea-local/.agents/skills/reverse-engineer-anything/SKILL.md` (current version 46),
 `OPEN_TASKS.md`, and `field-tests/arc-analysis-dossier-2026-11-08.md`.
 The REA skill explicitly requests independent delegation in step 6; use
 distinct scopes when workers are available. The devicetree workers completed
@@ -27,6 +27,40 @@ Do not depend on worker chat memory.
 URLs, use accounts/profiles, submit requests to its services, or collect live
 UI/runtime behavior.** Owned source fixtures were compiled/analyzed and, where explicitly stated,
 replayed inside the bounded emulator; they were never launched as host programs. The earlier HeyClicky UI permission does not authorize Arc execution.
+
+## Latest Mach-O linker metadata checkpoint (2026-12-09)
+
+Read `rea-local/docs/macho-function-starts.md` and
+`field-tests/upstream-macho-function-starts-2026-12-09.md`.
+`inspect_macho_function_starts` / CLI `inspect-macho-function-starts` decodes
+linker starts/inline-data with source coordinates, original FAT selection,
+Thumb tags, explicit budgets and qualified preceding-start candidates. It is
+standalone and does not disassemble or execute the target. Item88 records
+container-width, producing ownership and truthful budget-recovery fixes.
+
+Frozen final runtime:
+`rea-local/.cache/upstream-macho-function-starts-runtime-2026-12-09-attempt03`
+(2043 files). Independent receipt SHA256:
+`0c4a18b19caca96a40ab9d73b9913f3e08d64cf72b21b1a26200a022ba5bf934`.
+66 public MCP calls,54 CLI calls,42 whole Evidence pairs,12 whole shared errors,
+38 boundary tests and219-tool/six-prompt package verification pass. Six old
+complete kernel records remain identical after streamed ownership consolidation.
+A real sparse FAT64 source above4 GiB is qualified; never commit its bytes.
+
+All271,299 Arc linker start addresses match LLVM in the complete production
+provider vector; MCP count/first/reducer/last pages independently agree. The
+vector SHA256 is
+`36e1643adcd5ba0d4daa188e01d8cfe35ada563951a6b35c76be80cbda2160ab`.
+The reducer entry0x1012a571c is original start index109008. Its whole Ghidra
+Evidence remains
+`ev_e26441eda7788364349446c3076b77c293e7b2d9fd93431ebf3a4a08495ea3f1`
+(2518 instructions /10072 bytes), with the same warm checkpoint/profile.
+No app, helper, shipped JS, browser profile, account or service was run.
+
+Continue selective integration with remaining native/type and delivery/error
+contracts. Current-main parity, Arc durable persistence and broader features
+remain open. Linker metadata is candidate discovery, not feature recovery.
+All prior sealed studies keep their original provenance and scope.
 
 ## Latest instruction-search checkpoint (2026-12-09)
 

@@ -1,3 +1,9 @@
+import { MachoFunctionStartsProvider } from "../../src/native/apple/MachoFunctionStartsProvider.js";
+import { MachoFunctionStartsService } from "../../src/application/binaryDiagnostics/MachoFunctionStartsService.js";
+import {
+  inspectMachoFunctionStartsInputSchema,
+  type MachoFunctionStarts,
+} from "../../src/domain/native/machoFunctionStarts.js";
 import { KernelBuildConfigProvider } from "../../src/native/elf/KernelBuildConfigProvider.js";
 import { KernelBuildConfigService } from "../../src/application/binaryDiagnostics/KernelBuildConfigService.js";
 import {
@@ -24,18 +30,75 @@ vi.mock("node:fs/promises", async (original) => {
   const actual = await original<typeof import("node:fs/promises")>();
   return { ...actual, open: vi.fn(actual.open) };
 });
-type Report = KernelModule | ElfUnwindRanges | KernelBuildConfig;
+type Report =
+  | KernelModule
+  | ElfUnwindRanges
+  | KernelBuildConfig
+  | MachoFunctionStarts;
 
-/** Shared stable-file ownership assertions for two independently shaped ELF decoders. */
-const createStableElfHarness = (
-  kind: "unwind" | "kernel" | "kernel-config",
+type ReadKind = "unwind" | "kernel" | "kernel-config" | "macho-starts";
+const readContractFixture = (kind: ReadKind): Buffer => {
+  const bytes = Buffer.alloc(64 + 320 * 56);
+  bytes.set([0x7f, 0x45, 0x4c, 0x46, 2, 1, 1]);
+  bytes.writeUInt16LE(3, 16);
+  bytes.writeUInt16LE(62, 18);
+  bytes.writeUInt32LE(1, 20);
+  bytes.writeBigUInt64LE(64n, 32);
+  bytes.writeUInt16LE(64, 52);
+  bytes.writeUInt16LE(56, 54);
+  bytes.writeUInt16LE(320, 56);
+  if (kind === "kernel") {
+    bytes.writeUInt16LE(1, 16);
+    bytes.writeBigUInt64LE(0n, 32);
+    bytes.writeUInt16LE(0, 56);
+    bytes.writeBigUInt64LE(64n, 40);
+    bytes.writeUInt16LE(64, 58);
+    bytes.writeUInt16LE(280, 60);
+  }
+  if (kind === "macho-starts") {
+    bytes.fill(0);
+    bytes.writeUInt32LE(0xfeedfacf, 0);
+    bytes.writeUInt32LE(0x1000007, 4);
+    bytes.writeUInt32LE(3, 8);
+    bytes.writeUInt32LE(6, 12);
+  }
+  return bytes;
+};
+
+const installForeignReadGuard = async (kind: ReadKind) => {
+  if (kind === "macho-starts") {
+    const p = await import("../../src/native/apple/MachoFunctionStarts.js"),
+      real = p.parseMachoFunctionStarts;
+    vi.spyOn(p, "parseMachoFunctionStarts").mockImplementation(
+      async (...args) => {
+        await args[0].readRange(args[0].size + 1, 1);
+        return real(...args);
+      },
+    );
+  } else if (kind === "kernel-config") {
+    const p = await import("../../src/native/elf/KernelBuildConfig.js"),
+      real = p.parseKernelBuildConfigFromHandle;
+    vi.spyOn(p, "parseKernelBuildConfigFromHandle").mockImplementation(
+      async (...args) => {
+        await args[0].readRange(args[0].size + 1, 1);
+        return real(...args);
+      },
+    );
+  }
+};
+
+/** Shared stable-file ownership assertions for independently shaped ELF/Mach-O decoders. */
+const createStableSourceHarness = (
+  kind: "unwind" | "kernel" | "kernel-config" | "macho-starts",
 ) => {
   const sourcePredicate =
-    kind === "kernel-config"
-      ? "rea.kernel-config-source-read"
-      : kind === "kernel"
-        ? "rea.kernel-module-source-read"
-        : "rea.elf-unwind-source-read";
+    kind === "macho-starts"
+      ? "rea.macho-function-starts-source-read"
+      : kind === "kernel-config"
+        ? "rea.kernel-config-source-read"
+        : kind === "kernel"
+          ? "rea.kernel-module-source-read"
+          : "rea.elf-unwind-source-read";
   const intercept = async (
     mapping: (r: Report) => Report = (r) => r,
     onYield?: () => void,
@@ -51,7 +114,17 @@ const createStableElfHarness = (
       }
       return mapping(next.value) as T;
     }
-    if (kind === "kernel-config") {
+    if (kind === "macho-starts") {
+      const parser =
+          await import("../../src/native/apple/MachoFunctionStarts.js"),
+        real = parser.parseMachoFunctionStarts;
+      vi.spyOn(parser, "parseMachoFunctionStarts").mockImplementation(
+        async (...args) => {
+          onYield?.();
+          return mapping(await real(...args)) as MachoFunctionStarts;
+        },
+      );
+    } else if (kind === "kernel-config") {
       const parser = await import("../../src/native/elf/KernelBuildConfig.js"),
         real = parser.parseKernelBuildConfigFromHandle;
       vi.spyOn(parser, "parseKernelBuildConfigFromHandle").mockImplementation(
@@ -90,35 +163,31 @@ const createStableElfHarness = (
   const setup = async () => {
     const root = await createTestTempDirectory("rea-elf-unwind-read-");
     const path = join(root, "image.elf");
-    const bytes = Buffer.alloc(64 + 320 * 56);
-    bytes.set([0x7f, 0x45, 0x4c, 0x46, 2, 1, 1]);
-    bytes.writeUInt16LE(3, 16);
-    bytes.writeUInt16LE(62, 18);
-    bytes.writeUInt32LE(1, 20);
-    bytes.writeBigUInt64LE(64n, 32);
-    bytes.writeUInt16LE(64, 52);
-    bytes.writeUInt16LE(56, 54);
-    bytes.writeUInt16LE(320, 56);
-    if (kind === "kernel") {
-      bytes.writeUInt16LE(1, 16);
-      bytes.writeBigUInt64LE(0n, 32);
-      bytes.writeUInt16LE(0, 56);
-      bytes.writeBigUInt64LE(64n, 40);
-      bytes.writeUInt16LE(64, 58);
-      bytes.writeUInt16LE(280, 60);
-    }
+    const bytes = readContractFixture(kind);
     await writeFile(path, bytes);
     const provider =
-      kind === "kernel-config"
-        ? new KernelBuildConfigProvider()
-        : kind === "kernel"
-          ? new KernelModuleProvider()
-          : new ElfUnwindRangesProvider();
+      kind === "macho-starts"
+        ? new MachoFunctionStartsProvider()
+        : kind === "kernel-config"
+          ? new KernelBuildConfigProvider()
+          : kind === "kernel"
+            ? new KernelModuleProvider()
+            : new ElfUnwindRangesProvider();
     onTestFinished(() => provider.close());
     const inspect = (
       extra: { max_decoded_bytes?: number; max_compressed_bytes?: number } = {},
       options?: ExecutionOptions,
     ) => {
+      if (provider instanceof MachoFunctionStartsProvider)
+        return provider.inspect(
+          inspectMachoFunctionStartsInputSchema.parse({
+            path,
+            ...(extra.max_decoded_bytes === undefined
+              ? {}
+              : { max_output_bytes: extra.max_decoded_bytes }),
+          }),
+          options,
+        );
       if (provider instanceof KernelBuildConfigProvider)
         return provider.inspect(
           inspectKernelBuildConfigInputSchema.parse({ path, ...extra }),
@@ -135,11 +204,13 @@ const createStableElfHarness = (
       );
     };
     const serviceInspect = () =>
-      provider instanceof KernelBuildConfigProvider
-        ? new KernelBuildConfigService(provider).inspect({ path })
-        : provider instanceof KernelModuleProvider
-          ? new KernelModuleService(provider).inspect({ path })
-          : new ElfUnwindRangesService(provider).inspect({ path });
+      provider instanceof MachoFunctionStartsProvider
+        ? new MachoFunctionStartsService(provider).inspect({ path })
+        : provider instanceof KernelBuildConfigProvider
+          ? new KernelBuildConfigService(provider).inspect({ path })
+          : provider instanceof KernelModuleProvider
+            ? new KernelModuleService(provider).inspect({ path })
+            : new ElfUnwindRangesService(provider).inspect({ path });
     return {
       provider,
       inspect,
@@ -151,6 +222,7 @@ const createStableElfHarness = (
   };
   return {
     kind,
+    refuseForeignRead: () => installForeignReadGuard(kind),
     setup,
     intercept,
     sourcePredicate,
@@ -160,9 +232,26 @@ const createStableElfHarness = (
     },
   };
 };
-type StableElfHarness = ReturnType<typeof createStableElfHarness>;
-const defineReadOwnershipCases = (h: StableElfHarness): void => {
+type StableSourceHarness = ReturnType<typeof createStableSourceHarness>;
+const defineReadOwnershipCases = (h: StableSourceHarness): void => {
   const { setup, intercept, sourcePredicate, openMock } = h;
+  if (h.kind === "macho-starts" || h.kind === "kernel-config")
+    it("refuses a producer's out-of-source read with the invoking operation and source-only evidence", async () => {
+      const f = await setup();
+      await h.refuseForeignRead();
+      const result = await f.inspect();
+      if (result.ok) throw Error("Foreign read became inventory");
+      expect(result.error).toMatchObject({
+        _tag: "AnalysisOutputError",
+        operation:
+          h.kind === "macho-starts"
+            ? "inspect_macho_function_starts"
+            : "inspect_kernel_build_config",
+      });
+      expect(
+        parseEvidence(result.error.partialObservation).normalized_result,
+      ).toMatchObject({ inventory_status: "unavailable" });
+    });
   it("retains only completed source-read facts on decoded-budget refusal", async () => {
     const f = await setup();
     const result = await f.inspect({ max_decoded_bytes: 1 });
@@ -253,6 +342,10 @@ const defineReadOwnershipCases = (h: StableElfHarness): void => {
         expect(
           parseEvidence(first.error.partialObservation).normalized_result,
         ).toMatchObject({ profile: "linux-ikconfig-gzip-v1" });
+      else if (h.kind === "macho-starts")
+        expect(
+          parseEvidence(first.error.partialObservation).normalized_result,
+        ).toMatchObject({ format: "mach-o" });
       else expect(first.error.partialObservation).toBeUndefined();
       const prior = opens;
       const second = await f.inspect();
@@ -265,7 +358,7 @@ const defineReadOwnershipCases = (h: StableElfHarness): void => {
     }
   });
 };
-const defineProducerCases = (h: StableElfHarness): void => {
+const defineProducerCases = (h: StableSourceHarness): void => {
   const { setup, intercept } = h;
   it.each(["schema", "identity"] as const)(
     "keeps source identity when producer %s is invalid",
@@ -294,51 +387,63 @@ const defineProducerCases = (h: StableElfHarness): void => {
   it("rejects out-of-source spans at the shared service boundary without publishing inventory Evidence", async () => {
     const f = await setup();
     await intercept((report) =>
-      "eh_frame" in report
+      "function_starts" in report
         ? {
             ...report,
-            eh_frame: {
-              ...report.eh_frame,
+            function_starts: {
+              ...report.function_starts,
               location: { offset: f.bytes.length + 1, bytes: 0 },
             },
           }
-        : "config" in report
+        : "eh_frame" in report
           ? {
               ...report,
-              config: {
-                ...report.config,
-                marker: { space: "file", offset: f.bytes.length + 1, bytes: 8 },
+              eh_frame: {
+                ...report.eh_frame,
+                location: { offset: f.bytes.length + 1, bytes: 0 },
               },
             }
-          : {
-              ...report,
-              section_declarations: [
-                {
-                  index: 1,
-                  name: ".modinfo",
-                  name_location: null,
-                  type: 1,
-                  flags_hex: "0000000000000002",
-                  declared_offset: "0",
-                  declared_bytes: "0",
-                  location: { offset: f.bytes.length + 1, bytes: 0 },
-                  sha256: "f".repeat(64),
-                  compressed: false,
+          : "config" in report
+            ? {
+                ...report,
+                config: {
+                  ...report.config,
+                  marker: {
+                    space: "file",
+                    offset: f.bytes.length + 1,
+                    bytes: 8,
+                  },
                 },
-              ],
-            },
+              }
+            : {
+                ...report,
+                section_declarations: [
+                  {
+                    index: 1,
+                    name: ".modinfo",
+                    name_location: null,
+                    type: 1,
+                    flags_hex: "0000000000000002",
+                    declared_offset: "0",
+                    declared_bytes: "0",
+                    location: { offset: f.bytes.length + 1, bytes: 0 },
+                    sha256: "f".repeat(64),
+                    compressed: false,
+                  },
+                ],
+              },
     );
     const result = await f.serviceInspect();
     if (result.ok) throw Error("A foreign range became inventory Evidence");
     expect(result.error).toMatchObject({ _tag: "AnalysisOutputError" });
-    if (h.kind === "kernel-config")
+    if (h.kind === "kernel-config" || h.kind === "macho-starts")
       expect(
         parseEvidence(result.error.partialObservation).normalized_result,
       ).toMatchObject({ inventory_status: "unavailable" });
     else expect(result.error.partialObservation).toBeUndefined();
   });
 };
-const defineKernelConfigStreamingCases = (h: StableElfHarness): void => {
+const defineKernelConfigStreamingCases = (h: StableSourceHarness): void => {
   it("bounds actual bzImage stored reads independently of its declared padded payload", async () => {
     const f = await h.setup();
     const { gzipSync } = await import("node:zlib");
@@ -482,10 +587,10 @@ const defineKernelConfigStreamingCases = (h: StableElfHarness): void => {
     }
   });
 };
-export const defineStableElfReadContract = (
-  kind: "unwind" | "kernel" | "kernel-config",
+export const defineStableSourceReadContract = (
+  kind: "unwind" | "kernel" | "kernel-config" | "macho-starts",
 ): void => {
-  const harness = createStableElfHarness(kind);
+  const harness = createStableSourceHarness(kind);
   defineReadOwnershipCases(harness);
   defineProducerCases(harness);
   if (kind === "kernel-config") defineKernelConfigStreamingCases(harness);

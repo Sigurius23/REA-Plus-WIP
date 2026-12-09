@@ -1,3 +1,5 @@
+import { MachoFunctionStartsService } from "../application/binaryDiagnostics/MachoFunctionStartsService.js";
+import { MachoFunctionStartsProvider } from "../native/apple/MachoFunctionStartsProvider.js";
 import { KernelBuildConfigService } from "../application/binaryDiagnostics/KernelBuildConfigService.js";
 import { KernelBuildConfigProvider } from "../native/elf/KernelBuildConfigProvider.js";
 import { KernelModuleService } from "../application/binaryDiagnostics/KernelModuleService.js";
@@ -111,3 +113,9 @@ export const createKernelBuildConfigService = (
   resources = new ArtifactResourceScope(),
 ): KernelBuildConfigService =>
   new KernelBuildConfigService(new KernelBuildConfigProvider(resources));
+
+/** Serialized linker declarations through stable streamed file ownership. */
+export const createMachoFunctionStartsService = (
+  resources = new ArtifactResourceScope(),
+): MachoFunctionStartsService =>
+  new MachoFunctionStartsService(new MachoFunctionStartsProvider(resources));

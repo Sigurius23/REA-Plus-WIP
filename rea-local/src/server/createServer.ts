@@ -1,3 +1,4 @@
+import { registerMachoFunctionStartsTool } from "./registerMachoFunctionStartsTool.js";
 import { registerKernelBuildConfigTool } from "./registerKernelBuildConfigTool.js";
 import { registerKernelModuleTool } from "./registerKernelModuleTool.js";
 import { registerElfUnwindRangesTool } from "./registerElfUnwindRangesTool.js";
@@ -64,6 +65,7 @@ import {
   createElfUnwindRangesService,
   createKernelModuleService,
   createKernelBuildConfigService,
+  createMachoFunctionStartsService,
   createElfDependenciesService,
   createElfDebugLinkService,
   createPeResourcesService,
@@ -583,6 +585,13 @@ const registerConfiguredAnalysisTools = (
   );
   registerProjectScopeTool(
     server,
+    toolLogger,
+    recordEvidence,
+    withAdmittedAnalysis,
+  );
+  registerMachoFunctionStartsTool(
+    server,
+    createMachoFunctionStartsService(artifactResources),
     toolLogger,
     recordEvidence,
     withAdmittedAnalysis,

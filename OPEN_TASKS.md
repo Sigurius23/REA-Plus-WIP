@@ -4,6 +4,16 @@ Open work on `main` following PR #1 and the field tests.
 
 ## Status
 
+- **Mach-O linker starts integrated (2026-12-09, item62 partial / #88):**
+  New `inspect_macho_function_starts` / CLI `inspect-macho-function-starts`
+  preserves source-bound starts, Thumb tags, inline-data kinds and qualified
+  preceding-start candidates. FAT64 container positions above4 GiB are admitted
+  with explicit resource controls.66 MCP calls,54 CLI calls,38 boundary tests
+  and the219-tool/six-prompt package gate pass. Every one of Arc's271,299
+  declared start addresses agrees with LLVM; whole prior reducer Evidence is
+  unchanged. No target was executed. Broader upstream/Arc work remains open.
+  See [qualification](field-tests/upstream-macho-function-starts-2026-12-09.md).
+
 - **ELF separate-debug inspection integrated (2026-12-07, item62 partial / #82):**
   New `inspect_elf_debug_link` / CLI `inspect-elf-debug-link` preserves debuglink,
   altlink, debugdata and GNU build-ID declarations, ranges, hashes and raw names.
@@ -2393,15 +2403,25 @@ numbered defect was reproduced, and full Arc feature recovery remains open.
           See [qualification](field-tests/upstream-instruction-search-2026-12-09.md)
           and item87. No target was executed.
 
+    - [x] Mach-O function starts and data-in-code (2026-12-09): refreshed9d27f774
+          decoding adapted to stable streamed source ownership, original FAT slice
+          identity, exact container coordinates and explicit scan/output budgets.
+          66 public MCP calls,54 CLI calls,42 whole Evidence pairs,12 whole error
+          pairs,38 boundary tests and package checks pass. The entire271,299-row
+          Arc provider vector agrees with LLVM; its whole reducer Evidence stays
+          identical. See [qualification](field-tests/upstream-macho-function-starts-2026-12-09.md)
+          and item88. These are linker candidates, not a complete feature graph.
+
     - [ ] Reconcile the December9 upstream refresh before claiming current-main
           parity. Baseline `f7849cad` is from November18, despite the November24
           checkout folder. Current reviewed main `9d27f774` (package7.0.0) adds25
           named endpoint operations and46 format IDs; these are inventories,
           not independent capability-gap counts. Review new delivery/error
           contracts and remaining native byte-source consumers. Kernel build-config
-          and instruction search are now integrated from refreshed source; review
-          Mach-O function starts against local overlap next. Preserve older sealed
-          qualifications and their original source pins.
+          instruction search and Mach-O linker starts are now integrated from
+          refreshed source. Continue remaining native/type and delivery/error
+          contracts against local overlap. Preserve older sealed qualifications
+          and their original source pins.
           See [source review](field-tests/upstream-rea-refresh-2026-12-09.md).
 
     - [ ] Review remaining native diagnostics, APK signing/JNI/R8, standalone packages,
@@ -3252,3 +3272,26 @@ production defect or helper-global typed domain is claimed.
     88 real MCP calls, eight whole CLI/MCP Evidence pairs, six focused tests,
     package checks and whole2518-instruction Arc/LLVM agreement pass. See
     [qualification](field-tests/upstream-instruction-search-2026-12-09.md).
+
+88. **Preserve Mach-O coordinate widths and truthful scan-budget recovery.**
+    Fixed in the new integration (2026-12-09). The reviewed upstream profile's
+    4 GiB source ceiling and uint32-derived container/end fences are separate
+    from what FAT64 can represent. Local source coordinates use exact safe
+    integers; slice-relative uint32 fields do not cap their container sums.
+    A real sparse4,294,968,576-byte FAT64 carrier places its selected slice above
+    4 GiB and succeeds through both public adapters. Cross-slice payloads stay
+    clipped to their selected source, with partial coverage instead of borrowed
+    bytes. This is a source-reviewed policy difference and qualified local
+    extension; no upstream provider or earlier shipped local decoder failure
+    is claimed.
+
+    Shared streamed file ownership validates the producing schema, identity,
+    source ranges, selection and budgets before retaining inventory, including
+    after failed close. The unpublished foreign-read guard now names its actual
+    invoking operation. Native permission/read/cancellation and retained-close
+    ownership tests cover both new and existing readers. Source-only failures
+    remain source facts; six old complete kernel Evidence controls are unchanged.
+    Scan recovery text no longer suggests page reduction fixes global work
+    admission: counts-only entry/read refusals are retained, and output recovery
+    separately names smaller returned pages. Unchanged limits remain explicit.
+    See [qualification](field-tests/upstream-macho-function-starts-2026-12-09.md).

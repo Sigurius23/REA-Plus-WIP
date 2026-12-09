@@ -1,0 +1,194 @@
+{
+  "evidence_id": "ev_aec2885564e5e3be212eb57061b9fc9ae9f913dcce1a983362f38ddee036a270",
+  "subject": {
+    "name": "fat-slice-boundary.bin",
+    "digest": {
+      "sha256": "41c716fc1988417810ef9528b00d746fad258f271078bf9a82dfb622b8625423"
+    },
+    "format": "mach-o",
+    "architecture": null,
+    "local_path": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/rea-local/.cache/macho-function-starts-fixtures-2026-12-09/fat-slice-boundary.bin"
+  },
+  "provider": {
+    "id": "macho-function-starts-reader",
+    "name": "REA+ Mach-O function-starts reader",
+    "version": "1"
+  },
+  "analysis_profile": null,
+  "predicate_type": "rea.analysis",
+  "operation": "inspect_macho_function_starts",
+  "parameters": {
+    "path": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/rea-local/.cache/macho-function-starts-fixtures-2026-12-09/fat-slice-boundary.bin",
+    "slice_index": 0,
+    "max_file_bytes": 67108864,
+    "max_read_bytes": 67108864,
+    "max_structure_bytes": 16777216,
+    "max_metadata_entries": 65536,
+    "max_entries": 2097152,
+    "max_output_bytes": 16777216,
+    "kind": "all",
+    "offset": 0,
+    "limit": 64
+  },
+  "raw_result": null,
+  "normalized_result": {
+    "artifact": {
+      "path": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/rea-local/.cache/macho-function-starts-fixtures-2026-12-09/fat-slice-boundary.bin",
+      "sha256": "41c716fc1988417810ef9528b00d746fad258f271078bf9a82dfb622b8625423",
+      "bytes": 12288
+    },
+    "format": "mach-o",
+    "architecture": "x86_64",
+    "cpu_type": 16777223,
+    "cpu_subtype": 3,
+    "file_type": 6,
+    "bits": 64,
+    "byte_order": "little",
+    "selected_slice": {
+      "index": 0,
+      "offset": 4096,
+      "bytes": 1280,
+      "cpu_type": 16777223,
+      "cpu_subtype": 3,
+      "alignment_exponent": 12
+    },
+    "function_starts": {
+      "status": "present",
+      "dataoff": 1278,
+      "datasize": 6,
+      "file_offset": 5374,
+      "location": {
+        "offset": 5374,
+        "bytes": 2
+      },
+      "in_linkedit": false
+    },
+    "data_in_code": {
+      "status": "present",
+      "dataoff": 1056,
+      "datasize": 16,
+      "file_offset": 5152,
+      "location": {
+        "offset": 5152,
+        "bytes": 16
+      },
+      "in_linkedit": true
+    },
+    "bases": {
+      "text_vmaddr": "0x100000000",
+      "mach_header_vmaddr": "0x100000000"
+    },
+    "coverage": {
+      "status": "partial",
+      "total_starts": 1,
+      "total_data_in_code": 2,
+      "starts_bytes_examined": 2,
+      "data_bytes_examined": 16,
+      "parser_read_bytes": 354,
+      "duplicate_commands": 0,
+      "mis_sized_commands": 0,
+      "outside_linkedit": 1,
+      "truncated_commands": 1,
+      "uleb_truncated": 0,
+      "uleb_overflow": 0,
+      "non_monotonic": 0,
+      "out_of_text": 0,
+      "missing_text_anchor": 0,
+      "text_not_at_header": 0,
+      "unterminated_starts": 1,
+      "trailing_nonzero": 0,
+      "data_trailing_bytes": 0,
+      "section_crossings": 0,
+      "unsorted_data": 0,
+      "unmapped_data": 0,
+      "zero_length_data": 0,
+      "ambiguous_segments": 0
+    },
+    "page": {
+      "kind": "all",
+      "offset": 0,
+      "limit": 64,
+      "returned_starts": 1,
+      "total_starts": 1,
+      "next_starts_offset": null,
+      "returned_data": 2,
+      "total_data": 2,
+      "next_data_offset": null
+    },
+    "starts": [
+      {
+        "index": 0,
+        "vmaddr": "0x100000200",
+        "section": "__text",
+        "encoded": {
+          "offset": 5374,
+          "bytes": 2,
+          "delta": "0x200"
+        },
+        "issues": []
+      }
+    ],
+    "data_in_code_entries": [
+      {
+        "index": 0,
+        "offset": 528,
+        "vmaddr": "0x100000210",
+        "length": 4,
+        "raw_kind": 1,
+        "kind": "DICE_KIND_DATA",
+        "source": {
+          "offset": 5152,
+          "bytes": 8
+        },
+        "section": "__text",
+        "owner": {
+          "index": 0,
+          "vmaddr": "0x100000200"
+        },
+        "issues": []
+      },
+      {
+        "index": 1,
+        "offset": 560,
+        "vmaddr": "0x100000230",
+        "length": 4,
+        "raw_kind": 42,
+        "kind": 42,
+        "source": {
+          "offset": 5160,
+          "bytes": 8
+        },
+        "section": "__text",
+        "owner": {
+          "index": 0,
+          "vmaddr": "0x100000200"
+        },
+        "issues": []
+      }
+    ],
+    "limitations": [
+      "Serialized linker declarations only; no disassembly, execution, function extents or runtime ownership is established.",
+      "Missing commands do not prove absence of functions or inline data. Partial decoding does not bound the number of unexamined starts.",
+      "Starts use the first __TEXT vmaddr as LLVM does; a different or unknown mach_header base makes coverage partial. ARM32 preserves the tagged delta accumulator and clears Thumb bit 0 only for displayed code addresses.",
+      "Names are byte-preserving Latin1 projections of fixed-width Mach-O names, not an assertion of original text encoding.",
+      "The owner is the greatest valid decoded preceding start, a candidate rather than a proven containing function. Unknown starts or disputed bases can change that interpretation."
+    ]
+  },
+  "confidence": "derived",
+  "authority": "shipped-artifact",
+  "environment": null,
+  "limitations": [
+    "Serialized linker declarations only; no disassembly, execution, function extents or runtime ownership is established.",
+    "Missing commands do not prove absence of functions or inline data. Partial decoding does not bound the number of unexamined starts.",
+    "Starts use the first __TEXT vmaddr as LLVM does; a different or unknown mach_header base makes coverage partial. ARM32 preserves the tagged delta accumulator and clears Thumb bit 0 only for displayed code addresses.",
+    "Names are byte-preserving Latin1 projections of fixed-width Mach-O names, not an assertion of original text encoding.",
+    "The owner is the greatest valid decoded preceding start, a candidate rather than a proven containing function. Unknown starts or disputed bases can change that interpretation."
+  ],
+  "locations": [
+    {
+      "kind": "artifact-path",
+      "path": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/rea-local/.cache/macho-function-starts-fixtures-2026-12-09/fat-slice-boundary.bin"
+    }
+  ],
+  "evidence_links": []
+}

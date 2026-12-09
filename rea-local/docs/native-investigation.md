@@ -329,6 +329,11 @@ positional/named values fail before analysis starts; identical selections agree.
 
 ## Native instruction, call and type primitives
 
+For linker-recorded Mach-O starts and inline-data declarations, use explicit-file
+`inspect_macho_function_starts`; read the [guide](macho-function-starts.md) for
+universal selection, byte/VM coordinates, ARM Thumb tags and partial-table limits.
+These declarations are independent of provider function recovery.
+
 Use `search_instructions` for mnemonic, operand-text and exact decoded-scalar
 queries over Ghidra Listing instructions. Procedure/range selection, page and
 instruction budgets, analyzed-Program cursor identity and scalar/address
