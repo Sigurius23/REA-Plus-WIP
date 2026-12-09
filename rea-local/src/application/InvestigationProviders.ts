@@ -229,3 +229,10 @@ export const KERNEL_MODULE_PROVIDER = {
   name: "REA+ kernel module reader",
   version: "1",
 } as const;
+
+/** Streamed kernel banner and validated IKCFG metadata. */
+export const KERNEL_BUILD_CONFIG_PROVIDER = {
+  id: "kernel-build-config-reader",
+  name: "REA+ kernel build-config reader",
+  version: "1",
+} as const;

@@ -28,6 +28,40 @@ URLs, use accounts/profiles, submit requests to its services, or collect live
 UI/runtime behavior.** Owned source fixtures were compiled/analyzed and, where explicitly stated,
 replayed inside the bounded emulator; they were never launched as host programs. The earlier HeyClicky UI permission does not authorize Arc execution.
 
+## Latest kernel build-config checkpoint (2026-12-09)
+
+Read `rea-local/docs/kernel-build-config.md` and
+`field-tests/upstream-kernel-build-config-2026-12-09.md`.
+`inspect_kernel_build_config` / CLI `inspect-kernel-build-config` uses refreshed
+upstream9d27f774 with REA+'s existing regular-file ownership. The explicit
+`linux-ikconfig-gzip-v1` profile streams source hashing/searches, validates
+framed gzip/config syntax, preserves option pages and distinguishes original
+versus inflated coordinates and hashes. No genuine/running kernel or boot
+behavior is established. Caller controls name search, stored/expanded decode,
+retention and paging boundaries; complete-inline delivery stays unchanged.
+
+The independent44-input/62-case receipt SHA256 is
+`9826ac3fd27c18cf5b7cfb2fdb87893c7553b4dbdee8b1a4612e9484b768ce10`.
+Final runtime:
+`rea-local/.cache/upstream-kernel-build-config-runtime-2026-12-09-attempt02`
+(2033 files).77 MCP calls /70 CLI calls and54 file-boundary/completion tests
+pass, as does installed-package verification (217 tools/six prompts).
+Independent checks cover209 spans,25 gzip members and137 returned rows;
+all62 retained records survive whole get/export equality. Item86 records
+measured coverage and stored-input admission improvements against current source.
+
+Whole Arc reducer Evidence remains
+`ev_bcfa3e366648082260ed2ab30da7249c57dcbbe533fb703fde67914c3c471321`
+(2518 instructions /10072 bytes); entropy also matches. Earlier attempts,
+upstream probes, restore recipes and all verification receipts remain separate.
+No target, app, helper, UI, account, service or device was launched.
+
+Continue item62 with the remaining native diagnostics and refreshed additions.
+Review instruction-search and Mach-O function-start overlap early because they
+may help the saved offline Arc investigation. The old frozen baseline and sealed
+studies retain their original scope; this block does not establish current-main
+parity for all earlier integrations. Arc persistence/features remain unfinished.
+
 ## Latest upstream source refresh (2026-12-09)
 
 The user separately asked whether upstream added more. Read
@@ -44,8 +78,8 @@ Use `git show 9d27f774:<path>` or populate a separate owned source snapshot;
 never rewrite the frozen old source or sealed studies. No upstream module,
 provider or target was run and no production code was changed by this audit.
 
-Resume the still-authorized kernel build-config block, reviewing the latest
-FileHandle/ByteSource and ownership/provenance fixes before implementation.
+The kernel build-config block is now qualified above against refreshed source.
+Continue the remaining blocks with the same ownership/provenance review.
 Item62 now records the refresh review. For Arc, early overlap candidates are
 instruction search, Mach-O function starts, bounded reads and delivery/type
 metadata improvements. Existing investigation and execution restrictions stand.
@@ -91,7 +125,7 @@ restore only that owned snapshot's exact bytes/metadata before reusing its
 identity. Do not fabricate the absent older checkpoint or overwrite unrelated
 state. These ignored binaries remain local; they are not in Git.
 
-Continue item62: kernel build-config inspection, remaining native diagnostics
+Continue item62: remaining native diagnostics
 (hardening, exports/initializers, DWARF, PE tables and other audited overlap),
 then the remaining audited groups, then saved offline Arc persistence/features.
 The scope calculator is complete. Workers remain unavailable; work sequentially.

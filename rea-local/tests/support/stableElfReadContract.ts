@@ -1,3 +1,9 @@
+import { KernelBuildConfigProvider } from "../../src/native/elf/KernelBuildConfigProvider.js";
+import { KernelBuildConfigService } from "../../src/application/binaryDiagnostics/KernelBuildConfigService.js";
+import {
+  inspectKernelBuildConfigInputSchema,
+  type KernelBuildConfig,
+} from "../../src/domain/native/kernelBuildConfig.js";
 import { createHash } from "node:crypto";
 import { open as fsOpen, writeFile, type FileHandle } from "node:fs/promises";
 import { join } from "node:path";
@@ -18,14 +24,18 @@ vi.mock("node:fs/promises", async (original) => {
   const actual = await original<typeof import("node:fs/promises")>();
   return { ...actual, open: vi.fn(actual.open) };
 });
-type Report = KernelModule | ElfUnwindRanges;
+type Report = KernelModule | ElfUnwindRanges | KernelBuildConfig;
 
 /** Shared stable-file ownership assertions for two independently shaped ELF decoders. */
-const createStableElfHarness = (kind: "unwind" | "kernel") => {
+const createStableElfHarness = (
+  kind: "unwind" | "kernel" | "kernel-config",
+) => {
   const sourcePredicate =
-    kind === "kernel"
-      ? "rea.kernel-module-source-read"
-      : "rea.elf-unwind-source-read";
+    kind === "kernel-config"
+      ? "rea.kernel-config-source-read"
+      : kind === "kernel"
+        ? "rea.kernel-module-source-read"
+        : "rea.elf-unwind-source-read";
   const intercept = async (
     mapping: (r: Report) => Report = (r) => r,
     onYield?: () => void,
@@ -41,7 +51,16 @@ const createStableElfHarness = (kind: "unwind" | "kernel") => {
       }
       return mapping(next.value) as T;
     }
-    if (kind === "kernel") {
+    if (kind === "kernel-config") {
+      const parser = await import("../../src/native/elf/KernelBuildConfig.js"),
+        real = parser.parseKernelBuildConfigFromHandle;
+      vi.spyOn(parser, "parseKernelBuildConfigFromHandle").mockImplementation(
+        async (...args) => {
+          onYield?.();
+          return mapping(await real(...args)) as KernelBuildConfig;
+        },
+      );
+    } else if (kind === "kernel") {
       const parser = await import("../../src/native/elf/KernelModuleParser.js"),
         real = parser.readKernelModuleSteps;
       vi.spyOn(parser, "readKernelModuleSteps").mockImplementation((...args) =>
@@ -90,14 +109,21 @@ const createStableElfHarness = (kind: "unwind" | "kernel") => {
     }
     await writeFile(path, bytes);
     const provider =
-      kind === "kernel"
-        ? new KernelModuleProvider()
-        : new ElfUnwindRangesProvider();
+      kind === "kernel-config"
+        ? new KernelBuildConfigProvider()
+        : kind === "kernel"
+          ? new KernelModuleProvider()
+          : new ElfUnwindRangesProvider();
     onTestFinished(() => provider.close());
     const inspect = (
-      extra: { max_decoded_bytes?: number } = {},
+      extra: { max_decoded_bytes?: number; max_compressed_bytes?: number } = {},
       options?: ExecutionOptions,
     ) => {
+      if (provider instanceof KernelBuildConfigProvider)
+        return provider.inspect(
+          inspectKernelBuildConfigInputSchema.parse({ path, ...extra }),
+          options,
+        );
       if (provider instanceof KernelModuleProvider)
         return provider.inspect(
           inspectKernelModuleInputSchema.parse({ path, ...extra }),
@@ -109,9 +135,11 @@ const createStableElfHarness = (kind: "unwind" | "kernel") => {
       );
     };
     const serviceInspect = () =>
-      provider instanceof KernelModuleProvider
-        ? new KernelModuleService(provider).inspect({ path })
-        : new ElfUnwindRangesService(provider).inspect({ path });
+      provider instanceof KernelBuildConfigProvider
+        ? new KernelBuildConfigService(provider).inspect({ path })
+        : provider instanceof KernelModuleProvider
+          ? new KernelModuleService(provider).inspect({ path })
+          : new ElfUnwindRangesService(provider).inspect({ path });
     return {
       provider,
       inspect,
@@ -122,6 +150,7 @@ const createStableElfHarness = (kind: "unwind" | "kernel") => {
     };
   };
   return {
+    kind,
     setup,
     intercept,
     sourcePredicate,
@@ -220,7 +249,11 @@ const defineReadOwnershipCases = (h: StableElfHarness): void => {
       const first = await f.inspect();
       if (first.ok) throw Error("Failed close became inventory");
       expect(first.error.cleanupIncomplete).toBe(true);
-      expect(first.error.partialObservation).toBeUndefined();
+      if (h.kind === "kernel-config")
+        expect(
+          parseEvidence(first.error.partialObservation).normalized_result,
+        ).toMatchObject({ profile: "linux-ikconfig-gzip-v1" });
+      else expect(first.error.partialObservation).toBeUndefined();
       const prior = opens;
       const second = await f.inspect();
       if (second.ok) throw Error("Retained owner admitted read");
@@ -269,34 +302,191 @@ const defineProducerCases = (h: StableElfHarness): void => {
               location: { offset: f.bytes.length + 1, bytes: 0 },
             },
           }
-        : {
-            ...report,
-            section_declarations: [
-              {
-                index: 1,
-                name: ".modinfo",
-                name_location: null,
-                type: 1,
-                flags_hex: "0000000000000002",
-                declared_offset: "0",
-                declared_bytes: "0",
-                location: { offset: f.bytes.length + 1, bytes: 0 },
-                sha256: "f".repeat(64),
-                compressed: false,
+        : "config" in report
+          ? {
+              ...report,
+              config: {
+                ...report.config,
+                marker: { space: "file", offset: f.bytes.length + 1, bytes: 8 },
               },
-            ],
-          },
+            }
+          : {
+              ...report,
+              section_declarations: [
+                {
+                  index: 1,
+                  name: ".modinfo",
+                  name_location: null,
+                  type: 1,
+                  flags_hex: "0000000000000002",
+                  declared_offset: "0",
+                  declared_bytes: "0",
+                  location: { offset: f.bytes.length + 1, bytes: 0 },
+                  sha256: "f".repeat(64),
+                  compressed: false,
+                },
+              ],
+            },
     );
     const result = await f.serviceInspect();
     if (result.ok) throw Error("A foreign range became inventory Evidence");
     expect(result.error).toMatchObject({ _tag: "AnalysisOutputError" });
-    expect(result.error.partialObservation).toBeUndefined();
+    if (h.kind === "kernel-config")
+      expect(
+        parseEvidence(result.error.partialObservation).normalized_result,
+      ).toMatchObject({ inventory_status: "unavailable" });
+    else expect(result.error.partialObservation).toBeUndefined();
+  });
+};
+const defineKernelConfigStreamingCases = (h: StableElfHarness): void => {
+  it("bounds actual bzImage stored reads independently of its declared padded payload", async () => {
+    const f = await h.setup();
+    const { gzipSync } = await import("node:zlib");
+    const inner = Buffer.concat([
+      Buffer.from("IKCFG_ST"),
+      gzipSync(Buffer.from("CONFIG_X=y\n")),
+      Buffer.from("IKCFG_ED"),
+    ]);
+    const member = gzipSync(inner),
+      at = 5 * 512 + 19,
+      payloadBytes = 2 * 1024 * 1024;
+    const source = Buffer.alloc(at + payloadBytes);
+    source.write("HdrS", 0x202, "latin1");
+    source.writeUInt16LE(0x0208, 0x206);
+    source.writeUInt32LE(19, 0x248);
+    source.writeUInt32LE(payloadBytes, 0x24c);
+    member.copy(source, at);
+    await h.actual.writeFile(f.path, source);
+    let parsing = false,
+      largest = 0;
+    h.openMock.mockImplementation(async (...args) => {
+      const handle = await h.actual.open(...args),
+        read = handle.read.bind(handle);
+      vi.spyOn(handle, "read").mockImplementation(async (...argv) => {
+        const observed: readonly unknown[] = argv;
+        if (parsing && typeof observed[2] === "number")
+          largest = Math.max(largest, observed[2]);
+        return read(...argv);
+      });
+      return handle;
+    });
+    const parser = await import("../../src/native/elf/KernelBuildConfig.js"),
+      real = parser.parseKernelBuildConfigFromHandle;
+    vi.spyOn(parser, "parseKernelBuildConfigFromHandle").mockImplementation(
+      async (...args) => {
+        parsing = true;
+        return real(...args);
+      },
+    );
+    const result = await f.inspect({ max_compressed_bytes: 4096 });
+    if (!result.ok) throw result.error;
+    expect(largest).toBe(4096);
+    expect(result.value.result).toMatchObject({
+      payload: { bytes: payloadBytes, status: "inflated" },
+      config: { status: "present", option_count: 1 },
+    });
+  });
+  it("rejects an actual source mutation after the completed hash pass", async () => {
+    const f = await h.setup();
+    const parser = await import("../../src/native/elf/KernelBuildConfig.js"),
+      real = parser.parseKernelBuildConfigFromHandle;
+    vi.spyOn(parser, "parseKernelBuildConfigFromHandle").mockImplementation(
+      async (...args) => {
+        const changed = Buffer.from(f.bytes);
+        changed[changed.length - 1] = 1;
+        await h.actual.writeFile(f.path, changed);
+        return real(...args);
+      },
+    );
+    const result = await f.inspect();
+    if (result.ok) throw Error("Changed source became inventory");
+    expect(result.error).toMatchObject({
+      _tag: "AnalysisArtifactChangedError",
+    });
+    const partial = parseEvidence(result.error.partialObservation);
+    expect(partial.subject?.digest.sha256).toBe(f.sha256);
+    expect(partial.normalized_result).toMatchObject({
+      inventory_status: "unavailable",
+    });
+  });
+  it("keeps completed hash identity when a later positional read raises native EIO", async () => {
+    const f = await h.setup();
+    let parsing = false,
+      handle: FileHandle | undefined;
+    const failure = Object.assign(new Error("post-hash range EIO"), {
+      code: "EIO",
+    });
+    h.openMock.mockImplementation(async (...args) => {
+      handle = await h.actual.open(...args);
+      const read = handle.read.bind(handle);
+      vi.spyOn(handle, "read").mockImplementation(async (...argv) => {
+        if (parsing) throw failure;
+        return read(...argv);
+      });
+      return handle;
+    });
+    const parser = await import("../../src/native/elf/KernelBuildConfig.js"),
+      real = parser.parseKernelBuildConfigFromHandle;
+    vi.spyOn(parser, "parseKernelBuildConfigFromHandle").mockImplementation(
+      async (...args) => {
+        parsing = true;
+        return real(...args);
+      },
+    );
+    const result = await f.inspect();
+    if (result.ok) throw Error("Range EIO became inventory");
+    expect(handle?.fd).toBe(-1);
+    expect(result.error).toMatchObject({
+      _tag: "AnalysisOutputError",
+      cause: failure,
+    });
+    expect(
+      parseEvidence(result.error.partialObservation).subject?.digest.sha256,
+    ).toBe(f.sha256);
+  });
+  it("retains source-only facts when invalid producer spans and close failure coincide", async () => {
+    const f = await h.setup();
+    let blocked = true;
+    h.openMock.mockImplementation(async (...args) => {
+      const handle = await h.actual.open(...args),
+        close = handle.close.bind(handle);
+      vi.spyOn(handle, "close").mockImplementation(async () => {
+        if (blocked) throw Error("close unconfirmed");
+        await close();
+      });
+      return handle;
+    });
+    await h.intercept((report) =>
+      "config" in report
+        ? {
+            ...report,
+            config: {
+              ...report.config,
+              marker: { space: "file", offset: f.bytes.length + 1, bytes: 8 },
+            },
+          }
+        : report,
+    );
+    try {
+      const result = await f.inspect();
+      if (result.ok) throw Error("Invalid report/close became inventory");
+      expect(result.error.cleanupIncomplete).toBe(true);
+      const partial = parseEvidence(result.error.partialObservation);
+      expect(partial.predicate_type).toBe("rea.kernel-config-source-read");
+      expect(partial.normalized_result).toMatchObject({
+        inventory_status: "unavailable",
+      });
+    } finally {
+      blocked = false;
+      await f.provider.close();
+    }
   });
 };
 export const defineStableElfReadContract = (
-  kind: "unwind" | "kernel",
+  kind: "unwind" | "kernel" | "kernel-config",
 ): void => {
   const harness = createStableElfHarness(kind);
   defineReadOwnershipCases(harness);
   defineProducerCases(harness);
+  if (kind === "kernel-config") defineKernelConfigStreamingCases(harness);
 };

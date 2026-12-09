@@ -2374,6 +2374,15 @@ numbered defect was reproduced, and full Arc feature recovery remains open.
           CLI integer-option coercion was fixed at its schema owner (item85).
           Qualification is in [the field report](field-tests/upstream-kernel-module-2026-12-09.md).
 
+    - [x] Kernel build-config inspection (2026-12-09): refreshed9d27f774 byte-source
+          parser, stable streamed identity and existing file ownership; validated
+          gzip/framing, exact option pages and separate inflated coordinates.
+          Named source/stored/inflated/search/text controls preserve partial and
+          unknown coverage.77 MCP calls,70 CLI calls and54 boundary/completion
+          tests qualify the integration; whole saved Arc reducer Evidence matches.
+          See [qualification](field-tests/upstream-kernel-build-config-2026-12-09.md)
+          and item86 for measured admission/coverage improvements.
+
     - [ ] Reconcile the December9 upstream refresh before claiming current-main
           parity. Baseline `f7849cad` is from November18, despite the November24
           checkout folder. Current reviewed main `9d27f774` (package7.0.0) adds25
@@ -3183,3 +3192,32 @@ production defect or helper-global typed domain is claimed.
     the older temporary packed Program disappeared. Its replacement has a
     workspace-local backup; this does not close Arc persistence/features.
     See [qualification](field-tests/upstream-kernel-module-2026-12-09.md).
+
+86. **Keep streamed kernel config admission and coverage actionable.**
+    Fixed and qualified during the new integration (2026-12-09). Current upstream
+    9d27f774 was actually probed through134 source modules on independent inert
+    carriers. Its fixed512-byte banner policy returns absent/complete for a
+    longer terminated banner; local `max_banner_bytes` instead preserves
+    unknown/partial with omission count, and a raised control recovers it.
+    Earlier output-limited candidates keep local coverage partial when a later
+    config is accepted. This records unresolved earlier candidates; it does not
+    prove the selected config is wrong or identify a running kernel's config.
+
+    A padded-payload probe requests48MiB of stored bytes for a short gzip member;
+    a guard blocks that request before allocation. Local `max_compressed_bytes`
+    separately bounds the stored decode input. A real-file test verifies a4KiB
+    parse-read cap for a2MiB declared payload while whole identity still streams.
+    Candidate count and cumulative inflate work are explicit caller controls;
+    exhausted search remains incomplete, with the actual stopped control named.
+    `search_space_bytes` describes a boundary and makes no false physical-I/O or
+    exhaustive-search claim. These are new local qualification improvements,
+    not previously shipped REA+ kernel-config regressions.
+
+    Source and inflated-payload coordinate spaces have separate hashes/extents.
+    The producing domain fence also validates partial reports before unconfirmed
+    descriptor cleanup can retain them. Real mutation after hashing yields
+    artifact-changed, post-hash native EIO retains only source-hash facts, and
+    invalid producer ranges with failed close never publish an inventory.
+    77 MCP/70 CLI calls,54 boundary/completion tests, installed-package checks
+    and whole saved Arc reducer comparison pass. No kernel/app/device was run.
+    See [qualification](field-tests/upstream-kernel-build-config-2026-12-09.md).

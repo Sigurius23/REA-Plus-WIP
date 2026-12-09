@@ -1,0 +1,313 @@
+{
+  "evidence_id": "ev_a3c126a02a8ca1771d3a173bcc9ff397a4e2ba770a86efccf1c8beee9df5c090",
+  "subject": {
+    "name": "authored-32-le.elf",
+    "digest": {
+      "sha256": "9472e20fcff289cb62f391211e029e84d95f9d6b9f7174655df8e13ccfbd92ba"
+    },
+    "format": "elf",
+    "architecture": "x86",
+    "local_path": "/private/tmp/rea-elf-debug-link-oracles-erqf4rcs/authored-32-le.elf"
+  },
+  "provider": {
+    "id": "elf-debug-link-reader",
+    "name": "REA+ ELF debug-link reader",
+    "version": "1"
+  },
+  "analysis_profile": null,
+  "predicate_type": "rea.analysis",
+  "operation": "inspect_elf_debug_link",
+  "parameters": {
+    "path": "/private/tmp/rea-elf-debug-link-oracles-erqf4rcs/authored-32-le.elf",
+    "candidate_path": "/private/tmp/rea-elf-debug-link-oracles-erqf4rcs/authored-32-le.debug",
+    "max_file_bytes": 67108864,
+    "max_candidate_file_bytes": 67108864,
+    "max_entries": 128,
+    "max_decoded_bytes": 16777216
+  },
+  "raw_result": null,
+  "normalized_result": {
+    "artifact": {
+      "path": "/private/tmp/rea-elf-debug-link-oracles-erqf4rcs/authored-32-le.elf",
+      "sha256": "9472e20fcff289cb62f391211e029e84d95f9d6b9f7174655df8e13ccfbd92ba",
+      "bytes": 536
+    },
+    "format": "elf32",
+    "byte_order": "little",
+    "machine": 3,
+    "type": 1,
+    "type_name": "relocatable",
+    "sections": [
+      {
+        "index": 1,
+        "name": ".gnu_debuglink",
+        "type": 1,
+        "flags_hex": "0x0",
+        "declared_location": {
+          "offset_hex": "0x58",
+          "bytes_hex": "0x1c"
+        },
+        "location": {
+          "offset": 88,
+          "bytes": 28
+        },
+        "sha256": "7ad81e356d32a7dc3fc998d376b67429b88958b77d701fb364cf6f21d08636c0"
+      },
+      {
+        "index": 2,
+        "name": ".gnu_debugaltlink",
+        "type": 1,
+        "flags_hex": "0x0",
+        "declared_location": {
+          "offset_hex": "0x74",
+          "bytes_hex": "0x1c"
+        },
+        "location": {
+          "offset": 116,
+          "bytes": 28
+        },
+        "sha256": "9fd31cdf661dea531f40a9ecfbf4ee5c2bed4ff86af2d5c990ad0b2e77d43e08"
+      },
+      {
+        "index": 3,
+        "name": ".gnu_debugdata",
+        "type": 1,
+        "flags_hex": "0x0",
+        "declared_location": {
+          "offset_hex": "0x90",
+          "bytes_hex": "0x1d"
+        },
+        "location": {
+          "offset": 144,
+          "bytes": 29
+        },
+        "sha256": "4b3fd1806246540df10026df084037236860cfb98befdbe22ce86393582fe4a9"
+      }
+    ],
+    "debuglink": {
+      "status": "present",
+      "section_indices": [
+        1
+      ],
+      "location": {
+        "offset": 88,
+        "bytes": 28
+      },
+      "reason": null,
+      "filename": {
+        "text": "authored-32-le.debug",
+        "bytes_hex": "617574686f7265642d33322d6c652e6465627567",
+        "encoding": "latin1",
+        "trust": "observed-untrusted"
+      },
+      "crc32_hex": "a062b7f1"
+    },
+    "debugaltlink": {
+      "status": "present",
+      "section_indices": [
+        2
+      ],
+      "location": {
+        "offset": 116,
+        "bytes": 28
+      },
+      "reason": null,
+      "filename": {
+        "text": "alt.dwz",
+        "bytes_hex": "616c742e64777a",
+        "encoding": "latin1",
+        "trust": "observed-untrusted"
+      },
+      "build_id_hex": "15161718191a1b1c1d1e1f202122232425262728"
+    },
+    "debugdata": {
+      "status": "present",
+      "section_indices": [
+        3
+      ],
+      "location": {
+        "offset": 144,
+        "bytes": 29
+      },
+      "reason": null,
+      "xz_magic": true
+    },
+    "build_id": {
+      "status": "observed",
+      "hex": "0102030405060708090a0b0c0d0e0f1011121314",
+      "ids": [
+        "0102030405060708090a0b0c0d0e0f1011121314"
+      ],
+      "sources": [
+        {
+          "hex": "0102030405060708090a0b0c0d0e0f1011121314",
+          "table_kind": "program",
+          "table_index": 0,
+          "note": {
+            "offset": 176,
+            "bytes": 36
+          },
+          "descriptor": {
+            "offset": 192,
+            "bytes": 20
+          }
+        },
+        {
+          "hex": "0102030405060708090a0b0c0d0e0f1011121314",
+          "table_kind": "section",
+          "table_index": 4,
+          "note": {
+            "offset": 176,
+            "bytes": 36
+          },
+          "descriptor": {
+            "offset": 192,
+            "bytes": 20
+          }
+        }
+      ],
+      "reason": null,
+      "examined_entries": 2
+    },
+    "lookup_paths": [
+      {
+        "kind": "build_id",
+        "path": "/usr/lib/debug/.build-id/01/02030405060708090a0b0c0d0e0f1011121314.debug",
+        "origin": "conventional-gnu",
+        "trust": "untrusted-derived"
+      },
+      {
+        "kind": "same_directory",
+        "path": "/private/tmp/rea-elf-debug-link-oracles-erqf4rcs/authored-32-le.debug",
+        "origin": "conventional-gnu",
+        "trust": "untrusted-derived"
+      },
+      {
+        "kind": "debug_subdirectory",
+        "path": "/private/tmp/rea-elf-debug-link-oracles-erqf4rcs/.debug/authored-32-le.debug",
+        "origin": "conventional-gnu",
+        "trust": "untrusted-derived"
+      },
+      {
+        "kind": "global_debug_directory",
+        "path": "/usr/lib/debug/private/tmp/rea-elf-debug-link-oracles-erqf4rcs/authored-32-le.debug",
+        "origin": "conventional-gnu",
+        "trust": "untrusted-derived"
+      },
+      {
+        "kind": "alt_build_id",
+        "path": "/usr/lib/debug/.build-id/15/161718191a1b1c1d1e1f202122232425262728.debug",
+        "origin": "conventional-gnu",
+        "trust": "untrusted-derived"
+      }
+    ],
+    "candidate": {
+      "artifact": {
+        "path": "/private/tmp/rea-elf-debug-link-oracles-erqf4rcs/authored-32-le.debug",
+        "sha256": "df3c094dcf9561b2acdad111b7ea7f756c5925237c8d0e1ef52f3fd2bb3b78f1",
+        "bytes": 448
+      },
+      "crc32_hex": "a062b7f1",
+      "elf_status": "decoded",
+      "format": "elf32",
+      "byte_order": "little",
+      "debug_info": "present",
+      "symtab": "present",
+      "build_id": {
+        "status": "observed",
+        "hex": "0102030405060708090a0b0c0d0e0f1011121314",
+        "ids": [
+          "0102030405060708090a0b0c0d0e0f1011121314"
+        ],
+        "sources": [
+          {
+            "hex": "0102030405060708090a0b0c0d0e0f1011121314",
+            "table_kind": "program",
+            "table_index": 0,
+            "note": {
+              "offset": 156,
+              "bytes": 36
+            },
+            "descriptor": {
+              "offset": 172,
+              "bytes": 20
+            }
+          },
+          {
+            "hex": "0102030405060708090a0b0c0d0e0f1011121314",
+            "table_kind": "section",
+            "table_index": 3,
+            "note": {
+              "offset": 156,
+              "bytes": 36
+            },
+            "descriptor": {
+              "offset": 172,
+              "bytes": 20
+            }
+          }
+        ],
+        "reason": null,
+        "examined_entries": 2
+      },
+      "limitations": []
+    },
+    "verification": {
+      "candidate_path": "/private/tmp/rea-elf-debug-link-oracles-erqf4rcs/authored-32-le.debug",
+      "status": "matches",
+      "reason": null,
+      "crc32": {
+        "status": "match",
+        "expected_hex": "a062b7f1",
+        "observed_hex": "a062b7f1",
+        "reason": null
+      },
+      "build_id": {
+        "status": "match",
+        "binary_hex": "0102030405060708090a0b0c0d0e0f1011121314",
+        "candidate_hex": "0102030405060708090a0b0c0d0e0f1011121314",
+        "reason": null
+      }
+    },
+    "coverage": {
+      "status": "complete",
+      "examined_sections": 6,
+      "section_names": "complete",
+      "examined_note_entries": 2
+    },
+    "limitations": [
+      "This workflow observes serialized ELF declarations and conditional identity checks; matching CRC/build-id values do not prove semantic equivalence, authenticity or usable debug information.",
+      "Lookup paths are untrusted conventional GNU strings only. They are never opened, searched, normalized through the filesystem or fetched from the network.",
+      "Names are byte-preserving Latin1 projections; their original character encoding is unknown. Malformed declarations retain their named section ranges and hashes when file-backed.",
+      "The .gnu_debugdata payload is not decompressed or validated as an XZ stream. Only its stored range, hash and six-byte magic are inspected.",
+      "Build-id absence requires complete qualified note framing. Exact PT/SHT aliases remain separate source occurrences. Empty, conflicting or unqualified declarations do not select an identity.",
+      "The shared note parser also accounts for unrelated qualified note fields, including CORE fields, under max_decoded_bytes; this workflow does not claim their contents as debug-link facts.",
+      "Candidate debug_info and symtab report named section-declaration presence only; content, section type, usability and DWARF/symbol validity are not checked.",
+      "Candidate verification uses this image's GNU build-id and valid .gnu_debuglink CRC, not the .gnu_debugaltlink build-id. An unavailable check is never a match."
+    ]
+  },
+  "confidence": "derived",
+  "authority": "shipped-artifact",
+  "environment": null,
+  "limitations": [
+    "This workflow observes serialized ELF declarations and conditional identity checks; matching CRC/build-id values do not prove semantic equivalence, authenticity or usable debug information.",
+    "Lookup paths are untrusted conventional GNU strings only. They are never opened, searched, normalized through the filesystem or fetched from the network.",
+    "Names are byte-preserving Latin1 projections; their original character encoding is unknown. Malformed declarations retain their named section ranges and hashes when file-backed.",
+    "The .gnu_debugdata payload is not decompressed or validated as an XZ stream. Only its stored range, hash and six-byte magic are inspected.",
+    "Build-id absence requires complete qualified note framing. Exact PT/SHT aliases remain separate source occurrences. Empty, conflicting or unqualified declarations do not select an identity.",
+    "The shared note parser also accounts for unrelated qualified note fields, including CORE fields, under max_decoded_bytes; this workflow does not claim their contents as debug-link facts.",
+    "Candidate debug_info and symtab report named section-declaration presence only; content, section type, usability and DWARF/symbol validity are not checked.",
+    "Candidate verification uses this image's GNU build-id and valid .gnu_debuglink CRC, not the .gnu_debugaltlink build-id. An unavailable check is never a match."
+  ],
+  "locations": [
+    {
+      "kind": "artifact-path",
+      "path": "/private/tmp/rea-elf-debug-link-oracles-erqf4rcs/authored-32-le.elf"
+    },
+    {
+      "kind": "artifact-path",
+      "path": "/private/tmp/rea-elf-debug-link-oracles-erqf4rcs/authored-32-le.debug"
+    }
+  ],
+  "evidence_links": []
+}

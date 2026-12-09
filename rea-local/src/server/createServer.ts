@@ -1,3 +1,4 @@
+import { registerKernelBuildConfigTool } from "./registerKernelBuildConfigTool.js";
 import { registerKernelModuleTool } from "./registerKernelModuleTool.js";
 import { registerElfUnwindRangesTool } from "./registerElfUnwindRangesTool.js";
 import { registerElfDependenciesTool } from "./registerElfDependenciesTool.js";
@@ -62,6 +63,7 @@ import {
   createElfNotesService,
   createElfUnwindRangesService,
   createKernelModuleService,
+  createKernelBuildConfigService,
   createElfDependenciesService,
   createElfDebugLinkService,
   createPeResourcesService,
@@ -581,6 +583,13 @@ const registerConfiguredAnalysisTools = (
   );
   registerProjectScopeTool(
     server,
+    toolLogger,
+    recordEvidence,
+    withAdmittedAnalysis,
+  );
+  registerKernelBuildConfigTool(
+    server,
+    createKernelBuildConfigService(artifactResources),
     toolLogger,
     recordEvidence,
     withAdmittedAnalysis,

@@ -1,3 +1,5 @@
+import { KernelBuildConfigService } from "../application/binaryDiagnostics/KernelBuildConfigService.js";
+import { KernelBuildConfigProvider } from "../native/elf/KernelBuildConfigProvider.js";
 import { KernelModuleService } from "../application/binaryDiagnostics/KernelModuleService.js";
 import { KernelModuleProvider } from "../native/elf/KernelModuleProvider.js";
 import { ElfUnwindRangesService } from "../application/binaryDiagnostics/ElfUnwindRangesService.js";
@@ -103,3 +105,9 @@ export const createKernelModuleService = (
   resources = new ArtifactResourceScope(),
 ): KernelModuleService =>
   new KernelModuleService(new KernelModuleProvider(resources));
+
+/** Explicit-file kernel metadata without kernel/device execution. */
+export const createKernelBuildConfigService = (
+  resources = new ArtifactResourceScope(),
+): KernelBuildConfigService =>
+  new KernelBuildConfigService(new KernelBuildConfigProvider(resources));

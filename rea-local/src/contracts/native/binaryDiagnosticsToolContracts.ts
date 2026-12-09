@@ -1,4 +1,8 @@
 import {
+  inspectKernelBuildConfigInputSchema,
+  kernelBuildConfigSchema,
+} from "../../domain/native/kernelBuildConfig.js";
+import {
   inspectKernelModuleInputSchema,
   kernelModuleSchema,
 } from "../../domain/native/kernelModule.js";
@@ -72,6 +76,25 @@ export const inspectDevicetreeRequestSchema =
 
 /** Offline binary diagnostics are independent of macOS process/UI providers. */
 export const BINARY_DIAGNOSTICS_TOOL_CONTRACTS = [
+  {
+    name: "inspect_kernel_build_config",
+    ...toolContractMetadata("inspect_kernel_build_config"),
+    kind: "native-provider",
+    description:
+      "Inspect an explicit stable local kernel image or configs module for a heuristic Linux version banner and marker-framed IKCFG gzip configuration. Hashes the whole admitted source with streaming reads; kernel bytes are never executed or booted. Validates gzip header/CRC/ISIZE and immediate closing marker before accepting strict UTF8 config syntax. Preserves duplicate options, exact numeric lexemes and paged exact-name selection. Raw file coordinates and inflated bzImage-payload coordinates remain distinct, with stored-member and inflated-payload identity. Only gzip inside a qualified x86 setup-header payload is inflated; other whole-file/payload codecs remain explicit unsupported observations. First accepted candidate selection does not prove a running configuration, genuine kernel or bootability. Caller controls bound source, stored gzip, per-config/payload inflation, candidate count, cumulative config work, decoded text/rows, banner retention and result page. Skipped earlier or oversized banner candidates retain partial/unknown coverage. search_space_bytes describes the admitted region, not physical I/O or exhaustive scanning. Parse/admission failures after a stable hash retain source-only partial Evidence; completed reports survive unconfirmed descriptor cleanup with qualified errors. No active binary, network, shell utility or installation is required. Omitted delivery remains complete inline; paging is explicit.",
+    inputSchema: inspectKernelBuildConfigInputSchema,
+    outputSchema: evidenceResultOf(kernelBuildConfigSchema),
+    examples: [
+      {
+        title: "Inspect embedded build declarations",
+        input: { path: "/artifacts/vmlinux" },
+      },
+      {
+        title: "Select one option",
+        input: { path: "/artifacts/vmlinux", name: "CONFIG_IKCONFIG" },
+      },
+    ],
+  },
   {
     name: "inspect_kernel_module",
     ...toolContractMetadata("inspect_kernel_module"),

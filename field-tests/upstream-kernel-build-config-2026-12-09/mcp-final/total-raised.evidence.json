@@ -1,0 +1,134 @@
+{
+  "evidence_id": "ev_5f40d7c0fd5be7e9417fab35d02897a8da1ee6334215a42ab3cebccc2e414656",
+  "subject": {
+    "name": "total-work.bin",
+    "digest": {
+      "sha256": "3503e60097c29c0befe8dc90da49aba895af70a9b22246dca8eb64e712f4adbc"
+    },
+    "format": "file",
+    "architecture": null,
+    "local_path": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/rea-local/.cache/kernel-build-config-inputs-2026-12-09/total-work.bin"
+  },
+  "provider": {
+    "id": "kernel-build-config-reader",
+    "name": "REA+ kernel build-config reader",
+    "version": "1"
+  },
+  "analysis_profile": null,
+  "predicate_type": "rea.analysis",
+  "operation": "inspect_kernel_build_config",
+  "parameters": {
+    "path": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/rea-local/.cache/kernel-build-config-inputs-2026-12-09/total-work.bin",
+    "max_file_bytes": 67108864,
+    "max_entries": 8192,
+    "max_config_bytes": 4194304,
+    "max_payload_bytes": 134217728,
+    "max_compressed_bytes": 16777216,
+    "max_candidates": 16,
+    "max_total_config_bytes": 64,
+    "max_decoded_bytes": 67108864,
+    "max_banner_bytes": 512,
+    "offset": 0,
+    "limit": 256
+  },
+  "raw_result": null,
+  "normalized_result": {
+    "profile": "linux-ikconfig-gzip-v1",
+    "artifact": {
+      "path": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/rea-local/.cache/kernel-build-config-inputs-2026-12-09/total-work.bin",
+      "sha256": "3503e60097c29c0befe8dc90da49aba895af70a9b22246dca8eb64e712f4adbc",
+      "bytes": 86
+    },
+    "format": "file",
+    "payload": {
+      "container": "file",
+      "codec": null,
+      "status": "uncompressed",
+      "offset": null,
+      "bytes": null,
+      "inflated_bytes": null,
+      "member": null,
+      "inflated_sha256": null
+    },
+    "next_probe": null,
+    "banner": {
+      "status": "absent",
+      "omitted_candidates": 0,
+      "reason": null,
+      "text": null,
+      "version": null,
+      "builder": null,
+      "compiler": null,
+      "location": null,
+      "trust": "target-derived-untrusted"
+    },
+    "config": {
+      "status": "present",
+      "reason": null,
+      "marker": {
+        "space": "file",
+        "offset": 38,
+        "bytes": 8
+      },
+      "end_marker": {
+        "space": "file",
+        "offset": 78,
+        "bytes": 8
+      },
+      "gzip": {
+        "space": "file",
+        "offset": 46,
+        "bytes": 32
+      },
+      "sha256": "ae6deb2a7c1863ec7b8311b7d879db40f37fe98189949d82242e1f258ec91e9b",
+      "option_count": 1,
+      "matched_count": 1,
+      "offset": 0,
+      "limit": 256,
+      "name": null,
+      "entries": [
+        {
+          "name": "CONFIG_OK",
+          "kind": "y",
+          "value": "y",
+          "trust": "target-derived-untrusted"
+        }
+      ]
+    },
+    "coverage": {
+      "status": "complete",
+      "search_space_bytes": 86,
+      "examined_entries": 1,
+      "candidates_examined": 2,
+      "config_inflated_bytes_spent": 14,
+      "decoded_bytes_charged": 7584,
+      "stopped_by": null
+    },
+    "limitations": [
+      "This workflow does not execute the image or boot the kernel.",
+      "Banner text and configuration values are target-derived and untrusted.",
+      "A config is accepted only when IKCFG_ST is immediately followed by a gzip member that inflates to config text and is immediately followed by IKCFG_ED. An IKCFG_ST string without gzip magic is not a config. A framed member that does not decode, fails its trailer check, or fails the config grammar is malformed, not absent.",
+      "An absent banner or config describes only the bytes that were searched; a kernel built without CONFIG_IKCONFIG carries no embedded config.",
+      "Only a gzip payload inside an x86 bzImage setup header is inflated. Other codecs are named and left compressed.",
+      "The first accepted config is selected from examined gzip candidates; metadata does not prove a running kernel configuration or bootability. search_space_bytes is the admitted search boundary, not a measured exhaustive scan or I/O count."
+    ]
+  },
+  "confidence": "derived",
+  "authority": "shipped-artifact",
+  "environment": null,
+  "limitations": [
+    "This workflow does not execute the image or boot the kernel.",
+    "Banner text and configuration values are target-derived and untrusted.",
+    "A config is accepted only when IKCFG_ST is immediately followed by a gzip member that inflates to config text and is immediately followed by IKCFG_ED. An IKCFG_ST string without gzip magic is not a config. A framed member that does not decode, fails its trailer check, or fails the config grammar is malformed, not absent.",
+    "An absent banner or config describes only the bytes that were searched; a kernel built without CONFIG_IKCONFIG carries no embedded config.",
+    "Only a gzip payload inside an x86 bzImage setup header is inflated. Other codecs are named and left compressed.",
+    "The first accepted config is selected from examined gzip candidates; metadata does not prove a running kernel configuration or bootability. search_space_bytes is the admitted search boundary, not a measured exhaustive scan or I/O count."
+  ],
+  "locations": [
+    {
+      "kind": "artifact-path",
+      "path": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/rea-local/.cache/kernel-build-config-inputs-2026-12-09/total-work.bin"
+    }
+  ],
+  "evidence_links": []
+}

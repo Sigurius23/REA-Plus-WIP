@@ -1,3 +1,4 @@
+import { inspectKernelBuildConfigInputSchema } from "../domain/native/kernelBuildConfig.js";
 import { inspectKernelModuleInputSchema } from "../domain/native/kernelModule.js";
 import { inspectElfUnwindRangesInputSchema } from "../domain/native/elfUnwindRanges.js";
 import { inspectElfDependenciesInputSchema } from "../domain/native/elfDependencies.js";
@@ -19,6 +20,7 @@ import {
   createElfNotesService,
   createElfUnwindRangesService,
   createKernelModuleService,
+  createKernelBuildConfigService,
   createElfDependenciesService,
   createElfDebugLinkService,
   createPeResourcesService,
@@ -43,6 +45,71 @@ export const registerBinaryDiagnosticsCommands = (
   logger: Logger,
   environment: Readonly<NodeJS.ProcessEnv>,
 ): void => {
+  const configShape = inspectKernelBuildConfigInputSchema.shape;
+  cli.command(CLI_COMMANDS.inspectKernelBuildConfig, {
+    description:
+      "Inspect serialized Linux kernel build declarations without booting code",
+    args: z.object({
+      path: z.string().describe("Local kernel image or configs module"),
+    }),
+    options: z.object({
+      maxFileBytes: configShape.max_file_bytes,
+      maxEntries: configShape.max_entries,
+      maxConfigBytes: configShape.max_config_bytes,
+      maxPayloadBytes: configShape.max_payload_bytes,
+      maxCompressedBytes: configShape.max_compressed_bytes,
+      maxCandidates: configShape.max_candidates,
+      maxTotalConfigBytes: configShape.max_total_config_bytes,
+      maxDecodedBytes: configShape.max_decoded_bytes,
+      maxBannerBytes: configShape.max_banner_bytes,
+      offset: configShape.offset,
+      limit: configShape.limit,
+      name: configShape.name,
+      evidenceOutput: z
+        .string()
+        .min(1)
+        .optional()
+        .describe("New portable complete Evidence bundle"),
+    }),
+    run: ({ args, options }) =>
+      logCliCommand(logger, CLI_COMMANDS.inspectKernelBuildConfig, () =>
+        runCliRetainedAnalysis(
+          async (signal) => {
+            const service = createKernelBuildConfigService();
+            const result = await service.inspect(
+              {
+                path: resolve(args.path),
+                max_file_bytes: options.maxFileBytes,
+                max_entries: options.maxEntries,
+                max_config_bytes: options.maxConfigBytes,
+                max_payload_bytes: options.maxPayloadBytes,
+                max_compressed_bytes: options.maxCompressedBytes,
+                max_candidates: options.maxCandidates,
+                max_total_config_bytes: options.maxTotalConfigBytes,
+                max_decoded_bytes: options.maxDecodedBytes,
+                max_banner_bytes: options.maxBannerBytes,
+                offset: options.offset,
+                limit: options.limit,
+                name: options.name,
+              },
+              { signal },
+            );
+            return completeLocalInspection(service, result, {
+              provider: "kernel-build-config-reader",
+              operation: "inspect_kernel_build_config",
+              path: args.path,
+              cleanupMessage:
+                "Kernel build-config file cleanup remains incomplete.",
+            });
+          },
+          {
+            operation: "inspect_kernel_build_config",
+            detail: "complete",
+            evidenceOutput: options.evidenceOutput,
+          },
+        ),
+      ),
+  });
   const moduleShape = inspectKernelModuleInputSchema.shape;
   cli.command(CLI_COMMANDS.inspectKernelModule, {
     description:

@@ -1,0 +1,134 @@
+{
+  "evidence_id": "ev_1a0472d8e54ebcd8b8a5edbe7b54fb480510617a0e607d14f80c6143df81df2e",
+  "subject": {
+    "name": "oversize-then-valid.bin",
+    "digest": {
+      "sha256": "f0911b1dc7e5e2a2982728666079fa341f3c249f47499b2ff013392039ac8521"
+    },
+    "format": "file",
+    "architecture": null,
+    "local_path": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/rea-local/.cache/kernel-build-config-inputs-2026-12-09/oversize-then-valid.bin"
+  },
+  "provider": {
+    "id": "kernel-build-config-reader",
+    "name": "REA+ kernel build-config reader",
+    "version": "1"
+  },
+  "analysis_profile": null,
+  "predicate_type": "rea.analysis",
+  "operation": "inspect_kernel_build_config",
+  "parameters": {
+    "path": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/rea-local/.cache/kernel-build-config-inputs-2026-12-09/oversize-then-valid.bin",
+    "max_file_bytes": 67108864,
+    "max_entries": 8192,
+    "max_config_bytes": 2048,
+    "max_payload_bytes": 134217728,
+    "max_compressed_bytes": 16777216,
+    "max_candidates": 16,
+    "max_total_config_bytes": 16777216,
+    "max_decoded_bytes": 67108864,
+    "max_banner_bytes": 512,
+    "offset": 0,
+    "limit": 256
+  },
+  "raw_result": null,
+  "normalized_result": {
+    "profile": "linux-ikconfig-gzip-v1",
+    "artifact": {
+      "path": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/rea-local/.cache/kernel-build-config-inputs-2026-12-09/oversize-then-valid.bin",
+      "sha256": "f0911b1dc7e5e2a2982728666079fa341f3c249f47499b2ff013392039ac8521",
+      "bytes": 106
+    },
+    "format": "file",
+    "payload": {
+      "container": "file",
+      "codec": null,
+      "status": "uncompressed",
+      "offset": null,
+      "bytes": null,
+      "inflated_bytes": null,
+      "member": null,
+      "inflated_sha256": null
+    },
+    "next_probe": null,
+    "banner": {
+      "status": "absent",
+      "omitted_candidates": 0,
+      "reason": null,
+      "text": null,
+      "version": null,
+      "builder": null,
+      "compiler": null,
+      "location": null,
+      "trust": "target-derived-untrusted"
+    },
+    "config": {
+      "status": "present",
+      "reason": null,
+      "marker": {
+        "space": "file",
+        "offset": 0,
+        "bytes": 8
+      },
+      "end_marker": {
+        "space": "file",
+        "offset": 50,
+        "bytes": 8
+      },
+      "gzip": {
+        "space": "file",
+        "offset": 8,
+        "bytes": 42
+      },
+      "sha256": "e34b1336627eca6cb7b9434bf8b5c6c316f4e75fcc02eb7e4746d5310677a57a",
+      "option_count": 1,
+      "matched_count": 1,
+      "offset": 0,
+      "limit": 256,
+      "name": null,
+      "entries": [
+        {
+          "name": "CONFIG_BIG",
+          "kind": "string",
+          "value": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "trust": "target-derived-untrusted"
+        }
+      ]
+    },
+    "coverage": {
+      "status": "complete",
+      "search_space_bytes": 106,
+      "examined_entries": 1,
+      "candidates_examined": 1,
+      "config_inflated_bytes_spent": 1014,
+      "decoded_bytes_charged": 15144,
+      "stopped_by": null
+    },
+    "limitations": [
+      "This workflow does not execute the image or boot the kernel.",
+      "Banner text and configuration values are target-derived and untrusted.",
+      "A config is accepted only when IKCFG_ST is immediately followed by a gzip member that inflates to config text and is immediately followed by IKCFG_ED. An IKCFG_ST string without gzip magic is not a config. A framed member that does not decode, fails its trailer check, or fails the config grammar is malformed, not absent.",
+      "An absent banner or config describes only the bytes that were searched; a kernel built without CONFIG_IKCONFIG carries no embedded config.",
+      "Only a gzip payload inside an x86 bzImage setup header is inflated. Other codecs are named and left compressed.",
+      "The first accepted config is selected from examined gzip candidates; metadata does not prove a running kernel configuration or bootability. search_space_bytes is the admitted search boundary, not a measured exhaustive scan or I/O count."
+    ]
+  },
+  "confidence": "derived",
+  "authority": "shipped-artifact",
+  "environment": null,
+  "limitations": [
+    "This workflow does not execute the image or boot the kernel.",
+    "Banner text and configuration values are target-derived and untrusted.",
+    "A config is accepted only when IKCFG_ST is immediately followed by a gzip member that inflates to config text and is immediately followed by IKCFG_ED. An IKCFG_ST string without gzip magic is not a config. A framed member that does not decode, fails its trailer check, or fails the config grammar is malformed, not absent.",
+    "An absent banner or config describes only the bytes that were searched; a kernel built without CONFIG_IKCONFIG carries no embedded config.",
+    "Only a gzip payload inside an x86 bzImage setup header is inflated. Other codecs are named and left compressed.",
+    "The first accepted config is selected from examined gzip candidates; metadata does not prove a running kernel configuration or bootability. search_space_bytes is the admitted search boundary, not a measured exhaustive scan or I/O count."
+  ],
+  "locations": [
+    {
+      "kind": "artifact-path",
+      "path": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/rea-local/.cache/kernel-build-config-inputs-2026-12-09/oversize-then-valid.bin"
+    }
+  ],
+  "evidence_links": []
+}

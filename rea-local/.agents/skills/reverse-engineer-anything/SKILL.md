@@ -71,6 +71,15 @@ explicit path or endpoint and do not need it.
   the recorded qualified profile; System V headers use an explicit Linux-layout
   assumption. Unknown ABI, compression and overlapping reinterpretations remain
   unqualified. Source/entry/decoded budgets are caller-selected.
+- Kernel banner and embedded build config: `inspect_kernel_build_config` streams
+  an explicit file and accepts only validated IKCFG-framed gzip/config syntax.
+  Exact-name selection and paging retain option counts and digests. Preserve
+  `file` versus `inflated_payload` coordinates and the inflated identity.
+  Exhausted searches are incomplete, malformed data is unknown, and unsupported
+  codecs are explicit; none establishes absence. Metadata does not establish a
+  running kernel's configuration or bootability. Caller budgets name actual
+  search, decode and retention controls. Source-read-only failure Evidence is
+  not a config inventory. See `docs/kernel-build-config.md`.
 - Linux module metadata: `inspect_kernel_module` reads an explicit ELF ET_REL
   under the classic module profile without loading it. Preserve duplicate
   `.modinfo` entries, CRC/name bytes, section declarations and signature framing.
