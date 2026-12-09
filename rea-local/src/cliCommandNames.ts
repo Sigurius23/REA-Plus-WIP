@@ -62,6 +62,7 @@ export const CLI_COMMANDS = Object.freeze({
   inspectNativeLoadImage: "inspect-native-load-image",
   readBytes: "read-bytes",
   searchBytes: "search-bytes",
+  searchInstructions: "search-instructions",
   addressToFileOffset: "address-to-file-offset",
   traceNativeValues: "trace-native-values",
   inspectNativeInstruction: "inspect-native-instruction",

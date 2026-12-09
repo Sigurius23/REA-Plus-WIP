@@ -1,6 +1,7 @@
 import { gamecubeDolAdmissionSchema } from "../domain/gamecubeDolAdmission.js";
 import { rawBinaryAdmissionSchema } from "../domain/rawBinary.js";
 import { espFlashSelectionInputSchema } from "../domain/targetFormatSelection.js";
+import { instructionSearchResultSchema } from "../domain/native/nativeInstructionSearch.js";
 import { byteSearchResultSchema } from "../domain/native/bytePattern.js";
 import { analysisDetailOutputSchemaOf } from "./analysisDetail.js";
 import { batchDecompileResultSchema } from "../domain/native/batchDecompile.js";
@@ -132,6 +133,7 @@ export const officialOutputSchemas: Readonly<Record<string, z.ZodObject>> = {
   procedure_info: procedureInfoOutput,
   read_function_instructions: evidenceResultOf(functionInstructionWindowSchema),
   search_bytes: evidenceResultOf(byteSearchResultSchema),
+  search_instructions: evidenceResultOf(instructionSearchResultSchema),
   read_bytes: evidenceResultOf(
     z.object({
       address: z.string(),

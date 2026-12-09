@@ -2383,14 +2383,25 @@ numbered defect was reproduced, and full Arc feature recovery remains open.
           See [qualification](field-tests/upstream-kernel-build-config-2026-12-09.md)
           and item86 for measured admission/coverage improvements.
 
+    - [x] Analyzed instruction search (2026-12-09): refreshed9d27f774 mnemonic,
+          per-operand text and exact scalar queries with explicit examined-work
+          budgets, matched operand provenance and generation-bound live cursors.
+          88 real MCP calls, eight whole CLI/MCP Evidence pairs, six focused tests
+          and installed-package verification pass. All2518 saved Arc reducer
+          instruction addresses/bytes agree with LLVM; whole raw/normalized
+          results are unchanged, with the expected new profile/bridge identity.
+          See [qualification](field-tests/upstream-instruction-search-2026-12-09.md)
+          and item87. No target was executed.
+
     - [ ] Reconcile the December9 upstream refresh before claiming current-main
           parity. Baseline `f7849cad` is from November18, despite the November24
           checkout folder. Current reviewed main `9d27f774` (package7.0.0) adds25
           named endpoint operations and46 format IDs; these are inventories,
           not independent capability-gap counts. Review new delivery/error
-          contracts, bounded native byte sources, instruction search and Mach-O
-          function starts against local overlap. Continue the kernel build-config
-          block from refreshed source, preserving older sealed qualifications.
+          contracts and remaining native byte-source consumers. Kernel build-config
+          and instruction search are now integrated from refreshed source; review
+          Mach-O function starts against local overlap next. Preserve older sealed
+          qualifications and their original source pins.
           See [source review](field-tests/upstream-rea-refresh-2026-12-09.md).
 
     - [ ] Review remaining native diagnostics, APK signing/JNI/R8, standalone packages,
@@ -3221,3 +3232,23 @@ production defect or helper-global typed domain is claimed.
     77 MCP/70 CLI calls,54 boundary/completion tests, installed-package checks
     and whole saved Arc reducer comparison pass. No kernel/app/device was run.
     See [qualification](field-tests/upstream-kernel-build-config-2026-12-09.md).
+
+87. **Keep instruction-search work and continuation ownership truthful.**
+    Fixed during the new integration (2026-12-09). The reviewed upstream loop
+    evaluates an extra matching instruction after a full match page without
+    counting that evaluation. Local search stops before the next evaluation;
+    reported examined counts sum exactly over real native page chains. Match
+    pagination and instruction-budget truncation remain distinct. The default
+    work budget is an explicit caller parameter, not a hidden v7 settings import,
+    and raised match limits are admitted up to the actual Java representation.
+
+    Instruction cursors reuse analyzed Program-generation ownership and live
+    revalidation. A real metadata rename invalidates an older cursor, and a
+    changed profile is not mistaken for changed executable bytes. Independent
+    text/scalar operand indices retain both facts when different operands satisfy
+    an AND query. These are source-reviewed upstream integration improvements;
+    no earlier shipped local instruction-search defect is claimed. Unpublished
+    Java-import and verifier-only retrieval failures are retained in the study.
+    88 real MCP calls, eight whole CLI/MCP Evidence pairs, six focused tests,
+    package checks and whole2518-instruction Arc/LLVM agreement pass. See
+    [qualification](field-tests/upstream-instruction-search-2026-12-09.md).

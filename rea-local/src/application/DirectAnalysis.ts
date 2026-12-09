@@ -63,6 +63,7 @@ type DirectAnalysisTool =
   | "inspect_native_load_image"
   | "read_bytes"
   | "search_bytes"
+  | "search_instructions"
   | "address_to_file_offset"
   | "batch_decompile"
   | "decompile_all"

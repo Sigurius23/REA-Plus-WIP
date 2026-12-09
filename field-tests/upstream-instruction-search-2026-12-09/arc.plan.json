@@ -1,0 +1,269 @@
+{
+  "runtime_root": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/rea-local/.cache/upstream-instruction-search-runtime-2026-12-09-attempt03",
+  "output_dir": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/field-tests/upstream-instruction-search-2026-12-09/mcp-arc",
+  "environment": {
+    "GHIDRA_INSTALL_DIR": "/opt/homebrew/Cellar/ghidra/12.1.4/libexec",
+    "JAVA_HOME": "/opt/homebrew/Cellar/openjdk/27/libexec/openjdk.jdk/Contents/Home",
+    "REA_GHIDRA_STARTUP_TIMEOUT_MS": "330000",
+    "REA_MCP_MAX_RESPONSE_BYTES": "10485760",
+    "REA_GHIDRA_ANALYSIS_TIMEOUT_SECONDS": "1",
+    "REA_GHIDRA_SEED_FILE": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/field-tests/arc-restore-ui-2026-11-24/seeds.tsv",
+    "REA_GHIDRA_CHECKPOINT_DIR": "/private/tmp/rea-byte-search-arc-checkpoints-2026-11-25-release"
+  },
+  "timeout_ms": 390000,
+  "steps": [
+    {
+      "name": "open_binary",
+      "label": "open",
+      "arguments": {
+        "path": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/rea-local/.cache/arc-fixed-inputs-2026-11-13/Arc-arm64",
+        "provider_id": "ghidra"
+      },
+      "expect_success": true
+    },
+    {
+      "name": "read_function_instructions",
+      "label": "reducer",
+      "arguments": {
+        "procedure": "0x1012a571c"
+      },
+      "expect_success": true
+    },
+    {
+      "name": "search_instructions",
+      "label": "returns",
+      "arguments": {
+        "procedure": "0x1012a571c",
+        "mnemonic": "^ret$",
+        "mode": "regex",
+        "limit": 1000,
+        "max_instructions": 10000
+      },
+      "expect_success": true
+    },
+    {
+      "name": "search_instructions",
+      "label": "all-00",
+      "arguments": {
+        "procedure": "0x1012a571c",
+        "mnemonic": ".",
+        "mode": "regex",
+        "limit": 256,
+        "max_instructions": 512
+      },
+      "expect_success": true
+    },
+    {
+      "name": "search_instructions",
+      "label": "all-01",
+      "arguments": {
+        "procedure": "0x1012a571c",
+        "mnemonic": ".",
+        "mode": "regex",
+        "limit": 256,
+        "max_instructions": 512,
+        "cursor": {
+          "$json_file": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/field-tests/upstream-instruction-search-2026-12-09/mcp-arc/all-00.evidence.json",
+          "select": [
+            "normalized_result",
+            "next_cursor"
+          ]
+        }
+      },
+      "expect_success": true
+    },
+    {
+      "name": "search_instructions",
+      "label": "all-02",
+      "arguments": {
+        "procedure": "0x1012a571c",
+        "mnemonic": ".",
+        "mode": "regex",
+        "limit": 256,
+        "max_instructions": 512,
+        "cursor": {
+          "$json_file": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/field-tests/upstream-instruction-search-2026-12-09/mcp-arc/all-01.evidence.json",
+          "select": [
+            "normalized_result",
+            "next_cursor"
+          ]
+        }
+      },
+      "expect_success": true
+    },
+    {
+      "name": "search_instructions",
+      "label": "all-03",
+      "arguments": {
+        "procedure": "0x1012a571c",
+        "mnemonic": ".",
+        "mode": "regex",
+        "limit": 256,
+        "max_instructions": 512,
+        "cursor": {
+          "$json_file": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/field-tests/upstream-instruction-search-2026-12-09/mcp-arc/all-02.evidence.json",
+          "select": [
+            "normalized_result",
+            "next_cursor"
+          ]
+        }
+      },
+      "expect_success": true
+    },
+    {
+      "name": "search_instructions",
+      "label": "all-04",
+      "arguments": {
+        "procedure": "0x1012a571c",
+        "mnemonic": ".",
+        "mode": "regex",
+        "limit": 256,
+        "max_instructions": 512,
+        "cursor": {
+          "$json_file": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/field-tests/upstream-instruction-search-2026-12-09/mcp-arc/all-03.evidence.json",
+          "select": [
+            "normalized_result",
+            "next_cursor"
+          ]
+        }
+      },
+      "expect_success": true
+    },
+    {
+      "name": "search_instructions",
+      "label": "all-05",
+      "arguments": {
+        "procedure": "0x1012a571c",
+        "mnemonic": ".",
+        "mode": "regex",
+        "limit": 256,
+        "max_instructions": 512,
+        "cursor": {
+          "$json_file": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/field-tests/upstream-instruction-search-2026-12-09/mcp-arc/all-04.evidence.json",
+          "select": [
+            "normalized_result",
+            "next_cursor"
+          ]
+        }
+      },
+      "expect_success": true
+    },
+    {
+      "name": "search_instructions",
+      "label": "all-06",
+      "arguments": {
+        "procedure": "0x1012a571c",
+        "mnemonic": ".",
+        "mode": "regex",
+        "limit": 256,
+        "max_instructions": 512,
+        "cursor": {
+          "$json_file": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/field-tests/upstream-instruction-search-2026-12-09/mcp-arc/all-05.evidence.json",
+          "select": [
+            "normalized_result",
+            "next_cursor"
+          ]
+        }
+      },
+      "expect_success": true
+    },
+    {
+      "name": "search_instructions",
+      "label": "all-07",
+      "arguments": {
+        "procedure": "0x1012a571c",
+        "mnemonic": ".",
+        "mode": "regex",
+        "limit": 256,
+        "max_instructions": 512,
+        "cursor": {
+          "$json_file": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/field-tests/upstream-instruction-search-2026-12-09/mcp-arc/all-06.evidence.json",
+          "select": [
+            "normalized_result",
+            "next_cursor"
+          ]
+        }
+      },
+      "expect_success": true
+    },
+    {
+      "name": "search_instructions",
+      "label": "all-08",
+      "arguments": {
+        "procedure": "0x1012a571c",
+        "mnemonic": ".",
+        "mode": "regex",
+        "limit": 256,
+        "max_instructions": 512,
+        "cursor": {
+          "$json_file": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/field-tests/upstream-instruction-search-2026-12-09/mcp-arc/all-07.evidence.json",
+          "select": [
+            "normalized_result",
+            "next_cursor"
+          ]
+        }
+      },
+      "expect_success": true
+    },
+    {
+      "name": "search_instructions",
+      "label": "all-09",
+      "arguments": {
+        "procedure": "0x1012a571c",
+        "mnemonic": ".",
+        "mode": "regex",
+        "limit": 256,
+        "max_instructions": 512,
+        "cursor": {
+          "$json_file": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/field-tests/upstream-instruction-search-2026-12-09/mcp-arc/all-08.evidence.json",
+          "select": [
+            "normalized_result",
+            "next_cursor"
+          ]
+        }
+      },
+      "expect_success": true
+    },
+    {
+      "name": "search_instructions",
+      "label": "budget32",
+      "arguments": {
+        "procedure": "0x1012a571c",
+        "mnemonic": "REA_MISSING",
+        "max_instructions": 32
+      },
+      "expect_success": true
+    },
+    {
+      "name": "search_instructions",
+      "label": "cursor-query-mismatch",
+      "arguments": {
+        "procedure": "0x1012a571c",
+        "mnemonic": "ret",
+        "mode": "regex",
+        "cursor": {
+          "$json_file": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/field-tests/upstream-instruction-search-2026-12-09/mcp-arc/all-00.evidence.json",
+          "select": [
+            "normalized_result",
+            "next_cursor"
+          ]
+        }
+      },
+      "expect_success": false
+    },
+    {
+      "name": "export_evidence_bundle",
+      "label": "export",
+      "arguments": {
+        "path": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/field-tests/upstream-instruction-search-2026-12-09/arc-evidence.json"
+      },
+      "expect_success": true
+    },
+    {
+      "name": "close_binary",
+      "label": "close",
+      "arguments": {},
+      "expect_success": true
+    }
+  ]
+}

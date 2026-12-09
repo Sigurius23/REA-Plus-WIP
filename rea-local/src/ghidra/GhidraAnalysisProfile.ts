@@ -218,6 +218,7 @@ export const resolveGhidraAnalysisProfile = async (
         location_resolution: "explicit-address-exact-entry-symbol-first-v3",
         instruction_flow_evidence: "decoded-return-pcode-v1",
         instruction_references: "exact-address-incoming-v1",
+        instruction_search_evidence: "listing-query-page-v1",
         ...(target.architecture === "arm64"
           ? {
               instruction_call_preparation:

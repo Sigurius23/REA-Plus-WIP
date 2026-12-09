@@ -1,0 +1,186 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"evidence_id\":\"ev_fe8cace9fa5f0e32f7fc79cd5359c53452b5885f91d564639c15fa72f69e8612\",\"subject\":{\"name\":\"fixture.dylib\",\"digest\":{\"sha256\":\"546c50d60bbb2a272f053b9961382bd7aad367ae95f7f1cbea749f94e4146f00\"},\"format\":\"mach-o\",\"architecture\":\"x86_64\",\"local_path\":\"/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/field-tests/upstream-instruction-search-2026-12-09/real-draft01/x86_64/fixture.dylib\"},\"provider\":{\"id\":\"ghidra\",\"name\":\"Ghidra\",\"version\":\"12.1.4\"},\"analysis_profile\":{\"provider\":{\"id\":\"ghidra\",\"name\":\"Ghidra\",\"version\":\"12.1.4\"},\"parameters\":{\"target_kind\":\"executable\",\"target_format\":\"mach-o\",\"architecture\":\"x86_64\",\"available_architectures\":[\"x86_64\"],\"import_mode\":\"ephemeral-source-immutable\",\"annotation_policy\":\"atomic-function-entry-metadata-v1\",\"load_image_observations\":\"source-mappings-entry-context-permissions-v3\",\"function_body_evidence\":\"complete-inclusive-ranges-v1\",\"function_references\":\"complete-body-and-entry-reference-manager-v2\",\"string_inventory_evidence\":\"defined-data-coverage-v1\",\"location_resolution\":\"explicit-address-exact-entry-symbol-first-v3\",\"instruction_flow_evidence\":\"decoded-return-pcode-v1\",\"instruction_references\":\"exact-address-incoming-v1\",\"instruction_search_evidence\":\"listing-query-page-v1\",\"function_boundary_observations\":\"ghidra-terminal-call-limitations-v1\",\"no_return_repair\":\"returning-imports-decoded-return-v2\",\"process_launch\":\"inspected-jvm-launch-support-v1\",\"jump_table_evidence\":\"typed-case-default-blocks-v1\",\"decompiler_jump_loads\":true,\"loader\":\"auto-from-header\",\"language_id\":\"auto-from-header\",\"compiler_spec_id\":\"auto-default\",\"analyzer_preset\":\"ghidra-default\",\"analysis_seeds\":{\"format\":\"rea-ghidra-seeds-v1\",\"path\":\"/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/field-tests/upstream-instruction-search-2026-12-09/real-draft01/x86_64/seeds.tsv\",\"configured_path\":\"/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/field-tests/upstream-instruction-search-2026-12-09/real-draft01/x86_64/seeds.tsv\",\"sha256\":\"45a9efa052f6e263d5ccc0643a8dece20e1dc4c01688e04d7acdd825278745db\",\"entries\":{\"function\":2,\"code\":0,\"label\":0}}},\"digest\":\"db60d88cc940f025576fd8274098fca3868b37c59fb33030ef106c859fe77097\"},\"predicate_type\":\"rea.analysis\",\"operation\":\"search_instructions\",\"parameters\":{\"mode\":\"literal\",\"case_sensitive\":false,\"scalar\":\"-81985529216486896\",\"limit\":100,\"max_instructions\":100000,\"start\":\"0x420\",\"end\":\"0x443\"},\"raw_result\":{\"matches\":[{\"address\":\"0x420\",\"procedure\":{\"address\":\"0x420\",\"name\":\"_rea_search_entry\"},\"mnemonic\":\"MOV\",\"operands\":[\"RAX\",\"-0x123456789abcdf0\"],\"bytes\":\"48b81032547698badcfe\",\"matched_operand\":1,\"matched_text_operand\":null,\"matched_scalar\":{\"unsigned\":\"0xfedcba9876543210\",\"signed\":\"-81985529216486896\",\"bit_width\":64}}],\"searched\":{\"scope\":\"range\",\"ranges\":[{\"start\":\"0x420\",\"end\":\"0x443\"}],\"skipped\":[],\"instructions\":9,\"first\":\"0x420\",\"last\":\"0x443\"},\"budget\":{\"parameter\":\"max_instructions\",\"max_instructions\":100000},\"truncated\":false,\"complete\":true,\"next_cursor\":null},\"normalized_result\":{\"matches\":[{\"address\":\"0x420\",\"procedure\":{\"address\":\"0x420\",\"name\":\"_rea_search_entry\"},\"mnemonic\":\"MOV\",\"operands\":[\"RAX\",\"-0x123456789abcdf0\"],\"bytes\":\"48b81032547698badcfe\",\"matched_operand\":1,\"matched_text_operand\":null,\"matched_scalar\":{\"unsigned\":\"0xfedcba9876543210\",\"signed\":\"-81985529216486896\",\"bit_width\":64}}],\"searched\":{\"scope\":\"range\",\"ranges\":[{\"start\":\"0x420\",\"end\":\"0x443\"}],\"skipped\":[],\"instructions\":9,\"first\":\"0x420\",\"last\":\"0x443\"},\"budget\":{\"parameter\":\"max_instructions\",\"max_instructions\":100000},\"truncated\":false,\"complete\":true,\"next_cursor\":null},\"confidence\":\"observed\",\"authority\":\"shipped-artifact\",\"environment\":null,\"limitations\":[\"The default profile requires Ghidra to report default auto-analysis complete; an explicitly bounded profile can admit a stable partial Program after its configured deadline. Every observation reports the measured analysis outcome.\",\"The imported Program and temporary project are ephemeral and deleted on close. Annotation operations edit session database metadata; original executable bytes are never written.\",\"Cancelling an active Ghidra request terminates its ephemeral database and discards session annotations. The selected target remains open; the next provider query imports the original artifact again.\",\"Default-space addresses use lowercase 0x-prefixed hexadecimal; other address spaces use <percent-encoded-space>:0x<hex>.\",\"Searches existing Listing instruction starts in the selected AddressSet, not unlisted bytes or runtime execution. All criteria match one instruction; text and scalar may match different operands. Scalar operands include displacements and exclude address objects. Coverage and instruction budget are page-local; ranges describe the complete selected scope. Cursors bind target, profile, query, scope, document and Program modification generation. An unchanged retry cannot repair a cursor mismatch.\",\"Ghidra auto-analysis state: analysis_complete=true; analysis_timed_out=false.\",\"macOS sessions require a matching executable Ghidra native decompiler; REA+ checks for it but does not build native components or change Gatekeeper quarantine state.\",\"Ghidra analysis was seeded before auto-analysis from /Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/field-tests/upstream-instruction-search-2026-12-09/real-draft01/x86_64/seeds.tsv (sha256 45a9efa052f6e263d5ccc0643a8dece20e1dc4c01688e04d7acdd825278745db: 2 function, 0 code, 0 label entries). Seeded functions, code and names are caller assertions, not Ghidra discoveries.\",\"Seed outcome: 2 functions created, 0 already present, 0 failed; 0 code seeds decoded, 0 failed; 0 labels applied, 0 failed; 0 seeds outside initialized memory.\"],\"locations\":[],\"evidence_links\":[]}"
+    }
+  ],
+  "structuredContent": {
+    "evidence_id": "ev_fe8cace9fa5f0e32f7fc79cd5359c53452b5885f91d564639c15fa72f69e8612",
+    "subject": {
+      "name": "fixture.dylib",
+      "digest": {
+        "sha256": "546c50d60bbb2a272f053b9961382bd7aad367ae95f7f1cbea749f94e4146f00"
+      },
+      "format": "mach-o",
+      "architecture": "x86_64",
+      "local_path": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/field-tests/upstream-instruction-search-2026-12-09/real-draft01/x86_64/fixture.dylib"
+    },
+    "provider": {
+      "id": "ghidra",
+      "name": "Ghidra",
+      "version": "12.1.4"
+    },
+    "analysis_profile": {
+      "provider": {
+        "id": "ghidra",
+        "name": "Ghidra",
+        "version": "12.1.4"
+      },
+      "parameters": {
+        "target_kind": "executable",
+        "target_format": "mach-o",
+        "architecture": "x86_64",
+        "available_architectures": [
+          "x86_64"
+        ],
+        "import_mode": "ephemeral-source-immutable",
+        "annotation_policy": "atomic-function-entry-metadata-v1",
+        "load_image_observations": "source-mappings-entry-context-permissions-v3",
+        "function_body_evidence": "complete-inclusive-ranges-v1",
+        "function_references": "complete-body-and-entry-reference-manager-v2",
+        "string_inventory_evidence": "defined-data-coverage-v1",
+        "location_resolution": "explicit-address-exact-entry-symbol-first-v3",
+        "instruction_flow_evidence": "decoded-return-pcode-v1",
+        "instruction_references": "exact-address-incoming-v1",
+        "instruction_search_evidence": "listing-query-page-v1",
+        "function_boundary_observations": "ghidra-terminal-call-limitations-v1",
+        "no_return_repair": "returning-imports-decoded-return-v2",
+        "process_launch": "inspected-jvm-launch-support-v1",
+        "jump_table_evidence": "typed-case-default-blocks-v1",
+        "decompiler_jump_loads": true,
+        "loader": "auto-from-header",
+        "language_id": "auto-from-header",
+        "compiler_spec_id": "auto-default",
+        "analyzer_preset": "ghidra-default",
+        "analysis_seeds": {
+          "format": "rea-ghidra-seeds-v1",
+          "path": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/field-tests/upstream-instruction-search-2026-12-09/real-draft01/x86_64/seeds.tsv",
+          "configured_path": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/field-tests/upstream-instruction-search-2026-12-09/real-draft01/x86_64/seeds.tsv",
+          "sha256": "45a9efa052f6e263d5ccc0643a8dece20e1dc4c01688e04d7acdd825278745db",
+          "entries": {
+            "function": 2,
+            "code": 0,
+            "label": 0
+          }
+        }
+      },
+      "digest": "db60d88cc940f025576fd8274098fca3868b37c59fb33030ef106c859fe77097"
+    },
+    "predicate_type": "rea.analysis",
+    "operation": "search_instructions",
+    "parameters": {
+      "mode": "literal",
+      "case_sensitive": false,
+      "scalar": "-81985529216486896",
+      "limit": 100,
+      "max_instructions": 100000,
+      "start": "0x420",
+      "end": "0x443"
+    },
+    "raw_result": {
+      "matches": [
+        {
+          "address": "0x420",
+          "procedure": {
+            "address": "0x420",
+            "name": "_rea_search_entry"
+          },
+          "mnemonic": "MOV",
+          "operands": [
+            "RAX",
+            "-0x123456789abcdf0"
+          ],
+          "bytes": "48b81032547698badcfe",
+          "matched_operand": 1,
+          "matched_text_operand": null,
+          "matched_scalar": {
+            "unsigned": "0xfedcba9876543210",
+            "signed": "-81985529216486896",
+            "bit_width": 64
+          }
+        }
+      ],
+      "searched": {
+        "scope": "range",
+        "ranges": [
+          {
+            "start": "0x420",
+            "end": "0x443"
+          }
+        ],
+        "skipped": [],
+        "instructions": 9,
+        "first": "0x420",
+        "last": "0x443"
+      },
+      "budget": {
+        "parameter": "max_instructions",
+        "max_instructions": 100000
+      },
+      "truncated": false,
+      "complete": true,
+      "next_cursor": null
+    },
+    "normalized_result": {
+      "matches": [
+        {
+          "address": "0x420",
+          "procedure": {
+            "address": "0x420",
+            "name": "_rea_search_entry"
+          },
+          "mnemonic": "MOV",
+          "operands": [
+            "RAX",
+            "-0x123456789abcdf0"
+          ],
+          "bytes": "48b81032547698badcfe",
+          "matched_operand": 1,
+          "matched_text_operand": null,
+          "matched_scalar": {
+            "unsigned": "0xfedcba9876543210",
+            "signed": "-81985529216486896",
+            "bit_width": 64
+          }
+        }
+      ],
+      "searched": {
+        "scope": "range",
+        "ranges": [
+          {
+            "start": "0x420",
+            "end": "0x443"
+          }
+        ],
+        "skipped": [],
+        "instructions": 9,
+        "first": "0x420",
+        "last": "0x443"
+      },
+      "budget": {
+        "parameter": "max_instructions",
+        "max_instructions": 100000
+      },
+      "truncated": false,
+      "complete": true,
+      "next_cursor": null
+    },
+    "confidence": "observed",
+    "authority": "shipped-artifact",
+    "environment": null,
+    "limitations": [
+      "The default profile requires Ghidra to report default auto-analysis complete; an explicitly bounded profile can admit a stable partial Program after its configured deadline. Every observation reports the measured analysis outcome.",
+      "The imported Program and temporary project are ephemeral and deleted on close. Annotation operations edit session database metadata; original executable bytes are never written.",
+      "Cancelling an active Ghidra request terminates its ephemeral database and discards session annotations. The selected target remains open; the next provider query imports the original artifact again.",
+      "Default-space addresses use lowercase 0x-prefixed hexadecimal; other address spaces use <percent-encoded-space>:0x<hex>.",
+      "Searches existing Listing instruction starts in the selected AddressSet, not unlisted bytes or runtime execution. All criteria match one instruction; text and scalar may match different operands. Scalar operands include displacements and exclude address objects. Coverage and instruction budget are page-local; ranges describe the complete selected scope. Cursors bind target, profile, query, scope, document and Program modification generation. An unchanged retry cannot repair a cursor mismatch.",
+      "Ghidra auto-analysis state: analysis_complete=true; analysis_timed_out=false.",
+      "macOS sessions require a matching executable Ghidra native decompiler; REA+ checks for it but does not build native components or change Gatekeeper quarantine state.",
+      "Ghidra analysis was seeded before auto-analysis from /Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/field-tests/upstream-instruction-search-2026-12-09/real-draft01/x86_64/seeds.tsv (sha256 45a9efa052f6e263d5ccc0643a8dece20e1dc4c01688e04d7acdd825278745db: 2 function, 0 code, 0 label entries). Seeded functions, code and names are caller assertions, not Ghidra discoveries.",
+      "Seed outcome: 2 functions created, 0 already present, 0 failed; 0 code seeds decoded, 0 failed; 0 labels applied, 0 failed; 0 seeds outside initialized memory."
+    ],
+    "locations": [],
+    "evidence_links": []
+  }
+}

@@ -1,3 +1,8 @@
+import {
+  instructionQueryFields,
+  instructionSearchPageFields,
+  validateInstructionSearch,
+} from "../domain/native/nativeInstructionSearch.js";
 import { z } from "zod";
 import {
   byteSearchPageFields,
@@ -8,6 +13,21 @@ import { address, document } from "./toolContractHelpers.js";
 
 /** Provider-neutral memory and original-file mapping definitions. */
 export const NATIVE_MEMORY_TOOL_DEFINITIONS = {
+  search_instructions: {
+    name: "search_instructions",
+    description:
+      "Find analyzed instructions by mnemonic, operand text and decoded immediate value. All supplied criteria must match one instruction; operand text and scalar may match different operands. Require at least one query criterion. Scope one procedure body OR inclusive start/end bounds, otherwise loaded initialized non-overlay memory. Returns exact addresses, containing functions, operands, bytes and matched immediate facts. Scalars include decoded memory displacements, exclude address-valued branch/call targets, and do not reconstruct constants split across instructions. Only existing Listing instructions are searched; an empty result never proves byte-pattern absence. Each page stops at limit matches or max_instructions examined instructions; complete and next_cursor describe remaining analyzed instructions, truncated names an instruction-budget stop. Continue with the same target, profile, query, scope, document and unchanged Program generation; budgets may change. Ghidra only; other providers report unavailable.",
+    inputSchema: z
+      .strictObject({
+        ...instructionQueryFields,
+        ...instructionSearchPageFields,
+        document,
+        procedure: z.string().min(1).optional(),
+        start: address.optional(),
+        end: address.optional(),
+      })
+      .superRefine(validateInstructionSearch),
+  },
   search_bytes: {
     name: "search_bytes",
     description:

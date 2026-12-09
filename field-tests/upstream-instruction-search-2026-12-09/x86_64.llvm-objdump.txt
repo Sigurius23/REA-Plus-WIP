@@ -1,0 +1,17 @@
+
+/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/rea-local/.cache/instruction-search-fixtures-2026-12-09/x86_64.dylib:	file format mach-o 64-bit x86-64
+
+Disassembly of section __TEXT,__text:
+
+00000000000003a8 <_rea_search_entry>:
+     3a8: 48 b8 10 32 54 76 98 ba dc fe	movabsq	$-0x123456789abcdf0, %rax ## imm = 0xFEDCBA9876543210
+     3b2: b9 ff ff ff ff               	movl	$0xffffffff, %ecx       ## imm = 0xFFFFFFFF
+     3b7: 48 83 c0 12                  	addq	$0x12, %rax
+     3bb: 8b 90 34 12 00 00            	movl	0x1234(%rax), %edx
+     3c1: 0f a2                        	cpuid
+     3c3: e8 01 00 00 00               	callq	0x3c9 <_rea_search_callee>
+     3c8: c3                           	retq
+
+00000000000003c9 <_rea_search_callee>:
+     3c9: 31 c0                        	xorl	%eax, %eax
+     3cb: c3                           	retq

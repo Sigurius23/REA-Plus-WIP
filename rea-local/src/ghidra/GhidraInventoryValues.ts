@@ -5,6 +5,12 @@ import {
   byteSearchResultSchema,
   byteSearchPageFields,
 } from "../domain/native/bytePattern.js";
+import {
+  instructionQueryFields,
+  instructionSearchPageFields,
+  validateInstructionSearch,
+  instructionSearchResultSchema,
+} from "../domain/native/nativeInstructionSearch.js";
 import { z } from "zod";
 import { nativeLoadImageObservationSchema } from "../domain/native/nativeLoadImage.js";
 
@@ -28,6 +34,7 @@ export const GHIDRA_INVENTORY_OPERATIONS = [
   "inspect_native_load_image",
   "read_bytes",
   "search_bytes",
+  "search_instructions",
   "address_to_file_offset",
   "address_name",
   "list_documents",
@@ -80,6 +87,16 @@ const searchInput = {
 };
 
 const inputSchemas = {
+  search_instructions: z
+    .strictObject({
+      ...instructionQueryFields,
+      ...instructionSearchPageFields,
+      document,
+      procedure: identifier.optional(),
+      start: explicitAddress.optional(),
+      end: explicitAddress.optional(),
+    })
+    .superRefine(validateInstructionSearch),
   search_bytes: z
     .strictObject({
       ...bytePatternFields,
@@ -289,6 +306,7 @@ const containingProcedure = z.discriminatedUnion("found", [
 ]);
 
 const resultSchemas = {
+  search_instructions: instructionSearchResultSchema,
   search_bytes: byteSearchResultSchema,
   inspect_native_load_image: nativeLoadImageObservationSchema,
   read_bytes: z

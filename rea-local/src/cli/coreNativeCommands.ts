@@ -1,5 +1,9 @@
 import { binaryLoadCliOptions, cliBinaryLoadSelection } from "./options.js";
 import { toolContract } from "../contracts/toolContracts.js";
+import {
+  instructionQueryFields,
+  instructionSearchPageFields,
+} from "../domain/native/nativeInstructionSearch.js";
 import { byteSearchPageFields } from "../domain/native/bytePattern.js";
 import { jsonObjectSchema } from "../domain/jsonValue.js";
 import { projectAnalysisError } from "../domain/analysisErrorProjection.js";
@@ -36,6 +40,7 @@ export const registerCoreNativeCommands = (
 ): void => {
   registerAnnotationCommand(cli, logger, runDirectAnalysis);
   registerByteSearchCommand(cli, logger, runDirectAnalysis);
+  registerInstructionSearchCommand(cli, logger, runDirectAnalysis);
   cli.command(CLI_COMMANDS.inspectNativeLoadImage, {
     description:
       "Verify loaded native bytes, source mappings, relocations and entry",
@@ -603,6 +608,94 @@ function registerByteSearchCommand(
           return run(
             args.path,
             "search_bytes",
+            jsonObjectSchema.parse(parsed.data),
+            {
+              ...directAnalysisOptions(logger, {
+                providerId: o.provider,
+                formatHint: o["target-format"],
+                loadSelection: cliBinaryLoadSelection(o),
+                stagingDir: o["staging-dir"],
+              }),
+              signal,
+            },
+          );
+        }),
+      ),
+  });
+}
+
+/** Instruction-query validation precedes target admission and engine startup. */
+function registerInstructionSearchCommand(
+  cli: CliInstance,
+  logger: Logger,
+  run: DirectAnalysis["runDirectAnalysis"],
+): void {
+  cli.command(CLI_COMMANDS.searchInstructions, {
+    description:
+      "Find analyzed instructions by mnemonic, operand text or exact decoded scalar",
+    args: z.object({ path: z.string() }),
+    options: z.object({
+      mnemonic: instructionQueryFields.mnemonic,
+      operand: instructionQueryFields.operand,
+      scalar: instructionQueryFields.scalar,
+      "scalar-mask": instructionQueryFields.scalar_mask,
+      mode: instructionQueryFields.mode,
+      "case-sensitive": instructionQueryFields.case_sensitive,
+      procedure: z.string().optional(),
+      start: z.string().optional(),
+      end: z.string().optional(),
+      limit: instructionSearchPageFields.limit,
+      cursor: instructionSearchPageFields.cursor,
+      "max-instructions": instructionSearchPageFields.max_instructions,
+      provider: providerSelectionOption,
+      "target-format": formatSelectionOption,
+      ...binaryLoadCliOptions,
+      "staging-dir": stagingDirSelectionOption,
+    }),
+    run: ({ args, options: o }) =>
+      withCommandCancellation((signal) =>
+        logCliCommand(logger, CLI_COMMANDS.searchInstructions, () => {
+          const input = {
+            mode: o.mode,
+            case_sensitive: o["case-sensitive"],
+            limit: o.limit,
+            max_instructions: o["max-instructions"],
+            ...(o["scalar-mask"] === undefined
+              ? {}
+              : { scalar_mask: o["scalar-mask"] }),
+            ...Object.fromEntries(
+              [
+                "mnemonic",
+                "operand",
+                "scalar",
+                "procedure",
+                "start",
+                "end",
+                "cursor",
+              ].flatMap((key) => {
+                const value = o[key as keyof typeof o];
+                return value === undefined ? [] : [[key, value]];
+              }),
+            ),
+          };
+          const parsed = toolContract(
+            "search_instructions",
+          ).inputSchema.safeParse(input);
+          if (!parsed.success)
+            return Promise.resolve({
+              error: "Instruction search input is invalid",
+              ...projectAnalysisError(
+                analysisInputErrorFromIssues(
+                  "search_instructions",
+                  parsed.error.issues,
+                  input,
+                  { cause: parsed.error },
+                ),
+              ),
+            });
+          return run(
+            args.path,
+            "search_instructions",
             jsonObjectSchema.parse(parsed.data),
             {
               ...directAnalysisOptions(logger, {

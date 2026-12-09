@@ -92,6 +92,11 @@ export const limitationsFor = (
         ...common,
         "Independent verification supports DOS MZ and explicitly selected COM, including measured COM entry context. Measured source mappings use inclusive end addresses and complete region digests; no target execution or project mutation occurs.",
       ];
+    case "search_instructions":
+      return [
+        ...common,
+        "Searches existing Listing instruction starts in the selected AddressSet, not unlisted bytes or runtime execution. All criteria match one instruction; text and scalar may match different operands. Scalar operands include displacements and exclude address objects. Coverage and instruction budget are page-local; ranges describe the complete selected scope. Cursors bind target, profile, query, scope, document and Program modification generation. An unchanged retry cannot repair a cursor mismatch.",
+      ];
     case "search_bytes":
       return [
         ...common,
@@ -209,7 +214,8 @@ export const CAPABILITIES: readonly CapabilityDescriptor[] = Object.freeze(
         ? {}
         : {
             cachePolicy:
-              operation === "search_bytes"
+              operation === "search_bytes" ||
+              operation === "search_instructions"
                 ? ("live" as const)
                 : ("snapshot" as const),
           }),

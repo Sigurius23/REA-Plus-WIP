@@ -1,0 +1,52 @@
+{
+  "architecture": "arm64",
+  "target_sha256": "766ace0c3e78a262c47c88ebadeb82994b7932429cf1e94530203539820d762b",
+  "instructions": [
+    {
+      "address": "0x410",
+      "bytes": "804682d2",
+      "llvm_text": "mov\tx0, #0x1234             ; =4660"
+    },
+    {
+      "address": "0x414",
+      "bytes": "e0ffbff2",
+      "llvm_text": "movk\tx0, #0xffff, lsl #16"
+    },
+    {
+      "address": "0x418",
+      "bytes": "00480091",
+      "llvm_text": "add\tx0, x0, #0x12"
+    },
+    {
+      "address": "0x41c",
+      "bytes": "012040b9",
+      "llvm_text": "ldr\tw1, [x0, #0x20]"
+    },
+    {
+      "address": "0x420",
+      "bytes": "42d03bd5",
+      "llvm_text": "mrs\tx2, TPIDR_EL0"
+    },
+    {
+      "address": "0x424",
+      "bytes": "02000094",
+      "llvm_text": "bl\t0x42c <_rea_search_callee>"
+    },
+    {
+      "address": "0x428",
+      "bytes": "c0035fd6",
+      "llvm_text": "ret"
+    },
+    {
+      "address": "0x42c",
+      "bytes": "0000004a",
+      "llvm_text": "eor\tw0, w0, w0"
+    },
+    {
+      "address": "0x430",
+      "bytes": "c0035fd6",
+      "llvm_text": "ret"
+    }
+  ],
+  "target_executed": false
+}

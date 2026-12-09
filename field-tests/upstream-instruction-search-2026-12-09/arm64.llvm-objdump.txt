@@ -1,0 +1,17 @@
+
+/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/rea-local/.cache/instruction-search-fixtures-2026-12-09/arm64.dylib:	file format mach-o arm64
+
+Disassembly of section __TEXT,__text:
+
+0000000000000398 <_rea_search_entry>:
+     398: d2824680     	mov	x0, #0x1234             ; =4660
+     39c: f2bfffe0     	movk	x0, #0xffff, lsl #16
+     3a0: 91004800     	add	x0, x0, #0x12
+     3a4: b9402001     	ldr	w1, [x0, #0x20]
+     3a8: d53bd042     	mrs	x2, TPIDR_EL0
+     3ac: 94000002     	bl	0x3b4 <_rea_search_callee>
+     3b0: d65f03c0     	ret
+
+00000000000003b4 <_rea_search_callee>:
+     3b4: 4a000000     	eor	w0, w0, w0
+     3b8: d65f03c0     	ret

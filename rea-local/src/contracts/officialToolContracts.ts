@@ -180,6 +180,11 @@ export const OFFICIAL_TOOL_CONTRACTS = [
     functionInstructionInputSchema,
   ),
   official(
+    NATIVE_MEMORY_TOOL_DEFINITIONS.search_instructions.name,
+    NATIVE_MEMORY_TOOL_DEFINITIONS.search_instructions.description,
+    NATIVE_MEMORY_TOOL_DEFINITIONS.search_instructions.inputSchema,
+  ),
+  official(
     NATIVE_MEMORY_TOOL_DEFINITIONS.search_bytes.name,
     NATIVE_MEMORY_TOOL_DEFINITIONS.search_bytes.description,
     NATIVE_MEMORY_TOOL_DEFINITIONS.search_bytes.inputSchema,

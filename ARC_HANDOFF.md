@@ -16,7 +16,7 @@ Repository root:
 ```
 
 Read `rea-local/AGENTS.md`,
-`rea-local/.agents/skills/reverse-engineer-anything/SKILL.md` (current version 44),
+`rea-local/.agents/skills/reverse-engineer-anything/SKILL.md` (current version 45),
 `OPEN_TASKS.md`, and `field-tests/arc-analysis-dossier-2026-11-08.md`.
 The REA skill explicitly requests independent delegation in step 6; use
 distinct scopes when workers are available. The devicetree workers completed
@@ -27,6 +27,39 @@ Do not depend on worker chat memory.
 URLs, use accounts/profiles, submit requests to its services, or collect live
 UI/runtime behavior.** Owned source fixtures were compiled/analyzed and, where explicitly stated,
 replayed inside the bounded emulator; they were never launched as host programs. The earlier HeyClicky UI permission does not authorize Arc execution.
+
+## Latest instruction-search checkpoint (2026-12-09)
+
+Read `rea-local/docs/instruction-search.md` and
+`field-tests/upstream-instruction-search-2026-12-09.md`.
+`search_instructions` / CLI `search-instructions` ports the refreshed9d27f774
+Listing query with explicit work/page budgets, exact scalar strings, separate
+text/scalar operand provenance and Program-generation-bound live cursors. It
+searches existing instruction starts; it does not execute or decode unlisted bytes.
+
+Frozen final runtime:
+`rea-local/.cache/upstream-instruction-search-runtime-2026-12-09-attempt03`
+(2035 files). Independent receipt SHA256:
+`0b1470546d2e49caef27facadbe458e05b10406290b6e9d3aaffb9c654c49d3c`.
+88 real MCP calls, eight whole CLI/MCP Evidence pairs, six focused
+boundary tests and package verification (218 tools/six prompts) pass. Earlier
+failed Java/verifier attempts are retained separately. Item87 records work-count
+and continuation ownership fixes, not a previously shipped local regression.
+
+All2518 Arc reducer instruction starts/bytes match LLVM across ten pages; its
+whole raw/normalized results remain equal to the prior baseline. The bridge and
+instruction-search profile revision change identity legitimately. Cold ID:
+`ev_d33ab50fa4759608d2afa6da8276bcf9b9128f5c04e00df3478fc04bb837572b`.
+Warm source-bound reducer ID:
+`ev_e26441eda7788364349446c3076b77c293e7b2d9fd93431ebf3a4a08495ea3f1`.
+Six warm calls confirm whole raw/normalized equality and refuse the cold profile's
+cursor. Use this warm-restored record as the next source-bound baseline; do not compare whole IDs with the older ev_bcfa record as if the
+profile remained unchanged. A new108,444,376-byte packed Program has a verified
+workspace backup recorded in `arc-checkpoint-backup.json`; never commit it.
+
+Continue selective integration with Mach-O function-start overlap, then remaining
+native diagnostics/delivery contracts. Arc durable persistence and broader
+features remain unfinished. No app, helper, UI, profile or service was launched.
 
 ## Latest kernel build-config checkpoint (2026-12-09)
 

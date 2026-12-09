@@ -1,0 +1,422 @@
+[
+  {
+    "name": "open_binary",
+    "arguments": {
+      "path": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/field-tests/upstream-instruction-search-2026-12-09/real-final03/arm64/fixture.dylib",
+      "provider_id": "ghidra"
+    },
+    "label": "open",
+    "is_error": false
+  },
+  {
+    "name": "read_function_instructions",
+    "arguments": {
+      "procedure": "0x410"
+    },
+    "label": "body-before",
+    "is_error": false
+  },
+  {
+    "name": "search_instructions",
+    "arguments": {
+      "start": "0x410",
+      "end": "0x430",
+      "mnemonic": ".",
+      "mode": "regex"
+    },
+    "label": "all",
+    "is_error": false
+  },
+  {
+    "name": "search_instructions",
+    "arguments": {
+      "start": "0x410",
+      "end": "0x430",
+      "mnemonic": ".",
+      "mode": "regex",
+      "limit": 1001
+    },
+    "label": "raised-match-limit",
+    "is_error": false
+  },
+  {
+    "name": "search_instructions",
+    "arguments": {
+      "start": "0x410",
+      "end": "0x430",
+      "mnemonic": "mrs"
+    },
+    "label": "mnemonic",
+    "is_error": false
+  },
+  {
+    "name": "search_instructions",
+    "arguments": {
+      "start": "0x410",
+      "end": "0x430",
+      "mnemonic": "MRS",
+      "case_sensitive": true
+    },
+    "label": "case-sensitive",
+    "is_error": false
+  },
+  {
+    "name": "search_instructions",
+    "arguments": {
+      "start": "0x410",
+      "end": "0x430",
+      "mnemonic": "^mrs$",
+      "mode": "regex"
+    },
+    "label": "regex",
+    "is_error": false
+  },
+  {
+    "name": "search_instructions",
+    "arguments": {
+      "start": "0x410",
+      "end": "0x430",
+      "scalar": "0x1234"
+    },
+    "label": "scalar",
+    "is_error": false
+  },
+  {
+    "name": "search_instructions",
+    "arguments": {
+      "start": "0x410",
+      "end": "0x430",
+      "operand": "x0",
+      "scalar": "0x1234"
+    },
+    "label": "text-and-scalar",
+    "is_error": false
+  },
+  {
+    "name": "search_instructions",
+    "arguments": {
+      "start": "0x410",
+      "end": "0x430",
+      "scalar": "0x1230",
+      "scalar_mask": "0xfff0"
+    },
+    "label": "masked",
+    "is_error": false
+  },
+  {
+    "name": "search_instructions",
+    "arguments": {
+      "start": "0x410",
+      "end": "0x430",
+      "scalar": "0x20"
+    },
+    "label": "displacement",
+    "is_error": false
+  },
+  {
+    "name": "search_instructions",
+    "arguments": {
+      "start": "0x410",
+      "end": "0x430",
+      "scalar": "0x42c"
+    },
+    "label": "address-is-not-scalar",
+    "is_error": false
+  },
+  {
+    "name": "search_instructions",
+    "arguments": {
+      "start": "0x410",
+      "end": "0x430",
+      "mnemonic": "ret",
+      "scalar": "0x12"
+    },
+    "label": "and-negative",
+    "is_error": false
+  },
+  {
+    "name": "search_instructions",
+    "arguments": {
+      "procedure": "0x410",
+      "mnemonic": ".",
+      "mode": "regex"
+    },
+    "label": "procedure",
+    "is_error": false
+  },
+  {
+    "name": "search_instructions",
+    "arguments": {
+      "start": "0x4000",
+      "end": "0x4000",
+      "mnemonic": ".",
+      "mode": "regex"
+    },
+    "label": "data",
+    "is_error": false
+  },
+  {
+    "name": "search_instructions",
+    "arguments": {
+      "start": "0x4010",
+      "end": "0x4010",
+      "mnemonic": ".",
+      "mode": "regex"
+    },
+    "label": "bss",
+    "is_error": false
+  },
+  {
+    "name": "search_instructions",
+    "arguments": {
+      "start": "0xffffffffffff0000",
+      "end": "0xffffffffffff0000",
+      "mnemonic": ".",
+      "mode": "regex"
+    },
+    "label": "outside",
+    "is_error": false
+  },
+  {
+    "name": "search_instructions",
+    "arguments": {
+      "mnemonic": "ret"
+    },
+    "label": "program",
+    "is_error": false
+  },
+  {
+    "name": "search_instructions",
+    "arguments": {
+      "start": "0x410",
+      "end": "0x430",
+      "mnemonic": ".",
+      "mode": "regex",
+      "limit": 2
+    },
+    "label": "page-first",
+    "is_error": false
+  },
+  {
+    "name": "search_instructions",
+    "arguments": {
+      "start": "0x410",
+      "end": "0x430",
+      "mnemonic": ".",
+      "mode": "regex",
+      "limit": 3,
+      "cursor": "84f34e08ad6acc02f8f87804338f26c79a61aa84ffbbfaa7085b36dc8cab3a2e:0x418"
+    },
+    "label": "page-1",
+    "is_error": false
+  },
+  {
+    "name": "search_instructions",
+    "arguments": {
+      "start": "0x410",
+      "end": "0x430",
+      "mnemonic": ".",
+      "mode": "regex",
+      "limit": 3,
+      "cursor": "84f34e08ad6acc02f8f87804338f26c79a61aa84ffbbfaa7085b36dc8cab3a2e:0x424"
+    },
+    "label": "page-2",
+    "is_error": false
+  },
+  {
+    "name": "search_instructions",
+    "arguments": {
+      "start": "0x410",
+      "end": "0x430",
+      "mnemonic": ".",
+      "mode": "regex",
+      "limit": 3,
+      "cursor": "84f34e08ad6acc02f8f87804338f26c79a61aa84ffbbfaa7085b36dc8cab3a2e:0x430"
+    },
+    "label": "page-3",
+    "is_error": false
+  },
+  {
+    "name": "search_instructions",
+    "arguments": {
+      "start": "0x410",
+      "end": "0x430",
+      "mnemonic": "REA_MISSING",
+      "max_instructions": 1
+    },
+    "label": "budget-first",
+    "is_error": false
+  },
+  {
+    "name": "search_instructions",
+    "arguments": {
+      "start": "0x410",
+      "end": "0x430",
+      "mnemonic": "REA_MISSING",
+      "max_instructions": 4,
+      "cursor": "34a6339ff4fd74047d6bf9a7b5c4510811cb36562c08b40ff83f4fe9916d888f:0x414"
+    },
+    "label": "budget-1",
+    "is_error": false
+  },
+  {
+    "name": "search_instructions",
+    "arguments": {
+      "start": "0x410",
+      "end": "0x430",
+      "mnemonic": "REA_MISSING",
+      "max_instructions": 4,
+      "cursor": "34a6339ff4fd74047d6bf9a7b5c4510811cb36562c08b40ff83f4fe9916d888f:0x424"
+    },
+    "label": "budget-2",
+    "is_error": false
+  },
+  {
+    "name": "search_instructions",
+    "arguments": {
+      "start": "0x410",
+      "end": "0x430",
+      "mnemonic": "ret",
+      "mode": "regex",
+      "cursor": "84f34e08ad6acc02f8f87804338f26c79a61aa84ffbbfaa7085b36dc8cab3a2e:0x418"
+    },
+    "label": "changed-query-cursor",
+    "is_error": true
+  },
+  {
+    "name": "search_instructions",
+    "arguments": {},
+    "label": "no-query",
+    "is_error": true
+  },
+  {
+    "name": "search_instructions",
+    "arguments": {
+      "scalar": "18446744073709551616"
+    },
+    "label": "large-scalar",
+    "is_error": true
+  },
+  {
+    "name": "search_instructions",
+    "arguments": {
+      "scalar": 42
+    },
+    "label": "numeric-scalar",
+    "is_error": true
+  },
+  {
+    "name": "search_instructions",
+    "arguments": {
+      "scalar_mask": "0xff"
+    },
+    "label": "mask-only",
+    "is_error": true
+  },
+  {
+    "name": "search_instructions",
+    "arguments": {
+      "mnemonic": "ret",
+      "procedure": "0x410",
+      "start": "0x410"
+    },
+    "label": "scope-conflict",
+    "is_error": true
+  },
+  {
+    "name": "search_instructions",
+    "arguments": {
+      "mnemonic": "ret",
+      "max_instructions": 0
+    },
+    "label": "zero-budget",
+    "is_error": true
+  },
+  {
+    "name": "search_instructions",
+    "arguments": {
+      "mnemonic": "[",
+      "mode": "regex"
+    },
+    "label": "bad-regex",
+    "is_error": true
+  },
+  {
+    "name": "search_instructions",
+    "arguments": {
+      "mnemonic": "ret",
+      "start": "0x430",
+      "end": "0x410"
+    },
+    "label": "reversed-range",
+    "is_error": true
+  },
+  {
+    "name": "read_function_instructions",
+    "arguments": {
+      "procedure": "0x410"
+    },
+    "label": "body-after",
+    "is_error": false
+  },
+  {
+    "name": "set_address_name",
+    "arguments": {
+      "address": "0x42c",
+      "name": "rea_search_renamed"
+    },
+    "label": "rename-callee",
+    "is_error": false
+  },
+  {
+    "name": "search_instructions",
+    "arguments": {
+      "start": "0x410",
+      "end": "0x430",
+      "mnemonic": ".",
+      "mode": "regex",
+      "cursor": "84f34e08ad6acc02f8f87804338f26c79a61aa84ffbbfaa7085b36dc8cab3a2e:0x418"
+    },
+    "label": "stale-cursor",
+    "is_error": true
+  },
+  {
+    "name": "search_instructions",
+    "arguments": {
+      "start": "0x410",
+      "end": "0x430",
+      "mnemonic": ".",
+      "mode": "regex"
+    },
+    "label": "after-rename",
+    "is_error": false
+  },
+  {
+    "name": "get_evidence_bundle",
+    "arguments": {
+      "detail": "complete"
+    },
+    "label": "get",
+    "is_error": false
+  },
+  {
+    "name": "export_evidence_bundle",
+    "arguments": {
+      "path": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/field-tests/upstream-instruction-search-2026-12-09/real-final03/arm64/final.bundle.json"
+    },
+    "label": "export",
+    "is_error": false
+  },
+  {
+    "name": "close_binary",
+    "arguments": {},
+    "label": "close",
+    "is_error": false
+  },
+  {
+    "name": "close_binary",
+    "arguments": {},
+    "label": "close-idempotent",
+    "is_error": false
+  }
+]

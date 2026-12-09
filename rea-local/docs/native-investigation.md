@@ -329,6 +329,11 @@ positional/named values fail before analysis starts; identical selections agree.
 
 ## Native instruction, call and type primitives
 
+Use `search_instructions` for mnemonic, operand-text and exact decoded-scalar
+queries over Ghidra Listing instructions. Procedure/range selection, page and
+instruction budgets, analyzed-Program cursor identity and scalar/address
+distinctions are documented in [instruction search](instruction-search.md).
+
 Ghidra supplies three exact-object operations:
 
 Ghidra accepts hexadecimal addresses with or without a `0x` prefix, in either

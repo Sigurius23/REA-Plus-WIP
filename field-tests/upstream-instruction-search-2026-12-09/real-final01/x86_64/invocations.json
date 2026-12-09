@@ -1,0 +1,446 @@
+[
+  {
+    "name": "open_binary",
+    "arguments": {
+      "path": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/field-tests/upstream-instruction-search-2026-12-09/real-final01/x86_64/fixture.dylib",
+      "provider_id": "ghidra"
+    },
+    "label": "open",
+    "is_error": false
+  },
+  {
+    "name": "read_function_instructions",
+    "arguments": {
+      "procedure": "0x420"
+    },
+    "label": "body-before",
+    "is_error": false
+  },
+  {
+    "name": "search_instructions",
+    "arguments": {
+      "start": "0x420",
+      "end": "0x443",
+      "mnemonic": ".",
+      "mode": "regex"
+    },
+    "label": "all",
+    "is_error": false
+  },
+  {
+    "name": "search_instructions",
+    "arguments": {
+      "start": "0x420",
+      "end": "0x443",
+      "mnemonic": ".",
+      "mode": "regex",
+      "limit": 1001
+    },
+    "label": "raised-match-limit",
+    "is_error": false
+  },
+  {
+    "name": "search_instructions",
+    "arguments": {
+      "start": "0x420",
+      "end": "0x443",
+      "mnemonic": "cpuid"
+    },
+    "label": "mnemonic",
+    "is_error": false
+  },
+  {
+    "name": "search_instructions",
+    "arguments": {
+      "start": "0x420",
+      "end": "0x443",
+      "mnemonic": "cpuid",
+      "case_sensitive": true
+    },
+    "label": "case-sensitive",
+    "is_error": false
+  },
+  {
+    "name": "search_instructions",
+    "arguments": {
+      "start": "0x420",
+      "end": "0x443",
+      "mnemonic": "^cpuid$",
+      "mode": "regex"
+    },
+    "label": "regex",
+    "is_error": false
+  },
+  {
+    "name": "search_instructions",
+    "arguments": {
+      "start": "0x420",
+      "end": "0x443",
+      "scalar": "0xfedcba9876543210"
+    },
+    "label": "scalar",
+    "is_error": false
+  },
+  {
+    "name": "search_instructions",
+    "arguments": {
+      "start": "0x420",
+      "end": "0x443",
+      "scalar": "-81985529216486896"
+    },
+    "label": "signed64",
+    "is_error": false
+  },
+  {
+    "name": "search_instructions",
+    "arguments": {
+      "start": "0x420",
+      "end": "0x443",
+      "scalar": "-1"
+    },
+    "label": "signed-ones",
+    "is_error": false
+  },
+  {
+    "name": "search_instructions",
+    "arguments": {
+      "start": "0x420",
+      "end": "0x443",
+      "scalar": "0xffffffff"
+    },
+    "label": "unsigned-ones",
+    "is_error": false
+  },
+  {
+    "name": "search_instructions",
+    "arguments": {
+      "start": "0x420",
+      "end": "0x443",
+      "operand": "rax",
+      "scalar": "0xfedcba9876543210"
+    },
+    "label": "text-and-scalar",
+    "is_error": false
+  },
+  {
+    "name": "search_instructions",
+    "arguments": {
+      "start": "0x420",
+      "end": "0x443",
+      "scalar": "0x1230",
+      "scalar_mask": "0xfff0"
+    },
+    "label": "masked",
+    "is_error": false
+  },
+  {
+    "name": "search_instructions",
+    "arguments": {
+      "start": "0x420",
+      "end": "0x443",
+      "scalar": "0x1234"
+    },
+    "label": "displacement",
+    "is_error": false
+  },
+  {
+    "name": "search_instructions",
+    "arguments": {
+      "start": "0x420",
+      "end": "0x443",
+      "scalar": "0x441"
+    },
+    "label": "address-is-not-scalar",
+    "is_error": false
+  },
+  {
+    "name": "search_instructions",
+    "arguments": {
+      "start": "0x420",
+      "end": "0x443",
+      "mnemonic": "ret",
+      "scalar": "0x12"
+    },
+    "label": "and-negative",
+    "is_error": false
+  },
+  {
+    "name": "search_instructions",
+    "arguments": {
+      "procedure": "0x420",
+      "mnemonic": ".",
+      "mode": "regex"
+    },
+    "label": "procedure",
+    "is_error": false
+  },
+  {
+    "name": "search_instructions",
+    "arguments": {
+      "start": "0x1000",
+      "end": "0x1000",
+      "mnemonic": ".",
+      "mode": "regex"
+    },
+    "label": "data",
+    "is_error": false
+  },
+  {
+    "name": "search_instructions",
+    "arguments": {
+      "start": "0x1010",
+      "end": "0x1010",
+      "mnemonic": ".",
+      "mode": "regex"
+    },
+    "label": "bss",
+    "is_error": false
+  },
+  {
+    "name": "search_instructions",
+    "arguments": {
+      "start": "0xffffffffffff0000",
+      "end": "0xffffffffffff0000",
+      "mnemonic": ".",
+      "mode": "regex"
+    },
+    "label": "outside",
+    "is_error": false
+  },
+  {
+    "name": "search_instructions",
+    "arguments": {
+      "start": "0x421",
+      "end": "0x421",
+      "mnemonic": ".",
+      "mode": "regex"
+    },
+    "label": "interior",
+    "is_error": false
+  },
+  {
+    "name": "search_instructions",
+    "arguments": {
+      "mnemonic": "ret"
+    },
+    "label": "program",
+    "is_error": false
+  },
+  {
+    "name": "search_instructions",
+    "arguments": {
+      "start": "0x420",
+      "end": "0x443",
+      "mnemonic": ".",
+      "mode": "regex",
+      "limit": 2
+    },
+    "label": "page-first",
+    "is_error": false
+  },
+  {
+    "name": "search_instructions",
+    "arguments": {
+      "start": "0x420",
+      "end": "0x443",
+      "mnemonic": ".",
+      "mode": "regex",
+      "limit": 3,
+      "cursor": "0ba0da7d4cb844adc4873a451fe357a125d3634b8845fb444c49afbf4f690258:0x42f"
+    },
+    "label": "page-1",
+    "is_error": false
+  },
+  {
+    "name": "search_instructions",
+    "arguments": {
+      "start": "0x420",
+      "end": "0x443",
+      "mnemonic": ".",
+      "mode": "regex",
+      "limit": 3,
+      "cursor": "0ba0da7d4cb844adc4873a451fe357a125d3634b8845fb444c49afbf4f690258:0x43b"
+    },
+    "label": "page-2",
+    "is_error": false
+  },
+  {
+    "name": "search_instructions",
+    "arguments": {
+      "start": "0x420",
+      "end": "0x443",
+      "mnemonic": ".",
+      "mode": "regex",
+      "limit": 3,
+      "cursor": "0ba0da7d4cb844adc4873a451fe357a125d3634b8845fb444c49afbf4f690258:0x443"
+    },
+    "label": "page-3",
+    "is_error": false
+  },
+  {
+    "name": "search_instructions",
+    "arguments": {
+      "start": "0x420",
+      "end": "0x443",
+      "mnemonic": "REA_MISSING",
+      "max_instructions": 1
+    },
+    "label": "budget-first",
+    "is_error": false
+  },
+  {
+    "name": "search_instructions",
+    "arguments": {
+      "start": "0x420",
+      "end": "0x443",
+      "mnemonic": "REA_MISSING",
+      "max_instructions": 4,
+      "cursor": "7b1a82da7372dbae79b1e3fd74423320c8c85a4097ffb1d43a4968fa493fe5ae:0x42a"
+    },
+    "label": "budget-1",
+    "is_error": false
+  },
+  {
+    "name": "search_instructions",
+    "arguments": {
+      "start": "0x420",
+      "end": "0x443",
+      "mnemonic": "REA_MISSING",
+      "max_instructions": 4,
+      "cursor": "7b1a82da7372dbae79b1e3fd74423320c8c85a4097ffb1d43a4968fa493fe5ae:0x43b"
+    },
+    "label": "budget-2",
+    "is_error": false
+  },
+  {
+    "name": "search_instructions",
+    "arguments": {
+      "start": "0x420",
+      "end": "0x443",
+      "mnemonic": "ret",
+      "mode": "regex",
+      "cursor": "0ba0da7d4cb844adc4873a451fe357a125d3634b8845fb444c49afbf4f690258:0x42f"
+    },
+    "label": "changed-query-cursor",
+    "is_error": true
+  },
+  {
+    "name": "search_instructions",
+    "arguments": {},
+    "label": "no-query",
+    "is_error": true
+  },
+  {
+    "name": "search_instructions",
+    "arguments": {
+      "scalar": "18446744073709551616"
+    },
+    "label": "large-scalar",
+    "is_error": true
+  },
+  {
+    "name": "search_instructions",
+    "arguments": {
+      "scalar": 42
+    },
+    "label": "numeric-scalar",
+    "is_error": true
+  },
+  {
+    "name": "search_instructions",
+    "arguments": {
+      "scalar_mask": "0xff"
+    },
+    "label": "mask-only",
+    "is_error": true
+  },
+  {
+    "name": "search_instructions",
+    "arguments": {
+      "mnemonic": "ret",
+      "procedure": "0x420",
+      "start": "0x420"
+    },
+    "label": "scope-conflict",
+    "is_error": true
+  },
+  {
+    "name": "search_instructions",
+    "arguments": {
+      "mnemonic": "ret",
+      "max_instructions": 0
+    },
+    "label": "zero-budget",
+    "is_error": true
+  },
+  {
+    "name": "search_instructions",
+    "arguments": {
+      "mnemonic": "[",
+      "mode": "regex"
+    },
+    "label": "bad-regex",
+    "is_error": true
+  },
+  {
+    "name": "search_instructions",
+    "arguments": {
+      "mnemonic": "ret",
+      "start": "0x443",
+      "end": "0x420"
+    },
+    "label": "reversed-range",
+    "is_error": true
+  },
+  {
+    "name": "read_function_instructions",
+    "arguments": {
+      "procedure": "0x420"
+    },
+    "label": "body-after",
+    "is_error": false
+  },
+  {
+    "name": "set_address_name",
+    "arguments": {
+      "address": "0x441",
+      "name": "rea_search_renamed"
+    },
+    "label": "rename-callee",
+    "is_error": false
+  },
+  {
+    "name": "search_instructions",
+    "arguments": {
+      "start": "0x420",
+      "end": "0x443",
+      "mnemonic": ".",
+      "mode": "regex",
+      "cursor": "0ba0da7d4cb844adc4873a451fe357a125d3634b8845fb444c49afbf4f690258:0x42f"
+    },
+    "label": "stale-cursor",
+    "is_error": true
+  },
+  {
+    "name": "search_instructions",
+    "arguments": {
+      "start": "0x420",
+      "end": "0x443",
+      "mnemonic": ".",
+      "mode": "regex"
+    },
+    "label": "after-rename",
+    "is_error": false
+  },
+  {
+    "name": "get_evidence_bundle",
+    "arguments": {
+      "detail": "complete",
+      "filters": {
+        "operation": "search_instructions"
+      }
+    },
+    "label": "get",
+    "is_error": true
+  }
+]

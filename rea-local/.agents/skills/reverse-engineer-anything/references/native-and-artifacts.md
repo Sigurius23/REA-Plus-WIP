@@ -428,6 +428,18 @@ only over retained observations. Read source caveats before interpretation.
 Missing profiles have null rows and unavailable coverage, not an empty proof.
 `rea native-observation` provides the same reads and portable summary bundles.
 
+Use `search_instructions` to find Ghidra Listing instructions by mnemonic,
+operand text or an exact scalar string. All criteria match one instruction;
+text and scalar may match different operands. Preserve matched operand indices,
+bytes, signed/unsigned scalar readings, selected ranges and page-local examined
+count. Select a procedure body OR inclusive address bounds. `limit` pages
+matches; `max_instructions` bounds examined instructions. Continue until complete
+using the same query/profile/document and unchanged Program generation; budgets
+may change. Skipped blocks and unlisted bytes remain unknown. Scalars include
+memory displacements, exclude address-valued targets and do not reconstruct
+split or runtime values. CLI `search-instructions` shares these semantics.
+See `docs/instruction-search.md`; no target runs.
+
 Use `search_bytes` for known encoded bytes in Ghidra's initialized analyzed
 memory, including loader fixups. This differs from original-file
 `scan_byte_patterns` and provider-defined string search. Whole-byte ?? wildcards
