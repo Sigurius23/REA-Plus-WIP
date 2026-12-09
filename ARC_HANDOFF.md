@@ -28,6 +28,29 @@ URLs, use accounts/profiles, submit requests to its services, or collect live
 UI/runtime behavior.** Owned source fixtures were compiled/analyzed and, where explicitly stated,
 replayed inside the bounded emulator; they were never launched as host programs. The earlier HeyClicky UI permission does not authorize Arc execution.
 
+## Latest upstream source refresh (2026-12-09)
+
+The user separately asked whether upstream added more. Read
+`field-tests/upstream-rea-refresh-2026-12-09.md` and its inventory/receipts.
+Live Git main was `9d27f774837753b84c83e0dbbdf9e5bd595552b7` (December9),
+package7.0.0. The earlier saved source is actually November18 `f7849cad`,
+although its checkout folder says November24. Static counts match the sealed
+baseline260 and real local216 catalogs; refreshed upstream has285 names.
+25 endpoint names and46 format IDs are added. Names are not capability claims.
+
+Read-only review cache:
+`rea-local/.cache/upstream-review-2026-12-09` (Git objects, no source checkout).
+Use `git show 9d27f774:<path>` or populate a separate owned source snapshot;
+never rewrite the frozen old source or sealed studies. No upstream module,
+provider or target was run and no production code was changed by this audit.
+
+Resume the still-authorized kernel build-config block, reviewing the latest
+FileHandle/ByteSource and ownership/provenance fixes before implementation.
+Item62 now records the refresh review. For Arc, early overlap candidates are
+instruction search, Mach-O function starts, bounded reads and delivery/type
+metadata improvements. Existing investigation and execution restrictions stand.
+The broader integration and Arc recovery remain unfinished.
+
 ## Latest kernel-module checkpoint (2026-12-09)
 
 Read `rea-local/docs/kernel-modules.md` and

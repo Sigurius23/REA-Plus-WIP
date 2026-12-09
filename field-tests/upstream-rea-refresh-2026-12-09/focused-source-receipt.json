@@ -1,0 +1,424 @@
+{
+  "upstream_head": "9d27f774837753b84c83e0dbbdf9e5bd595552b7",
+  "sources": [
+    {
+      "path": "LICENSE",
+      "bytes": 1064,
+      "sha256": "798f9e4d18e49b30bf2f12696c8ced73dc4e1413da375a333d01281543a1ea8b",
+      "url": "https://github.com/morluto/rea/blob/9d27f774837753b84c83e0dbbdf9e5bd595552b7/LICENSE"
+    },
+    {
+      "path": "docs/providers/raw-binary.md",
+      "bytes": 20076,
+      "sha256": "e998d78284619a861f2dc5d2322ddf1eb4047a85ee56cfda492cb7f04c24f909",
+      "url": "https://github.com/morluto/rea/blob/9d27f774837753b84c83e0dbbdf9e5bd595552b7/docs/providers/raw-binary.md",
+      "selected_lines": [
+        {
+          "line": 8,
+          "text": "inferred from a `.bin` suffix or from unrecognized bytes. ARM M-profile images"
+        },
+        {
+          "line": 9,
+          "text": "can also name their profile and take their entry from the vector table; see"
+        },
+        {
+          "line": 10,
+          "text": "[ARM M-profile images](#arm-m-profile-images)."
+        },
+        {
+          "line": 34,
+          "text": "starts at the entry in ARM (A32) state, so Thumb-only images, including Cortex-M"
+        },
+        {
+          "line": 37,
+          "text": "`architecture` is one of `x86`, `x86_64`, `arm`, `arm64`, `6502`, `m68k`, or `8051`. `entry_point` is a"
+        },
+        {
+          "line": 41,
+          "text": "aligned; x86, 6502 and 8051 entries may be byte-aligned."
+        },
+        {
+          "line": 42,
+          "text": "For 6502 and 8051, the entry and complete mapped file must fit within `0x0000..0xffff`;"
+        },
+        {
+          "line": 52,
+          "text": "m68k and 8051 are big-endian and the others are little-endian."
+        },
+        {
+          "line": 62,
+          "text": "| 8051         | `8051:BE:16:default`  | `default`        |"
+        },
+        {
+          "line": 69,
+          "text": "caller-supplied` are committed in the analysis profile. A different entry"
+        },
+        {
+          "line": 70,
+          "text": "or architecture is a different profile; snapshots from header-detected targets"
+        },
+        {
+          "line": 92,
+          "text": "## ARM M-profile images"
+        },
+        {
+          "line": 94,
+          "text": "Cortex-M flash images start with a vector table and run only Thumb code. A dump"
+        },
+        {
+          "line": 96,
+          "text": "records neither the address it was read from nor the M profile of the core."
+        },
+        {
+          "line": 117,
+          "text": "`architecture_variant` names the M profile and selects the Ghidra decoder:"
+        },
+        {
+          "line": 119,
+          "text": "| architecture_variant | Profile            | language_id        | compiler_spec_id |"
+        },
+        {
+          "line": 121,
+          "text": "| `armv6-m`            | ARMv6-M            | `ARM:LE:32:Cortex` | `default`        |"
+        },
+        {
+          "line": 122,
+          "text": "| `armv7-m`            | ARMv7-M            | `ARM:LE:32:Cortex` | `default`        |"
+        },
+        {
+          "line": 123,
+          "text": "| `armv7e-m`           | ARMv7E-M           | `ARM:LE:32:Cortex` | `default`        |"
+        },
+        {
+          "line": 128,
+          "text": "`ARM:LE:32:Cortex` is Ghidra's ARMv7 decoder with Thumb as the default state. It"
+        },
+        {
+          "line": 134,
+          "text": "Neither decoder refuses instructions that a smaller profile lacks: `armv6-m`"
+        },
+        {
+          "line": 146,
+          "text": "  set for Thumb state. The vector value is observed, and the entry is derived by"
+        },
+        {
+          "line": 159,
+          "text": "- An explicit `entry_point` must be even. An odd value is a Thumb interworking"
+        },
+        {
+          "line": 165,
+          "text": "  blame, that input in `details.field`, such as `entry_point` for an odd Thumb"
+        },
+        {
+          "line": 168,
+          "text": "Before auto-analysis, REA's preparation script requires Ghidra's Thumb context"
+        },
+        {
+          "line": 171,
+          "text": "processor-defined labels. `ARMCortex.pspec` names the vector table at"
+        },
+        {
+          "line": 176,
+          "text": "`npm run verify:ghidra:cortex-m` checks this lane against real Ghidra 12.2"
+        },
+        {
+          "line": 184,
+          "text": "analysis profile, snapshot target, session reuse and `raw-binary` load image are"
+        },
+        {
+          "line": 190,
+          "text": "- commits `raw_load` (`version: 1`) to its analysis profile and snapshot target:"
+        },
+        {
+          "line": 228,
+          "text": "analysis profile inputs, snapshot target and `raw-binary` load image are"
+        },
+        {
+          "line": 231,
+          "text": "analysis profile commits to the REA release and its packaged bridge scripts, so"
+        },
+        {
+          "line": 234,
+          "text": "snapshot of a load that uses these inputs also has a different analysis profile,"
+        },
+        {
+          "line": 250,
+          "text": "This lane does not interpret iNES headers, cartridge mappers, bank switching,"
+        },
+        {
+          "line": 252,
+          "text": "processor semantics and are not admitted as those variants. REA does not infer"
+        },
+        {
+          "line": 284,
+          "text": "This lane does not interpret Amiga hunks, Atari ST, or other container headers,"
+        }
+      ]
+    },
+    {
+      "path": "docs/providers/ghidra-riscv.md",
+      "bytes": 47602,
+      "sha256": "d920c5721b48616b602d12e13241dbeef840c26b409cb3d3bfa670717c32b019",
+      "url": "https://github.com/morluto/rea/blob/9d27f774837753b84c83e0dbbdf9e5bd595552b7/docs/providers/ghidra-riscv.md",
+      "selected_lines": [
+        {
+          "line": 3,
+          "text": "This lane extends native ELF analysis for `EM_RISCV` targets. It does not"
+        },
+        {
+          "line": 13,
+          "text": "declares. Recognition does not mean every provider or RISC-V variant is"
+        },
+        {
+          "line": 30,
+          "text": "- ELF32 `ET_EXEC` images that declare `EF_RISCV_FLOAT_ABI_SINGLE` (ilp32f)"
+        },
+        {
+          "line": 31,
+          "text": "  use REA's [ilp32f calling-convention policy](#ilp32f). They must declare an"
+        },
+        {
+          "line": 39,
+          "text": "guessing a compatible profile:"
+        },
+        {
+          "line": 46,
+          "text": "| Little-endian ELF32 `ET_EXEC`, single-float ABI, F and decoded extensions             | admitted, `RISCV:LE:32:default` + `gcc` with the `__rea_ilp32f` prototype, lane `elf32-exec-le-single-float-generic-v1`         |"
+        },
+        {
+          "line": 51,
+          "text": "| ELF32 single-float image whose signatures `__rea_ilp32f` cannot express               | refused after analysis; the reason names the signatures ([ilp32f](#ilp32f))                                                     |"
+        },
+        {
+          "line": 57,
+          "text": "| `EF_RISCV_RVE`                                                                        | refused; the embedded 16-register profile (x0\u2013x15) needs its own processor specification                                        |"
+        },
+        {
+          "line": 113,
+          "text": "`rea_riscv_abi_pick(in_fa0,in_fa1,0x3fc00000)`. An ilp32f image passes `float` values as"
+        },
+        {
+          "line": 121,
+          "text": "except for the classes in the [ilp32f limits](#ilp32f) that compilers pass"
+        },
+        {
+          "line": 140,
+          "text": "(`__rea_ilp32` or `__rea_ilp32f`) from the program's default prototype,"
+        },
+        {
+          "line": 146,
+          "text": "counts, and REA requires that report whenever the analysis profile commits"
+        },
+        {
+          "line": 149,
+          "text": "or fails to pass a 16-byte value by reference, or if `__rea_ilp32f` encounters a"
+        },
+        {
+          "line": 153,
+          "text": "Double-float profiles keep their exact parameters, so their digests, sessions,"
+        },
+        {
+          "line": 154,
+          "text": "and snapshots are unchanged. Soft- and single-float profiles add"
+        },
+        {
+          "line": 184,
+          "text": "### ilp32f"
+        },
+        {
+          "line": 186,
+          "text": "Policy `ilp32f-prototype-v1`, prototype `__rea_ilp32f`. ABI_FLEN and XLEN are"
+        },
+        {
+          "line": 189,
+          "text": "| Topic                                                                                  | psABI rule                                                                                       | `__rea_ilp32f`                                                                                                                                                                                                                                               |"
+        },
+        {
+          "line": 221,
+          "text": "class `__rea_ilp32f` gives a first argument or a return value of that type with"
+        },
+        {
+          "line": 239,
+          "text": "  uses these for an encoding it does not map, so the policy cannot know the"
+        },
+        {
+          "line": 265,
+          "text": "  A transparent union passes as its first member, and DWARF does not record"
+        },
+        {
+          "line": 300,
+          "text": "  Ghidra's DWARF importer does not read `DW_AT_calling_convention`, and GCC 14.2"
+        },
+        {
+          "line": 301,
+          "text": "  does not write it, so the policy cannot detect these signatures and does not"
+        },
+        {
+          "line": 309,
+          "text": "`riscv64-fp.cspec` models unchanged. This page does not verify them. They lack"
+        },
+        {
+          "line": 336,
+          "text": "ESP-IDF 5.5 builds ESP32-H4 images as `rv32imafc_zicsr_zifencei` with the ilp32f"
+        },
+        {
+          "line": 339,
+          "text": "5.5's ESP32-P4 images, `rv32imafc_zicsr_zifencei_xesppie` with the ilp32f ABI,"
+        },
+        {
+          "line": 347,
+          "text": "from the load base in a PIE, so an overlap does not depend on the base. The"
+        },
+        {
+          "line": 370,
+          "text": "to the analysis profile as `elf_load_preparation` (policy"
+        },
+        {
+          "line": 408,
+          "text": "also turns off Ghidra's headless auto-analysis, so Ghidra does not analyze a"
+        },
+        {
+          "line": 417,
+          "text": "two code sections at one address, a reservation that does not cover the code, a"
+        },
+        {
+          "line": 439,
+          "text": "`elf_class`, `byte_order`, `type`, and the raw `flags` alongside the read-only"
+        },
+        {
+          "line": 444,
+          "text": "Soft- and single-float profiles also retain `float_abi` (`soft` or `single`),"
+        },
+        {
+          "line": 446,
+          "text": "(`ilp32-prototype-v1` or `ilp32f-prototype-v1`). Those fields report"
+        },
+        {
+          "line": 489,
+          "text": "  with ESP32-H4's `-march=rv32imafc_zicsr_zifencei -mabi=ilp32f`, both typed"
+        },
+        {
+          "line": 538,
+          "text": "  [ilp32f](#ilp32f) policy puts it. The ilp32 calls cover an unaligned `double`"
+        }
+      ]
+    },
+    {
+      "path": "docs/guides/firmware/firmware-mmio.md",
+      "bytes": 8199,
+      "sha256": "ec892ee3408e72a5f3e542f42843204ef143a6e226d49136e101349693701f2b",
+      "url": "https://github.com/morluto/rea/blob/9d27f774837753b84c83e0dbbdf9e5bd595552b7/docs/guides/firmware/firmware-mmio.md",
+      "selected_lines": [
+        {
+          "line": 1,
+          "text": "# Firmware MMIO access disassembly"
+        },
+        {
+          "line": 3,
+          "text": "`inspect_firmware_mmio` (`rea inspect-firmware-mmio`) finds the"
+        },
+        {
+          "line": 22,
+          "text": "| `arm-thumb`    | 16-bit Thumb `LDR Rt, [PC, #imm8*4]` and 32-bit Thumb-2 `LDR.W Rt, [PC, #+-imm12]` at `Align(PC + 4, 4)` | 2-byte aligned `base_address` and `scan_offset`; steps 2 bytes for 16-bit instructions and 4 bytes for Thumb-2 prefixes (`>= 0xE800`).        |"
+        },
+        {
+          "line": 40,
+          "text": "rea inspect-firmware-mmio /path/to/stm32_app.bin \\"
+        },
+        {
+          "line": 41,
+          "text": "  --architecture arm-thumb \\"
+        },
+        {
+          "line": 60,
+          "text": "split immediates. `peripheral_groups` groups MMIO accesses by CMSIS-SVD"
+        },
+        {
+          "line": 61,
+          "text": "peripheral, architectural block, or 4 KiB page. `mmio_only` (default `true`)"
+        },
+        {
+          "line": 62,
+          "text": "drops RAM, flash and unclassified addresses; `counts.candidate_accesses` still"
+        },
+        {
+          "line": 72,
+          "text": "- `explicit_profile`: the address is inside a `<peripheral>` declared by"
+        },
+        {
+          "line": 80,
+          "text": "  clearing Thumb bit 0 for `arm-thumb`)."
+        },
+        {
+          "line": 83,
+          "text": "  `SAU`, `FPU`, `DWT`, `FPB`, `ITM`) for `arm-thumb`, or MIPS `KSEG1`."
+        },
+        {
+          "line": 85,
+          "text": "  as Cortex-M `0x40000000..0x5FFFFFFF`, Espressif `0x3FF00000..0x3FF7FFFF`"
+        },
+        {
+          "line": 104,
+          "text": "  with `kind: \"firmware-mmio\"` and `collection` set to `accesses`,"
+        }
+      ]
+    },
+    {
+      "path": "docs/guides/firmware/firmware-vector-tables.md",
+      "bytes": 6329,
+      "sha256": "50b34d01a14b0305b6f7b4a12cf762038a4dc0b322796b46bdbdef5b754c280d",
+      "url": "https://github.com/morluto/rea/blob/9d27f774837753b84c83e0dbbdf9e5bd595552b7/docs/guides/firmware/firmware-vector-tables.md",
+      "selected_lines": [
+        {
+          "line": 4,
+          "text": "ARM M-profile exception/IRQ vector tables (`armv6-m`, `armv7-m`, `armv7e-m`,"
+        },
+        {
+          "line": 6,
+          "text": "`open_binary` accepts for raw images), classic ARM A/R-profile instruction"
+        },
+        {
+          "line": 24,
+          "text": "- Detect Thumb bit-0 clear violations (`invalid_even_thumb_address`), non-zero"
+        },
+        {
+          "line": 35,
+          "text": "- Disassemble classic ARM A/R-profile (`arm-a-r`) 8-slot A32 exception tables"
+        },
+        {
+          "line": 54,
+          "text": "  when no profile is provided."
+        },
+        {
+          "line": 87,
+          "text": "- External IRQs matched through `svd_xml` carry `name_basis: \"explicit_profile\"`"
+        },
+        {
+          "line": 89,
+          "text": "  and list `ambiguous_profile_names`."
+        },
+        {
+          "line": 107,
+          "text": "field; CMSIS places it at bit 7 on Cortex-M3/M4/M7/M23/M33 and at bit 8 on"
+        },
+        {
+          "line": 108,
+          "text": "Cortex-M0+, so ARMv6-M alignment is reported as unknown. RISC-V causes, `mtvec`"
+        }
+      ]
+    },
+    {
+      "path": "src/contracts/firmware/firmwareToolContracts.ts",
+      "bytes": 3132,
+      "sha256": "6fae323dd0673695265f26e368274b7e9a723fbf5890c44a7f7c823300829d21",
+      "url": "https://github.com/morluto/rea/blob/9d27f774837753b84c83e0dbbdf9e5bd595552b7/src/contracts/firmware/firmwareToolContracts.ts"
+    },
+    {
+      "path": "src/contracts/native/binaryDiagnosticsToolContracts.ts",
+      "bytes": 44904,
+      "sha256": "24c7ac23e9d539a64a8a3a137b82a917d4fe1a0ec01ebe0f2577f7974ae2cac9",
+      "url": "https://github.com/morluto/rea/blob/9d27f774837753b84c83e0dbbdf9e5bd595552b7/src/contracts/native/binaryDiagnosticsToolContracts.ts"
+    }
+  ],
+  "upstream_code_executed": false
+}

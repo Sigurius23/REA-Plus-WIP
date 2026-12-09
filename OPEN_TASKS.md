@@ -2374,6 +2374,16 @@ numbered defect was reproduced, and full Arc feature recovery remains open.
           CLI integer-option coercion was fixed at its schema owner (item85).
           Qualification is in [the field report](field-tests/upstream-kernel-module-2026-12-09.md).
 
+    - [ ] Reconcile the December9 upstream refresh before claiming current-main
+          parity. Baseline `f7849cad` is from November18, despite the November24
+          checkout folder. Current reviewed main `9d27f774` (package7.0.0) adds25
+          named endpoint operations and46 format IDs; these are inventories,
+          not independent capability-gap counts. Review new delivery/error
+          contracts, bounded native byte sources, instruction search and Mach-O
+          function starts against local overlap. Continue the kernel build-config
+          block from refreshed source, preserving older sealed qualifications.
+          See [source review](field-tests/upstream-rea-refresh-2026-12-09.md).
+
     - [ ] Review remaining native diagnostics, APK signing/JNI/R8, standalone packages,
           language/data inspectors and network/browser/Electron additions against
           overlapping local tools.
