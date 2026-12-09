@@ -2368,6 +2368,12 @@ numbered defect was reproduced, and full Arc feature recovery remains open.
           widths; saved Arc reducer Evidence stays identical. See
           [qualification](field-tests/upstream-elf-unwind-2026-12-07.md).
 
+    - [x] Linux kernel-module metadata (2026-12-09): classic `.modinfo` and
+          version records, source-bound section declarations and unvalidated
+          signature framing, with caller-controlled expansion/retention budgets.
+          CLI integer-option coercion was fixed at its schema owner (item85).
+          Qualification is in [the field report](field-tests/upstream-kernel-module-2026-12-09.md).
+
     - [ ] Review remaining native diagnostics, APK signing/JNI/R8, standalone packages,
           language/data inspectors and network/browser/Electron additions against
           overlapping local tools.
@@ -3024,7 +3030,7 @@ production defect or helper-global typed domain is claimed.
     conflicted with its explicit descriptor owner. Positional chunk reads now
     leave one owner and preserve null/non-Error cancellation reasons. Real
     filesystem tests exercise native EIO, abort and sticky close cleanup;
-   50 focused tests and eight shared devicetree/PE regression tests pass. Prior
+    50 focused tests and eight shared devicetree/PE regression tests pass. Prior
     compiled before probes and after probes retain category/cause/partial facts.
     Upstream canonical-owner truncation and class-only CORE ABI assumptions were
     independently demonstrated and avoided in the new local parser; they are
@@ -3082,7 +3088,6 @@ production defect or helper-global typed domain is claimed.
     integration draft, not a previously shipped local debug-link regression.
     See [qualification](field-tests/upstream-elf-debug-link-2026-12-07.md).
 
-
 83. **Keep ELF dependency declarations source-bound and account for partial work.**
     Fixed and qualified during the new dependency integration (2026-12-07).
     Running the saved November24 upstream parser on frozen independent carriers
@@ -3111,7 +3116,6 @@ production defect or helper-global typed domain is claimed.
     All288 imports of three supplied WHOOP native libraries agree with captured
     LLVM output. Whole prior-reader and saved Arc reducer Evidence is unchanged.
     See [qualification](field-tests/upstream-elf-dependencies-2026-12-07.md).
-
 
 84. **Validate EH search order, native-width nulls and source-address ownership.**
     Fixed and qualified during the new unwind integration (2026-12-08).
@@ -3146,3 +3150,26 @@ production defect or helper-global typed domain is claimed.
     `.debug_frame`, ARM EHABI, SFrame, runtime unwinding and broad Arc feature
     completeness remain outside this slice. See
     [qualification](field-tests/upstream-elf-unwind-2026-12-07.md).
+
+85. **Keep kernel metadata retention controls usable through CLI and MCP.**
+    Fixed in the new integration (2026-12-09). The frozen prepublication CLI
+    accepted omitted defaults but rejected `--max-modinfo-value-bytes 1` before
+    reaching the shared service. `z.int()` produces `ZodNumberFormat`; installed
+    Incur0.6.1 converts CLI strings only for the unwrapped `ZodNumber` constructor.
+    Both key/value controls now use the established `z.number().int()` schema
+    form. No numeric parsing, coercion or option alias was added downstream.
+    The retained failing public transcript and final whole CLI/MCP comparisons
+    cover reduced value retention and raised300/4200-byte key/value retention.
+    This was an unpublished local draft failure, not a demonstrated defect in
+    an earlier REA+ release or in the saved upstream CLI.
+
+    File-boundary ownership assertions for the new reader and ELF unwind now
+    share one included test-support contract, retaining all eight scenarios for
+    each reader. Duplication falls from the initial2.61% refusal to2.57% under
+    the unchanged2.6% gate; no test exclusion or threshold changed. Missing old
+    disposable byte fixtures were restored from recorded hashes/hex. The Arc
+    reducer's full normalized result is unchanged, while checkpoint-source
+    identity and its dependent Evidence/profile digests correctly differ after
+    the older temporary packed Program disappeared. Its replacement has a
+    workspace-local backup; this does not close Arc persistence/features.
+    See [qualification](field-tests/upstream-kernel-module-2026-12-09.md).

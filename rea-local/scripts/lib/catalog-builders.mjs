@@ -216,6 +216,13 @@ export const providerCatalog = (sources) => {
       contracts: sources.projectScopeContracts.PROJECT_SCOPE_TOOL_CONTRACTS,
     },
     {
+      identity: sources.artifactProviders.KERNEL_MODULE_PROVIDER,
+      contracts:
+        sources.binaryDiagnosticsContracts.BINARY_DIAGNOSTICS_TOOL_CONTRACTS.filter(
+          ({ name }) => name === "inspect_kernel_module",
+        ),
+    },
+    {
       identity: sources.artifactProviders.ELF_UNWIND_RANGES_PROVIDER,
       contracts:
         sources.binaryDiagnosticsContracts.BINARY_DIAGNOSTICS_TOOL_CONTRACTS.filter(

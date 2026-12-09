@@ -1,3 +1,4 @@
+import { inspectKernelModuleInputSchema } from "../domain/native/kernelModule.js";
 import { inspectElfUnwindRangesInputSchema } from "../domain/native/elfUnwindRanges.js";
 import { inspectElfDependenciesInputSchema } from "../domain/native/elfDependencies.js";
 import { completeLocalInspection } from "./localInspection.js";
@@ -17,6 +18,7 @@ import {
   createBinaryLayoutService,
   createElfNotesService,
   createElfUnwindRangesService,
+  createKernelModuleService,
   createElfDependenciesService,
   createElfDebugLinkService,
   createPeResourcesService,
@@ -41,6 +43,58 @@ export const registerBinaryDiagnosticsCommands = (
   logger: Logger,
   environment: Readonly<NodeJS.ProcessEnv>,
 ): void => {
+  const moduleShape = inspectKernelModuleInputSchema.shape;
+  cli.command(CLI_COMMANDS.inspectKernelModule, {
+    description:
+      "Inspect serialized Linux module declarations without loading code",
+    args: z.object({ path: z.string().describe("Local ELF module") }),
+    options: z.object({
+      maxFileBytes: moduleShape.max_file_bytes,
+      maxSections: moduleShape.max_sections,
+      maxEntries: moduleShape.max_entries,
+      maxDecodedBytes: moduleShape.max_decoded_bytes,
+      maxRawBytes: moduleShape.max_raw_bytes,
+      maxModinfoKeyBytes: moduleShape.max_modinfo_key_bytes,
+      maxModinfoValueBytes: moduleShape.max_modinfo_value_bytes,
+      evidenceOutput: z
+        .string()
+        .min(1)
+        .optional()
+        .describe("New portable complete Evidence bundle"),
+    }),
+    run: ({ args, options }) =>
+      logCliCommand(logger, CLI_COMMANDS.inspectKernelModule, () =>
+        runCliRetainedAnalysis(
+          async (signal) => {
+            const service = createKernelModuleService();
+            const result = await service.inspect(
+              {
+                path: resolve(args.path),
+                max_file_bytes: options.maxFileBytes,
+                max_sections: options.maxSections,
+                max_entries: options.maxEntries,
+                max_decoded_bytes: options.maxDecodedBytes,
+                max_raw_bytes: options.maxRawBytes,
+                max_modinfo_key_bytes: options.maxModinfoKeyBytes,
+                max_modinfo_value_bytes: options.maxModinfoValueBytes,
+              },
+              { signal },
+            );
+            return completeLocalInspection(service, result, {
+              provider: "kernel-module-reader",
+              operation: "inspect_kernel_module",
+              path: args.path,
+              cleanupMessage: "Kernel module file cleanup remains incomplete.",
+            });
+          },
+          {
+            operation: "inspect_kernel_module",
+            detail: "complete",
+            evidenceOutput: options.evidenceOutput,
+          },
+        ),
+      ),
+  });
   const unwindShape = inspectElfUnwindRangesInputSchema.shape;
   cli.command(CLI_COMMANDS.inspectElfUnwindRanges, {
     description:

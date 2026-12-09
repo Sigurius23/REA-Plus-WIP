@@ -1,4 +1,8 @@
 import {
+  inspectKernelModuleInputSchema,
+  kernelModuleSchema,
+} from "../../domain/native/kernelModule.js";
+import {
   inspectElfUnwindRangesInputSchema,
   elfUnwindRangesSchema,
 } from "../../domain/native/elfUnwindRanges.js";
@@ -68,6 +72,21 @@ export const inspectDevicetreeRequestSchema =
 
 /** Offline binary diagnostics are independent of macOS process/UI providers. */
 export const BINARY_DIAGNOSTICS_TOOL_CONTRACTS = [
+  {
+    name: "inspect_kernel_module",
+    ...toolContractMetadata("inspect_kernel_module"),
+    kind: "native-provider",
+    description:
+      "Inspect classic Linux module metadata in an explicit stable local ELF32/ELF64 ET_REL without an engine, target execution or kernel loading. Preserves file-order duplicate .modinfo keys, classic 64-byte __versions CRC/name records, relevant section declarations with exact source ranges/hashes/flags, opaque this_module/export/init/exit facts, and appended signature framing/hash. File-order section selection is an inventory rule, not a Linux loader emulation. Duplicates, missing names, malformed/compressed/unbacked sections, omitted key/value text and extended version declarations retain partial coverage. Latin1 is a byte-preserving projection; original text encoding is unknown. A named section or ET_REL type does not establish a genuine/loadable module. Signature framing does not validate DER, cryptography or trust. gzip/xz/zstd magic yields unsupported container observations without decompression. Non-ET_REL ELF is not applicable. Caller budgets separately bound source bytes, section records, entries, expanded representation and retained key/value/raw bytes. Post-read failures retain source-only partial Evidence, not an empty inventory. No active binary, network or external tools required.",
+    inputSchema: inspectKernelModuleInputSchema,
+    outputSchema: evidenceResultOf(kernelModuleSchema),
+    examples: [
+      {
+        title: "Inspect module declarations without loading it",
+        input: { path: "/artifacts/driver.ko" },
+      },
+    ],
+  },
   {
     name: "inspect_elf_unwind_ranges",
     ...toolContractMetadata("inspect_elf_unwind_ranges"),

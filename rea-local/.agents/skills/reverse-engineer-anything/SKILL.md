@@ -71,6 +71,14 @@ explicit path or endpoint and do not need it.
   the recorded qualified profile; System V headers use an explicit Linux-layout
   assumption. Unknown ABI, compression and overlapping reinterpretations remain
   unqualified. Source/entry/decoded budgets are caller-selected.
+- Linux module metadata: `inspect_kernel_module` reads an explicit ELF ET_REL
+  under the classic module profile without loading it. Preserve duplicate
+  `.modinfo` entries, CRC/name bytes, section declarations and signature framing.
+  ET_REL and named sections do not prove a genuine/loadable module; framed
+  signature bytes do not establish DER validity or trust. Extended versions,
+  relocations, export layouts and compressed containers remain unqualified.
+  Inspect coverage and omission controls; source-read-only failure Evidence
+  does not establish an inventory. See `docs/kernel-modules.md`.
 - ELF load-time dependency declarations: `inspect_elf_dependencies` reads an
   explicit local ET_EXEC/ET_DYN without a loader or host lookup. Preserve ordered
   duplicate names, search-path tokens, full-width flags, GNU versions and unknowns.

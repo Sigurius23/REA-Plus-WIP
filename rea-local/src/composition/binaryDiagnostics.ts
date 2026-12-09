@@ -1,3 +1,5 @@
+import { KernelModuleService } from "../application/binaryDiagnostics/KernelModuleService.js";
+import { KernelModuleProvider } from "../native/elf/KernelModuleProvider.js";
 import { ElfUnwindRangesService } from "../application/binaryDiagnostics/ElfUnwindRangesService.js";
 import { ElfUnwindRangesProvider } from "../native/elf/ElfUnwindRangesProvider.js";
 import { ElfDependenciesService } from "../application/binaryDiagnostics/ElfDependenciesService.js";
@@ -95,3 +97,9 @@ export const createElfUnwindRangesService = (
   resources = new ArtifactResourceScope(),
 ): ElfUnwindRangesService =>
   new ElfUnwindRangesService(new ElfUnwindRangesProvider(resources));
+
+/** Classic module declarations without kernel loading or trust validation. */
+export const createKernelModuleService = (
+  resources = new ArtifactResourceScope(),
+): KernelModuleService =>
+  new KernelModuleService(new KernelModuleProvider(resources));

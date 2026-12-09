@@ -1,4 +1,4 @@
-# Arc / REA+ handoff — updated 2026-12-08
+# Arc / REA+ handoff — updated 2026-12-09
 
 ## Start here
 
@@ -27,6 +27,51 @@ Do not depend on worker chat memory.
 URLs, use accounts/profiles, submit requests to its services, or collect live
 UI/runtime behavior.** Owned source fixtures were compiled/analyzed and, where explicitly stated,
 replayed inside the bounded emulator; they were never launched as host programs. The earlier HeyClicky UI permission does not authorize Arc execution.
+
+## Latest kernel-module checkpoint (2026-12-09)
+
+Read `rea-local/docs/kernel-modules.md` and
+`field-tests/upstream-kernel-module-2026-12-09.md`.
+`inspect_kernel_module` / CLI `inspect-kernel-module` adds the
+`linux-classic-module-metadata` profile: ordered `.modinfo`, classic CRC/name
+records, exact section declarations/hashes and unvalidated signature framing.
+ELF32/64 and both byte orders are qualified with four Clang declaration objects
+and authored carriers. These are not kernel-built/loadable module controls.
+Extended versions, compressed containers, relocations, export layouts,
+cryptographic trust and kernel loadability remain unqualified.
+
+Frozen final runtime:
+`rea-local/.cache/upstream-kernel-module-runtime-2026-12-09-attempt04`
+(2026 files). The main independent receipt SHA256 is
+`c270b2168866efc71bfe52d994b72ac63da246db01f1093d86ea407bae2dcb18`.
+61 real MCP calls /54 CLI calls and42 file-boundary/completion tests pass.
+The installed package gate passes216 tools/six prompts; typecheck, lint,
+format/docs/architecture/discovery, unused-code and duplication gates pass.
+The final independent verifier checks791 span uses,110 declarations,67 modinfo
+rows and22 version rows; all46 retained records survive whole get/export.
+Item85 records the actual prepublication CLI integer-schema failure and its
+owning fix. Earlier runtime/capture attempts remain separately named.
+
+The original temporary Arc packed Program was absent. Fresh static analysis
+recovered the same whole reducer result (2518 instructions /10072 bytes);
+final Evidence is
+`ev_bcfa3e366648082260ed2ab30da7249c57dcbbe533fb703fde67914c3c471321`.
+`arc-comparison.json` shows exactly four changed leaf fields: checkpoint source
+filename/hash, profile digest and Evidence ID. All other Evidence fields match
+December8. Do not claim whole Evidence equality across this provenance change.
+The original executable identity and bridge/profile configuration still match.
+
+The replacement checkpoint is backed up under
+`rea-local/.cache/arc-checkpoint-backups-2026-12-09/` with recorded metadata/hash
+in `arc-checkpoint-backup.json`. If the configured temporary cache disappears,
+restore only that owned snapshot's exact bytes/metadata before reusing its
+identity. Do not fabricate the absent older checkpoint or overwrite unrelated
+state. These ignored binaries remain local; they are not in Git.
+
+Continue item62: kernel build-config inspection, remaining native diagnostics
+(hardening, exports/initializers, DWARF, PE tables and other audited overlap),
+then the remaining audited groups, then saved offline Arc persistence/features.
+The scope calculator is complete. Workers remain unavailable; work sequentially.
 
 ## Latest ELF unwind checkpoint (2026-12-08)
 

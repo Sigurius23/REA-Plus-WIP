@@ -222,3 +222,10 @@ export const RECONSTRUCTION_PROVIDER = {
   name: "REA+ reconstruction verifier",
   version: "1",
 } as const;
+
+/** Portable declaration reader; never loads a kernel module. */
+export const KERNEL_MODULE_PROVIDER = {
+  id: "kernel-module-reader",
+  name: "REA+ kernel module reader",
+  version: "1",
+} as const;
