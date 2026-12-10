@@ -58,6 +58,7 @@ export const CLI_COMMANDS = Object.freeze({
   decodeInterfaceBuilder: "decode-interface-builder",
   inspectKeyedArchive: "inspect-keyed-archive",
   traceDylibResolution: "trace-dylib-resolution",
+  defineNativeDataTypes: "define-native-data-types",
   inspectNativeDataType: "inspect-native-data-type",
   inspectNativeLoadImage: "inspect-native-load-image",
   readBytes: "read-bytes",

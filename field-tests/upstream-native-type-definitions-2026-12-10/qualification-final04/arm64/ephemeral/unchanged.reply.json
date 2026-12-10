@@ -1,0 +1,244 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"evidence_id\":\"ev_8bd724470e04d114a2b5ec81bf0c6d200e258097e16b99f2ae98a085353e96e1\",\"subject\":{\"name\":\"fixture.dylib\",\"digest\":{\"sha256\":\"1da3f9245e8139ee8e3713d3ac33d9197bdcea0899392e80ab150fe46e93e0be\"},\"format\":\"mach-o\",\"architecture\":\"arm64\",\"local_path\":\"/private/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-type-inputs-UAP9Mu/arm64/fixture.dylib\"},\"provider\":{\"id\":\"ghidra\",\"name\":\"Ghidra\",\"version\":\"12.1.4\"},\"analysis_profile\":{\"provider\":{\"id\":\"ghidra\",\"name\":\"Ghidra\",\"version\":\"12.1.4\"},\"parameters\":{\"target_kind\":\"executable\",\"target_format\":\"mach-o\",\"architecture\":\"arm64\",\"available_architectures\":[\"arm64\"],\"import_mode\":\"ephemeral-source-immutable\",\"annotation_policy\":\"atomic-function-entry-metadata-v1\",\"load_image_observations\":\"source-mappings-entry-context-permissions-v3\",\"function_body_evidence\":\"complete-inclusive-ranges-v1\",\"function_references\":\"complete-body-and-entry-reference-manager-v2\",\"string_inventory_evidence\":\"defined-data-coverage-v1\",\"location_resolution\":\"explicit-address-exact-entry-symbol-first-v3\",\"instruction_flow_evidence\":\"decoded-return-pcode-v1\",\"instruction_references\":\"exact-address-incoming-v1\",\"instruction_search_evidence\":\"listing-query-page-v1\",\"instruction_call_preparation\":\"ghidra-aarch64-mov-call-preparation-v1\",\"function_boundary_observations\":\"ghidra-terminal-call-limitations-v1\",\"no_return_repair\":\"returning-imports-decoded-return-v2\",\"process_launch\":\"inspected-jvm-launch-support-v1\",\"jump_table_evidence\":\"typed-case-default-blocks-v1\",\"runtime_call_signatures\":\"swift-runtime-c-signatures-v2\",\"swift_enum_switch_recovery\":\"abi-signed-word-cfg-v10\",\"swift_dynamic_typed_snapshot\":\"swift-dynamic-typed-snapshot-v1\",\"darwin_stack_probe_call_summary\":\"trusted-darwin-arm64-chkstk-v1\",\"swift_error_register_model\":\"proved-native-synchronous-callee-x21-v3\",\"decompiler_jump_loads\":true,\"loader\":\"auto-from-header\",\"language_id\":\"auto-from-header\",\"compiler_spec_id\":\"auto-default\",\"analyzer_preset\":\"ghidra-default\",\"analysis_seeds\":{\"format\":\"rea-ghidra-seeds-v1\",\"path\":\"/private/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-type-inputs-UAP9Mu/arm64/seeds.tsv\",\"configured_path\":\"/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-type-inputs-UAP9Mu/arm64/seeds.tsv\",\"sha256\":\"4d4d8b3d5bd9278644872941dda5cd69cfdcfdba9e50405e90eb68a415c87937\",\"entries\":{\"function\":1,\"code\":0,\"label\":0}}},\"digest\":\"7834229929ff87c6a17a7b4fd91f33e81c002eb1c9ca3807e4221905ac8f5c09\"},\"predicate_type\":\"rea.analysis\",\"operation\":\"define_native_data_types\",\"parameters\":{\"declarations\":\"enum rea_mode { REA_OFF = -1, REA_IDLE = 0, REA_READY = 7 };\\ntypedef unsigned long long rea_id;\\nstruct rea_record {\\n    char kind;\\n    int count;\\n    rea_id id;\\n    char label[5];\\n    struct rea_record *next;\\n};\\nunion rea_payload { rea_id id; unsigned char bytes[8]; };\\ntypedef int (*rea_callback)(const char *name, int flags, ...);\\nstruct rea_callbacks { rea_callback call; int (*done)(int value); };\\n#pragma pack(push, 1)\\nstruct rea_wire { unsigned char tag; unsigned int count; };\\n#pragma pack(pop)\\nstruct rea_bits { unsigned int low:3; unsigned int high:5; };\\n\"},\"raw_result\":{\"types\":[{\"id\":\"/rea_caller_defined/rea_bits\",\"name\":\"rea_bits\",\"kind\":\"struct\",\"size_bytes\":4,\"status\":\"unchanged\"},{\"id\":\"/rea_caller_defined/rea_callback\",\"name\":\"rea_callback\",\"kind\":\"typedef\",\"size_bytes\":8,\"status\":\"unchanged\"},{\"id\":\"/rea_caller_defined/rea_callbacks\",\"name\":\"rea_callbacks\",\"kind\":\"struct\",\"size_bytes\":16,\"status\":\"unchanged\"},{\"id\":\"/rea_caller_defined/rea_id\",\"name\":\"rea_id\",\"kind\":\"typedef\",\"size_bytes\":8,\"status\":\"unchanged\"},{\"id\":\"/rea_caller_defined/rea_mode\",\"name\":\"rea_mode\",\"kind\":\"enum\",\"size_bytes\":4,\"status\":\"unchanged\"},{\"id\":\"/rea_caller_defined/rea_payload\",\"name\":\"rea_payload\",\"kind\":\"union\",\"size_bytes\":8,\"status\":\"unchanged\"},{\"id\":\"/rea_caller_defined/rea_record\",\"name\":\"rea_record\",\"kind\":\"struct\",\"size_bytes\":32,\"status\":\"unchanged\"},{\"id\":\"/rea_caller_defined/rea_wire\",\"name\":\"rea_wire\",\"kind\":\"struct\",\"size_bytes\":5,\"status\":\"unchanged\"}],\"dropped_qualifiers\":[{\"qualifier\":\"const\",\"line\":11,\"column\":29}],\"effects\":{\"scope\":\"session-analysis-database\",\"source_bytes_modified\":false,\"persists_after_close\":false}},\"normalized_result\":{\"types\":[{\"id\":\"/rea_caller_defined/rea_bits\",\"name\":\"rea_bits\",\"kind\":\"struct\",\"size_bytes\":4,\"status\":\"unchanged\"},{\"id\":\"/rea_caller_defined/rea_callback\",\"name\":\"rea_callback\",\"kind\":\"typedef\",\"size_bytes\":8,\"status\":\"unchanged\"},{\"id\":\"/rea_caller_defined/rea_callbacks\",\"name\":\"rea_callbacks\",\"kind\":\"struct\",\"size_bytes\":16,\"status\":\"unchanged\"},{\"id\":\"/rea_caller_defined/rea_id\",\"name\":\"rea_id\",\"kind\":\"typedef\",\"size_bytes\":8,\"status\":\"unchanged\"},{\"id\":\"/rea_caller_defined/rea_mode\",\"name\":\"rea_mode\",\"kind\":\"enum\",\"size_bytes\":4,\"status\":\"unchanged\"},{\"id\":\"/rea_caller_defined/rea_payload\",\"name\":\"rea_payload\",\"kind\":\"union\",\"size_bytes\":8,\"status\":\"unchanged\"},{\"id\":\"/rea_caller_defined/rea_record\",\"name\":\"rea_record\",\"kind\":\"struct\",\"size_bytes\":32,\"status\":\"unchanged\"},{\"id\":\"/rea_caller_defined/rea_wire\",\"name\":\"rea_wire\",\"kind\":\"struct\",\"size_bytes\":5,\"status\":\"unchanged\"}],\"dropped_qualifiers\":[{\"qualifier\":\"const\",\"line\":11,\"column\":29}],\"effects\":{\"scope\":\"session-analysis-database\",\"source_bytes_modified\":false,\"persists_after_close\":false}},\"confidence\":\"observed\",\"authority\":\"analyst-inference\",\"environment\":null,\"limitations\":[\"The default profile requires Ghidra to report default auto-analysis complete; an explicitly bounded profile can admit a stable partial Program after its configured deadline. Every observation reports the measured analysis outcome.\",\"The imported Program and temporary project are ephemeral and deleted on close. Annotation and type-definition operations edit session database metadata; original executable bytes are never written.\",\"Cancelling an active Ghidra request terminates its ephemeral database and discards session metadata edits. The selected target remains open; the next provider query imports the original artifact again.\",\"Default-space addresses use lowercase 0x-prefixed hexadecimal; other address spaces use <percent-encoded-space>:0x<hex>.\",\"Definitions are caller assumptions stored under /rea_caller_defined, not recovered source authority. The whole call rolls back on conflict, unsupported or reinterpreted C, parse failure, readback mismatch or cancellation. Pure unrepresented qualifiers are reported with source coordinates. Definitions do not apply types to data or change function signatures.\",\"Ghidra's C parser cannot be interrupted in-process. declarations_max_utf16 is a per-call resource guard (default 4096, maximum 8192 UTF-16 units); resolved type chains above 256 levels are refused before storage. Request cancellation still retires the owned provider process.\",\"Definitions invalidate immutable analysis snapshots and are discarded on close.\",\"Ghidra auto-analysis state: analysis_complete=true; analysis_timed_out=false.\",\"macOS sessions require a matching executable Ghidra native decompiler; REA+ checks for it but does not build native components or change Gatekeeper quarantine state.\",\"Ghidra analysis was seeded before auto-analysis from /private/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-type-inputs-UAP9Mu/arm64/seeds.tsv (sha256 4d4d8b3d5bd9278644872941dda5cd69cfdcfdba9e50405e90eb68a415c87937: 1 function, 0 code, 0 label entries). Seeded functions, code and names are caller assertions, not Ghidra discoveries.\",\"Seed outcome: 1 functions created, 0 already present, 0 failed; 0 code seeds decoded, 0 failed; 0 labels applied, 0 failed; 0 seeds outside initialized memory.\"],\"locations\":[],\"evidence_links\":[]}"
+    }
+  ],
+  "structuredContent": {
+    "evidence_id": "ev_8bd724470e04d114a2b5ec81bf0c6d200e258097e16b99f2ae98a085353e96e1",
+    "subject": {
+      "name": "fixture.dylib",
+      "digest": {
+        "sha256": "1da3f9245e8139ee8e3713d3ac33d9197bdcea0899392e80ab150fe46e93e0be"
+      },
+      "format": "mach-o",
+      "architecture": "arm64",
+      "local_path": "/private/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-type-inputs-UAP9Mu/arm64/fixture.dylib"
+    },
+    "provider": {
+      "id": "ghidra",
+      "name": "Ghidra",
+      "version": "12.1.4"
+    },
+    "analysis_profile": {
+      "provider": {
+        "id": "ghidra",
+        "name": "Ghidra",
+        "version": "12.1.4"
+      },
+      "parameters": {
+        "target_kind": "executable",
+        "target_format": "mach-o",
+        "architecture": "arm64",
+        "available_architectures": [
+          "arm64"
+        ],
+        "import_mode": "ephemeral-source-immutable",
+        "annotation_policy": "atomic-function-entry-metadata-v1",
+        "load_image_observations": "source-mappings-entry-context-permissions-v3",
+        "function_body_evidence": "complete-inclusive-ranges-v1",
+        "function_references": "complete-body-and-entry-reference-manager-v2",
+        "string_inventory_evidence": "defined-data-coverage-v1",
+        "location_resolution": "explicit-address-exact-entry-symbol-first-v3",
+        "instruction_flow_evidence": "decoded-return-pcode-v1",
+        "instruction_references": "exact-address-incoming-v1",
+        "instruction_search_evidence": "listing-query-page-v1",
+        "instruction_call_preparation": "ghidra-aarch64-mov-call-preparation-v1",
+        "function_boundary_observations": "ghidra-terminal-call-limitations-v1",
+        "no_return_repair": "returning-imports-decoded-return-v2",
+        "process_launch": "inspected-jvm-launch-support-v1",
+        "jump_table_evidence": "typed-case-default-blocks-v1",
+        "runtime_call_signatures": "swift-runtime-c-signatures-v2",
+        "swift_enum_switch_recovery": "abi-signed-word-cfg-v10",
+        "swift_dynamic_typed_snapshot": "swift-dynamic-typed-snapshot-v1",
+        "darwin_stack_probe_call_summary": "trusted-darwin-arm64-chkstk-v1",
+        "swift_error_register_model": "proved-native-synchronous-callee-x21-v3",
+        "decompiler_jump_loads": true,
+        "loader": "auto-from-header",
+        "language_id": "auto-from-header",
+        "compiler_spec_id": "auto-default",
+        "analyzer_preset": "ghidra-default",
+        "analysis_seeds": {
+          "format": "rea-ghidra-seeds-v1",
+          "path": "/private/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-type-inputs-UAP9Mu/arm64/seeds.tsv",
+          "configured_path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-type-inputs-UAP9Mu/arm64/seeds.tsv",
+          "sha256": "4d4d8b3d5bd9278644872941dda5cd69cfdcfdba9e50405e90eb68a415c87937",
+          "entries": {
+            "function": 1,
+            "code": 0,
+            "label": 0
+          }
+        }
+      },
+      "digest": "7834229929ff87c6a17a7b4fd91f33e81c002eb1c9ca3807e4221905ac8f5c09"
+    },
+    "predicate_type": "rea.analysis",
+    "operation": "define_native_data_types",
+    "parameters": {
+      "declarations": "enum rea_mode { REA_OFF = -1, REA_IDLE = 0, REA_READY = 7 };\ntypedef unsigned long long rea_id;\nstruct rea_record {\n    char kind;\n    int count;\n    rea_id id;\n    char label[5];\n    struct rea_record *next;\n};\nunion rea_payload { rea_id id; unsigned char bytes[8]; };\ntypedef int (*rea_callback)(const char *name, int flags, ...);\nstruct rea_callbacks { rea_callback call; int (*done)(int value); };\n#pragma pack(push, 1)\nstruct rea_wire { unsigned char tag; unsigned int count; };\n#pragma pack(pop)\nstruct rea_bits { unsigned int low:3; unsigned int high:5; };\n"
+    },
+    "raw_result": {
+      "types": [
+        {
+          "id": "/rea_caller_defined/rea_bits",
+          "name": "rea_bits",
+          "kind": "struct",
+          "size_bytes": 4,
+          "status": "unchanged"
+        },
+        {
+          "id": "/rea_caller_defined/rea_callback",
+          "name": "rea_callback",
+          "kind": "typedef",
+          "size_bytes": 8,
+          "status": "unchanged"
+        },
+        {
+          "id": "/rea_caller_defined/rea_callbacks",
+          "name": "rea_callbacks",
+          "kind": "struct",
+          "size_bytes": 16,
+          "status": "unchanged"
+        },
+        {
+          "id": "/rea_caller_defined/rea_id",
+          "name": "rea_id",
+          "kind": "typedef",
+          "size_bytes": 8,
+          "status": "unchanged"
+        },
+        {
+          "id": "/rea_caller_defined/rea_mode",
+          "name": "rea_mode",
+          "kind": "enum",
+          "size_bytes": 4,
+          "status": "unchanged"
+        },
+        {
+          "id": "/rea_caller_defined/rea_payload",
+          "name": "rea_payload",
+          "kind": "union",
+          "size_bytes": 8,
+          "status": "unchanged"
+        },
+        {
+          "id": "/rea_caller_defined/rea_record",
+          "name": "rea_record",
+          "kind": "struct",
+          "size_bytes": 32,
+          "status": "unchanged"
+        },
+        {
+          "id": "/rea_caller_defined/rea_wire",
+          "name": "rea_wire",
+          "kind": "struct",
+          "size_bytes": 5,
+          "status": "unchanged"
+        }
+      ],
+      "dropped_qualifiers": [
+        {
+          "qualifier": "const",
+          "line": 11,
+          "column": 29
+        }
+      ],
+      "effects": {
+        "scope": "session-analysis-database",
+        "source_bytes_modified": false,
+        "persists_after_close": false
+      }
+    },
+    "normalized_result": {
+      "types": [
+        {
+          "id": "/rea_caller_defined/rea_bits",
+          "name": "rea_bits",
+          "kind": "struct",
+          "size_bytes": 4,
+          "status": "unchanged"
+        },
+        {
+          "id": "/rea_caller_defined/rea_callback",
+          "name": "rea_callback",
+          "kind": "typedef",
+          "size_bytes": 8,
+          "status": "unchanged"
+        },
+        {
+          "id": "/rea_caller_defined/rea_callbacks",
+          "name": "rea_callbacks",
+          "kind": "struct",
+          "size_bytes": 16,
+          "status": "unchanged"
+        },
+        {
+          "id": "/rea_caller_defined/rea_id",
+          "name": "rea_id",
+          "kind": "typedef",
+          "size_bytes": 8,
+          "status": "unchanged"
+        },
+        {
+          "id": "/rea_caller_defined/rea_mode",
+          "name": "rea_mode",
+          "kind": "enum",
+          "size_bytes": 4,
+          "status": "unchanged"
+        },
+        {
+          "id": "/rea_caller_defined/rea_payload",
+          "name": "rea_payload",
+          "kind": "union",
+          "size_bytes": 8,
+          "status": "unchanged"
+        },
+        {
+          "id": "/rea_caller_defined/rea_record",
+          "name": "rea_record",
+          "kind": "struct",
+          "size_bytes": 32,
+          "status": "unchanged"
+        },
+        {
+          "id": "/rea_caller_defined/rea_wire",
+          "name": "rea_wire",
+          "kind": "struct",
+          "size_bytes": 5,
+          "status": "unchanged"
+        }
+      ],
+      "dropped_qualifiers": [
+        {
+          "qualifier": "const",
+          "line": 11,
+          "column": 29
+        }
+      ],
+      "effects": {
+        "scope": "session-analysis-database",
+        "source_bytes_modified": false,
+        "persists_after_close": false
+      }
+    },
+    "confidence": "observed",
+    "authority": "analyst-inference",
+    "environment": null,
+    "limitations": [
+      "The default profile requires Ghidra to report default auto-analysis complete; an explicitly bounded profile can admit a stable partial Program after its configured deadline. Every observation reports the measured analysis outcome.",
+      "The imported Program and temporary project are ephemeral and deleted on close. Annotation and type-definition operations edit session database metadata; original executable bytes are never written.",
+      "Cancelling an active Ghidra request terminates its ephemeral database and discards session metadata edits. The selected target remains open; the next provider query imports the original artifact again.",
+      "Default-space addresses use lowercase 0x-prefixed hexadecimal; other address spaces use <percent-encoded-space>:0x<hex>.",
+      "Definitions are caller assumptions stored under /rea_caller_defined, not recovered source authority. The whole call rolls back on conflict, unsupported or reinterpreted C, parse failure, readback mismatch or cancellation. Pure unrepresented qualifiers are reported with source coordinates. Definitions do not apply types to data or change function signatures.",
+      "Ghidra's C parser cannot be interrupted in-process. declarations_max_utf16 is a per-call resource guard (default 4096, maximum 8192 UTF-16 units); resolved type chains above 256 levels are refused before storage. Request cancellation still retires the owned provider process.",
+      "Definitions invalidate immutable analysis snapshots and are discarded on close.",
+      "Ghidra auto-analysis state: analysis_complete=true; analysis_timed_out=false.",
+      "macOS sessions require a matching executable Ghidra native decompiler; REA+ checks for it but does not build native components or change Gatekeeper quarantine state.",
+      "Ghidra analysis was seeded before auto-analysis from /private/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-type-inputs-UAP9Mu/arm64/seeds.tsv (sha256 4d4d8b3d5bd9278644872941dda5cd69cfdcfdba9e50405e90eb68a415c87937: 1 function, 0 code, 0 label entries). Seeded functions, code and names are caller assertions, not Ghidra discoveries.",
+      "Seed outcome: 1 functions created, 0 already present, 0 failed; 0 code seeds decoded, 0 failed; 0 labels applied, 0 failed; 0 seeds outside initialized memory."
+    ],
+    "locations": [],
+    "evidence_links": []
+  }
+}

@@ -1,0 +1,515 @@
+[
+  {
+    "name": "open_binary",
+    "arguments": {
+      "path": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-type-inputs-HVNm4a/x86_64/fixture.dylib",
+      "provider_id": "ghidra"
+    },
+    "label": "open",
+    "elapsed_ms": 4358,
+    "is_error": false
+  },
+  {
+    "name": "read_function_instructions",
+    "arguments": {
+      "procedure": "0x3d0"
+    },
+    "label": "body-before",
+    "elapsed_ms": 16112,
+    "is_error": false
+  },
+  {
+    "name": "search_instructions",
+    "arguments": {
+      "procedure": "0x3d0",
+      "mnemonic": ".",
+      "mode": "regex",
+      "limit": 1
+    },
+    "label": "cursor-before",
+    "elapsed_ms": 421,
+    "is_error": false
+  },
+  {
+    "name": "define_native_data_types",
+    "arguments": {
+      "declarations": "enum rea_mode { REA_OFF = -1, REA_IDLE = 0, REA_READY = 7 };\ntypedef unsigned long long rea_id;\nstruct rea_record {\n    char kind;\n    int count;\n    rea_id id;\n    char label[5];\n    struct rea_record *next;\n};\nunion rea_payload { rea_id id; unsigned char bytes[8]; };\ntypedef int (*rea_callback)(const char *name, int flags, ...);\nstruct rea_callbacks { rea_callback call; int (*done)(int value); };\n#pragma pack(push, 1)\nstruct rea_wire { unsigned char tag; unsigned int count; };\n#pragma pack(pop)\nstruct rea_bits { unsigned int low:3; unsigned int high:5; };\n"
+    },
+    "label": "define",
+    "elapsed_ms": 169,
+    "is_error": false
+  },
+  {
+    "name": "define_native_data_types",
+    "arguments": {
+      "declarations": "enum rea_mode { REA_OFF = -1, REA_IDLE = 0, REA_READY = 7 };\ntypedef unsigned long long rea_id;\nstruct rea_record {\n    char kind;\n    int count;\n    rea_id id;\n    char label[5];\n    struct rea_record *next;\n};\nunion rea_payload { rea_id id; unsigned char bytes[8]; };\ntypedef int (*rea_callback)(const char *name, int flags, ...);\nstruct rea_callbacks { rea_callback call; int (*done)(int value); };\n#pragma pack(push, 1)\nstruct rea_wire { unsigned char tag; unsigned int count; };\n#pragma pack(pop)\nstruct rea_bits { unsigned int low:3; unsigned int high:5; };\n"
+    },
+    "label": "unchanged",
+    "elapsed_ms": 14,
+    "is_error": false
+  },
+  {
+    "name": "inspect_native_data_type",
+    "arguments": {
+      "type": "/rea_caller_defined/rea_record"
+    },
+    "label": "rea_record",
+    "elapsed_ms": 19,
+    "is_error": false
+  },
+  {
+    "name": "inspect_native_data_type",
+    "arguments": {
+      "type": "/rea_caller_defined/rea_payload"
+    },
+    "label": "rea_payload",
+    "elapsed_ms": 6,
+    "is_error": false
+  },
+  {
+    "name": "inspect_native_data_type",
+    "arguments": {
+      "type": "/rea_caller_defined/rea_callbacks"
+    },
+    "label": "rea_callbacks",
+    "elapsed_ms": 7,
+    "is_error": false
+  },
+  {
+    "name": "inspect_native_data_type",
+    "arguments": {
+      "type": "/rea_caller_defined/rea_wire"
+    },
+    "label": "rea_wire",
+    "elapsed_ms": 6,
+    "is_error": false
+  },
+  {
+    "name": "inspect_native_data_type",
+    "arguments": {
+      "type": "/rea_caller_defined/rea_bits"
+    },
+    "label": "rea_bits",
+    "elapsed_ms": 8,
+    "is_error": false
+  },
+  {
+    "name": "inspect_native_data_type",
+    "arguments": {
+      "type": "/rea_caller_defined/rea_mode"
+    },
+    "label": "rea_mode",
+    "elapsed_ms": 7,
+    "is_error": false
+  },
+  {
+    "name": "inspect_native_data_type",
+    "arguments": {
+      "type": "/rea_caller_defined/rea_id"
+    },
+    "label": "rea_id",
+    "elapsed_ms": 6,
+    "is_error": false
+  },
+  {
+    "name": "inspect_native_data_type",
+    "arguments": {
+      "type": "/rea_caller_defined/rea_callback"
+    },
+    "label": "rea_callback",
+    "elapsed_ms": 6,
+    "is_error": false
+  },
+  {
+    "name": "inspect_native_data_type",
+    "arguments": {
+      "type": "/rea_caller_defined/rea_callback.target *"
+    },
+    "label": "callback-pointer",
+    "elapsed_ms": 12,
+    "is_error": false
+  },
+  {
+    "name": "inspect_native_data_type",
+    "arguments": {
+      "type": "/rea_caller_defined/rea_callback.target"
+    },
+    "label": "callback-prototype",
+    "elapsed_ms": 8,
+    "is_error": false
+  },
+  {
+    "name": "read_function_instructions",
+    "arguments": {
+      "procedure": "0x3d0"
+    },
+    "label": "body-after",
+    "elapsed_ms": 7,
+    "is_error": false
+  },
+  {
+    "name": "search_instructions",
+    "arguments": {
+      "procedure": "0x3d0",
+      "mnemonic": ".",
+      "mode": "regex",
+      "limit": 1,
+      "cursor": "bec58bb7f796549771bb616ff2cff34a4418752dd4b5442b62844401e856aaf6:0x3d1"
+    },
+    "label": "cursor-stale",
+    "elapsed_ms": 11,
+    "is_error": true
+  },
+  {
+    "name": "define_native_data_types",
+    "arguments": {
+      "declarations": "struct rea_rollback { int x; }; struct rea_record { char other; };"
+    },
+    "label": "conflict",
+    "elapsed_ms": 14,
+    "is_error": true
+  },
+  {
+    "name": "inspect_native_data_type",
+    "arguments": {
+      "type": "/rea_caller_defined/rea_rollback"
+    },
+    "label": "conflict-absent",
+    "elapsed_ms": 4,
+    "is_error": false
+  },
+  {
+    "name": "define_native_data_types",
+    "arguments": {
+      "declarations": "struct rea_missing_owner { struct rea_missing value; };"
+    },
+    "label": "missing",
+    "elapsed_ms": 8,
+    "is_error": true
+  },
+  {
+    "name": "inspect_native_data_type",
+    "arguments": {
+      "type": "/rea_caller_defined/rea_missing_owner"
+    },
+    "label": "missing-absent",
+    "elapsed_ms": 7,
+    "is_error": false
+  },
+  {
+    "name": "define_native_data_types",
+    "arguments": {
+      "declarations": "struct rea_syntax { int x "
+    },
+    "label": "syntax",
+    "elapsed_ms": 8,
+    "is_error": true
+  },
+  {
+    "name": "inspect_native_data_type",
+    "arguments": {
+      "type": "/rea_caller_defined/rea_syntax"
+    },
+    "label": "syntax-absent",
+    "elapsed_ms": 6,
+    "is_error": false
+  },
+  {
+    "name": "define_native_data_types",
+    "arguments": {
+      "declarations": "struct rea_attribute { int x; } __attribute__((packed));"
+    },
+    "label": "attribute",
+    "elapsed_ms": 18,
+    "is_error": true
+  },
+  {
+    "name": "inspect_native_data_type",
+    "arguments": {
+      "type": "/rea_caller_defined/rea_attribute"
+    },
+    "label": "attribute-absent",
+    "elapsed_ms": 34,
+    "is_error": false
+  },
+  {
+    "name": "define_native_data_types",
+    "arguments": {
+      "declarations": "#include \"never-read.h\"\nstruct rea_include { int x; };"
+    },
+    "label": "include",
+    "elapsed_ms": 11,
+    "is_error": true
+  },
+  {
+    "name": "inspect_native_data_type",
+    "arguments": {
+      "type": "/rea_caller_defined/rea_include"
+    },
+    "label": "include-absent",
+    "elapsed_ms": 6,
+    "is_error": false
+  },
+  {
+    "name": "define_native_data_types",
+    "arguments": {
+      "declarations": "#define REA_SIZE 8\nstruct rea_macro { int x; };"
+    },
+    "label": "macro",
+    "elapsed_ms": 4,
+    "is_error": true
+  },
+  {
+    "name": "inspect_native_data_type",
+    "arguments": {
+      "type": "/rea_caller_defined/rea_macro"
+    },
+    "label": "macro-absent",
+    "elapsed_ms": 7,
+    "is_error": false
+  },
+  {
+    "name": "define_native_data_types",
+    "arguments": {
+      "declarations": "struct rea_expression { int values[1+2]; };"
+    },
+    "label": "expression",
+    "elapsed_ms": 8,
+    "is_error": true
+  },
+  {
+    "name": "inspect_native_data_type",
+    "arguments": {
+      "type": "/rea_caller_defined/rea_expression"
+    },
+    "label": "expression-absent",
+    "elapsed_ms": 8,
+    "is_error": false
+  },
+  {
+    "name": "define_native_data_types",
+    "arguments": {
+      "declarations": "struct rea_duplicate { int x; int x; };"
+    },
+    "label": "duplicate",
+    "elapsed_ms": 9,
+    "is_error": true
+  },
+  {
+    "name": "inspect_native_data_type",
+    "arguments": {
+      "type": "/rea_caller_defined/rea_duplicate"
+    },
+    "label": "duplicate-absent",
+    "elapsed_ms": 5,
+    "is_error": false
+  },
+  {
+    "name": "define_native_data_types",
+    "arguments": {
+      "declarations": "typedef int (*rea_kr)(unknown_name);"
+    },
+    "label": "kr",
+    "elapsed_ms": 7,
+    "is_error": true
+  },
+  {
+    "name": "inspect_native_data_type",
+    "arguments": {
+      "type": "/rea_caller_defined/rea_kr"
+    },
+    "label": "kr-absent",
+    "elapsed_ms": 5,
+    "is_error": false
+  },
+  {
+    "name": "define_native_data_types",
+    "arguments": {
+      "declarations": "enum rea_overflow { REA_OVERFLOW=2147483648 };"
+    },
+    "label": "literal-overflow",
+    "elapsed_ms": 8,
+    "is_error": true
+  },
+  {
+    "name": "inspect_native_data_type",
+    "arguments": {
+      "type": "/rea_caller_defined/rea_overflow"
+    },
+    "label": "literal-overflow-absent",
+    "elapsed_ms": 5,
+    "is_error": false
+  },
+  {
+    "name": "define_native_data_types",
+    "arguments": {
+      "declarations": "typedef int *****************************************************************************************************************************************************************************************************************************************************************rea_deep;"
+    },
+    "label": "depth",
+    "elapsed_ms": 18,
+    "is_error": true
+  },
+  {
+    "name": "inspect_native_data_type",
+    "arguments": {
+      "type": "/rea_caller_defined/rea_deep"
+    },
+    "label": "depth-absent",
+    "elapsed_ms": 4,
+    "is_error": false
+  },
+  {
+    "name": "define_native_data_types",
+    "arguments": {
+      "declarations": "struct rea_nul { int x; };\u0000"
+    },
+    "label": "nul",
+    "elapsed_ms": 24,
+    "is_error": true
+  },
+  {
+    "name": "inspect_native_data_type",
+    "arguments": {
+      "type": "/rea_caller_defined/rea_nul"
+    },
+    "label": "nul-absent",
+    "elapsed_ms": 31,
+    "is_error": false
+  },
+  {
+    "name": "inspect_native_data_type",
+    "arguments": {
+      "type": "/rea_caller_defined/rea_record"
+    },
+    "label": "after-rollback",
+    "elapsed_ms": 44,
+    "is_error": false
+  },
+  {
+    "name": "define_native_data_types",
+    "arguments": {
+      "declarations": "struct rea_bounded { int x; };",
+      "declarations_max_utf16": 29
+    },
+    "label": "length-refused",
+    "elapsed_ms": 35,
+    "is_error": true
+  },
+  {
+    "name": "inspect_native_data_type",
+    "arguments": {
+      "type": "/rea_caller_defined/rea_bounded"
+    },
+    "label": "length-absent",
+    "elapsed_ms": 24,
+    "is_error": false
+  },
+  {
+    "name": "define_native_data_types",
+    "arguments": {
+      "declarations": "struct rea_bounded { int x; };",
+      "declarations_max_utf16": 30
+    },
+    "label": "exact-length",
+    "elapsed_ms": 15,
+    "is_error": false
+  },
+  {
+    "name": "define_native_data_types",
+    "arguments": {
+      "declarations": "struct rea_maximum { int x; };                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  ",
+      "declarations_max_utf16": 8192
+    },
+    "label": "maximum-length",
+    "elapsed_ms": 16,
+    "is_error": false
+  },
+  {
+    "name": "define_native_data_types",
+    "arguments": {
+      "declarations": "typedef int (*rea_callback_array[2])(int value);"
+    },
+    "label": "array-defined",
+    "elapsed_ms": 14,
+    "is_error": false
+  },
+  {
+    "name": "define_native_data_types",
+    "arguments": {
+      "declarations": "typedef int (*rea_callback_array[2])(int value);"
+    },
+    "label": "array-unchanged",
+    "elapsed_ms": 8,
+    "is_error": false
+  },
+  {
+    "name": "inspect_native_data_type",
+    "arguments": {
+      "type": "/rea_caller_defined/rea_callback_array"
+    },
+    "label": "array-alias",
+    "elapsed_ms": 5,
+    "is_error": false
+  },
+  {
+    "name": "inspect_native_data_type",
+    "arguments": {
+      "type": "/rea_caller_defined/rea_callback_array.target *[2]"
+    },
+    "label": "array",
+    "elapsed_ms": 6,
+    "is_error": false
+  },
+  {
+    "name": "inspect_native_data_type",
+    "arguments": {
+      "type": "/rea_caller_defined/rea_callback_array.target *"
+    },
+    "label": "array-pointer",
+    "elapsed_ms": 29,
+    "is_error": false
+  },
+  {
+    "name": "inspect_native_data_type",
+    "arguments": {
+      "type": "/rea_caller_defined/rea_callback_array.target"
+    },
+    "label": "array-prototype",
+    "elapsed_ms": 6,
+    "is_error": false
+  },
+  {
+    "name": "define_native_data_types",
+    "arguments": {
+      "declarations": "struct rea_cli { int id; char label[8]; };"
+    },
+    "label": "cli-control",
+    "elapsed_ms": 10,
+    "is_error": false
+  },
+  {
+    "name": "get_evidence_bundle",
+    "arguments": {
+      "detail": "complete"
+    },
+    "label": "get",
+    "elapsed_ms": 28,
+    "is_error": false
+  },
+  {
+    "name": "export_evidence_bundle",
+    "arguments": {
+      "path": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/field-tests/upstream-native-type-definitions-2026-12-10/qualification-final03/x86_64/ephemeral/bundle.json"
+    },
+    "label": "export",
+    "elapsed_ms": 26,
+    "is_error": false
+  },
+  {
+    "name": "close_binary",
+    "arguments": {},
+    "label": "close",
+    "elapsed_ms": 458,
+    "is_error": false
+  }
+]

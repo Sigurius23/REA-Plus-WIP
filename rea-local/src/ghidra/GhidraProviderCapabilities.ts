@@ -26,8 +26,8 @@ export const GHIDRA_OPERATIONS = Object.freeze([
 /** Health limitations shared by every Ghidra-backed capability. */
 export const healthLimitations = Object.freeze([
   "The default profile requires Ghidra to report default auto-analysis complete; an explicitly bounded profile can admit a stable partial Program after its configured deadline. Every observation reports the measured analysis outcome.",
-  "The imported Program and temporary project are ephemeral and deleted on close. Annotation operations edit session database metadata; original executable bytes are never written.",
-  "Cancelling an active Ghidra request terminates its ephemeral database and discards session annotations. The selected target remains open; the next provider query imports the original artifact again.",
+  "The imported Program and temporary project are ephemeral and deleted on close. Annotation and type-definition operations edit session database metadata; original executable bytes are never written.",
+  "Cancelling an active Ghidra request terminates its ephemeral database and discards session metadata edits. The selected target remains open; the next provider query imports the original artifact again.",
 ]);
 export const checkpointLimitations = Object.freeze([
   ...healthLimitations.slice(0, 1),
@@ -68,6 +68,15 @@ export const limitationsFor = (
     "Default-space addresses use lowercase 0x-prefixed hexadecimal; other address spaces use <percent-encoded-space>:0x<hex>.",
   ];
   switch (operation) {
+    case "define_native_data_types":
+      return [
+        ...common,
+        "Definitions are caller assumptions stored under /rea_caller_defined, not recovered source authority. The whole call rolls back on conflict, unsupported or reinterpreted C, parse failure, readback mismatch or cancellation. Pure unrepresented qualifiers are reported with source coordinates. Definitions do not apply types to data or change function signatures.",
+        "Ghidra's C parser cannot be interrupted in-process. declarations_max_utf16 is a per-call resource guard (default 4096, maximum 8192 UTF-16 units); resolved type chains above 256 levels are refused before storage. Request cancellation still retires the owned provider process.",
+        checkpoint
+          ? "Persistence is acknowledged only after atomic checkpoint publication. A publication failure can leave an in-memory edit whose persistence is unconfirmed."
+          : "Definitions invalidate immutable analysis snapshots and are discarded on close.",
+      ];
     case "annotate_native_function":
       return [
         ...common,

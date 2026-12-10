@@ -356,6 +356,21 @@ For headerless DOS COM, explicitly open with `format: "dos-com"` (CLI
 analysis: the entry is `0x10100`, file offset zero, with imposed real-mode segment
 context. PSP/stack/device state remains unmodeled. See [DOS guide](https://github.com/morluto/rea/blob/main/docs/ghidra-dos.md).
 
+### Caller-defined types in Ghidra
+
+Use `define_native_data_types` only for explicit analyst-supplied C definitions.
+Preserve the declarations as assumptions; they are not recovered source types.
+Read the returned `/rea_caller_defined` identities with `inspect_native_data_type`,
+following pointer/typedef child identities for prototypes. Review any dropped
+qualifiers and retain unknowns. One call is atomic; conflicting or silently
+reinterpreted C is refused with rollback. `declarations_max_utf16` controls the
+non-cancellable parser (default4096, maximum8192); resolved type chains above256
+levels are refused. Splitting independent definitions or shortening chains may
+help; unchanged limits do not. Types disappear on close unless
+`effects.persists_after_close` confirms owned checkpoint publication. Selected
+read-only projects and Windows P0 cannot mutate types. Definitions do not apply
+types to data or change signatures. See `docs/native-type-definitions.md`.
+
 ### Function annotations in Ghidra
 
 Use `annotate_native_function` for one function name and/or entry comments, with at least one explicit change. Review its annotation readback and refreshed dossier inline. Changes are atomic and session-scoped; empty comments clear them, omitted fields preserve them. Later MCP calls observe edits until close. CLI `annotate-native-function` returns the updated analysis before discarding the session. Original executable bytes are unchanged; edits invalidate immutable snapshots. Windows P0 does not admit database mutations. For naming only, `set_address_name` / `set_addresses_names` also work with Ghidra: they name function entries or data addresses (primary labels) and return compact per-address success booleans instead of a dossier.

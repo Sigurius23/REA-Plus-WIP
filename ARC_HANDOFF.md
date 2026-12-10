@@ -1,4 +1,4 @@
-# Arc / REA+ handoff — updated 2026-12-09
+# Arc / REA+ handoff — updated 2026-12-10
 
 ## Start here
 
@@ -16,7 +16,7 @@ Repository root:
 ```
 
 Read `rea-local/AGENTS.md`,
-`rea-local/.agents/skills/reverse-engineer-anything/SKILL.md` (current version 46),
+`rea-local/.agents/skills/reverse-engineer-anything/SKILL.md` (current version 47),
 `OPEN_TASKS.md`, and `field-tests/arc-analysis-dossier-2026-11-08.md`.
 The REA skill explicitly requests independent delegation in step 6; use
 distinct scopes when workers are available. The devicetree workers completed
@@ -27,6 +27,41 @@ Do not depend on worker chat memory.
 URLs, use accounts/profiles, submit requests to its services, or collect live
 UI/runtime behavior.** Owned source fixtures were compiled/analyzed and, where explicitly stated,
 replayed inside the bounded emulator; they were never launched as host programs. The earlier HeyClicky UI permission does not authorize Arc execution.
+
+## Latest native type definitions checkpoint (2026-12-10)
+
+Read `rea-local/docs/native-type-definitions.md` and
+`field-tests/upstream-native-type-definitions-2026-12-10.md`.
+`define_native_data_types` / CLI `define-native-data-types` atomically stores
+caller-authored C types in the private Program. Inspection now retains prototypes
+and bitfield lookup facts. Caller-defined records have analyst-inference authority;
+original source bytes, read-only projects and Windows P0 authority stay protected.
+Owned checkpoints acknowledge persistence only after publication. Item89 records
+producer authority, CLI numeric-option and truthful resource-error fixes.
+
+Final runtime:
+`rea-local/.cache/upstream-native-type-definitions-runtime-2026-12-10-attempt05`
+(2044 files). Independent receipt SHA256:
+`491a207f3ebd513d9d197f8796aba81e5411c69f9d7f0d1a70baae27f6f083e9`.157 public MCP calls, six CLI calls, four whole Evidence pairs,
+two whole shared-error pairs and133 focused tests pass. Package discovery has
+220 tools/six prompts. The optional full check:pr gate was not run.
+
+Arc's entire2518-instruction /10072-byte reducer has identical raw and normalized
+results to the previous baseline. Only Evidence/profile identity changes. Cold:
+`ev_e5500d3c6e7502465677c7ce4af494215a03d0e7857be05fc70a7374324a2491`.
+Use warm-restored baseline:
+`ev_9c97f5b787426da22405cfae3a370d2976550461d9de4bff53f5915268b0fc51`.
+Checkpoint key `6d281b6d4fce7d5f2c97671f80c9b335a204fecd4a6b70d44fb3dfea49218e49`;
+bridge SHA `f9fee979383adf32778f6609e1a4535a971ae669d30cfbb1dceae397bd47ed6e`.
+The new108,483,763-byte packed Program has a verified workspace backup in
+`rea-local/.cache/arc-checkpoint-backups-2026-12-10/<key>/`, recorded by this
+study's `arc-checkpoint-backup.json`. Old checkpoints/studies remain intact.
+No definitions were applied to Arc and no target was executed.
+
+Continue selective integration with remaining native diagnostics and delivery/error
+contracts against local overlap. Upstream parity, Arc durable persistence and
+broader feature recovery remain open. Do not equate adding caller types with
+recovering Arc source types or completing its investigation.
 
 ## Latest Mach-O linker metadata checkpoint (2026-12-09)
 

@@ -8,7 +8,7 @@ import type { AnalysisError } from "../domain/analysisErrorBase.js";
 import type { AnalysisProfileCommitment } from "../domain/analysisProfile.js";
 import type { JsonValue } from "../domain/jsonValue.js";
 import type { Result } from "../domain/result.js";
-import type { EvidenceLocation } from "../domain/evidence.js";
+import type { Evidence, EvidenceLocation } from "../domain/evidence.js";
 import type { EvidenceSubjectTarget } from "../domain/evidence.js";
 import { jsonValueSchema } from "../domain/jsonValue.js";
 import type { ProgressReporter } from "./ProgressReporter.js";
@@ -37,6 +37,7 @@ export type AnalysisOperation =
 export interface AnalysisExecution {
   readonly result: JsonValue;
   readonly rawResult: JsonValue | null;
+  readonly authority?: Evidence["authority"];
   readonly provider: ProviderIdentity;
   readonly analysisProfile?: AnalysisProfileCommitment;
   readonly limitations: readonly string[];
@@ -56,6 +57,7 @@ export const createAnalysisExecution = (
   provider: ProviderIdentity,
   options: {
     readonly rawResult?: unknown;
+    readonly authority?: Evidence["authority"];
     readonly analysisProfile?: AnalysisProfileCommitment;
     readonly limitations?: readonly string[];
     readonly locations?: readonly EvidenceLocation[];
@@ -68,6 +70,7 @@ export const createAnalysisExecution = (
       ? null
       : jsonValueSchema.parse(options.rawResult),
   provider,
+  ...(options.authority === undefined ? {} : { authority: options.authority }),
   ...(options.analysisProfile === undefined
     ? {}
     : { analysisProfile: structuredClone(options.analysisProfile) }),

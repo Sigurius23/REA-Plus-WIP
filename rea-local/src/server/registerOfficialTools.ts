@@ -117,6 +117,9 @@ const registerOfficialTool = (
                 ? {}
                 : { analysisProfile: result.value.analysisProfile }),
               rawResult: result.value.rawResult,
+              ...(result.value.authority === undefined
+                ? {}
+                : { authority: result.value.authority }),
               limitations: result.value.limitations,
               locations: result.value.locations,
             },

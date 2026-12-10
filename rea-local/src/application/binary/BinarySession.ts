@@ -646,6 +646,8 @@ export class BinarySession
     this.#observeRuntimeAvailability(name, profiled);
     if (
       profiled.ok &&
+      (profiled.value.authority === undefined ||
+        profiled.value.authority === "shipped-artifact") &&
       options?.retention !== "transient" &&
       cacheable &&
       profile !== undefined &&

@@ -1,0 +1,29 @@
+{
+  "version": "12.1.4",
+  "archive_path": "/opt/homebrew/Cellar/ghidra/12.1.4/libexec/Ghidra/Features/Base/lib/Base-src.zip",
+  "archive_sha256": "7efa2c446a5af63f5c2e09e028dad3df8d66ee000a347f799c75d43359ecb281",
+  "source_sha256": "80c5e37b58e5380d3da099c2b3863b9904144fcc61d4237d0fe54859e6a56909",
+  "observations": [
+    {
+      "term": "public CParser(DataTypeManager dtmgr, boolean storeDataType",
+      "line": 906,
+      "context": "public CParser(DataTypeManager dtmgr, boolean storeDataType, DataTypeManager subDTMgrs[]) {\n        this(System.in);\n        this.dtMgr = dtmgr;\n        if (subDTMgrs == null) {\n            subDTMgrs = new DataTypeManager[0];\n        }\n        this.s"
+    },
+    {
+      "term": "public DataType parse(String str)",
+      "line": 819,
+      "context": "public DataType parse(String str) throws ParseException {\n        InputStream is = new ByteArrayInputStream(str.getBytes());\n\n        parse(is);\n        if (lastDataType != null && dtMgr != null) {\n            // ensure that data-type sizing is relat"
+    },
+    {
+      "term": "transactionID = dtMgr.startTransaction(\"Parsing\")",
+      "line": 837,
+      "context": "transactionID = dtMgr.startTransaction(\"Parsing\");\n            TranslationUnit();\n            parseSuccess = true;\n        } catch (ParseException e) {\n            if (headerFileName == null) {\n                throw e;\n            }\n\n            long"
+    },
+    {
+      "term": "dtMgr.endTransaction(transactionID, true)",
+      "line": 893,
+      "context": "dtMgr.endTransaction(transactionID, true);\n        }\n    }\n\n    public CParser() {\n        this(System.in);\n        dtMgr= new StandAloneDataTypeManager(\"parsed\");\n    }\n\n    public CParser(DataTypeManager dtmgr) {\n        this(dtmgr, false, null);\n "
+    }
+  ],
+  "conclusion": "The parser API exists and writes a nested DataTypeManager transaction even with storeDataType false. The private Program transaction is the rollback owner. Upstream 12.2 timing probes are not local timing claims."
+}

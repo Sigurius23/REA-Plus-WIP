@@ -349,6 +349,12 @@ export const TOOL_EFFECTS: Readonly<Record<string, ToolEffects>> = {
     launchesProcess: true,
     writesFilesystem: true,
   }),
+  define_native_data_types: effects({
+    mutatesTarget: true,
+    mutatesSession: true,
+    launchesProcess: true,
+    writesFilesystem: true,
+  }),
   annotate_native_function: effects({
     mutatesTarget: true,
     mutatesSession: true,

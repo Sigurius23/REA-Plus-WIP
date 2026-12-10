@@ -1042,6 +1042,14 @@ export const createGhidraProviderClient = (input: {
       return ok(
         createAnalysisExecution(normalized, committedProfile.provider, {
           rawResult: called.value,
+          ...(operation === "define_native_data_types" ||
+          (operation === "inspect_native_data_type" &&
+            normalized !== null &&
+            typeof normalized === "object" &&
+            !Array.isArray(normalized) &&
+            normalized.source === "caller-defined")
+            ? { authority: "analyst-inference" as const }
+            : {}),
           analysisProfile: committedProfile,
           limitations: [
             ...limitationsFor(
@@ -1282,9 +1290,33 @@ const projectPrimarySessionError = (
     );
   if (
     failure.kind === "remote" &&
-    ["invalid_request", "not_found", "ambiguous"].includes(
+    operation === "define_native_data_types" &&
+    ["declarations_length_limit", "type_depth_limit"].includes(
       failure.remoteCode ?? "",
     )
+  )
+    return new AnalysisResourceConstraintError(
+      operation,
+      "memory",
+      failure.message,
+      null,
+      {
+        cause: failure,
+        remediationAction:
+          "Split independent definitions into separate calls or shorten declarator/dependency chains. For declarations_length_limit, explicitly raise declarations_max_utf16 within 1..8192 if appropriate (default 4096). Type storage has a fixed 256-level chain guard. No definitions were committed; unchanged text and limits reproduce the refusal.",
+      },
+    );
+  if (
+    failure.kind === "remote" &&
+    [
+      "invalid_request",
+      "not_found",
+      "ambiguous",
+      "invalid_type_declarations",
+      "data_type_conflict",
+      "conflicting_type_definitions",
+      "ambiguous_data_type",
+    ].includes(failure.remoteCode ?? "")
   )
     return new AnalysisInputError(operation, { cause: failure }, [
       { path: [], reason: "invalid_value", message: failure.message },

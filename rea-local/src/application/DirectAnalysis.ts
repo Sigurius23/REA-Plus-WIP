@@ -75,6 +75,7 @@ type DirectAnalysisTool =
   | "read_function_instructions"
   | "inspect_native_instruction"
   | "inspect_native_data_type"
+  | "define_native_data_types"
   | "resolve_native_call_targets"
   | "analyze_function"
   | "inspect_native_api"
@@ -477,6 +478,9 @@ const executeAnalysisTool = async (input: {
         ? {}
         : { analysisProfile: result.value.analysisProfile }),
       rawResult: result.value.rawResult,
+      ...(result.value.authority === undefined
+        ? {}
+        : { authority: result.value.authority }),
       limitations: result.value.limitations,
       locations: result.value.locations,
       evidenceLinks:

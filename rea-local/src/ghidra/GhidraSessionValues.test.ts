@@ -127,14 +127,15 @@ describe("Ghidra mutation handshake", () => {
       parseGhidraSessionInfo(value, { ...expected, expectedReadOnly: true }).ok,
     ).toBe(false);
   });
-  it("treats address naming as database mutation", () => {
+  it("requires all database mutation capabilities", () => {
     expect([...GHIDRA_MUTATING_OPERATIONS].sort()).toEqual([
       "annotate_native_function",
+      "define_native_data_types",
       "set_address_name",
       "set_addresses_names",
     ]);
     const value = session();
-    for (const naming of ["set_address_name", "set_addresses_names"]) {
+    for (const naming of GHIDRA_MUTATING_OPERATIONS) {
       expect(value.capabilities).toContain(naming);
       expect(
         parseGhidraSessionInfo(

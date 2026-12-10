@@ -1,0 +1,10 @@
+{
+  "compiler": "Apple clang version 21.0.0 (clang-2100.4.1.1)\nTarget: arm64-apple-darwin27.2.0\nThread model: posix\nInstalledDir: /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin\n",
+  "dwarf_reader": "Homebrew LLVM version 23.1.6\n  Optimized build.\n",
+  "source": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/rea-local/tests/conformance/ghidra/native-type-definitions.c",
+  "source_sha256": "494d53007386d8d19b786fc373914c4edfd4bb4782c7601b4d34e6df536ce84e",
+  "declarations": "enum rea_mode { REA_OFF = -1, REA_IDLE = 0, REA_READY = 7 };\ntypedef unsigned long long rea_id;\nstruct rea_record {\n    char kind;\n    int count;\n    rea_id id;\n    char label[5];\n    struct rea_record *next;\n};\nunion rea_payload { rea_id id; unsigned char bytes[8]; };\ntypedef int (*rea_callback)(const char *name, int flags, ...);\nstruct rea_callbacks { rea_callback call; int (*done)(int value); };\n#pragma pack(push, 1)\nstruct rea_wire { unsigned char tag; unsigned int count; };\n#pragma pack(pop)\nstruct rea_bits { unsigned int low:3; unsigned int high:5; };\n",
+  "declarations_sha256": "43eb1f5e37bbc7120884f6e146dce1f16992fc67eed7aa654dcb039a55c06d33",
+  "scratch": "/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-type-inputs-MNULSN",
+  "target_executed": false
+}

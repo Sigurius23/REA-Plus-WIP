@@ -302,18 +302,21 @@ describe("Ghidra platform support", () => {
     );
   });
 
-  it("keeps Windows annotation mutation unavailable independently of native controls", () => {
-    const ghidra = provider({ ...installationHost(), platform: "win32" });
-    expect(
-      ghidra
-        .capabilities()
-        .find(({ operation }) => operation === "annotate_native_function"),
-    ).toMatchObject({
-      available: false,
-      reason: "Windows Ghidra P0 does not admit database mutation.",
-      availabilityCode: "unsupported_host",
-    });
-  });
+  it.each(["annotate_native_function", "define_native_data_types"])(
+    "keeps Windows %s mutation unavailable independently of native controls",
+    (operation) => {
+      const ghidra = provider({ ...installationHost(), platform: "win32" });
+      expect(
+        ghidra
+          .capabilities()
+          .find((capability) => capability.operation === operation),
+      ).toMatchObject({
+        available: false,
+        reason: "Windows Ghidra P0 does not admit database mutation.",
+        availabilityCode: "unsupported_host",
+      });
+    },
+  );
 
   it("keeps Windows P0 unavailable until native isolation authority exists", () => {
     const ghidra = provider({ ...installationHost(), platform: "win32" });

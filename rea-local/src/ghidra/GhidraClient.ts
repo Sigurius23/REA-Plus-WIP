@@ -203,7 +203,8 @@ export class GhidraClient {
         // The Java response describes the in-memory transaction. Persistence is
         // acknowledged only after the owning publisher confirms atomic save.
         if (
-          method === "annotate_native_function" &&
+          (method === "annotate_native_function" ||
+            method === "define_native_data_types") &&
           result.value !== null &&
           typeof result.value === "object" &&
           !Array.isArray(result.value)

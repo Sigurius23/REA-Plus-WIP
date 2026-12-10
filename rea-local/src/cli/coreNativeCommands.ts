@@ -212,6 +212,43 @@ export const registerCoreNativeCommands = (
         ),
       ),
   });
+  cli.command(CLI_COMMANDS.defineNativeDataTypes, {
+    description:
+      "Add caller-authored C types to a private Ghidra analysis database",
+    args: z.object({ path: z.string(), declarations: z.string().min(1) }),
+    options: z.object({
+      "declarations-max-utf16": z.coerce
+        .number()
+        .pipe(
+          toolContract("define_native_data_types").inputSchema.shape
+            .declarations_max_utf16,
+        )
+        .optional(),
+      "target-format": formatSelectionOption,
+      ...binaryLoadCliOptions,
+      "staging-dir": stagingDirSelectionOption,
+      provider: providerSelectionOption,
+    }),
+    run: ({ args, options }) =>
+      logCliCommand(logger, CLI_COMMANDS.defineNativeDataTypes, () =>
+        runDirectAnalysis(
+          args.path,
+          "define_native_data_types",
+          {
+            declarations: args.declarations,
+            ...(options["declarations-max-utf16"] === undefined
+              ? {}
+              : { declarations_max_utf16: options["declarations-max-utf16"] }),
+          },
+          directAnalysisOptions(logger, {
+            providerId: options.provider,
+            formatHint: options["target-format"],
+            loadSelection: cliBinaryLoadSelection(options),
+            stagingDir: options["staging-dir"],
+          }),
+        ),
+      ),
+  });
   cli.command(CLI_COMMANDS.inspectNativeDataType, {
     description: "Inspect one recovered database type or typed data object",
     args: z.object({

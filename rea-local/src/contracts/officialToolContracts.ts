@@ -13,7 +13,10 @@ import {
 } from "./toolContractHelpers.js";
 import type { ToolContract } from "./toolContractTypes.js";
 import { toolContractMetadata } from "./toolEffects.js";
-import { nativeDataTypeInputSchema } from "../domain/native/nativeDataType.js";
+import {
+  nativeDataTypeDefinitionsInputSchema,
+  nativeDataTypeInputSchema,
+} from "../domain/native/nativeDataType.js";
 import {
   nativeInstructionInputSchema,
   nativeCallTargetsInputSchema,
@@ -41,6 +44,11 @@ const official = <Name extends string, Schema extends z.ZodObject>(
 
 /** Bridge operations exposed without additional application composition. */
 export const OFFICIAL_TOOL_CONTRACTS = [
+  official(
+    "define_native_data_types",
+    "Atomically add caller-authored C struct, union, enum and typedef definitions to the private Ghidra analysis database under /rea_caller_defined. These are supplied assumptions, not recovered source types. Returns stored identities, layout sizes and defined/unchanged status. Function-pointer members and typedefs are supported; use inspect_native_data_type on returned identities and child paths for layout/prototype readback. Conflicting definitions, ambiguous dependencies and C constructs Ghidra would silently reinterpret are refused with rollback. Pure qualifiers that cannot be represented are reported as dropped. Only literal decimal/hex int constants and supported #pragma pack directives are accepted; includes, macros, attributes, variables and function bodies are refused. declarations_max_utf16 bounds the non-cancellable parser (default 4096, maximum 8192); resolved type chains above 256 levels are refused to avoid Ghidra stack exhaustion. Original executable bytes remain unchanged. Edits last until close unless effects.persists_after_close confirms successful owned checkpoint publication. Read-only selected projects, Windows P0 and providers without this capability are unsupported.",
+    nativeDataTypeDefinitionsInputSchema,
+  ),
   official(
     "annotate_native_function",
     "Atomically update one function name and/or entry comments, read them back, and return a refreshed complete function dossier. Ghidra changes analysis database metadata; original executable bytes remain unchanged. Empty comment text clears that comment. By default edits last until close; with REA_GHIDRA_CHECKPOINT_DIR, edits persist after successful checkpoint publication, as reported by effects.persists_after_close. Invalid edits roll back the entire operation. Windows P0 and providers without this capability are unsupported.",

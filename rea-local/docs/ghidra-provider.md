@@ -608,3 +608,8 @@ board-specific map, Thumb or alternate-endian interpretation is established.
 Owned checkpoints, existing projects, language overrides, extension mode and
 Windows raw imports remain outside this qualified profile. Other providers
 refuse explicit raw mappings rather than silently selecting a different loader.
+
+## Caller-defined types
+
+See [native type definitions](native-type-definitions.md) for atomic caller-authored
+C definitions, layout/prototype readback and owned checkpoint persistence.

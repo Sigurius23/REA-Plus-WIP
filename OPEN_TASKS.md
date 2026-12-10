@@ -2412,14 +2412,23 @@ numbered defect was reproduced, and full Arc feature recovery remains open.
           identical. See [qualification](field-tests/upstream-macho-function-starts-2026-12-09.md)
           and item88. These are linker candidates, not a complete feature graph.
 
+    - [x] Caller-defined native types (2026-12-10): refreshed9d27f774 C
+          definitions with atomic rollback, explicit assumptions, prototype and
+          bitfield readback, private checkpoints and preserved read-only authority.
+          157 real MCP calls, six CLI calls, four whole Evidence pairs, two whole
+          shared-error pairs and133 focused tests qualify the integration. Arc's
+          complete reducer results are unchanged under the new bridge/profile.
+          See [qualification](field-tests/upstream-native-type-definitions-2026-12-10.md)
+          and item89. No target was executed.
+
     - [ ] Reconcile the December9 upstream refresh before claiming current-main
           parity. Baseline `f7849cad` is from November18, despite the November24
           checkout folder. Current reviewed main `9d27f774` (package7.0.0) adds25
           named endpoint operations and46 format IDs; these are inventories,
           not independent capability-gap counts. Review new delivery/error
           contracts and remaining native byte-source consumers. Kernel build-config
-          instruction search and Mach-O linker starts are now integrated from
-          refreshed source. Continue remaining native/type and delivery/error
+          instruction search, Mach-O linker starts and native type definitions are
+          integrated from refreshed source. Continue remaining native and delivery/error
           contracts against local overlap. Preserve older sealed qualifications
           and their original source pins.
           See [source review](field-tests/upstream-rea-refresh-2026-12-09.md).
@@ -3295,3 +3304,21 @@ production defect or helper-global typed domain is claimed.
     admission: counts-only entry/read refusals are retained, and output recovery
     separately names smaller returned pages. Unchanged limits remain explicit.
     See [qualification](field-tests/upstream-macho-function-starts-2026-12-09.md).
+
+89. **Preserve authority and truthful budgets for caller-defined native types.**
+    Fixed in the new integration (2026-12-10). Provider execution now carries
+    explicit Evidence authority through CLI/MCP. Supplied type definitions and
+    their caller-defined readbacks use analyst-inference authority; they cannot
+    enter immutable shipped-artifact snapshots. Private Program transactions,
+    readback and owned checkpoint publication preserve rollback and persistence
+    semantics without changing executable bytes or read-only authority.
+
+    A real explicit CLI-budget probe caught strict numeric options arriving as
+    strings; adapter-local coercion now feeds the shared named input contract.
+    Parser length/depth guards no longer become retryable generic input errors:
+    they return resource constraints with unchanged-limit warnings and the actual
+    text/chain remediation. Four whole Evidence pairs and two whole error pairs
+    verify both adapters. Source-built x86-64/arm64 controls,157 real MCP calls,
+    133 focused tests, source/docs/package checks and cold/warm Arc regression
+    pass. Earlier verifier failures remain explicitly separated from final
+    qualification. See [field report](field-tests/upstream-native-type-definitions-2026-12-10.md).
