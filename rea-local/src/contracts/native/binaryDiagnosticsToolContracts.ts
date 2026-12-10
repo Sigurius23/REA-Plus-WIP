@@ -1,4 +1,8 @@
 import {
+  inspectPeOverlayInputSchema,
+  peOverlaySchema,
+} from "../../domain/native/peOverlay.js";
+import {
   inspectMachoFunctionStartsInputSchema,
   machoFunctionStartsSchema,
 } from "../../domain/native/machoFunctionStarts.js";
@@ -80,6 +84,21 @@ export const inspectDevicetreeRequestSchema =
 
 /** Offline binary diagnostics are independent of macOS process/UI providers. */
 export const BINARY_DIAGNOSTICS_TOOL_CONTRACTS = [
+  {
+    name: "inspect_pe_overlay",
+    ...toolContractMetadata("inspect_pe_overlay"),
+    kind: "native-provider",
+    description:
+      "Inspect declared PE32/PE32+ image end and appended source bytes in one explicit stable local file, without loading or executing it. Every section contributes to the boundary independently of the returned section page. Returns original file ranges, hashes for ordinary appended spans, first-4096-byte entropy samples and bounded leading signature hints. A directory-admitted certificate table is separated only when wholly within the appended span; malformed or straddling declarations remain explicit. Certificate records, Authenticode integrity/trust, packers and embedded object validity are not verified. Section slack is not an overlay. Source identity and range hashes stream; max_file_bytes admits total source size, section_offset/section_limit select rows (zero counts only). All declared sections are scanned. File coordinates are exact safe integers; dword fields do not impose a 4 GiB container ceiling. No active binary, network or external engine is required.",
+    inputSchema: inspectPeOverlayInputSchema,
+    outputSchema: evidenceResultOf(peOverlaySchema),
+    examples: [
+      {
+        title: "Inspect appended PE source bytes",
+        input: { path: "/artifacts/program.exe" },
+      },
+    ],
+  },
   {
     name: "inspect_macho_function_starts",
     ...toolContractMetadata("inspect_macho_function_starts"),

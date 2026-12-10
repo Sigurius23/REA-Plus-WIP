@@ -56,7 +56,7 @@ interface Definition<I extends Input, R extends JsonValue> {
     signal?: AbortSignal,
   ) => Promise<unknown>;
   matches: (report: R, input: I, artifact: SourceIdentity) => boolean;
-  format: (report: R) => "mach-o" | "file" | "elf";
+  format: (report: R) => "mach-o" | "file" | "elf" | "pe";
   limitations: (report: R) => readonly string[];
   expectedFailure: (
     cause: unknown,

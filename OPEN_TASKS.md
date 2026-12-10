@@ -2421,6 +2421,15 @@ numbered defect was reproduced, and full Arc feature recovery remains open.
           See [qualification](field-tests/upstream-native-type-definitions-2026-12-10.md)
           and item89. No target was executed.
 
+    - [x] PE overlay core (2026-12-10): streamed declared image ends,
+          certificate-directory classification, ordinary tail hashes/entropy and
+          explicit section pages through65535 records. Source sums above4 GiB
+          remain exact.65 MCP calls,57 CLI calls,44 whole Evidence pairs,
+          13 whole shared-error pairs and46 boundary tests pass; the entire saved
+          Arc reducer Evidence is unchanged. Wider upstream format-hint parity
+          remains for the format-inspector review below. See
+          [qualification](field-tests/upstream-pe-overlay-2026-12-10.md) and item90.
+
     - [ ] Reconcile the December9 upstream refresh before claiming current-main
           parity. Baseline `f7849cad` is from November18, despite the November24
           checkout folder. Current reviewed main `9d27f774` (package7.0.0) adds25
@@ -2428,7 +2437,8 @@ numbered defect was reproduced, and full Arc feature recovery remains open.
           not independent capability-gap counts. Review new delivery/error
           contracts and remaining native byte-source consumers. Kernel build-config
           instruction search, Mach-O linker starts and native type definitions are
-          integrated from refreshed source. Continue remaining native and delivery/error
+          integrated from refreshed source, together with the PE overlay core. Continue
+          remaining native and delivery/error
           contracts against local overlap. Preserve older sealed qualifications
           and their original source pins.
           See [source review](field-tests/upstream-rea-refresh-2026-12-09.md).
@@ -3322,3 +3332,24 @@ production defect or helper-global typed domain is claimed.
     133 focused tests, source/docs/package checks and cold/warm Arc regression
     pass. Earlier verifier failures remain explicitly separated from final
     qualification. See [field report](field-tests/upstream-native-type-definitions-2026-12-10.md).
+
+90. **Preserve streamed PE coordinates and caller-selected section coverage.**
+    Done in the new overlay integration (2026-12-10). The upstream buffered
+    input ceiling and uint32 container fields are not imported as a format limit.
+    A real sparse4,294,967,556-byte source qualifies dword sums above4 GiB through
+    both public adapters. The default96 section rows are a page, with explicit
+    offset/limit through65535 records; every declaration still bounds image_end.
+    Malformed/straddling certificate-directory declarations remain explicit,
+    without implying certificate validity, trust, packing or Windows loading.
+
+    Shared streamed ownership validates the producing schema, exact source,
+    contiguous tail spans and caller section selection before complete inventory,
+    including failed-close partial facts. Directory-overcount anomalies retain
+    declared/available counts and the exact source field offset. Eight PE ownership
+    bindings plus38
+    existing reader cases pass.65 MCP calls,57 CLI calls,44 whole Evidence pairs,
+    13 whole errors, independent LLVM/byte controls and whole Arc Evidence
+    equality qualify the block. The test-harness lint refactor and oracle-only
+    entropy precision correction are retained separately; no old shipped local
+    overlay failure is claimed. See
+    [field report](field-tests/upstream-pe-overlay-2026-12-10.md).

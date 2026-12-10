@@ -1,3 +1,4 @@
+import { registerPeOverlayTool } from "./registerPeOverlayTool.js";
 import { registerMachoFunctionStartsTool } from "./registerMachoFunctionStartsTool.js";
 import { registerKernelBuildConfigTool } from "./registerKernelBuildConfigTool.js";
 import { registerKernelModuleTool } from "./registerKernelModuleTool.js";
@@ -66,6 +67,7 @@ import {
   createKernelModuleService,
   createKernelBuildConfigService,
   createMachoFunctionStartsService,
+  createPeOverlayService,
   createElfDependenciesService,
   createElfDebugLinkService,
   createPeResourcesService,
@@ -585,6 +587,13 @@ const registerConfiguredAnalysisTools = (
   );
   registerProjectScopeTool(
     server,
+    toolLogger,
+    recordEvidence,
+    withAdmittedAnalysis,
+  );
+  registerPeOverlayTool(
+    server,
+    createPeOverlayService(artifactResources),
     toolLogger,
     recordEvidence,
     withAdmittedAnalysis,

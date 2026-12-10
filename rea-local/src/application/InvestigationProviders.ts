@@ -4,6 +4,13 @@ import {
   type AnalysisProfileCommitment,
 } from "../domain/analysisProfile.js";
 
+/** Declared PE raw extents and appended source bytes. */
+export const PE_OVERLAY_PROVIDER = {
+  id: "pe-overlay-reader",
+  name: "REA+ PE overlay reader",
+  version: "1",
+} as const;
+
 /** Offline serialized Mach-O linker declarations. */
 export const MACHO_FUNCTION_STARTS_PROVIDER = {
   id: "macho-function-starts-reader",

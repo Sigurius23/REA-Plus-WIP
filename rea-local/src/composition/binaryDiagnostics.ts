@@ -1,3 +1,5 @@
+import { PeOverlayService } from "../application/binaryDiagnostics/PeOverlayService.js";
+import { PeOverlayProvider } from "../native/pe/PeOverlayProvider.js";
 import { MachoFunctionStartsService } from "../application/binaryDiagnostics/MachoFunctionStartsService.js";
 import { MachoFunctionStartsProvider } from "../native/apple/MachoFunctionStartsProvider.js";
 import { KernelBuildConfigService } from "../application/binaryDiagnostics/KernelBuildConfigService.js";
@@ -119,3 +121,8 @@ export const createMachoFunctionStartsService = (
   resources = new ArtifactResourceScope(),
 ): MachoFunctionStartsService =>
   new MachoFunctionStartsService(new MachoFunctionStartsProvider(resources));
+
+/** Streamed PE appended-byte inspection. */
+export const createPeOverlayService = (
+  resources = new ArtifactResourceScope(),
+): PeOverlayService => new PeOverlayService(new PeOverlayProvider(resources));

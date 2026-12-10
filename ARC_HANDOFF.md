@@ -16,7 +16,7 @@ Repository root:
 ```
 
 Read `rea-local/AGENTS.md`,
-`rea-local/.agents/skills/reverse-engineer-anything/SKILL.md` (current version 47),
+`rea-local/.agents/skills/reverse-engineer-anything/SKILL.md` (current version 48),
 `OPEN_TASKS.md`, and `field-tests/arc-analysis-dossier-2026-11-08.md`.
 The REA skill explicitly requests independent delegation in step 6; use
 distinct scopes when workers are available. The devicetree workers completed
@@ -27,6 +27,37 @@ Do not depend on worker chat memory.
 URLs, use accounts/profiles, submit requests to its services, or collect live
 UI/runtime behavior.** Owned source fixtures were compiled/analyzed and, where explicitly stated,
 replayed inside the bounded emulator; they were never launched as host programs. The earlier HeyClicky UI permission does not authorize Arc execution.
+
+## Latest PE overlay checkpoint (2026-12-10)
+
+Read `rea-local/docs/pe-overlay.md` and
+`field-tests/upstream-pe-overlay-2026-12-10.md`.
+`inspect_pe_overlay` / CLI `inspect-pe-overlay` statically reports declared raw
+image ends, directory-admitted certificate spans and ordinary appended hashes,
+prefixes and entropy samples. Explicit section pages retain original indices;
+all declarations bound the image regardless of page. Wider upstream leading-
+format hints remain a reconciliation item; current hints are explicitly scoped.
+
+Final runtime `rea-local/.cache/upstream-pe-overlay-runtime-2026-12-10-attempt03`
+(2050 files) independently requalifies final structured directory-overcount facts.
+Independent receipt SHA256:
+`dcfb00560c6b5356b340b1ef88ccc25a59ba3d53eb6412634e5a56666119d9ca`.
+The earlier01/02 byte-equivalence receipt is historical; only the test harness
+changed then.65 MCP calls,57 CLI calls,44 whole Evidence pairs,13 whole errors
+and46 boundary tests pass. Package discovery has221 tools/six prompts. LLVM
+supplies68 independent section comparisons. The sparse>4 GiB and65535-section
+controls remain local ignored files; never commit or execute them. Item90
+records source/section/ownership and exact anomaly-provenance choices.
+
+Arc's entire warm reducer Evidence remains exactly
+`ev_9c97f5b787426da22405cfae3a370d2976550461d9de4bff53f5915268b0fc51`.
+No bridge/profile/checkpoint identity changes; continue using the native-types
+checkpoint and backup described below. No target was executed.
+
+Continue selective reconciliation with signature annotation semantics, remaining
+native diagnostics, delivery/error contracts and broader format probes. Upstream
+parity and full Arc feature/persistence recovery remain open. The optional full
+check:pr and live model-selection trials were not run.
 
 ## Latest native type definitions checkpoint (2026-12-10)
 

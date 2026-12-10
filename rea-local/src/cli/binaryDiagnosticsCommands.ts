@@ -1,3 +1,4 @@
+import { inspectPeOverlayInputSchema } from "../domain/native/peOverlay.js";
 import { inspectMachoFunctionStartsInputSchema } from "../domain/native/machoFunctionStarts.js";
 import { inspectKernelBuildConfigInputSchema } from "../domain/native/kernelBuildConfig.js";
 import { inspectKernelModuleInputSchema } from "../domain/native/kernelModule.js";
@@ -23,6 +24,7 @@ import {
   createKernelModuleService,
   createKernelBuildConfigService,
   createMachoFunctionStartsService,
+  createPeOverlayService,
   createElfDependenciesService,
   createElfDebugLinkService,
   createPeResourcesService,
@@ -47,6 +49,45 @@ export const registerBinaryDiagnosticsCommands = (
   logger: Logger,
   environment: Readonly<NodeJS.ProcessEnv>,
 ): void => {
+  const overlay = inspectPeOverlayInputSchema.shape;
+  cli.command(CLI_COMMANDS.inspectPeOverlay, {
+    description: "Inspect declared PE image end and appended file bytes",
+    args: z.object({ path: z.string() }),
+    options: z.object({
+      maxFileBytes: overlay.max_file_bytes,
+      sectionOffset: overlay.section_offset,
+      sectionLimit: overlay.section_limit,
+      evidenceOutput: z.string().optional(),
+    }),
+    run: ({ args, options: o }) =>
+      logCliCommand(logger, CLI_COMMANDS.inspectPeOverlay, () =>
+        runCliRetainedAnalysis(
+          async (signal) => {
+            const service = createPeOverlayService();
+            const result = await service.inspect(
+              {
+                path: resolve(args.path),
+                max_file_bytes: o.maxFileBytes,
+                section_offset: o.sectionOffset,
+                section_limit: o.sectionLimit,
+              },
+              { signal },
+            );
+            return completeLocalInspection(service, result, {
+              provider: "pe-overlay-reader",
+              operation: "inspect_pe_overlay",
+              path: args.path,
+              cleanupMessage: "PE source cleanup remains incomplete.",
+            });
+          },
+          {
+            operation: "inspect_pe_overlay",
+            detail: "complete",
+            evidenceOutput: o.evidenceOutput,
+          },
+        ),
+      ),
+  });
   const machoShape = inspectMachoFunctionStartsInputSchema.shape;
   cli.command(CLI_COMMANDS.inspectMachoFunctionStarts, {
     description:
