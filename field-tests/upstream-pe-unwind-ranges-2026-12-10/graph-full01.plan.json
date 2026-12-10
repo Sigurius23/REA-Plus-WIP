@@ -1,0 +1,44 @@
+{
+  "runtime_root": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/rea-local/.cache/upstream-pe-unwind-ranges-runtime-2026-12-10-attempt01",
+  "output_dir": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/field-tests/upstream-pe-unwind-ranges-2026-12-10/graph-full01",
+  "environment": {
+    "REA_MCP_MAX_RESPONSE_BYTES": "67108864"
+  },
+  "timeout_ms": 180000,
+  "steps": [
+    {
+      "name": "inspect_pe_unwind_ranges",
+      "label": "chain-65",
+      "arguments": {
+        "path": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/rea-local/.cache/pe-unwind-fixtures-2026-12-10/chain-65.exe",
+        "limit": 10000
+      },
+      "expect_success": true
+    },
+    {
+      "name": "inspect_pe_unwind_ranges",
+      "label": "shuffled-forest",
+      "arguments": {
+        "path": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/rea-local/.cache/pe-unwind-fixtures-2026-12-10/shuffled-forest.exe",
+        "limit": 10000
+      },
+      "expect_success": true
+    },
+    {
+      "name": "get_evidence_bundle",
+      "label": "get",
+      "arguments": {
+        "detail": "complete"
+      },
+      "expect_success": true
+    },
+    {
+      "name": "export_evidence_bundle",
+      "label": "export",
+      "arguments": {
+        "path": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/field-tests/upstream-pe-unwind-ranges-2026-12-10/graph-full01-bundle.json"
+      },
+      "expect_success": true
+    }
+  ]
+}

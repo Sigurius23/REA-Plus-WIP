@@ -1,3 +1,4 @@
+import { registerPeUnwindRangesTool } from "./registerPeUnwindRangesTool.js";
 import { registerPeOverlayTool } from "./registerPeOverlayTool.js";
 import { registerMachoFunctionStartsTool } from "./registerMachoFunctionStartsTool.js";
 import { registerKernelBuildConfigTool } from "./registerKernelBuildConfigTool.js";
@@ -68,6 +69,7 @@ import {
   createKernelBuildConfigService,
   createMachoFunctionStartsService,
   createPeOverlayService,
+  createPeUnwindRangesService,
   createElfDependenciesService,
   createElfDebugLinkService,
   createPeResourcesService,
@@ -587,6 +589,13 @@ const registerConfiguredAnalysisTools = (
   );
   registerProjectScopeTool(
     server,
+    toolLogger,
+    recordEvidence,
+    withAdmittedAnalysis,
+  );
+  registerPeUnwindRangesTool(
+    server,
+    createPeUnwindRangesService(artifactResources),
     toolLogger,
     recordEvidence,
     withAdmittedAnalysis,

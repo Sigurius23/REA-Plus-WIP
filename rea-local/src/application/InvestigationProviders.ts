@@ -4,6 +4,13 @@ import {
   type AnalysisProfileCommitment,
 } from "../domain/analysisProfile.js";
 
+/** Offline serialized x64 exception metadata. */
+export const PE_UNWIND_RANGES_PROVIDER = {
+  id: "pe-unwind-ranges-reader",
+  name: "REA+ PE unwind ranges reader",
+  version: "1",
+} as const;
+
 /** Declared PE raw extents and appended source bytes. */
 export const PE_OVERLAY_PROVIDER = {
   id: "pe-overlay-reader",

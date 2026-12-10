@@ -16,7 +16,7 @@ Repository root:
 ```
 
 Read `rea-local/AGENTS.md`,
-`rea-local/.agents/skills/reverse-engineer-anything/SKILL.md` (current version 48),
+`rea-local/.agents/skills/reverse-engineer-anything/SKILL.md` (current version 49),
 `OPEN_TASKS.md`, and `field-tests/arc-analysis-dossier-2026-11-08.md`.
 The REA skill explicitly requests independent delegation in step 6; use
 distinct scopes when workers are available. The devicetree workers completed
@@ -27,6 +27,38 @@ Do not depend on worker chat memory.
 URLs, use accounts/profiles, submit requests to its services, or collect live
 UI/runtime behavior.** Owned source fixtures were compiled/analyzed and, where explicitly stated,
 replayed inside the bounded emulator; they were never launched as host programs. The earlier HeyClicky UI permission does not authorize Arc execution.
+
+## Latest PE unwind checkpoint (2026-12-10)
+
+Read `rea-local/docs/pe-unwind-ranges.md` and
+`field-tests/upstream-pe-unwind-ranges-2026-12-10.md`.
+`inspect_pe_unwind_ranges` / CLI `inspect-pe-unwind-ranges` statically reads x64
+exception declarations, version 1/2 framing and exact parent descriptors. Typed
+state, source reads and returned JSON have separate budgets; counts scan the
+whole admitted table. Unknown versions/machines, aliases, source-order defects,
+missing/mismatched parents and actual cycles retain qualified coverage. Metadata
+is not complete function discovery or runtime stack unwinding.
+
+Frozen runtime `rea-local/.cache/upstream-pe-unwind-ranges-runtime-2026-12-10-attempt01`
+(2,058 files). Independent receipt SHA256:
+`007411cc00e1f25a4a36176627e9aaf2742702741a00c32ff6bbb2cd7b16da9c`.
+119 MCP calls, 107 CLI calls, 94 whole Evidence pairs, 13 whole shared-error
+pairs, 55 boundary tests and package checks pass (222 tools/six prompts).
+Independent source reads check 7,160 returned entries; LLVM agrees on all 475
+real x64 entries. The complete shuffled graph, 65,536-node chain controls and
+sparse coordinates across 4 GiB are qualified. The sparse/compiled inputs and
+frozen runtime remain ignored local files; never commit or execute them.
+
+Shared PE framing preserves all 43 previous overlay observations exactly.
+Arc's whole reducer Evidence remains
+`ev_9c97f5b787426da22405cfae3a370d2976550461d9de4bff53f5915268b0fc51`.
+No bridge/profile/checkpoint changes; use the native-types checkpoint/backup
+below. No target was executed. Item 91 records integration improvements.
+
+Continue selective reconciliation with signature annotation semantics, remaining
+native diagnostics, delivery/error contracts and broader format inspectors.
+Current-upstream parity, optional native platform qualification and full Arc
+feature/persistence recovery remain open. Full check:pr/model trials were not run.
 
 ## Latest PE overlay checkpoint (2026-12-10)
 

@@ -1,3 +1,5 @@
+import { PeUnwindRangesService } from "../application/binaryDiagnostics/PeUnwindRangesService.js";
+import { PeUnwindRangesProvider } from "../native/pe/PeUnwindRangesProvider.js";
 import { PeOverlayService } from "../application/binaryDiagnostics/PeOverlayService.js";
 import { PeOverlayProvider } from "../native/pe/PeOverlayProvider.js";
 import { MachoFunctionStartsService } from "../application/binaryDiagnostics/MachoFunctionStartsService.js";
@@ -126,3 +128,9 @@ export const createMachoFunctionStartsService = (
 export const createPeOverlayService = (
   resources = new ArtifactResourceScope(),
 ): PeOverlayService => new PeOverlayService(new PeOverlayProvider(resources));
+
+/** Serialized exception metadata without a native engine. */
+export const createPeUnwindRangesService = (
+  resources = new ArtifactResourceScope(),
+): PeUnwindRangesService =>
+  new PeUnwindRangesService(new PeUnwindRangesProvider(resources));

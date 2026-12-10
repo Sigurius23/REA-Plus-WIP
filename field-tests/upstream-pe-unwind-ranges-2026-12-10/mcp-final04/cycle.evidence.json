@@ -1,0 +1,173 @@
+{
+  "evidence_id": "ev_1be5a42e572a91c2f6e61e568e003030f36d7e1e11eb750764ae64ea1875a0ba",
+  "subject": {
+    "name": "cycle.exe",
+    "digest": {
+      "sha256": "1b5840bccb398a3219dc2e37fb5c30e90f665405f1510b7a35aa4811343250b5"
+    },
+    "format": "pe",
+    "architecture": null,
+    "local_path": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/rea-local/.cache/pe-unwind-fixtures-2026-12-10/cycle.exe"
+  },
+  "provider": {
+    "id": "pe-unwind-ranges-reader",
+    "name": "REA+ PE unwind ranges reader",
+    "version": "1"
+  },
+  "analysis_profile": null,
+  "predicate_type": "rea.analysis",
+  "operation": "inspect_pe_unwind_ranges",
+  "parameters": {
+    "path": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/rea-local/.cache/pe-unwind-fixtures-2026-12-10/cycle.exe",
+    "max_file_bytes": 67108864,
+    "max_read_bytes": 67108864,
+    "max_entries": 2097152,
+    "max_table_bytes": 134217728,
+    "max_output_bytes": 16777216,
+    "kind": "all",
+    "offset": 0,
+    "limit": 64
+  },
+  "raw_result": null,
+  "normalized_result": {
+    "artifact": {
+      "path": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/rea-local/.cache/pe-unwind-fixtures-2026-12-10/cycle.exe",
+      "sha256": "1b5840bccb398a3219dc2e37fb5c30e90f665405f1510b7a35aa4811343250b5",
+      "bytes": 1536
+    },
+    "format": "pe32-plus",
+    "machine": 34404,
+    "image_base": "0xfedcba9876500000",
+    "address_space": "rva",
+    "exception_directory": {
+      "status": "present",
+      "rva": "0x1000",
+      "size": 24,
+      "file_offset": 512,
+      "source": {
+        "offset": 288,
+        "bytes": 8
+      },
+      "section": ".data",
+      "section_index": 0
+    },
+    "coverage": {
+      "status": "partial",
+      "total_entries": 2,
+      "primary_entries": 0,
+      "chained_entries": 2,
+      "unknown_entries": 0,
+      "entries_with_issues": 2,
+      "trailing_bytes": 0
+    },
+    "page": {
+      "kind": "all",
+      "offset": 0,
+      "limit": 64,
+      "returned": 2,
+      "total": 2,
+      "next_offset": null
+    },
+    "entries": [
+      {
+        "index": 0,
+        "source": {
+          "offset": 512,
+          "bytes": 12
+        },
+        "unwind_header": {
+          "offset": 1024,
+          "bytes": 4,
+          "hex": "21000000"
+        },
+        "unwind_raw_flags": 4,
+        "begin_rva": "0x1320",
+        "end_rva": "0x1328",
+        "unwind_rva": "0x1200",
+        "kind": "chained",
+        "unwind_version": 1,
+        "unwind_flags": [
+          "chaininfo"
+        ],
+        "unwind_code_count": 0,
+        "parent": {
+          "begin_rva": "0x1330",
+          "end_rva": "0x1338",
+          "unwind_rva": "0x1210",
+          "index": 1,
+          "matching_entries": 1,
+          "resolution_basis": "descriptor-values",
+          "source": {
+            "offset": 1028,
+            "bytes": 12
+          }
+        },
+        "primary_index": null,
+        "issues": [
+          "chain_cycle"
+        ]
+      },
+      {
+        "index": 1,
+        "source": {
+          "offset": 524,
+          "bytes": 12
+        },
+        "unwind_header": {
+          "offset": 1040,
+          "bytes": 4,
+          "hex": "21000000"
+        },
+        "unwind_raw_flags": 4,
+        "begin_rva": "0x1330",
+        "end_rva": "0x1338",
+        "unwind_rva": "0x1210",
+        "kind": "chained",
+        "unwind_version": 1,
+        "unwind_flags": [
+          "chaininfo"
+        ],
+        "unwind_code_count": 0,
+        "parent": {
+          "begin_rva": "0x1320",
+          "end_rva": "0x1328",
+          "unwind_rva": "0x1200",
+          "index": 0,
+          "matching_entries": 1,
+          "resolution_basis": "descriptor-values",
+          "source": {
+            "offset": 1044,
+            "bytes": 12
+          }
+        },
+        "primary_index": null,
+        "issues": [
+          "chain_cycle"
+        ]
+      }
+    ],
+    "header_anomalies": [],
+    "limitations": [
+      "Only x64 RUNTIME_FUNCTION entries and version1/2 UNWIND_INFO framing are decoded. Unwind codes are counted, not evaluated; handler/frame semantics and runtime stack unwinding are unknown.",
+      "Leaf functions can have no entry. These are exception-metadata range declarations, not complete function discovery or proof of execution.",
+      "RVA spans require a single unique declared header/section owner with initialized source bytes; overlap, zero-fill and cross-owner spans are not silently resolved.",
+      "Chains repeat actual table nodes to establish cycles, with memoized bounded workspace. Embedded descriptors use the lowest exactly equivalent table index; matching_entries preserves aliases. A descriptor physically in the table selects that exact row."
+    ]
+  },
+  "confidence": "derived",
+  "authority": "shipped-artifact",
+  "environment": null,
+  "limitations": [
+    "Only x64 RUNTIME_FUNCTION entries and version1/2 UNWIND_INFO framing are decoded. Unwind codes are counted, not evaluated; handler/frame semantics and runtime stack unwinding are unknown.",
+    "Leaf functions can have no entry. These are exception-metadata range declarations, not complete function discovery or proof of execution.",
+    "RVA spans require a single unique declared header/section owner with initialized source bytes; overlap, zero-fill and cross-owner spans are not silently resolved.",
+    "Chains repeat actual table nodes to establish cycles, with memoized bounded workspace. Embedded descriptors use the lowest exactly equivalent table index; matching_entries preserves aliases. A descriptor physically in the table selects that exact row."
+  ],
+  "locations": [
+    {
+      "kind": "artifact-path",
+      "path": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/rea-local/.cache/pe-unwind-fixtures-2026-12-10/cycle.exe"
+    }
+  ],
+  "evidence_links": []
+}

@@ -1,0 +1,98 @@
+{
+  "evidence_id": "ev_060af90da80eb24b3d79ca6c5e172633027159335e9c71aaf5983610906857a1",
+  "subject": {
+    "name": "arm64-declared.exe",
+    "digest": {
+      "sha256": "0999eb0ef95473179567eb448b1f165611f5d8291949b9edf096a513e886c961"
+    },
+    "format": "pe",
+    "architecture": null,
+    "local_path": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/rea-local/.cache/pe-unwind-fixtures-2026-12-10/arm64-declared.exe"
+  },
+  "provider": {
+    "id": "pe-unwind-ranges-reader",
+    "name": "REA+ PE unwind ranges reader",
+    "version": "1"
+  },
+  "analysis_profile": null,
+  "predicate_type": "rea.analysis",
+  "operation": "inspect_pe_unwind_ranges",
+  "parameters": {
+    "path": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/rea-local/.cache/pe-unwind-fixtures-2026-12-10/arm64-declared.exe",
+    "max_file_bytes": 67108864,
+    "max_read_bytes": 67108864,
+    "max_entries": 2097152,
+    "max_table_bytes": 134217728,
+    "max_output_bytes": 16777216,
+    "kind": "all",
+    "offset": 0,
+    "limit": 64
+  },
+  "raw_result": null,
+  "normalized_result": {
+    "artifact": {
+      "path": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/rea-local/.cache/pe-unwind-fixtures-2026-12-10/arm64-declared.exe",
+      "sha256": "0999eb0ef95473179567eb448b1f165611f5d8291949b9edf096a513e886c961",
+      "bytes": 1536
+    },
+    "format": "pe32-plus",
+    "machine": 43620,
+    "image_base": "0xfedcba9876500000",
+    "address_space": "rva",
+    "exception_directory": {
+      "status": "unsupported_machine",
+      "rva": "0x1000",
+      "size": 36,
+      "file_offset": null,
+      "source": {
+        "offset": 288,
+        "bytes": 8
+      },
+      "section": null,
+      "section_index": null
+    },
+    "coverage": {
+      "status": "unavailable",
+      "total_entries": null,
+      "primary_entries": null,
+      "chained_entries": null,
+      "unknown_entries": null,
+      "entries_with_issues": null,
+      "trailing_bytes": null
+    },
+    "page": {
+      "kind": "all",
+      "offset": 0,
+      "limit": 64,
+      "returned": 0,
+      "total": null,
+      "next_offset": null
+    },
+    "entries": [],
+    "header_anomalies": [],
+    "limitations": [
+      "Only x64 RUNTIME_FUNCTION entries and version1/2 UNWIND_INFO framing are decoded. Unwind codes are counted, not evaluated; handler/frame semantics and runtime stack unwinding are unknown.",
+      "Leaf functions can have no entry. These are exception-metadata range declarations, not complete function discovery or proof of execution.",
+      "RVA spans require a single unique declared header/section owner with initialized source bytes; overlap, zero-fill and cross-owner spans are not silently resolved.",
+      "Chains repeat actual table nodes to establish cycles, with memoized bounded workspace. Embedded descriptors use the lowest exactly equivalent table index; matching_entries preserves aliases. A descriptor physically in the table selects that exact row.",
+      "The declared directory is retained, but this machine uses an unimplemented entry format; counts and decoded coverage are unavailable."
+    ]
+  },
+  "confidence": "derived",
+  "authority": "shipped-artifact",
+  "environment": null,
+  "limitations": [
+    "Only x64 RUNTIME_FUNCTION entries and version1/2 UNWIND_INFO framing are decoded. Unwind codes are counted, not evaluated; handler/frame semantics and runtime stack unwinding are unknown.",
+    "Leaf functions can have no entry. These are exception-metadata range declarations, not complete function discovery or proof of execution.",
+    "RVA spans require a single unique declared header/section owner with initialized source bytes; overlap, zero-fill and cross-owner spans are not silently resolved.",
+    "Chains repeat actual table nodes to establish cycles, with memoized bounded workspace. Embedded descriptors use the lowest exactly equivalent table index; matching_entries preserves aliases. A descriptor physically in the table selects that exact row.",
+    "The declared directory is retained, but this machine uses an unimplemented entry format; counts and decoded coverage are unavailable."
+  ],
+  "locations": [
+    {
+      "kind": "artifact-path",
+      "path": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/rea-local/.cache/pe-unwind-fixtures-2026-12-10/arm64-declared.exe"
+    }
+  ],
+  "evidence_links": []
+}

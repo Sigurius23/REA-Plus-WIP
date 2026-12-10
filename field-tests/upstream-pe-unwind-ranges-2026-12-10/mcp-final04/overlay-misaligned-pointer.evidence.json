@@ -1,0 +1,105 @@
+{
+  "evidence_id": "ev_34b309a99821b3d5dcfeaa5eb4bb3e166e5164fec50b86295376d065acd2b244",
+  "subject": {
+    "name": "misaligned-pointer.exe",
+    "digest": {
+      "sha256": "9be5f4c74e04711888457d81c18aacdb557191785877eb4c5ca81e2f76ab20a3"
+    },
+    "format": "pe",
+    "architecture": null,
+    "local_path": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/rea-local/.cache/pe-overlay-fixtures-2026-12-10/misaligned-pointer.exe"
+  },
+  "provider": {
+    "id": "pe-overlay-reader",
+    "name": "REA+ PE overlay reader",
+    "version": "1"
+  },
+  "analysis_profile": null,
+  "predicate_type": "rea.analysis",
+  "operation": "inspect_pe_overlay",
+  "parameters": {
+    "path": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/rea-local/.cache/pe-overlay-fixtures-2026-12-10/misaligned-pointer.exe",
+    "max_file_bytes": 67108864,
+    "section_offset": 0,
+    "section_limit": 96
+  },
+  "raw_result": null,
+  "normalized_result": {
+    "artifact": {
+      "path": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/rea-local/.cache/pe-overlay-fixtures-2026-12-10/misaligned-pointer.exe",
+      "sha256": "9be5f4c74e04711888457d81c18aacdb557191785877eb4c5ca81e2f76ab20a3",
+      "bytes": 1030
+    },
+    "format": "pe32-plus",
+    "machine": 34404,
+    "size_of_headers": 512,
+    "image_end": 1024,
+    "file_size": 1030,
+    "present": true,
+    "raw_pointer_rounding": {
+      "alignment": 512,
+      "direction": "down"
+    },
+    "sections": [
+      {
+        "index": 0,
+        "name": "s0000000",
+        "name_hex": "7330303030303030",
+        "pointer_to_raw_data": 513,
+        "rounded_pointer_to_raw_data": 512,
+        "size_of_raw_data": 511,
+        "characteristics": 1610612768,
+        "raw_pointer_rounded": true,
+        "extends_image": true
+      }
+    ],
+    "section_coverage": {
+      "status": "complete",
+      "declared": 1,
+      "reported": 1,
+      "offset": 0,
+      "limit": 96
+    },
+    "security_directory": {
+      "status": "absent"
+    },
+    "ranges": [
+      {
+        "role": "other",
+        "offset": 1024,
+        "size": 6,
+        "sha256": "82047faf5f269ba297f1343b8b1d8370e94094fa61d29420a295b08feeddfe67",
+        "entropy": {
+          "window_bytes": 4096,
+          "sampled_bytes": 6,
+          "shannon_bits": 2.2516
+        },
+        "prefix_hex": "4f4646534554",
+        "leading_format": "unrecognized"
+      }
+    ],
+    "header_anomalies": [],
+    "limitations": [
+      "Image end is bounded by SizeOfHeaders and every contributing declared PointerToRawData + SizeOfRawData; section slack is not an overlay. Pure uninitialized sections and zero raw sizes do not extend it.",
+      "Certificate-table classification validates directory coordinates/alignment only; WIN_CERTIFICATE records, Authenticode signatures, trust chains and digest coverage are not verified.",
+      "Entropy uses only the first 4096 bytes of each ordinary range. Leading formats are bounded signature hints, not validated embedded objects or packer identification.",
+      "Rounded pointers retain the upstream loader-model calculation; this inspection does not qualify actual Windows loader behavior. Declared raw extents determine image_end."
+    ]
+  },
+  "confidence": "derived",
+  "authority": "shipped-artifact",
+  "environment": null,
+  "limitations": [
+    "Image end is bounded by SizeOfHeaders and every contributing declared PointerToRawData + SizeOfRawData; section slack is not an overlay. Pure uninitialized sections and zero raw sizes do not extend it.",
+    "Certificate-table classification validates directory coordinates/alignment only; WIN_CERTIFICATE records, Authenticode signatures, trust chains and digest coverage are not verified.",
+    "Entropy uses only the first 4096 bytes of each ordinary range. Leading formats are bounded signature hints, not validated embedded objects or packer identification.",
+    "Rounded pointers retain the upstream loader-model calculation; this inspection does not qualify actual Windows loader behavior. Declared raw extents determine image_end."
+  ],
+  "locations": [
+    {
+      "kind": "artifact-path",
+      "path": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/rea-local/.cache/pe-overlay-fixtures-2026-12-10/misaligned-pointer.exe"
+    }
+  ],
+  "evidence_links": []
+}

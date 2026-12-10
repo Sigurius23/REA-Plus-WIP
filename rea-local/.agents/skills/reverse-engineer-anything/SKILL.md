@@ -2,7 +2,7 @@
 name: reverse-engineer-anything
 description: Reverse engineer native, managed, Electron/JavaScript, packaged, firmware, and browser targets with REA+. Use shipped-artifact or requested runtime evidence to explain features, compare versions, decompile code, or guide a reconstruction. Skip REA+ for ordinary source-repository architecture analysis.
 metadata:
-  version: "48"
+  version: "49"
 ---
 
 # REA+
@@ -66,6 +66,12 @@ explicit path or endpoint and do not need it.
   explicit `architecture`, `load_address` and independent `entry_point`; choose
   Ghidra. No CPU/board detection or device execution is implied. ARM is A32 LE;
   Thumb and alternate-endian variants need separate support.
+- PE exception ranges: `inspect_pe_unwind_ranges` reports x64 exception-table
+  RVAs, source offsets and primary/chained metadata without an engine or execution.
+  Counts scan every admitted entry independently of page/kind. Preserve malformed
+  data, real cycles, unresolved parents and unsupported-machine null counts; this
+  is not complete function discovery or evaluated runtime unwinding. See the
+  PE unwind guide for independent source/read/table/output budgets.
 - PE appended bytes: `inspect_pe_overlay` reads declared image boundaries,
   directory-admitted certificate spans and ordinary tail hashes without an
   engine or execution. Section pages never reduce boundary coverage. Preserve

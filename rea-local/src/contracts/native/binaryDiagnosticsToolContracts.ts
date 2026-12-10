@@ -1,4 +1,8 @@
 import {
+  inspectPeUnwindRangesInputSchema,
+  peUnwindRangesSchema,
+} from "../../domain/native/peUnwindRanges.js";
+import {
   inspectPeOverlayInputSchema,
   peOverlaySchema,
 } from "../../domain/native/peOverlay.js";
@@ -84,6 +88,21 @@ export const inspectDevicetreeRequestSchema =
 
 /** Offline binary diagnostics are independent of macOS process/UI providers. */
 export const BINARY_DIAGNOSTICS_TOOL_CONTRACTS = [
+  {
+    name: "inspect_pe_unwind_ranges",
+    ...toolContractMetadata("inspect_pe_unwind_ranges"),
+    kind: "native-provider",
+    description:
+      "Inspect static x64 PE32+ exception-directory RUNTIME_FUNCTION ranges and version1/2 UNWIND_INFO framing from one explicit stable file. Returns original table indices, RVAs, full-width image base, exact file source coordinates, flags, code counts and parent/primary links. Chains use exact descriptors and real node-cycle detection; long acyclic paths are not labelled cycles. Duplicate descriptors retain match counts and a declared canonical/physical-row selection rule. All entries contribute to counts before kind/page filtering. Unsupported machine directories retain declarations with unavailable/null counts, not an empty decoded table. Overlap, malformed versions/flags, missing/mismatched parents, unmapped data and trailing bytes remain explicit. A range is a metadata candidate, not full function discovery or runtime unwind proof; codes and handlers are not evaluated. Whole source hashing streams. Separate caller budgets admit source size, positional reads, entries, typed table state and expanded returned-entry JSON. No native engine, target execution, network or host-library lookup.",
+    inputSchema: inspectPeUnwindRangesInputSchema,
+    outputSchema: evidenceResultOf(peUnwindRangesSchema),
+    examples: [
+      {
+        title: "Inspect x64 unwind declarations",
+        input: { path: "/artifacts/program.exe" },
+      },
+    ],
+  },
   {
     name: "inspect_pe_overlay",
     ...toolContractMetadata("inspect_pe_overlay"),

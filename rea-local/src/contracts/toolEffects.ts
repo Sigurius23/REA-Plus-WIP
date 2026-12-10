@@ -103,6 +103,7 @@ export const TOOL_EFFECTS: Readonly<Record<string, ToolEffects>> = {
   inspect_macho_function_starts: evidence,
   inspect_kernel_build_config: evidence,
   inspect_pe_overlay: evidence,
+  inspect_pe_unwind_ranges: evidence,
   inspect_elf_dependencies: evidence,
   inspect_elf_debug_link: evidence,
   inspect_elf_notes: evidence,

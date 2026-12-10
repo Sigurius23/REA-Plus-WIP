@@ -1,0 +1,192 @@
+{
+  "evidence_id": "ev_137bbe568916e16aba4b7263bfb3b0ab8c50172450977a8b65d548e85edd1551",
+  "subject": {
+    "name": "version2.exe",
+    "digest": {
+      "sha256": "decdc49d048dff161a7ebf7cb0f5b223a0a6cda6ee3ae4d9a5275cf953f47248"
+    },
+    "format": "pe",
+    "architecture": null,
+    "local_path": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/rea-local/.cache/pe-unwind-fixtures-2026-12-10/version2.exe"
+  },
+  "provider": {
+    "id": "pe-unwind-ranges-reader",
+    "name": "REA+ PE unwind ranges reader",
+    "version": "1"
+  },
+  "analysis_profile": null,
+  "predicate_type": "rea.analysis",
+  "operation": "inspect_pe_unwind_ranges",
+  "parameters": {
+    "path": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/rea-local/.cache/pe-unwind-fixtures-2026-12-10/version2.exe",
+    "max_file_bytes": 67108864,
+    "max_read_bytes": 67108864,
+    "max_entries": 2097152,
+    "max_table_bytes": 134217728,
+    "max_output_bytes": 16777216,
+    "kind": "all",
+    "offset": 0,
+    "limit": 64
+  },
+  "raw_result": null,
+  "normalized_result": {
+    "artifact": {
+      "path": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/rea-local/.cache/pe-unwind-fixtures-2026-12-10/version2.exe",
+      "sha256": "decdc49d048dff161a7ebf7cb0f5b223a0a6cda6ee3ae4d9a5275cf953f47248",
+      "bytes": 1536
+    },
+    "format": "pe32-plus",
+    "machine": 34404,
+    "image_base": "0xfedcba9876500000",
+    "address_space": "rva",
+    "exception_directory": {
+      "status": "present",
+      "rva": "0x1000",
+      "size": 36,
+      "file_offset": 512,
+      "source": {
+        "offset": 288,
+        "bytes": 8
+      },
+      "section": ".data",
+      "section_index": 0
+    },
+    "coverage": {
+      "status": "complete",
+      "total_entries": 3,
+      "primary_entries": 1,
+      "chained_entries": 2,
+      "unknown_entries": 0,
+      "entries_with_issues": 0,
+      "trailing_bytes": 0
+    },
+    "page": {
+      "kind": "all",
+      "offset": 0,
+      "limit": 64,
+      "returned": 3,
+      "total": 3,
+      "next_offset": null
+    },
+    "entries": [
+      {
+        "index": 0,
+        "source": {
+          "offset": 512,
+          "bytes": 12
+        },
+        "unwind_header": {
+          "offset": 1024,
+          "bytes": 4,
+          "hex": "02000000"
+        },
+        "unwind_raw_flags": 0,
+        "begin_rva": "0x1330",
+        "end_rva": "0x1338",
+        "unwind_rva": "0x1200",
+        "kind": "primary",
+        "unwind_version": 2,
+        "unwind_flags": [],
+        "unwind_code_count": 0,
+        "parent": null,
+        "primary_index": 0,
+        "issues": []
+      },
+      {
+        "index": 1,
+        "source": {
+          "offset": 524,
+          "bytes": 12
+        },
+        "unwind_header": {
+          "offset": 1040,
+          "bytes": 4,
+          "hex": "21000000"
+        },
+        "unwind_raw_flags": 4,
+        "begin_rva": "0x1340",
+        "end_rva": "0x1348",
+        "unwind_rva": "0x1210",
+        "kind": "chained",
+        "unwind_version": 1,
+        "unwind_flags": [
+          "chaininfo"
+        ],
+        "unwind_code_count": 0,
+        "parent": {
+          "begin_rva": "0x1330",
+          "end_rva": "0x1338",
+          "unwind_rva": "0x1200",
+          "index": 0,
+          "matching_entries": 1,
+          "resolution_basis": "descriptor-values",
+          "source": {
+            "offset": 1044,
+            "bytes": 12
+          }
+        },
+        "primary_index": 0,
+        "issues": []
+      },
+      {
+        "index": 2,
+        "source": {
+          "offset": 536,
+          "bytes": 12
+        },
+        "unwind_header": {
+          "offset": 1056,
+          "bytes": 4,
+          "hex": "21000000"
+        },
+        "unwind_raw_flags": 4,
+        "begin_rva": "0x1350",
+        "end_rva": "0x1358",
+        "unwind_rva": "0x1220",
+        "kind": "chained",
+        "unwind_version": 1,
+        "unwind_flags": [
+          "chaininfo"
+        ],
+        "unwind_code_count": 0,
+        "parent": {
+          "begin_rva": "0x1340",
+          "end_rva": "0x1348",
+          "unwind_rva": "0x1210",
+          "index": 1,
+          "matching_entries": 1,
+          "resolution_basis": "descriptor-values",
+          "source": {
+            "offset": 1060,
+            "bytes": 12
+          }
+        },
+        "primary_index": 0,
+        "issues": []
+      }
+    ],
+    "header_anomalies": [],
+    "limitations": [
+      "Only x64 RUNTIME_FUNCTION entries and version1/2 UNWIND_INFO framing are decoded. Unwind codes are counted, not evaluated; handler/frame semantics and runtime stack unwinding are unknown.",
+      "Leaf functions can have no entry. These are exception-metadata range declarations, not complete function discovery or proof of execution.",
+      "RVA spans require a single unique declared header/section owner with initialized source bytes; overlap, zero-fill and cross-owner spans are not silently resolved.",
+      "Chains repeat actual table nodes to establish cycles, with memoized bounded workspace. Embedded descriptors use the lowest exactly equivalent table index; matching_entries preserves aliases. A descriptor physically in the table selects that exact row."
+    ]
+  },
+  "confidence": "derived",
+  "authority": "shipped-artifact",
+  "environment": null,
+  "limitations": [
+    "Only x64 RUNTIME_FUNCTION entries and version1/2 UNWIND_INFO framing are decoded. Unwind codes are counted, not evaluated; handler/frame semantics and runtime stack unwinding are unknown.",
+    "Leaf functions can have no entry. These are exception-metadata range declarations, not complete function discovery or proof of execution.",
+    "RVA spans require a single unique declared header/section owner with initialized source bytes; overlap, zero-fill and cross-owner spans are not silently resolved.",
+    "Chains repeat actual table nodes to establish cycles, with memoized bounded workspace. Embedded descriptors use the lowest exactly equivalent table index; matching_entries preserves aliases. A descriptor physically in the table selects that exact row."
+  ],
+  "locations": [
+    {
+      "kind": "artifact-path",
+      "path": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/rea-local/.cache/pe-unwind-fixtures-2026-12-10/version2.exe"
+    }
+  ],
+  "evidence_links": []
+}

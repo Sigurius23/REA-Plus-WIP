@@ -1,3 +1,4 @@
+import { inspectPeUnwindRangesInputSchema } from "../domain/native/peUnwindRanges.js";
 import { inspectPeOverlayInputSchema } from "../domain/native/peOverlay.js";
 import { inspectMachoFunctionStartsInputSchema } from "../domain/native/machoFunctionStarts.js";
 import { inspectKernelBuildConfigInputSchema } from "../domain/native/kernelBuildConfig.js";
@@ -25,6 +26,7 @@ import {
   createKernelBuildConfigService,
   createMachoFunctionStartsService,
   createPeOverlayService,
+  createPeUnwindRangesService,
   createElfDependenciesService,
   createElfDebugLinkService,
   createPeResourcesService,
@@ -49,6 +51,56 @@ export const registerBinaryDiagnosticsCommands = (
   logger: Logger,
   environment: Readonly<NodeJS.ProcessEnv>,
 ): void => {
+  const unwind = inspectPeUnwindRangesInputSchema.shape;
+  cli.command(CLI_COMMANDS.inspectPeUnwindRanges, {
+    description:
+      "Inspect x64 PE exception metadata and declared chained ranges",
+    args: z.object({ path: z.string() }),
+    options: z.object({
+      maxFileBytes: unwind.max_file_bytes,
+      maxReadBytes: unwind.max_read_bytes,
+      maxEntries: unwind.max_entries,
+      maxTableBytes: unwind.max_table_bytes,
+      maxOutputBytes: unwind.max_output_bytes,
+      kind: unwind.kind,
+      offset: unwind.offset,
+      limit: unwind.limit,
+      evidenceOutput: z.string().optional(),
+    }),
+    run: ({ args, options: o }) =>
+      logCliCommand(logger, CLI_COMMANDS.inspectPeUnwindRanges, () =>
+        runCliRetainedAnalysis(
+          async (signal) => {
+            const service = createPeUnwindRangesService();
+            const result = await service.inspect(
+              {
+                path: resolve(args.path),
+                max_file_bytes: o.maxFileBytes,
+                max_read_bytes: o.maxReadBytes,
+                max_entries: o.maxEntries,
+                max_table_bytes: o.maxTableBytes,
+                max_output_bytes: o.maxOutputBytes,
+                kind: o.kind,
+                offset: o.offset,
+                limit: o.limit,
+              },
+              { signal },
+            );
+            return completeLocalInspection(service, result, {
+              provider: "pe-unwind-ranges-reader",
+              operation: "inspect_pe_unwind_ranges",
+              path: args.path,
+              cleanupMessage: "PE unwind source cleanup remains incomplete.",
+            });
+          },
+          {
+            operation: "inspect_pe_unwind_ranges",
+            detail: "complete",
+            evidenceOutput: o.evidenceOutput,
+          },
+        ),
+      ),
+  });
   const overlay = inspectPeOverlayInputSchema.shape;
   cli.command(CLI_COMMANDS.inspectPeOverlay, {
     description: "Inspect declared PE image end and appended file bytes",

@@ -1,0 +1,129 @@
+
+> rea-agents@6.4.0 test:focused
+> node scripts/run-development-tests.mjs focused tests/boundary/filesystem/peUnwindRangesRead.test.ts tests/boundary/filesystem/peOverlayRead.test.ts tests/boundary/filesystem/machoFunctionStartsRead.test.ts tests/boundary/filesystem/kernelBuildConfigRead.test.ts tests/boundary/filesystem/kernelModuleRead.test.ts tests/boundary/filesystem/elfUnwindRead.test.ts
+
+Focused tests: tests/boundary/filesystem/peUnwindRangesRead.test.ts, tests/boundary/filesystem/peOverlayRead.test.ts, tests/boundary/filesystem/machoFunctionStartsRead.test.ts, tests/boundary/filesystem/kernelBuildConfigRead.test.ts, tests/boundary/filesystem/kernelModuleRead.test.ts, tests/boundary/filesystem/elfUnwindRead.test.ts
+
+   • turbo 2.11.7
+   • Running artifacts:skills
+   • Remote caching disabled
+
+metadata:check: cache hit, replaying logs 67c75437d8048fb2
+metadata:check: 
+metadata:check: > rea-agents@6.4.0 metadata:check
+metadata:check: > node scripts/generate-package-metadata.mjs --check
+metadata:check: 
+compile: cache miss, executing 78d5ccc99b7636c8
+compile: 
+compile: > rea-agents@6.4.0 compile
+compile: > node scripts/clean-build-output.mjs && tsc -p tsconfig.build.json
+compile: 
+artifacts:skills: cache miss, executing 0ca368d9b4f50ba4
+artifacts:skills: 
+artifacts:skills: > rea-agents@6.4.0 artifacts:skills
+artifacts:skills: > node scripts/generate-skill-metadata.mjs
+artifacts:skills: 
+
+ Tasks:    3 successful, 3 total
+Cached:    1 cached, 3 total
+  Time:    10.257s 
+
+
+ RUN  v5.0.3 /Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/rea-local
+
+ ✓ |boundary| tests/boundary/filesystem/kernelModuleRead.test.ts (8 tests) 67ms
+ ✓ |boundary| tests/boundary/filesystem/kernelBuildConfigRead.test.ts (13 tests) 71ms
+ ✓ |boundary| tests/boundary/filesystem/peOverlayRead.test.ts (8 tests) 47ms
+ ✓ |boundary| tests/boundary/filesystem/machoFunctionStartsRead.test.ts (9 tests) 55ms
+ ✓ |boundary| tests/boundary/filesystem/elfUnwindRead.test.ts (8 tests) 49ms
+ ❯ |boundary| tests/boundary/filesystem/peUnwindRangesRead.test.ts (9 tests | 1 failed) 57ms
+   ✓ refuses a producer's out-of-source read with the invoking operation and source-only evidence 13ms
+   ✓ retains only completed source-read facts on decoded-budget refusal 6ms
+   ✓ preserves real read EIO, closes its descriptor and invents no completed source 4ms
+   ✓ keeps native permission attribution before any read 2ms
+   ✓ cancels cooperative parsing with the exact null reason and valid source-only Evidence 4ms
+   ✓ retains failed-close ownership and blocks another read until explicit cleanup 9ms
+   ✓ keeps source identity when producer schema is invalid 4ms
+   ✓ keeps source identity when producer identity is invalid 4ms
+   × rejects out-of-source spans at the shared service boundary without publishing inventory Evidence 10ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |boundary| tests/boundary/filesystem/peUnwindRangesRead.test.ts > rejects out-of-source spans at the shared service boundary without publishing inventory Evidence
+AssertionError: expected { …(15) } to be undefined
+
+- Expected:
+undefined
+
++ Received:
+{
+  "analysis_profile": null,
+  "authority": "shipped-artifact",
+  "confidence": "observed",
+  "environment": null,
+  "evidence_id": "ev_5e1c82306222779deb05ea7e1948189fe06e544ace7a3fef26f932f27742f444",
+  "evidence_links": [],
+  "limitations": [
+    "Only the completed stable hash pass is established; no metadata inventory is available. Later parsing and final source validation are separate phases.",
+  ],
+  "locations": [
+    {
+      "kind": "artifact-path",
+      "path": "/private/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-elf-unwind-read-axXkoY/image.elf",
+    },
+  ],
+  "normalized_result": {
+    "artifact": {
+      "bytes": 17984,
+      "path": "/private/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-elf-unwind-read-axXkoY/image.elf",
+      "sha256": "48b41a22c2f205ad4630bcdbccb7573e5fea491ce5fcf0a9580faf3c92f5bf5c",
+    },
+    "inventory_status": "unavailable",
+    "phase": "source-read-complete",
+  },
+  "operation": "inspect_pe_unwind_ranges",
+  "parameters": {
+    "kind": "all",
+    "limit": 64,
+    "max_entries": 2097152,
+    "max_file_bytes": 67108864,
+    "max_output_bytes": 16777216,
+    "max_read_bytes": 67108864,
+    "max_table_bytes": 134217728,
+    "offset": 0,
+    "path": "/private/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-elf-unwind-read-axXkoY/image.elf",
+  },
+  "predicate_type": "rea.pe-unwind-source-read",
+  "provider": {
+    "id": "pe-unwind-ranges-reader",
+    "name": "REA+ PE unwind ranges reader",
+    "version": "1",
+  },
+  "raw_result": null,
+  "subject": {
+    "architecture": null,
+    "digest": {
+      "sha256": "48b41a22c2f205ad4630bcdbccb7573e5fea491ce5fcf0a9580faf3c92f5bf5c",
+    },
+    "format": "file",
+    "local_path": "/private/var/folders/6w/_phhjy192k51xm2k7dl_vzvr0000gn/T/rea-elf-unwind-read-axXkoY/image.elf",
+    "name": "image.elf",
+  },
+}
+
+ ❯ tests/support/stableSourceReadContract.ts:581:50
+    579|         parseEvidence(result.error.partialObservation).normalized_resu…
+    580|       ).toMatchObject({ inventory_status: "unavailable" });
+    581|     else expect(result.error.partialObservation).toBeUndefined();
+       |                                                  ^
+    582|   });
+    583| };
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 5 passed (6)
+      Tests  1 failed | 54 passed (55)
+   Start at  19:24:05
+   Duration  1.30s (transform 40%, import 37%, tests 19%, worker 5%)
+

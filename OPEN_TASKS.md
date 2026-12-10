@@ -4,6 +4,17 @@ Open work on `main` following PR #1 and the field tests.
 
 ## Status
 
+- **PE unwind ranges integrated (2026-12-10, item 62 partial / #91):**
+  New `inspect_pe_unwind_ranges` / CLI `inspect-pe-unwind-ranges` preserves x64
+  exception declarations, exact parent descriptors and source coordinates.
+  Long acyclic chains, actual cycles, unknown versions and unsupported-machine
+  counts stay distinct. Independent checks cover 7,160 entries and all 475 real
+  x64 LLVM rows. 119 MCP calls, 107 CLI calls, 55 boundary tests and package
+  checks pass (222 tools/six prompts). All 43 earlier PE overlay observations
+  and Arc's complete reducer Evidence are unchanged. No target was executed.
+  Broader upstream and Arc feature/persistence work remain open. See
+  [qualification](field-tests/upstream-pe-unwind-ranges-2026-12-10.md).
+
 - **Mach-O linker starts integrated (2026-12-09, item62 partial / #88):**
   New `inspect_macho_function_starts` / CLI `inspect-macho-function-starts`
   preserves source-bound starts, Thumb tags, inline-data kinds and qualified
@@ -2430,6 +2441,15 @@ numbered defect was reproduced, and full Arc feature recovery remains open.
           remains for the format-inspector review below. See
           [qualification](field-tests/upstream-pe-overlay-2026-12-10.md) and item90.
 
+    - [x] PE x64 unwind declarations (2026-12-10): streamed directory/header/
+          parent source facts, exact descriptor aliases, memoized cycle detection
+          and explicit scan/state/output budgets. 119 MCP calls, 107 CLI calls,
+          55 boundary tests and all 475 real x64 LLVM entries qualify the slice.
+          All 43 old PE overlay observations and whole Arc reducer Evidence
+          remain identical. See
+          [qualification](field-tests/upstream-pe-unwind-ranges-2026-12-10.md)
+          and item 91. Runtime unwinding and full function discovery are unqualified.
+
     - [ ] Reconcile the December9 upstream refresh before claiming current-main
           parity. Baseline `f7849cad` is from November18, despite the November24
           checkout folder. Current reviewed main `9d27f774` (package7.0.0) adds25
@@ -2437,8 +2457,8 @@ numbered defect was reproduced, and full Arc feature recovery remains open.
           not independent capability-gap counts. Review new delivery/error
           contracts and remaining native byte-source consumers. Kernel build-config
           instruction search, Mach-O linker starts and native type definitions are
-          integrated from refreshed source, together with the PE overlay core. Continue
-          remaining native and delivery/error
+          integrated from refreshed source, together with the PE overlay core and
+          x64 unwind declarations. Continue remaining native and delivery/error
           contracts against local overlap. Preserve older sealed qualifications
           and their original source pins.
           See [source review](field-tests/upstream-rea-refresh-2026-12-09.md).
@@ -3353,3 +3373,26 @@ production defect or helper-global typed domain is claimed.
     entropy precision correction are retained separately; no old shipped local
     overlay failure is claimed. See
     [field report](field-tests/upstream-pe-overlay-2026-12-10.md).
+
+91. **Preserve PE chain identity, unknown coverage and independent budgets.**
+    Done in the new unwind integration (2026-12-10). Parent identity uses the
+    exact descriptor triple or physical table-record address, retaining alias
+    counts and source offsets. A memoized iterative node walk replaces a fixed
+    depth cutoff: a 65,536-entry acyclic path resolves, actual cycles and their
+    dependents remain partial, and missing/mismatched parents stay distinct.
+    Unknown versions preserve bytes without interpreting version-specific fields;
+    unsupported machines retain declared directories with null decoded counts.
+
+    Shared PE framing and an indexed unique-owner RVA map preserve initialized
+    source ownership, section indices, overlap/zero-fill uncertainty and exact
+    container sums across 4 GiB. Separate source/read/entry/typed-state/output
+    budgets are admitted at their owners. Smaller pages do not purport to fix
+    scan-state admission; unchanged limits are explicitly non-retryable.
+    A 5,000-row page and counts-only refusals qualify those distinctions.
+
+    Independent source/LLVM/graph checks, 119 MCP calls, 107 CLI calls and 55
+    boundary tests pass. All 43 prior PE overlay observations and the complete
+    Arc reducer Evidence are unchanged. These are source-reviewed integration
+    improvements, not claimed prior shipped-local or upstream runtime failures.
+    Initial transplant/test/verifier failures are retained separately. See
+    [field report](field-tests/upstream-pe-unwind-ranges-2026-12-10.md).

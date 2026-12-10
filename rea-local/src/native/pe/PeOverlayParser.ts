@@ -5,6 +5,7 @@ import type {
   PeOverlay,
 } from "../../domain/native/peOverlay.js";
 import { computeBlockEntropy } from "../../domain/native/byteEntropy.js";
+import { readPeImageSource, readPeSource } from "./PeImageSource.js";
 import { peFailure } from "./PeResourceLayout.js";
 
 // Selectively adapted from upstream9d27f774: declared raw extents bound the
@@ -15,72 +16,27 @@ export async function parsePeOverlay(
   input: InspectPeOverlayInput,
   signal?: AbortSignal,
 ): Promise<PeOverlay> {
-  const read = async (offset: number, size: number) => {
-    signal?.throwIfAborted();
-    if (
-      !Number.isSafeInteger(offset) ||
-      !Number.isSafeInteger(size) ||
-      offset < 0 ||
-      size < 0 ||
-      offset > source.size - size
-    )
-      return peFailure(`PE range ${offset} + ${size} leaves the artifact.`);
-    const b = await source.readRange(offset, size);
-    if (b.length !== size) return peFailure("Incomplete PE source read.");
-    return b;
-  };
-  const dos = await read(0, 64);
-  if (dos.readUInt16LE(0) !== 0x5a4d)
-    return peFailure("Expected an MZ PE image.");
-  const pe = dos.readUInt32LE(60),
-    coff = await read(pe, 24);
-  if (coff.readUInt32LE(0) !== 0x4550)
-    return peFailure("Expected a PE signature.");
-  const count = coff.readUInt16LE(6),
-    optionalSize = coff.readUInt16LE(20),
-    optional = await read(pe + 24, optionalSize);
-  if (optionalSize < 64) return peFailure("Truncated PE optional header.");
-  const magic = optional.readUInt16LE(0);
-  if (magic !== 0x10b && magic !== 0x20b)
-    return peFailure("Unsupported PE optional header magic.");
-  const countAt = magic === 0x10b ? 92 : 108,
-    dirsAt = countAt + 4;
-  if (optionalSize < dirsAt) return peFailure("Truncated PE directory count.");
-  const directoryCount = optional.readUInt32LE(countAt),
-    available = Math.floor((optionalSize - dirsAt) / 8);
-  const anomalies: PeOverlay["header_anomalies"] = [];
-  if (directoryCount > available)
-    anomalies.push({
-      kind: "directory-count-exceeds-header",
-      declared_count: directoryCount,
-      available_count: available,
-      field_offset: pe + 24 + countAt,
-    });
-  if (directoryCount > 4 && available <= 4)
-    return peFailure(
-      "The declared security directory leaves the optional header.",
-    );
-  const headers = optional.readUInt32LE(60),
-    tableAt = pe + 24 + optionalSize,
-    table = await read(tableAt, count * 40);
-  if (headers < tableAt + table.length || headers > source.size)
-    return peFailure("Invalid PE SizeOfHeaders.");
-  const fileAlignment = optional.readUInt32LE(36),
-    sectionAlignment = optional.readUInt32LE(32),
-    alignment =
-      fileAlignment > 0 &&
-      fileAlignment < 512 &&
-      fileAlignment === sectionAlignment
-        ? 1
-        : 512;
+  const read = (offset: number, size: number) =>
+    readPeSource(source, offset, size, signal);
+  const image = await readPeImageSource(source, signal);
+  const securityEntry = image.directory(4, "security");
+  const { headers, count } = image,
+    anomalies = image.anomalies;
+  const alignment =
+    image.file_alignment > 0 &&
+    image.file_alignment < 512 &&
+    image.file_alignment === image.section_alignment
+      ? 1
+      : 512;
   const sections: PeOverlay["sections"] = [];
   let imageEnd = headers;
-  for (let index = 0; index < count; index++) {
-    signal?.throwIfAborted();
-    const at = index * 40,
-      pointer = table.readUInt32LE(at + 20),
-      size = table.readUInt32LE(at + 16),
-      characteristics = table.readUInt32LE(at + 36);
+  for (const section of image.sections()) {
+    const {
+      index,
+      raw_offset: pointer,
+      raw_size: size,
+      characteristics,
+    } = section;
     const extendsImage =
       size > 0 &&
       ((characteristics & 0x80) === 0 || (characteristics & 0x60) !== 0);
@@ -93,13 +49,11 @@ export async function parsePeOverlay(
       index >= input.section_offset &&
       sections.length < input.section_limit
     ) {
-      const name = table.subarray(at, at + 8),
-        zero = name.indexOf(0),
-        rounded = pointer - (pointer % alignment);
+      const rounded = pointer - (pointer % alignment);
       sections.push({
         index,
-        name: name.subarray(0, zero < 0 ? 8 : zero).toString("latin1"),
-        name_hex: name.toString("hex"),
+        name: section.name,
+        name_hex: section.name_hex,
         pointer_to_raw_data: pointer,
         rounded_pointer_to_raw_data: rounded,
         size_of_raw_data: size,
@@ -110,9 +64,8 @@ export async function parsePeOverlay(
     }
   }
   let security: PeOverlay["security_directory"] = { status: "absent" };
-  if (directoryCount > 4) {
-    const offset = optional.readUInt32LE(dirsAt + 32),
-      size = optional.readUInt32LE(dirsAt + 36);
+  if (securityEntry) {
+    const { rva: offset, size } = securityEntry;
     if (offset !== 0 || size !== 0) {
       const defect =
         size === 0 || offset < headers
@@ -222,8 +175,8 @@ export async function parsePeOverlay(
   }
   return {
     artifact,
-    format: magic === 0x10b ? "pe32" : "pe32-plus",
-    machine: coff.readUInt16LE(4),
+    format: image.format,
+    machine: image.machine,
     size_of_headers: headers,
     image_end: imageEnd,
     file_size: source.size,
