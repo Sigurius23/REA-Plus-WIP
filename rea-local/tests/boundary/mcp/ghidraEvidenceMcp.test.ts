@@ -104,6 +104,9 @@ it("rejects contradictory annotation readback across the provider and MCP bounda
     name: dossier.procedure.name,
     comment: null,
     inline_comment: "Finding",
+    signature: "void supplied(void)",
+    signature_source: "default",
+    calling_convention: "unknown",
   };
   const effects = {
     scope: "session-analysis-database",
@@ -233,7 +236,7 @@ describe("Ghidra MCP evidence parity", () => {
           provider: { id: "ghidra", version: "12.1.4" },
           parameters: {
             import_mode: "ephemeral-source-immutable",
-            annotation_policy: "atomic-function-entry-metadata-v1",
+            annotation_policy: "atomic-function-entry-metadata-signatures-v2",
             analyzer_preset: "ghidra-default",
           },
         },

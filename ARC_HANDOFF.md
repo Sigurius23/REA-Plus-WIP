@@ -16,7 +16,7 @@ Repository root:
 ```
 
 Read `rea-local/AGENTS.md`,
-`rea-local/.agents/skills/reverse-engineer-anything/SKILL.md` (current version 49),
+`rea-local/.agents/skills/reverse-engineer-anything/SKILL.md` (current version 50),
 `OPEN_TASKS.md`, and `field-tests/arc-analysis-dossier-2026-11-08.md`.
 The REA skill explicitly requests independent delegation in step 6; use
 distinct scopes when workers are available. The devicetree workers completed
@@ -27,6 +27,46 @@ Do not depend on worker chat memory.
 URLs, use accounts/profiles, submit requests to its services, or collect live
 UI/runtime behavior.** Owned source fixtures were compiled/analyzed and, where explicitly stated,
 replayed inside the bounded emulator; they were never launched as host programs. The earlier HeyClicky UI permission does not authorize Arc execution.
+
+## Latest function-signature checkpoint (2026-12-10)
+
+Read `rea-local/docs/function-signatures.md` and
+`field-tests/upstream-function-signatures-2026-12-10.md`.
+`annotate_native_function` / CLI accepts caller-authored C prototypes alongside
+names/comments, with one rollback, formal/source/convention readback and explicit
+qualifier omissions. These remain analyst assumptions. Direct function-pointer
+parameters require an existing typedef; a real Ghidra grouped-scalar misparse is
+now refused. CLI numeric controls and complete portable bundles are qualified.
+Item 92 also records the repaired ephemeral persistence-claim boundary.
+
+Final runtime `rea-local/.cache/upstream-function-signatures-runtime-2026-12-10-attempt04`
+(2,058 files). Final 05 plans pass 209 MCP calls and 11 CLI checks (six whole
+Evidence/four shared-error pairs plus existing-output preflight). Eight compiler
+prototype comparisons and 102 focused tests pass. A separate 144-call native-type
+regression uses attempt03, before the final signature-only guard; its exact runtime
+provenance/equivalence are in the report. Source/docs/package checks pass
+(222 tools/six prompts). Independent receipt SHA256:
+`071286b3875aaa90671a3c31deca70fb439a91dbdf228d5442beb23fe061e7fe`.
+
+Arc retains the entire prior raw/normalized 2,518-instruction / 10,072-byte reducer.
+New cold ID `ev_c48a6c8bb2d0169cbacedaa6042ffaaa0b0e7e2b684e52e4bbe20e0d15d02f7f`;
+use warm ID `ev_6de4ec31d7fb6c61064eded6646eccd13f89286c301f0ffae16265743f9e1168`.
+Bridge SHA `d9f54c4438a65d0421967fa160ab4dd8869e7ec9825de60da1c480bca9bbdc4a`.
+Use workspace-owned checkpoint root
+`rea-local/.cache/function-signature-arc-checkpoints-2026-12-10-attempt05`, key
+`401afbd76d1f90c3fcb4a3af2fe8f7097a079b2c65c6d205fce88206f65f5854`.
+Packed Program SHA `06b01996a7cbc78fffd110e19e31fabfbe54771402e9fdaa560b3426fb167146`;
+its filename/extent are in this study's `arc-checkpoint.json`. It is already in
+workspace cache rather than OS temporary storage. Analysis remains incomplete.
+Old checkpoints are preserved. No definitions/signatures were applied to Arc,
+and no target app/helper, shipped JS, account/profile, UI or service was run.
+
+An earlier Arc import hit ENOSPC. Byte-identical archived catalogs/runtime files
+were compacted without changing bytes/hashes; final cold/warm runs succeeded.
+No further cleanup is required to complete this checkpoint. Continue remaining
+upstream delivery/error, format/language/package overlap and native diagnostics;
+full Arc feature/persistence recovery remains open. Full check:pr/model trials
+and native Windows/Linux lanes were not run.
 
 ## Latest PE unwind checkpoint (2026-12-10)
 

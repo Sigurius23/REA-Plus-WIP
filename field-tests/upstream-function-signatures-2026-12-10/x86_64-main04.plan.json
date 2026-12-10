@@ -1,0 +1,556 @@
+{
+  "runtime_root": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/rea-local/.cache/upstream-function-signatures-runtime-2026-12-10-attempt03",
+  "output_dir": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/field-tests/upstream-function-signatures-2026-12-10/x86_64-main04",
+  "environment": {
+    "GHIDRA_INSTALL_DIR": "/opt/homebrew/Cellar/ghidra/12.1.4/libexec",
+    "JAVA_HOME": "/opt/homebrew/Cellar/openjdk/27/libexec/openjdk.jdk/Contents/Home",
+    "REA_GHIDRA_STARTUP_TIMEOUT_MS": "330000",
+    "REA_GHIDRA_SEED_FILE": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/rea-local/.cache/function-signature-fixtures-2026-12-10/x86_64/seeds.tsv"
+  },
+  "timeout_ms": 390000,
+  "steps": [
+    {
+      "name": "open_binary",
+      "label": "open",
+      "arguments": {
+        "path": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/rea-local/.cache/function-signature-fixtures-2026-12-10/x86_64/fixture.dylib",
+        "provider_id": "ghidra"
+      },
+      "expect_success": true
+    },
+    {
+      "name": "read_function_instructions",
+      "label": "body-before",
+      "arguments": {
+        "procedure": "0x380"
+      },
+      "expect_success": true
+    },
+    {
+      "name": "annotate_native_function",
+      "label": "initial",
+      "arguments": {
+        "procedure": "0x380",
+        "signature": "int placeholder(int value)",
+        "comment": "retained finding",
+        "inline_comment": "retained inline"
+      },
+      "expect_success": true
+    },
+    {
+      "name": "annotate_native_function",
+      "label": "repeat",
+      "arguments": {
+        "procedure": "0x380",
+        "signature": "int different_placeholder(int value)"
+      },
+      "expect_success": true
+    },
+    {
+      "name": "annotate_native_function",
+      "label": "qualified",
+      "arguments": {
+        "procedure": "0x380",
+        "signature": "const int placeholder(volatile int value)"
+      },
+      "expect_success": true
+    },
+    {
+      "name": "annotate_native_function",
+      "label": "grouped-refused",
+      "arguments": {
+        "procedure": "0x380",
+        "signature": "int placeholder(int (((value))))",
+        "parenthesis_max_depth": 2,
+        "comment": "must roll back"
+      },
+      "expect_success": false
+    },
+    {
+      "name": "annotate_native_function",
+      "label": "grouped-admitted",
+      "arguments": {
+        "procedure": "0x380",
+        "signature": "int placeholder(int (((value))))",
+        "parenthesis_max_depth": 8
+      },
+      "expect_success": true
+    },
+    {
+      "name": "annotate_native_function",
+      "label": "length-refused",
+      "arguments": {
+        "procedure": "0x380",
+        "signature": "int placeholder(int value)",
+        "signature_max_utf16": 25,
+        "comment": "must roll back"
+      },
+      "expect_success": false
+    },
+    {
+      "name": "annotate_native_function",
+      "label": "length-exact",
+      "arguments": {
+        "procedure": "0x380",
+        "signature": "int placeholder(int value)",
+        "signature_max_utf16": 26
+      },
+      "expect_success": true
+    },
+    {
+      "name": "annotate_native_function",
+      "label": "maximum-admitted",
+      "arguments": {
+        "procedure": "0x380",
+        "signature": "int placeholder(int value) /*xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx*/ ",
+        "signature_max_utf16": 4096
+      },
+      "expect_success": true
+    },
+    {
+      "name": "annotate_native_function",
+      "label": "maximum-refused",
+      "arguments": {
+        "procedure": "0x380",
+        "signature": "int placeholder(int value) /*xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx*/  ",
+        "signature_max_utf16": 4096
+      },
+      "expect_success": false
+    },
+    {
+      "name": "annotate_native_function",
+      "label": "unknown-type",
+      "arguments": {
+        "procedure": "0x380",
+        "signature": "int placeholder(struct missing_signature_type *value)",
+        "comment": "must roll back"
+      },
+      "expect_success": false
+    },
+    {
+      "name": "annotate_native_function",
+      "label": "unknown-type-readback",
+      "arguments": {
+        "procedure": "0x380",
+        "inline_comment": "retained inline"
+      },
+      "expect_success": true
+    },
+    {
+      "name": "annotate_native_function",
+      "label": "duplicate-parameter",
+      "arguments": {
+        "procedure": "0x380",
+        "signature": "int placeholder(int x, int x)",
+        "comment": "must roll back"
+      },
+      "expect_success": false
+    },
+    {
+      "name": "annotate_native_function",
+      "label": "duplicate-parameter-readback",
+      "arguments": {
+        "procedure": "0x380",
+        "inline_comment": "retained inline"
+      },
+      "expect_success": true
+    },
+    {
+      "name": "annotate_native_function",
+      "label": "untyped-parameter",
+      "arguments": {
+        "procedure": "0x380",
+        "signature": "int placeholder(value)",
+        "comment": "must roll back"
+      },
+      "expect_success": false
+    },
+    {
+      "name": "annotate_native_function",
+      "label": "untyped-parameter-readback",
+      "arguments": {
+        "procedure": "0x380",
+        "inline_comment": "retained inline"
+      },
+      "expect_success": true
+    },
+    {
+      "name": "annotate_native_function",
+      "label": "unknown-parameter",
+      "arguments": {
+        "procedure": "0x380",
+        "signature": "int placeholder(unknown_parameter)",
+        "comment": "must roll back"
+      },
+      "expect_success": false
+    },
+    {
+      "name": "annotate_native_function",
+      "label": "unknown-parameter-readback",
+      "arguments": {
+        "procedure": "0x380",
+        "inline_comment": "retained inline"
+      },
+      "expect_success": true
+    },
+    {
+      "name": "annotate_native_function",
+      "label": "empty-parameters",
+      "arguments": {
+        "procedure": "0x380",
+        "signature": "int placeholder()",
+        "comment": "must roll back"
+      },
+      "expect_success": false
+    },
+    {
+      "name": "annotate_native_function",
+      "label": "empty-parameters-readback",
+      "arguments": {
+        "procedure": "0x380",
+        "inline_comment": "retained inline"
+      },
+      "expect_success": true
+    },
+    {
+      "name": "annotate_native_function",
+      "label": "body",
+      "arguments": {
+        "procedure": "0x380",
+        "signature": "int placeholder(int value) { return value; }",
+        "comment": "must roll back"
+      },
+      "expect_success": false
+    },
+    {
+      "name": "annotate_native_function",
+      "label": "body-readback",
+      "arguments": {
+        "procedure": "0x380",
+        "inline_comment": "retained inline"
+      },
+      "expect_success": true
+    },
+    {
+      "name": "annotate_native_function",
+      "label": "two-prototypes",
+      "arguments": {
+        "procedure": "0x380",
+        "signature": "int first(int value); int second(int value);",
+        "comment": "must roll back"
+      },
+      "expect_success": false
+    },
+    {
+      "name": "annotate_native_function",
+      "label": "two-prototypes-readback",
+      "arguments": {
+        "procedure": "0x380",
+        "inline_comment": "retained inline"
+      },
+      "expect_success": true
+    },
+    {
+      "name": "annotate_native_function",
+      "label": "directive",
+      "arguments": {
+        "procedure": "0x380",
+        "signature": "#include <anything.h>\nint placeholder(int value)",
+        "comment": "must roll back"
+      },
+      "expect_success": false
+    },
+    {
+      "name": "annotate_native_function",
+      "label": "directive-readback",
+      "arguments": {
+        "procedure": "0x380",
+        "inline_comment": "retained inline"
+      },
+      "expect_success": true
+    },
+    {
+      "name": "annotate_native_function",
+      "label": "attribute",
+      "arguments": {
+        "procedure": "0x380",
+        "signature": "int __attribute__((unused)) placeholder(int value)",
+        "comment": "must roll back"
+      },
+      "expect_success": false
+    },
+    {
+      "name": "annotate_native_function",
+      "label": "attribute-readback",
+      "arguments": {
+        "procedure": "0x380",
+        "inline_comment": "retained inline"
+      },
+      "expect_success": true
+    },
+    {
+      "name": "annotate_native_function",
+      "label": "function-pointer",
+      "arguments": {
+        "procedure": "0x380",
+        "signature": "int placeholder(int (*callback)(int))",
+        "comment": "must roll back"
+      },
+      "expect_success": false
+    },
+    {
+      "name": "annotate_native_function",
+      "label": "function-pointer-readback",
+      "arguments": {
+        "procedure": "0x380",
+        "inline_comment": "retained inline"
+      },
+      "expect_success": true
+    },
+    {
+      "name": "annotate_native_function",
+      "label": "default-argument",
+      "arguments": {
+        "procedure": "0x380",
+        "signature": "int placeholder(int value=1)",
+        "comment": "must roll back"
+      },
+      "expect_success": false
+    },
+    {
+      "name": "annotate_native_function",
+      "label": "default-argument-readback",
+      "arguments": {
+        "procedure": "0x380",
+        "inline_comment": "retained inline"
+      },
+      "expect_success": true
+    },
+    {
+      "name": "annotate_native_function",
+      "label": "array-parameter",
+      "arguments": {
+        "procedure": "0x380",
+        "signature": "int placeholder(int value[4])",
+        "comment": "must roll back"
+      },
+      "expect_success": false
+    },
+    {
+      "name": "annotate_native_function",
+      "label": "array-parameter-readback",
+      "arguments": {
+        "procedure": "0x380",
+        "inline_comment": "retained inline"
+      },
+      "expect_success": true
+    },
+    {
+      "name": "annotate_native_function",
+      "label": "typedef",
+      "arguments": {
+        "procedure": "0x380",
+        "signature": "typedef int callback(int value);",
+        "comment": "must roll back"
+      },
+      "expect_success": false
+    },
+    {
+      "name": "annotate_native_function",
+      "label": "typedef-readback",
+      "arguments": {
+        "procedure": "0x380",
+        "inline_comment": "retained inline"
+      },
+      "expect_success": true
+    },
+    {
+      "name": "annotate_native_function",
+      "label": "type-depth",
+      "arguments": {
+        "procedure": "0x380",
+        "signature": "int placeholder(int *****************************************************************************************************************************************************************************************************************************************************************value)",
+        "comment": "must roll back"
+      },
+      "expect_success": false
+    },
+    {
+      "name": "annotate_native_function",
+      "label": "type-depth-readback",
+      "arguments": {
+        "procedure": "0x380",
+        "inline_comment": "retained inline"
+      },
+      "expect_success": true
+    },
+    {
+      "name": "annotate_native_function",
+      "label": "nul",
+      "arguments": {
+        "procedure": "0x380",
+        "signature": "int placeholder(int value)\u0000",
+        "comment": "must roll back"
+      },
+      "expect_success": false
+    },
+    {
+      "name": "annotate_native_function",
+      "label": "nul-readback",
+      "arguments": {
+        "procedure": "0x380",
+        "inline_comment": "retained inline"
+      },
+      "expect_success": true
+    },
+    {
+      "name": "annotate_native_function",
+      "label": "line-comment",
+      "arguments": {
+        "procedure": "0x380",
+        "signature": "int placeholder(int value) // preserved source coordinates"
+      },
+      "expect_success": true
+    },
+    {
+      "name": "annotate_native_function",
+      "label": "rename",
+      "arguments": {
+        "procedure": "0x380",
+        "signature": "int ignored_name(int value)",
+        "name": "rea_renamed",
+        "comment": "retained finding"
+      },
+      "expect_success": true
+    },
+    {
+      "name": "read_function_instructions",
+      "label": "body-after",
+      "arguments": {
+        "procedure": "0x380"
+      },
+      "expect_success": true
+    },
+    {
+      "name": "annotate_native_function",
+      "label": "scale",
+      "arguments": {
+        "procedure": "0x390",
+        "signature": "double placeholder(double value, int count)"
+      },
+      "expect_success": true
+    },
+    {
+      "name": "define_native_data_types",
+      "label": "define",
+      "arguments": {
+        "declarations": "struct rea_session { int count; unsigned mask; }; typedef int (*rea_callback)(int value);"
+      },
+      "expect_success": true
+    },
+    {
+      "name": "annotate_native_function",
+      "label": "touch",
+      "arguments": {
+        "procedure": "0x3a0",
+        "signature": "struct rea_session *placeholder(struct rea_session *session, unsigned mask)"
+      },
+      "expect_success": true
+    },
+    {
+      "name": "annotate_native_function",
+      "label": "callback",
+      "arguments": {
+        "procedure": "0x3b0",
+        "signature": "int placeholder(rea_callback callback, int value)"
+      },
+      "expect_success": true
+    },
+    {
+      "name": "annotate_native_function",
+      "label": "varargs",
+      "arguments": {
+        "procedure": "0x380",
+        "signature": "int placeholder(int value, ...)"
+      },
+      "expect_success": true
+    },
+    {
+      "name": "annotate_native_function",
+      "label": "restore",
+      "arguments": {
+        "procedure": "0x380",
+        "signature": "int placeholder(int value)"
+      },
+      "expect_success": true
+    },
+    {
+      "name": "get_evidence_bundle",
+      "label": "get-before-retirement",
+      "arguments": {
+        "detail": "complete"
+      },
+      "expect_success": true
+    },
+    {
+      "name": "export_evidence_bundle",
+      "label": "export-before-retirement",
+      "arguments": {
+        "path": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/field-tests/upstream-function-signatures-2026-12-10/x86_64-main04-retired-bundle.json"
+      },
+      "expect_success": true
+    },
+    {
+      "name": "close_binary",
+      "label": "ephemeral-close",
+      "arguments": {},
+      "expect_success": true
+    },
+    {
+      "name": "open_binary",
+      "label": "ephemeral-reopen",
+      "arguments": {
+        "path": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/rea-local/.cache/function-signature-fixtures-2026-12-10/x86_64/fixture.dylib",
+        "provider_id": "ghidra"
+      },
+      "expect_success": true
+    },
+    {
+      "name": "procedure_info",
+      "label": "ephemeral-original",
+      "arguments": {
+        "procedure": "0x380"
+      },
+      "expect_success": true
+    },
+    {
+      "name": "inspect_native_data_type",
+      "label": "ephemeral-type-absent",
+      "arguments": {
+        "type": "/rea_caller_defined/rea_session"
+      },
+      "expect_success": true
+    },
+    {
+      "name": "get_evidence_bundle",
+      "label": "get",
+      "arguments": {
+        "detail": "complete"
+      },
+      "expect_success": true
+    },
+    {
+      "name": "export_evidence_bundle",
+      "label": "export",
+      "arguments": {
+        "path": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/field-tests/upstream-function-signatures-2026-12-10/x86_64-main04-bundle.json"
+      },
+      "expect_success": true
+    },
+    {
+      "name": "close_binary",
+      "label": "close",
+      "arguments": {},
+      "expect_success": true
+    }
+  ]
+}

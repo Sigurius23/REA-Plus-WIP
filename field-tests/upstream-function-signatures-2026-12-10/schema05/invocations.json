@@ -1,0 +1,173 @@
+[
+  {
+    "name": "annotate_native_function",
+    "arguments": {
+      "procedure": "0x1000"
+    },
+    "reply": "empty.reply.json",
+    "thrown_file": null,
+    "input_schema_valid": true,
+    "input_schema_errors": null,
+    "elapsed_ms": 5436,
+    "is_error": true,
+    "thrown": null
+  },
+  {
+    "name": "annotate_native_function",
+    "arguments": {
+      "procedure": "0x1000",
+      "comment": "x",
+      "signature_max_utf16": 1
+    },
+    "reply": "orphan-length.reply.json",
+    "thrown_file": null,
+    "input_schema_valid": true,
+    "input_schema_errors": null,
+    "elapsed_ms": 1,
+    "is_error": true,
+    "thrown": null
+  },
+  {
+    "name": "annotate_native_function",
+    "arguments": {
+      "procedure": "0x1000",
+      "comment": "x",
+      "parenthesis_max_depth": 1
+    },
+    "reply": "orphan-depth.reply.json",
+    "thrown_file": null,
+    "input_schema_valid": true,
+    "input_schema_errors": null,
+    "elapsed_ms": 1,
+    "is_error": true,
+    "thrown": null
+  },
+  {
+    "name": "annotate_native_function",
+    "arguments": {
+      "procedure": "0x1000",
+      "signature": "int f(void)",
+      "signature_max_utf16": 0
+    },
+    "reply": "zero-length.reply.json",
+    "thrown_file": null,
+    "input_schema_valid": false,
+    "input_schema_errors": [
+      {
+        "instancePath": "/signature_max_utf16",
+        "schemaPath": "#/$defs/__schema8/minimum",
+        "keyword": "minimum",
+        "params": {
+          "comparison": ">=",
+          "limit": 1
+        },
+        "message": "must be >= 1"
+      }
+    ],
+    "elapsed_ms": 2,
+    "is_error": true,
+    "thrown": null
+  },
+  {
+    "name": "annotate_native_function",
+    "arguments": {
+      "procedure": "0x1000",
+      "signature": "int f(void)",
+      "signature_max_utf16": 4097
+    },
+    "reply": "above-maximum.reply.json",
+    "thrown_file": null,
+    "input_schema_valid": false,
+    "input_schema_errors": [
+      {
+        "instancePath": "/signature_max_utf16",
+        "schemaPath": "#/$defs/__schema8/maximum",
+        "keyword": "maximum",
+        "params": {
+          "comparison": "<=",
+          "limit": 4096
+        },
+        "message": "must be <= 4096"
+      }
+    ],
+    "elapsed_ms": 1,
+    "is_error": true,
+    "thrown": null
+  },
+  {
+    "name": "annotate_native_function",
+    "arguments": {
+      "procedure": "0x1000",
+      "signature": "int f(void)",
+      "parenthesis_max_depth": 13
+    },
+    "reply": "above-depth.reply.json",
+    "thrown_file": null,
+    "input_schema_valid": false,
+    "input_schema_errors": [
+      {
+        "instancePath": "/parenthesis_max_depth",
+        "schemaPath": "#/$defs/__schema10/maximum",
+        "keyword": "maximum",
+        "params": {
+          "comparison": "<=",
+          "limit": 12
+        },
+        "message": "must be <= 12"
+      }
+    ],
+    "elapsed_ms": 1,
+    "is_error": true,
+    "thrown": null
+  },
+  {
+    "name": "annotate_native_function",
+    "arguments": {
+      "procedure": "0x1000",
+      "signature": 3
+    },
+    "reply": "not-text.reply.json",
+    "thrown_file": null,
+    "input_schema_valid": false,
+    "input_schema_errors": [
+      {
+        "instancePath": "/signature",
+        "schemaPath": "#/$defs/__schema6/type",
+        "keyword": "type",
+        "params": {
+          "type": "string"
+        },
+        "message": "must be string"
+      }
+    ],
+    "elapsed_ms": 1,
+    "is_error": true,
+    "thrown": null
+  },
+  {
+    "name": "get_evidence_bundle",
+    "arguments": {
+      "detail": "complete"
+    },
+    "reply": "get.reply.json",
+    "thrown_file": null,
+    "input_schema_valid": true,
+    "input_schema_errors": null,
+    "elapsed_ms": 5,
+    "is_error": false,
+    "thrown": null
+  },
+  {
+    "name": "export_evidence_bundle",
+    "arguments": {
+      "path": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/field-tests/upstream-function-signatures-2026-12-10/schema05-bundle.json"
+    },
+    "reply": "export.reply.json",
+    "thrown_file": null,
+    "input_schema_valid": true,
+    "input_schema_errors": null,
+    "elapsed_ms": 9,
+    "is_error": false,
+    "thrown": null
+  }
+]

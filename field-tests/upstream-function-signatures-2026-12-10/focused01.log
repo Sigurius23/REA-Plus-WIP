@@ -1,0 +1,72 @@
+
+> rea-agents@6.4.0 test:focused
+> node scripts/run-development-tests.mjs focused src/ghidra/GhidraFunctionValues.test.ts src/ghidra/GhidraProvider.behavior.test.ts src/ghidra/GhidraSnapshotCache.test.ts tests/boundary/mcp/officialArguments.test.ts tests/boundary/mcp/ghidraEvidenceMcp.test.ts
+
+Focused tests: src/ghidra/GhidraFunctionValues.test.ts, src/ghidra/GhidraProvider.behavior.test.ts, src/ghidra/GhidraSnapshotCache.test.ts, tests/boundary/mcp/officialArguments.test.ts, tests/boundary/mcp/ghidraEvidenceMcp.test.ts
+
+   • turbo 2.11.7
+   • Running artifacts:skills
+   • Remote caching disabled
+
+metadata:check: cache hit, replaying logs 7651d6d2316a1481
+metadata:check: 
+metadata:check: > rea-agents@6.4.0 metadata:check
+metadata:check: > node scripts/generate-package-metadata.mjs --check
+metadata:check: 
+compile: cache hit, replaying logs 0ae1d555ffc498c0
+compile: 
+compile: > rea-agents@6.4.0 compile
+compile: > node scripts/clean-build-output.mjs && tsc -p tsconfig.build.json
+compile: 
+artifacts:skills: cache hit, replaying logs 52d6a2237d1ac292
+artifacts:skills: 
+artifacts:skills: > rea-agents@6.4.0 artifacts:skills
+artifacts:skills: > node scripts/generate-skill-metadata.mjs
+artifacts:skills: 
+
+ Tasks:    3 successful, 3 total
+Cached:    3 cached, 3 total
+  Time:    391ms >>> FULL TURBO
+
+
+ RUN  v5.0.3 /Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/rea-local
+
+ ✓ |adapters| src/ghidra/GhidraProvider.behavior.test.ts (45 tests) 215ms
+ ✓ |adapters| src/ghidra/GhidraFunctionValues.test.ts (44 tests) 29ms
+ ✓ |adapters| src/ghidra/GhidraSnapshotCache.test.ts (5 tests) 57ms
+ ✓ |mcp-boundary| tests/boundary/mcp/officialArguments.test.ts (3 tests) 79ms
+ ❯ |mcp-boundary| tests/boundary/mcp/ghidraEvidenceMcp.test.ts (5 tests | 1 failed) 631ms
+   ✓ retains terminal-call qualifications across function views and snapshot replay 196ms
+   × rejects contradictory annotation readback across the provider and MCP boundaries 116ms
+   ✓ routes address naming to Ghidra with compact per-address results 97ms
+   ✓ Ghidra MCP evidence parity (1)
+     ✓ preserves provider evidence, composed parity, and capability routing 113ms
+   ✓ retains measured bounded-analysis limitations in direct and composed MCP Evidence 109ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |mcp-boundary| tests/boundary/mcp/ghidraEvidenceMcp.test.ts > rejects contradictory annotation readback across the provider and MCP boundaries
+AssertionError: expected undefined to be true // Object.is equality
+
+- Expected:
+true
+
++ Received:
+undefined
+
+ ❯ tests/boundary/mcp/ghidraEvidenceMcp.test.ts:148:29
+    146|         },
+    147|       });
+    148|       expect(reply.isError).toBe(true);
+       |                             ^
+    149|       expect(parseMcpToolError(reply)).toMatchObject({
+    150|         error: { code: "unreadable_output" },
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 4 passed (5)
+      Tests  1 failed | 101 passed (102)
+   Start at  21:16:51
+   Duration  5.27s (transform 60%, import 28%, tests 11%, worker 1%)
+

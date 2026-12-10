@@ -46,6 +46,10 @@ import com.google.gson.JsonNull;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 
+import ghidra.app.cmd.function.ApplyFunctionSignatureCmd;
+import ghidra.app.cmd.function.FunctionRenameOption;
+import ghidra.program.model.data.ParameterDefinition;
+import ghidra.program.model.listing.FunctionSignature;
 import ghidra.app.util.headless.HeadlessScript;
 import ghidra.app.util.cparser.C.CParser;
 import ghidra.program.model.data.CategoryPath;
@@ -1878,14 +1882,23 @@ public final class ReaGhidraBridge extends HeadlessScript {
         value.addProperty("name", procedureName(function));
         value.addProperty("comment", currentProgram.getListing().getComment(CommentType.PRE, entry));
         value.addProperty("inline_comment", currentProgram.getListing().getComment(CommentType.EOL, entry));
+        // The formal prototype omits storage-derived parameters. It reparses as a
+        // signature edit when its function and type names are C identifiers.
+        value.addProperty("signature", function.getSignature(true).getPrototypeString(false));
+        value.addProperty("signature_source", normalizedSource(function.getSignatureSource()));
+        value.addProperty("calling_convention", function.getCallingConventionName());
         return value;
     }
 
     private JsonObject annotateNativeFunction(JsonObject params) throws Exception {
-        if (!Set.of("procedure", "name", "comment", "inline_comment").containsAll(params.keySet()))
+        if (!Set.of("procedure", "name", "comment", "inline_comment", "signature", "signature_max_utf16",
+                    "parenthesis_max_depth")
+                .containsAll(params.keySet()))
             throw new RequestFailure("invalid_request", "Unknown function annotation field");
-        if (!params.has("name") && !params.has("comment") && !params.has("inline_comment"))
+        if (!params.has("name") && !params.has("comment") && !params.has("inline_comment") && !params.has("signature"))
             throw new RequestFailure("invalid_request", "Supply at least one annotation change");
+        if (!params.has("signature") && (params.has("signature_max_utf16") || params.has("parenthesis_max_depth")))
+            throw new RequestFailure("invalid_request", "Signature bounds require signature");
         Function function = resolveProcedure(requireString(params, "procedure"));
         Address entry = function.getEntryPoint();
         if (function.isExternal() || !currentProgram.getMemory().contains(entry))
@@ -1893,9 +1906,17 @@ public final class ReaGhidraBridge extends HeadlessScript {
         for (String field : List.of("name", "comment", "inline_comment")) {
             if (params.has(field)) validateAnnotationText(requireText(params, field), field);
         }
+        int signatureBound = callerCTextBound(
+            params, "signature_max_utf16", DEFAULT_FUNCTION_SIGNATURE_UTF16, MAX_FUNCTION_SIGNATURE_UTF16);
+        int parenthesisBound = callerParenthesisBound(params);
         int transaction = currentProgram.startTransaction("REA+ function annotations");
         boolean commit = false;
         try {
+            // Ghidra's parser writes the database (see parseCallerC), so it runs inside this rollback.
+            SignatureEdit signature = params.has("signature")
+                ? parseFunctionSignature(function, requireText(params, "signature"), signatureBound, parenthesisBound)
+                : null;
+            FunctionDefinitionDataType prototype = signature == null ? null : signature.prototype();
             String leafName = params.has("name")
                 ? symbolLeafName(function.getSymbol(), requireString(params, "name")) : null;
             // Validate edits through Ghidra's own setters, including name rules.
@@ -1909,6 +1930,7 @@ public final class ReaGhidraBridge extends HeadlessScript {
             }
             if (params.has("name"))
                 function.setName(leafName, SourceType.USER_DEFINED);
+            if (prototype != null) applyFunctionSignature(function, prototype);
             monitor.checkCancelled();
             invalidateAnalysisCaches();
             JsonObject readback = annotationReadback(function);
@@ -1927,6 +1949,8 @@ public final class ReaGhidraBridge extends HeadlessScript {
             JsonObject result = new JsonObject();
             result.add("annotations", readback);
             result.add("dossier", analyzeFunction(query));
+            if (signature != null && !signature.droppedQualifiers().isEmpty())
+                result.add("dropped_qualifiers", signature.droppedQualifiers());
             JsonObject effects = new JsonObject();
             effects.addProperty("scope", "session-analysis-database");
             effects.addProperty("source_bytes_modified", false);
@@ -1953,6 +1977,11 @@ public final class ReaGhidraBridge extends HeadlessScript {
     // The public per-call bound may be lowered. Definitions admit only literal
     // constants and one function-pointer level, so nested expressions never parse.
     private static final int MIN_C_TEXT_UTF16 = 1;
+    private static final int DEFAULT_FUNCTION_SIGNATURE_UTF16 = 2048;
+    private static final int MAX_FUNCTION_SIGNATURE_UTF16 = 4096;
+    private static final int MIN_C_PARENTHESIS_DEPTH = 1;
+    private static final int DEFAULT_C_PARENTHESIS_DEPTH = 8;
+    private static final int MAX_C_PARENTHESIS_DEPTH = 12;
     private static final int DEFAULT_TYPE_DECLARATIONS_UTF16 = 4096;
     private static final int MAX_TYPE_DECLARATIONS_UTF16 = 8192;
     /** Accepted caller C and the qualifiers Ghidra's types cannot record. */
@@ -2143,7 +2172,7 @@ public final class ReaGhidraBridge extends HeadlessScript {
     }
 
     /** What the tokenizer observed in admitted caller C, directives excluded. */
-    private record AdmittedCallerC(JsonArray droppedQualifiers, boolean endsInLineComment,
+    private record AdmittedCallerC(JsonArray droppedQualifiers, boolean terminated, boolean endsInLineComment,
         Set<String> soleParameterIdentifiers) {}
 
     // Ghidra reads a pack value with Integer.parseInt and, on overflow, keeps the
@@ -2210,13 +2239,13 @@ public final class ReaGhidraBridge extends HeadlessScript {
      * whose text it skips, so the name must follow # directly.
      */
     private static void admitCallerCDirective(
-            CTokenizer tokens, CToken hash, String field, String code, ArrayDeque<String> packLabels) {
+            CTokenizer tokens, CToken hash, String field, boolean declarations, String code, ArrayDeque<String> packLabels) {
         CToken first = tokens.next(true);
         String name = first == null ? "" : first.text();
         boolean adjacent = first != null && first.line() == hash.line() && first.column() == hash.column() + 1;
         // Any other directive is refused by its name, before its operands are read.
         List<CToken> directive = new ArrayList<>();
-        if (adjacent && name.equals("pragma"))
+        if (declarations && adjacent && name.equals("pragma"))
             for (CToken token = tokens.next(true); token != null; token = tokens.next(true)) directive.add(token);
         boolean pack = directive.size() >= 3 && directive.get(0).is("pack") && directive.get(1).is("(") &&
             directive.get(directive.size() - 1).is(")") &&
@@ -2351,13 +2380,19 @@ public final class ReaGhidraBridge extends HeadlessScript {
      * with parentheses only in member or typedef function-pointer declarators.
      */
     private static AdmittedCallerC admitCallerC(
-            String text, String field, String code) {
+            String text, String field, boolean declarations, String code, int maxParenthesisDepth) {
         final int start = 0, tag = 1, named = 2, body = 3, afterBody = 4, typedef = 5;
         int state = start;
         int parentheses = 0, braces = 0;
+        // The deepest nesting in the whole text, so a refusal reports the depth to admit.
+        int deepest = 0, beyondLine = 0, beyondColumn = 0;
+        // A signature's parameter index: -1 before its parameter list opens, the return type.
+        int parameter = -1;
+        boolean parametersClosed = false;
         JsonArray dropped = new JsonArray();
         String previous = "";
         String definition = "";
+        boolean ended = false;
         CTokenizer tokens = new CTokenizer(text, field, code);
         // Labels of the #pragma pack pushes admitted so far, innermost first.
         ArrayDeque<String> packLabels = new ArrayDeque<>();
@@ -2382,27 +2417,67 @@ public final class ReaGhidraBridge extends HeadlessScript {
             String token = next.text();
             int line = next.line(), column = next.column();
             if (next.is("#")) {
-                admitCallerCDirective(tokens, next, field, code, packLabels);
+                admitCallerCDirective(tokens, next, field, declarations, code, packLabels);
                 continue;
             }
-            if (token.equals("_Noreturn"))
+            if (!declarations && token.equals("typedef"))
+                throw refusedConstruct(code, field, "the specifier typedef", line, column);
+            if (declarations && token.equals("_Noreturn"))
                 throw refusedConstruct(code, field, "_Noreturn (Ghidra does not store it on a function-pointer type)", line, column);
             UnappliedCToken unapplied = unappliedC(token);
             if (unapplied != null && unapplied.refused())
                 throw refusedConstruct(code, field, String.format(unapplied.construct(), token) +
-                    (unapplied.construct().startsWith("the attribute") ? " (use #pragma pack for packing)" : ""),
+                    (declarations && unapplied.construct().startsWith("the attribute") ? " (use #pragma pack for packing)" : ""),
                     line, column);
             if (unapplied != null) {
                 JsonObject qualifier = new JsonObject();
                 qualifier.addProperty("qualifier", unapplied.droppedQualifier());
                 qualifier.addProperty("line", line);
                 qualifier.addProperty("column", column);
+                if (!declarations)
+                    qualifier.add("parameter_index", parameter < 0 || parametersClosed
+                        ? JsonNull.INSTANCE : GSON.toJsonTree(parameter));
                 dropped.add(qualifier);
             }
-            if (token.equals("(")) parentheses++;
-            if (token.equals(")")) parentheses = Math.max(0, parentheses - 1);
+            if (ended && !token.equals(";"))
+                throw refusedConstruct(code, field, "a second declaration", line, column);
+            if (next.is("(") && ++parentheses > deepest) {
+                deepest = parentheses;
+                if (deepest == maxParenthesisDepth + 1) {
+                    beyondLine = line;
+                    beyondColumn = column;
+                }
+            }
+            boolean slotOpen = !declarations && parameter >= 0 && !parametersClosed;
+            if (!declarations && parentheses == 1 && !parametersClosed) {
+                if (token.equals("(") && parameter < 0) parameter = 0;
+                else if (token.equals(",")) {
+                    parameter++;
+                    endParameterSlot(slot, soleParameters);
+                } else if (slotOpen && !token.equals(")")) slot.add(next);
+            } else if (slotOpen && !token.equals(")")) slot.add(next);
+            if (token.equals(")")) {
+                if (!declarations && parentheses == 1 && parameter >= 0) {
+                    parametersClosed = true;
+                    endParameterSlot(slot, soleParameters);
+                }
+                parentheses = Math.max(0, parentheses - 1);
+            }
             if (previous.equals("enum") && token.equals("{"))
                 throw refusedConstruct(code, field, "an unnamed enum, which Ghidra would store under a generated name", line, column);
+            if (!declarations) {
+                if (previous.equals("(") && token.equals(")"))
+                    throw refusedConstruct(code, field, "an empty parameter list (write (void) for no parameters)", line, column);
+                if (token.equals("{"))
+                    throw refusedConstruct(code, field, "a function body", line, column);
+                if (token.equals("="))
+                    throw refusedConstruct(code, field, "a default argument or initializer", line, column);
+                if (previous.equals("(") && token.equals("*"))
+                    throw refusedConstruct(code, field, "a function-pointer declarator", line, column);
+                if (token.equals(";")) ended = true;
+                previous = token;
+                continue;
+            }
             boolean top = braces == 0 && parentheses == 0;
             // Enum values, array sizes and bit-field widths are constant expressions
             // Ghidra evaluates itself; admitConstantExpression owns which ones it gets right.
@@ -2505,7 +2580,11 @@ public final class ReaGhidraBridge extends HeadlessScript {
             }
             previous = token;
         }
-        return new AdmittedCallerC(dropped, tokens.endsInLineComment, soleParameters);
+        // Measured over the whole text, so the refusal names the depth that admits it.
+        if (deepest > maxParenthesisDepth)
+            throw new RequestFailure("parenthesis_depth_limit", field + " nests parentheses " + deepest +
+                " levels deep, first beyond " + maxParenthesisDepth + " at line " + beyondLine + ", column " + beyondColumn + "; unchanged limits reproduce this refusal");
+        return new AdmittedCallerC(dropped, ended, tokens.endsInLineComment, soleParameters);
     }
 
     /**
@@ -2661,6 +2740,14 @@ public final class ReaGhidraBridge extends HeadlessScript {
         return callerBound(params, name, MIN_C_TEXT_UTF16, defaultValue, maximum);
     }
 
+    private static int callerParenthesisBound(JsonObject params) {
+        if (!params.has("parenthesis_max_depth")) return DEFAULT_C_PARENTHESIS_DEPTH;
+        int bound = requireInteger(params, "parenthesis_max_depth");
+        if (bound < MIN_C_PARENTHESIS_DEPTH || bound > MAX_C_PARENTHESIS_DEPTH)
+            throw new RequestFailure("invalid_request", "parenthesis_max_depth must be from 1 to 12");
+        return bound;
+    }
+
     /**
      * Parse caller C text against the type database. Even with storeDataType
      * false, Ghidra's parser writes the database: a definition whose name
@@ -2669,21 +2756,24 @@ public final class ReaGhidraBridge extends HeadlessScript {
      * therefore the only rollback for a refused or failed edit.
      */
     private ParsedCallerC parseCallerC(
-            String text, String field, String code, int maximum) {
+            String text, String field, boolean declarations, String code, int maximum, int maxParenthesisDepth) {
         if (currentProgram.getCurrentTransactionInfo() == null)
             throw new IllegalStateException("Caller C must be parsed inside the edit's transaction");
         validateAnnotationText(text, field);
         if (text.length() > maximum)
-            throw new RequestFailure("declarations_length_limit",
-                field + " has " + text.length() + " UTF-16 code units; declarations_max_utf16=" + maximum + "; unchanged limits reproduce this refusal");
-        AdmittedCallerC admitted = admitCallerC(text, field, code);
+            throw new RequestFailure(declarations ? "declarations_length_limit" : "signature_length_limit",
+                field + " has " + text.length() + " UTF-16 code units; unchanged limits reproduce this refusal");
+        AdmittedCallerC admitted = admitCallerC(text, field, declarations, code, maxParenthesisDepth);
         DataTypeManager types = currentProgram.getDataTypeManager();
         CParser parser = new CParser(types, false, new DataTypeManager[] { types });
         try {
-            // Its // skip token requires a line break. Nothing precedes caller
-            // text, preserving the parser's source line/column coordinates.
+            // The parser needs a terminated prototype, and its // skip token
+            // requires a line break. Nothing precedes the caller's text, so the
+            // parser's positions name the caller's own lines. A line comment at
+            // the end gets a newline first, so a semicolon added for an
+            // unterminated prototype is not swallowed.
             String source = admitted.endsInLineComment() ? text + "\n" : text;
-            parseCallerCText(parser, source, field);
+            parseCallerCText(parser, declarations || admitted.terminated() ? source : source + ";", field);
         }
         catch (ghidra.app.util.cparser.C.ParseException | ghidra.app.util.cparser.C.TokenMgrError rejected) {
             throw new RequestFailure(code, "Ghidra's C parser rejected " + field + ": " + cParserReason(rejected.getMessage()));
@@ -2749,6 +2839,81 @@ public final class ReaGhidraBridge extends HeadlessScript {
         int expected = message.indexOf("Was expecting");
         String reason = Pattern.compile("\\s+").matcher(expected < 0 ? message : message.substring(0, expected)).replaceAll(" ").strip();
         return reason;
+    }
+
+    /** A parsed prototype and the qualifiers in its text that Ghidra does not record. */
+    private record SignatureEdit(FunctionDefinitionDataType prototype, JsonArray droppedQualifiers) {}
+
+    private SignatureEdit parseFunctionSignature(Function function, String text, int maximum, int maxParenthesisDepth) {
+        String code = "invalid_function_signature";
+        String entry = canonicalAddress(function.getEntryPoint());
+        // Ghidra redirects a thunk's prototype to the thunked function, which may be external.
+        if (function.isThunk())
+            throw new RequestFailure(code, "Function at " + entry + " is a thunk; its prototype belongs to the function it forwards to");
+        ParsedCallerC parsed = parseCallerC(text, "signature", false, code, maximum, maxParenthesisDepth);
+        CParser parser = parsed.parser();
+        // The parser invents an empty composite or enum for an undefined tag, and a
+        // prototype defines no types, so every type it reports was invented.
+        Set<String> undefined = new TreeSet<>(parser.getComposites().keySet());
+        undefined.addAll(parser.getEnums().keySet());
+        undefined.addAll(parser.getTypes().keySet());
+        if (!undefined.isEmpty())
+            throw new RequestFailure("unknown_data_type", "signature uses types the database does not define: " +
+                String.join(", ", undefined));
+        Map<String, DataType> functions = parser.getFunctions();
+        if (functions.size() != 1 ||
+            !(functions.values().iterator().next() instanceof FunctionDefinitionDataType prototype))
+            throw new RequestFailure(code, "signature must be one C function prototype without function-pointer parameters; found " +
+                functions.size() + " function declarators");
+        requireCallerParameters(prototype, parsed.soleParameterIdentifiers(), "signature", code);
+        for (ParameterDefinition parameter : prototype.getArguments()) {
+            // Parenthesized scalar declarators can become invented function
+            // pointers without diagnostics. Direct function-pointer parameters
+            // are not in this profile; require an existing typedef instead.
+            if (pointedFunction(parameter.getDataType()) != null)
+                throw new RequestFailure(code, "signature parameter " + parameter.getName() +
+                    " parsed as a function pointer; use an existing typedef and avoid parenthesized scalar declarators");
+            requireUnambiguousType(parameter.getDataType());
+        }
+        requireUnambiguousType(prototype.getReturnType());
+        return new SignatureEdit(prototype, parsed.droppedQualifiers());
+    }
+
+    private void applyFunctionSignature(Function function, FunctionDefinitionDataType prototype) throws Exception {
+        String code = "invalid_function_signature";
+        String entry = canonicalAddress(function.getEntryPoint());
+        // Ghidra assigns the locked parameter storage with the compiler specification's
+        // default convention when the function has none. Recording that convention keeps
+        // the decompiler from reporting locked storage under an unknown convention.
+        if (function.getCallingConvention() == null && prototype.hasUnknownCallingConventionName())
+            prototype.setCallingConvention(currentProgram.getCompilerSpec().getDefaultCallingConvention().getName());
+        // The prototype's own name is never applied; the name field owns renames.
+        ApplyFunctionSignatureCmd command = new ApplyFunctionSignatureCmd(
+            function.getEntryPoint(), prototype, SourceType.USER_DEFINED, false, false,
+            DataTypeConflictHandler.DEFAULT_HANDLER, FunctionRenameOption.NO_CHANGE);
+        if (!command.applyTo(currentProgram, monitor))
+            throw new RequestFailure(code, "Ghidra refused the signature at " + entry + ": " +
+                (command.getStatusMsg() == null ? "no reason reported" : command.getStatusMsg()));
+        FunctionSignature applied = function.getSignature(true);
+        ParameterDefinition[] requested = prototype.getArguments();
+        ParameterDefinition[] observed = applied.getArguments();
+        boolean matches = function.getSignatureSource() == SourceType.USER_DEFINED &&
+            applied.getReturnType().isEquivalent(prototype.getReturnType()) &&
+            applied.hasVarArgs() == prototype.hasVarArgs() &&
+            (!prototype.hasNoReturn() || function.hasNoReturn()) &&
+            observed.length == requested.length &&
+            (prototype.hasUnknownCallingConventionName() ||
+                prototype.getCallingConventionName().equals(function.getCallingConventionName()));
+        for (int index = 0; matches && index < requested.length; index++) {
+            String name = requested[index].getName();
+            matches = observed[index].getDataType().isEquivalent(requested[index].getDataType()) &&
+                (name == null || name.isEmpty() || name.equals(observed[index].getName()));
+        }
+        // Ghidra settles array parameters, renames parameters that collide with
+        // other symbols and ignores conventions the compiler specification lacks.
+        if (!matches)
+            throw new RequestFailure(code, "Ghidra applied a different prototype at " + entry + " than requested: " +
+                applied.getPrototypeString(false) + "; requested " + prototype.getPrototypeString(false));
     }
 
     /**
@@ -2854,7 +3019,7 @@ public final class ReaGhidraBridge extends HeadlessScript {
             // shapes so a fill is not later mistaken for an unchanged definition.
             Map<DataType, Integer> emptyComposites = emptyCompositeLengths();
             ParsedCallerC parsedDeclarations =
-                parseCallerC(declarations, "declarations", code, lengthBound);
+                parseCallerC(declarations, "declarations", true, code, lengthBound, MAX_C_PARENTHESIS_DEPTH);
             requireUnfilledComposites(emptyComposites);
             CParser parser = parsedDeclarations.parser();
             Map<String, DataType> defined = mergeCallerTypeMaps(

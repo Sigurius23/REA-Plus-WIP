@@ -427,6 +427,7 @@ export interface ParsedGhidraFunctionResult {
 export const parseGhidraFunctionResult = (
   operation: GhidraFunctionOperation,
   value: JsonValue,
+  ownedCheckpointEnabled = false,
 ): Result<ParsedGhidraFunctionResult, AnalysisOutputError> => {
   let observation: {
     readonly value: unknown;
@@ -446,7 +447,18 @@ export const parseGhidraFunctionResult = (
   } else {
     observation = { value, limitations: [] };
   }
-  const parsed = resultSchemas[operation].safeParse(observation.value);
+  // The client acknowledges these edits only after its owned publisher succeeds.
+  // An ephemeral provider must never publish an unconfirmed persistence claim.
+  const schema =
+    operation === "annotate_native_function" ||
+    operation === "define_native_data_types"
+      ? resultSchemas[operation].safeExtend({
+          effects: nativeDataTypeDefinitionsSchema.shape.effects.safeExtend({
+            persists_after_close: z.literal(ownedCheckpointEnabled),
+          }),
+        })
+      : resultSchemas[operation];
+  const parsed = schema.safeParse(observation.value);
   return parsed.success
     ? ok({
         value: jsonValueSchema.parse(parsed.data),

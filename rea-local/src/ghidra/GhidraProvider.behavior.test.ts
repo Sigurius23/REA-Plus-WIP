@@ -576,7 +576,7 @@ describe("Ghidra client projection", () => {
       provider: { id: "ghidra", name: "Ghidra", version: "12.1.4" },
       parameters: {
         import_mode: "ephemeral-source-immutable",
-        annotation_policy: "atomic-function-entry-metadata-v1",
+        annotation_policy: "atomic-function-entry-metadata-signatures-v2",
         analyzer_preset: "ghidra-default",
       },
     });

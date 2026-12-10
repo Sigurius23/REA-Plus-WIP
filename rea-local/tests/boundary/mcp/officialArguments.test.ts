@@ -107,6 +107,9 @@ describe("official operation arguments", () => {
       name: dossier.procedure.name,
       comment: "existing finding",
       inline_comment: "existing inline finding",
+      signature: "void supplied(void)",
+      signature_source: "default",
+      calling_convention: "unknown",
     };
     const parameters: Readonly<Record<string, JsonValue>>[] = [];
     const client = await connect({

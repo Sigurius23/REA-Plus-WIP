@@ -1,0 +1,847 @@
+[
+  {
+    "name": "open_binary",
+    "arguments": {
+      "path": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/rea-local/.cache/function-signature-fixtures-2026-12-10/arm64/fixture.dylib",
+      "provider_id": "ghidra"
+    },
+    "reply": "open.reply.json",
+    "thrown_file": null,
+    "input_schema_valid": true,
+    "input_schema_errors": null,
+    "elapsed_ms": 6020,
+    "is_error": false,
+    "thrown": null
+  },
+  {
+    "name": "read_function_instructions",
+    "arguments": {
+      "procedure": "0x370"
+    },
+    "reply": "body-before.reply.json",
+    "thrown_file": null,
+    "input_schema_valid": true,
+    "input_schema_errors": null,
+    "elapsed_ms": 10662,
+    "is_error": false,
+    "thrown": null,
+    "evidence_id": "ev_01145e0e92e28f02d1f65a43d6242c6cc42696c2ecd46a9a048d2df3b350383d"
+  },
+  {
+    "name": "annotate_native_function",
+    "arguments": {
+      "procedure": "0x370",
+      "signature": "int placeholder(int value)",
+      "comment": "retained finding",
+      "inline_comment": "retained inline"
+    },
+    "reply": "initial.reply.json",
+    "thrown_file": null,
+    "input_schema_valid": true,
+    "input_schema_errors": null,
+    "elapsed_ms": 61,
+    "is_error": false,
+    "thrown": null,
+    "evidence_id": "ev_a46b8238da3e8b404c1a265e27438a120517a3cb70927b37f50c04331b1bf777"
+  },
+  {
+    "name": "annotate_native_function",
+    "arguments": {
+      "procedure": "0x370",
+      "signature": "int different_placeholder(int value)"
+    },
+    "reply": "repeat.reply.json",
+    "thrown_file": null,
+    "input_schema_valid": true,
+    "input_schema_errors": null,
+    "elapsed_ms": 14,
+    "is_error": false,
+    "thrown": null,
+    "evidence_id": "ev_9fdbf95106bec4b2fe449bbc14d90310a10427f42c652d87494c4e2ce46896dd"
+  },
+  {
+    "name": "annotate_native_function",
+    "arguments": {
+      "procedure": "0x370",
+      "signature": "const int placeholder(volatile int value)"
+    },
+    "reply": "qualified.reply.json",
+    "thrown_file": null,
+    "input_schema_valid": true,
+    "input_schema_errors": null,
+    "elapsed_ms": 13,
+    "is_error": false,
+    "thrown": null,
+    "evidence_id": "ev_cf2dddca4adc1467b220522859e4ca329360d871fccd252b053ebf7d06fceb19"
+  },
+  {
+    "name": "annotate_native_function",
+    "arguments": {
+      "procedure": "0x370",
+      "signature": "int placeholder(int (((value))))",
+      "parenthesis_max_depth": 2,
+      "comment": "must roll back"
+    },
+    "reply": "grouped-refused.reply.json",
+    "thrown_file": null,
+    "input_schema_valid": true,
+    "input_schema_errors": null,
+    "elapsed_ms": 7,
+    "is_error": true,
+    "thrown": null
+  },
+  {
+    "name": "annotate_native_function",
+    "arguments": {
+      "procedure": "0x370",
+      "signature": "int placeholder(int (((value))))",
+      "parenthesis_max_depth": 8
+    },
+    "reply": "grouped-admitted.reply.json",
+    "thrown_file": null,
+    "input_schema_valid": true,
+    "input_schema_errors": null,
+    "elapsed_ms": 17,
+    "is_error": false,
+    "thrown": null,
+    "evidence_id": "ev_a3487d4875d37388792b8eed849d05490b92f1fb83a34a39da4798b71194478c"
+  },
+  {
+    "name": "annotate_native_function",
+    "arguments": {
+      "procedure": "0x370",
+      "signature": "int placeholder(int value)",
+      "signature_max_utf16": 25,
+      "comment": "must roll back"
+    },
+    "reply": "length-refused.reply.json",
+    "thrown_file": null,
+    "input_schema_valid": true,
+    "input_schema_errors": null,
+    "elapsed_ms": 3,
+    "is_error": true,
+    "thrown": null
+  },
+  {
+    "name": "annotate_native_function",
+    "arguments": {
+      "procedure": "0x370",
+      "signature": "int placeholder(int value)",
+      "signature_max_utf16": 26
+    },
+    "reply": "length-exact.reply.json",
+    "thrown_file": null,
+    "input_schema_valid": true,
+    "input_schema_errors": null,
+    "elapsed_ms": 13,
+    "is_error": false,
+    "thrown": null,
+    "evidence_id": "ev_39309080b100beceaca9644e05600180dc09583a6211aaa2e9c57a0f86488722"
+  },
+  {
+    "name": "annotate_native_function",
+    "arguments": {
+      "procedure": "0x370",
+      "signature": "int placeholder(int value) /*xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx*/ ",
+      "signature_max_utf16": 4096
+    },
+    "reply": "maximum-admitted.reply.json",
+    "thrown_file": null,
+    "input_schema_valid": true,
+    "input_schema_errors": null,
+    "elapsed_ms": 12,
+    "is_error": false,
+    "thrown": null,
+    "evidence_id": "ev_fabd476756febda4fbeb527572dbce4820a73decaf59a5827b84d89f3502b761"
+  },
+  {
+    "name": "annotate_native_function",
+    "arguments": {
+      "procedure": "0x370",
+      "signature": "int placeholder(int value) /*xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx*/  ",
+      "signature_max_utf16": 4096
+    },
+    "reply": "maximum-refused.reply.json",
+    "thrown_file": null,
+    "input_schema_valid": true,
+    "input_schema_errors": null,
+    "elapsed_ms": 15,
+    "is_error": true,
+    "thrown": null
+  },
+  {
+    "name": "annotate_native_function",
+    "arguments": {
+      "procedure": "0x370",
+      "signature": "int placeholder(struct missing_signature_type *value)",
+      "comment": "must roll back"
+    },
+    "reply": "unknown-type.reply.json",
+    "thrown_file": null,
+    "input_schema_valid": true,
+    "input_schema_errors": null,
+    "elapsed_ms": 20,
+    "is_error": true,
+    "thrown": null
+  },
+  {
+    "name": "annotate_native_function",
+    "arguments": {
+      "procedure": "0x370",
+      "inline_comment": "retained inline"
+    },
+    "reply": "unknown-type-readback.reply.json",
+    "thrown_file": null,
+    "input_schema_valid": true,
+    "input_schema_errors": null,
+    "elapsed_ms": 51,
+    "is_error": false,
+    "thrown": null,
+    "evidence_id": "ev_c47733a8d75429f48ab3c0f4e7566261d68fcf980a3c1cb1f4227053093f34bd"
+  },
+  {
+    "name": "annotate_native_function",
+    "arguments": {
+      "procedure": "0x370",
+      "signature": "int placeholder(int x, int x)",
+      "comment": "must roll back"
+    },
+    "reply": "duplicate-parameter.reply.json",
+    "thrown_file": null,
+    "input_schema_valid": true,
+    "input_schema_errors": null,
+    "elapsed_ms": 15,
+    "is_error": true,
+    "thrown": null
+  },
+  {
+    "name": "annotate_native_function",
+    "arguments": {
+      "procedure": "0x370",
+      "inline_comment": "retained inline"
+    },
+    "reply": "duplicate-parameter-readback.reply.json",
+    "thrown_file": null,
+    "input_schema_valid": true,
+    "input_schema_errors": null,
+    "elapsed_ms": 12,
+    "is_error": false,
+    "thrown": null,
+    "evidence_id": "ev_c47733a8d75429f48ab3c0f4e7566261d68fcf980a3c1cb1f4227053093f34bd"
+  },
+  {
+    "name": "annotate_native_function",
+    "arguments": {
+      "procedure": "0x370",
+      "signature": "int placeholder(value)",
+      "comment": "must roll back"
+    },
+    "reply": "untyped-parameter.reply.json",
+    "thrown_file": null,
+    "input_schema_valid": true,
+    "input_schema_errors": null,
+    "elapsed_ms": 4,
+    "is_error": true,
+    "thrown": null
+  },
+  {
+    "name": "annotate_native_function",
+    "arguments": {
+      "procedure": "0x370",
+      "inline_comment": "retained inline"
+    },
+    "reply": "untyped-parameter-readback.reply.json",
+    "thrown_file": null,
+    "input_schema_valid": true,
+    "input_schema_errors": null,
+    "elapsed_ms": 11,
+    "is_error": false,
+    "thrown": null,
+    "evidence_id": "ev_c47733a8d75429f48ab3c0f4e7566261d68fcf980a3c1cb1f4227053093f34bd"
+  },
+  {
+    "name": "annotate_native_function",
+    "arguments": {
+      "procedure": "0x370",
+      "signature": "int placeholder(unknown_parameter)",
+      "comment": "must roll back"
+    },
+    "reply": "unknown-parameter.reply.json",
+    "thrown_file": null,
+    "input_schema_valid": true,
+    "input_schema_errors": null,
+    "elapsed_ms": 4,
+    "is_error": true,
+    "thrown": null
+  },
+  {
+    "name": "annotate_native_function",
+    "arguments": {
+      "procedure": "0x370",
+      "inline_comment": "retained inline"
+    },
+    "reply": "unknown-parameter-readback.reply.json",
+    "thrown_file": null,
+    "input_schema_valid": true,
+    "input_schema_errors": null,
+    "elapsed_ms": 11,
+    "is_error": false,
+    "thrown": null,
+    "evidence_id": "ev_c47733a8d75429f48ab3c0f4e7566261d68fcf980a3c1cb1f4227053093f34bd"
+  },
+  {
+    "name": "annotate_native_function",
+    "arguments": {
+      "procedure": "0x370",
+      "signature": "int placeholder()",
+      "comment": "must roll back"
+    },
+    "reply": "empty-parameters.reply.json",
+    "thrown_file": null,
+    "input_schema_valid": true,
+    "input_schema_errors": null,
+    "elapsed_ms": 4,
+    "is_error": true,
+    "thrown": null
+  },
+  {
+    "name": "annotate_native_function",
+    "arguments": {
+      "procedure": "0x370",
+      "inline_comment": "retained inline"
+    },
+    "reply": "empty-parameters-readback.reply.json",
+    "thrown_file": null,
+    "input_schema_valid": true,
+    "input_schema_errors": null,
+    "elapsed_ms": 10,
+    "is_error": false,
+    "thrown": null,
+    "evidence_id": "ev_c47733a8d75429f48ab3c0f4e7566261d68fcf980a3c1cb1f4227053093f34bd"
+  },
+  {
+    "name": "annotate_native_function",
+    "arguments": {
+      "procedure": "0x370",
+      "signature": "int placeholder(int value) { return value; }",
+      "comment": "must roll back"
+    },
+    "reply": "body.reply.json",
+    "thrown_file": null,
+    "input_schema_valid": true,
+    "input_schema_errors": null,
+    "elapsed_ms": 3,
+    "is_error": true,
+    "thrown": null
+  },
+  {
+    "name": "annotate_native_function",
+    "arguments": {
+      "procedure": "0x370",
+      "inline_comment": "retained inline"
+    },
+    "reply": "body-readback.reply.json",
+    "thrown_file": null,
+    "input_schema_valid": true,
+    "input_schema_errors": null,
+    "elapsed_ms": 10,
+    "is_error": false,
+    "thrown": null,
+    "evidence_id": "ev_c47733a8d75429f48ab3c0f4e7566261d68fcf980a3c1cb1f4227053093f34bd"
+  },
+  {
+    "name": "annotate_native_function",
+    "arguments": {
+      "procedure": "0x370",
+      "signature": "int first(int value); int second(int value);",
+      "comment": "must roll back"
+    },
+    "reply": "two-prototypes.reply.json",
+    "thrown_file": null,
+    "input_schema_valid": true,
+    "input_schema_errors": null,
+    "elapsed_ms": 2,
+    "is_error": true,
+    "thrown": null
+  },
+  {
+    "name": "annotate_native_function",
+    "arguments": {
+      "procedure": "0x370",
+      "inline_comment": "retained inline"
+    },
+    "reply": "two-prototypes-readback.reply.json",
+    "thrown_file": null,
+    "input_schema_valid": true,
+    "input_schema_errors": null,
+    "elapsed_ms": 9,
+    "is_error": false,
+    "thrown": null,
+    "evidence_id": "ev_c47733a8d75429f48ab3c0f4e7566261d68fcf980a3c1cb1f4227053093f34bd"
+  },
+  {
+    "name": "annotate_native_function",
+    "arguments": {
+      "procedure": "0x370",
+      "signature": "#include <anything.h>\nint placeholder(int value)",
+      "comment": "must roll back"
+    },
+    "reply": "directive.reply.json",
+    "thrown_file": null,
+    "input_schema_valid": true,
+    "input_schema_errors": null,
+    "elapsed_ms": 2,
+    "is_error": true,
+    "thrown": null
+  },
+  {
+    "name": "annotate_native_function",
+    "arguments": {
+      "procedure": "0x370",
+      "inline_comment": "retained inline"
+    },
+    "reply": "directive-readback.reply.json",
+    "thrown_file": null,
+    "input_schema_valid": true,
+    "input_schema_errors": null,
+    "elapsed_ms": 9,
+    "is_error": false,
+    "thrown": null,
+    "evidence_id": "ev_c47733a8d75429f48ab3c0f4e7566261d68fcf980a3c1cb1f4227053093f34bd"
+  },
+  {
+    "name": "annotate_native_function",
+    "arguments": {
+      "procedure": "0x370",
+      "signature": "int __attribute__((unused)) placeholder(int value)",
+      "comment": "must roll back"
+    },
+    "reply": "attribute.reply.json",
+    "thrown_file": null,
+    "input_schema_valid": true,
+    "input_schema_errors": null,
+    "elapsed_ms": 3,
+    "is_error": true,
+    "thrown": null
+  },
+  {
+    "name": "annotate_native_function",
+    "arguments": {
+      "procedure": "0x370",
+      "inline_comment": "retained inline"
+    },
+    "reply": "attribute-readback.reply.json",
+    "thrown_file": null,
+    "input_schema_valid": true,
+    "input_schema_errors": null,
+    "elapsed_ms": 9,
+    "is_error": false,
+    "thrown": null,
+    "evidence_id": "ev_c47733a8d75429f48ab3c0f4e7566261d68fcf980a3c1cb1f4227053093f34bd"
+  },
+  {
+    "name": "annotate_native_function",
+    "arguments": {
+      "procedure": "0x370",
+      "signature": "int placeholder(int (*callback)(int))",
+      "comment": "must roll back"
+    },
+    "reply": "function-pointer.reply.json",
+    "thrown_file": null,
+    "input_schema_valid": true,
+    "input_schema_errors": null,
+    "elapsed_ms": 3,
+    "is_error": true,
+    "thrown": null
+  },
+  {
+    "name": "annotate_native_function",
+    "arguments": {
+      "procedure": "0x370",
+      "inline_comment": "retained inline"
+    },
+    "reply": "function-pointer-readback.reply.json",
+    "thrown_file": null,
+    "input_schema_valid": true,
+    "input_schema_errors": null,
+    "elapsed_ms": 8,
+    "is_error": false,
+    "thrown": null,
+    "evidence_id": "ev_c47733a8d75429f48ab3c0f4e7566261d68fcf980a3c1cb1f4227053093f34bd"
+  },
+  {
+    "name": "annotate_native_function",
+    "arguments": {
+      "procedure": "0x370",
+      "signature": "int placeholder(int value=1)",
+      "comment": "must roll back"
+    },
+    "reply": "default-argument.reply.json",
+    "thrown_file": null,
+    "input_schema_valid": true,
+    "input_schema_errors": null,
+    "elapsed_ms": 3,
+    "is_error": true,
+    "thrown": null
+  },
+  {
+    "name": "annotate_native_function",
+    "arguments": {
+      "procedure": "0x370",
+      "inline_comment": "retained inline"
+    },
+    "reply": "default-argument-readback.reply.json",
+    "thrown_file": null,
+    "input_schema_valid": true,
+    "input_schema_errors": null,
+    "elapsed_ms": 11,
+    "is_error": false,
+    "thrown": null,
+    "evidence_id": "ev_c47733a8d75429f48ab3c0f4e7566261d68fcf980a3c1cb1f4227053093f34bd"
+  },
+  {
+    "name": "annotate_native_function",
+    "arguments": {
+      "procedure": "0x370",
+      "signature": "int placeholder(int value[4])",
+      "comment": "must roll back"
+    },
+    "reply": "array-parameter.reply.json",
+    "thrown_file": null,
+    "input_schema_valid": true,
+    "input_schema_errors": null,
+    "elapsed_ms": 7,
+    "is_error": true,
+    "thrown": null
+  },
+  {
+    "name": "annotate_native_function",
+    "arguments": {
+      "procedure": "0x370",
+      "inline_comment": "retained inline"
+    },
+    "reply": "array-parameter-readback.reply.json",
+    "thrown_file": null,
+    "input_schema_valid": true,
+    "input_schema_errors": null,
+    "elapsed_ms": 9,
+    "is_error": false,
+    "thrown": null,
+    "evidence_id": "ev_c47733a8d75429f48ab3c0f4e7566261d68fcf980a3c1cb1f4227053093f34bd"
+  },
+  {
+    "name": "annotate_native_function",
+    "arguments": {
+      "procedure": "0x370",
+      "signature": "typedef int callback(int value);",
+      "comment": "must roll back"
+    },
+    "reply": "typedef.reply.json",
+    "thrown_file": null,
+    "input_schema_valid": true,
+    "input_schema_errors": null,
+    "elapsed_ms": 2,
+    "is_error": true,
+    "thrown": null
+  },
+  {
+    "name": "annotate_native_function",
+    "arguments": {
+      "procedure": "0x370",
+      "inline_comment": "retained inline"
+    },
+    "reply": "typedef-readback.reply.json",
+    "thrown_file": null,
+    "input_schema_valid": true,
+    "input_schema_errors": null,
+    "elapsed_ms": 9,
+    "is_error": false,
+    "thrown": null,
+    "evidence_id": "ev_c47733a8d75429f48ab3c0f4e7566261d68fcf980a3c1cb1f4227053093f34bd"
+  },
+  {
+    "name": "annotate_native_function",
+    "arguments": {
+      "procedure": "0x370",
+      "signature": "int placeholder(int *****************************************************************************************************************************************************************************************************************************************************************value)",
+      "comment": "must roll back"
+    },
+    "reply": "type-depth.reply.json",
+    "thrown_file": null,
+    "input_schema_valid": true,
+    "input_schema_errors": null,
+    "elapsed_ms": 12,
+    "is_error": true,
+    "thrown": null
+  },
+  {
+    "name": "annotate_native_function",
+    "arguments": {
+      "procedure": "0x370",
+      "inline_comment": "retained inline"
+    },
+    "reply": "type-depth-readback.reply.json",
+    "thrown_file": null,
+    "input_schema_valid": true,
+    "input_schema_errors": null,
+    "elapsed_ms": 8,
+    "is_error": false,
+    "thrown": null,
+    "evidence_id": "ev_c47733a8d75429f48ab3c0f4e7566261d68fcf980a3c1cb1f4227053093f34bd"
+  },
+  {
+    "name": "annotate_native_function",
+    "arguments": {
+      "procedure": "0x370",
+      "signature": "int placeholder(int value)\u0000",
+      "comment": "must roll back"
+    },
+    "reply": "nul.reply.json",
+    "thrown_file": null,
+    "input_schema_valid": true,
+    "input_schema_errors": null,
+    "elapsed_ms": 2,
+    "is_error": true,
+    "thrown": null
+  },
+  {
+    "name": "annotate_native_function",
+    "arguments": {
+      "procedure": "0x370",
+      "inline_comment": "retained inline"
+    },
+    "reply": "nul-readback.reply.json",
+    "thrown_file": null,
+    "input_schema_valid": true,
+    "input_schema_errors": null,
+    "elapsed_ms": 11,
+    "is_error": false,
+    "thrown": null,
+    "evidence_id": "ev_c47733a8d75429f48ab3c0f4e7566261d68fcf980a3c1cb1f4227053093f34bd"
+  },
+  {
+    "name": "annotate_native_function",
+    "arguments": {
+      "procedure": "0x370",
+      "signature": "int placeholder(int value) // preserved source coordinates"
+    },
+    "reply": "line-comment.reply.json",
+    "thrown_file": null,
+    "input_schema_valid": true,
+    "input_schema_errors": null,
+    "elapsed_ms": 10,
+    "is_error": false,
+    "thrown": null,
+    "evidence_id": "ev_bb6684db205db2e03ad846267cd6427d5538c330a5814046c807b5801f6200c0"
+  },
+  {
+    "name": "annotate_native_function",
+    "arguments": {
+      "procedure": "0x370",
+      "signature": "int ignored_name(int value)",
+      "name": "rea_renamed",
+      "comment": "retained finding"
+    },
+    "reply": "rename.reply.json",
+    "thrown_file": null,
+    "input_schema_valid": true,
+    "input_schema_errors": null,
+    "elapsed_ms": 11,
+    "is_error": false,
+    "thrown": null,
+    "evidence_id": "ev_e666159020e4669f177895ef05037142120e05efbd4336ab1b3db064583d7f71"
+  },
+  {
+    "name": "read_function_instructions",
+    "arguments": {
+      "procedure": "0x370"
+    },
+    "reply": "body-after.reply.json",
+    "thrown_file": null,
+    "input_schema_valid": true,
+    "input_schema_errors": null,
+    "elapsed_ms": 4,
+    "is_error": false,
+    "thrown": null,
+    "evidence_id": "ev_7afbc839feb808f79d0a310bdc7efc9e4357328c681a900be3c4ac2e3ce587b0"
+  },
+  {
+    "name": "annotate_native_function",
+    "arguments": {
+      "procedure": "0x378",
+      "signature": "double placeholder(double value, int count)"
+    },
+    "reply": "scale.reply.json",
+    "thrown_file": null,
+    "input_schema_valid": true,
+    "input_schema_errors": null,
+    "elapsed_ms": 9,
+    "is_error": false,
+    "thrown": null,
+    "evidence_id": "ev_3167aa3a2b2b6ae3ec1d943fbe535664ba33ad497939f5a7ab99c14a94dbe8bb"
+  },
+  {
+    "name": "define_native_data_types",
+    "arguments": {
+      "declarations": "struct rea_session { int count; unsigned mask; }; typedef int (*rea_callback)(int value);"
+    },
+    "reply": "define.reply.json",
+    "thrown_file": null,
+    "input_schema_valid": true,
+    "input_schema_errors": null,
+    "elapsed_ms": 10,
+    "is_error": false,
+    "thrown": null,
+    "evidence_id": "ev_9f9bb993361980a0a3325650a03c21bde76476cb48fc6dcde3769ddaf6c0c0ac"
+  },
+  {
+    "name": "annotate_native_function",
+    "arguments": {
+      "procedure": "0x384",
+      "signature": "struct rea_session *placeholder(struct rea_session *session, unsigned mask)"
+    },
+    "reply": "touch.reply.json",
+    "thrown_file": null,
+    "input_schema_valid": true,
+    "input_schema_errors": null,
+    "elapsed_ms": 13,
+    "is_error": false,
+    "thrown": null,
+    "evidence_id": "ev_b08af5c93dc06647aea57358276b7d7bad11dad97b5c3f940617c587c4c14a56"
+  },
+  {
+    "name": "annotate_native_function",
+    "arguments": {
+      "procedure": "0x38c",
+      "signature": "int placeholder(rea_callback callback, int value)"
+    },
+    "reply": "callback.reply.json",
+    "thrown_file": null,
+    "input_schema_valid": true,
+    "input_schema_errors": null,
+    "elapsed_ms": 13,
+    "is_error": false,
+    "thrown": null,
+    "evidence_id": "ev_71294f6712b145dd0b9bc724e152a36dbe8945ea26a21bb6b2269f85b121a502"
+  },
+  {
+    "name": "annotate_native_function",
+    "arguments": {
+      "procedure": "0x370",
+      "signature": "int placeholder(int value, ...)"
+    },
+    "reply": "varargs.reply.json",
+    "thrown_file": null,
+    "input_schema_valid": true,
+    "input_schema_errors": null,
+    "elapsed_ms": 9,
+    "is_error": false,
+    "thrown": null,
+    "evidence_id": "ev_468b032926b201ece3232cdf0f76f9d3fb6a2b0ff84c50f7161acaba545e7b2f"
+  },
+  {
+    "name": "annotate_native_function",
+    "arguments": {
+      "procedure": "0x370",
+      "signature": "int placeholder(int value)"
+    },
+    "reply": "restore.reply.json",
+    "thrown_file": null,
+    "input_schema_valid": true,
+    "input_schema_errors": null,
+    "elapsed_ms": 10,
+    "is_error": false,
+    "thrown": null,
+    "evidence_id": "ev_d23f14a8e66bc8771ca544a2874cbb45d9152880837e352040a31a9154149d99"
+  },
+  {
+    "name": "close_binary",
+    "arguments": {},
+    "reply": "ephemeral-close.reply.json",
+    "thrown_file": null,
+    "input_schema_valid": true,
+    "input_schema_errors": null,
+    "elapsed_ms": 416,
+    "is_error": false,
+    "thrown": null
+  },
+  {
+    "name": "open_binary",
+    "arguments": {
+      "path": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/rea-local/.cache/function-signature-fixtures-2026-12-10/arm64/fixture.dylib",
+      "provider_id": "ghidra"
+    },
+    "reply": "ephemeral-reopen.reply.json",
+    "thrown_file": null,
+    "input_schema_valid": true,
+    "input_schema_errors": null,
+    "elapsed_ms": 4,
+    "is_error": false,
+    "thrown": null
+  },
+  {
+    "name": "procedure_info",
+    "arguments": {
+      "procedure": "0x370"
+    },
+    "reply": "ephemeral-original.reply.json",
+    "thrown_file": null,
+    "input_schema_valid": true,
+    "input_schema_errors": null,
+    "elapsed_ms": 6898,
+    "is_error": false,
+    "thrown": null,
+    "evidence_id": "ev_b443da4eb29356c39219037dbd0c35130306222a2f5a0297fd83be02522f82fe"
+  },
+  {
+    "name": "inspect_native_data_type",
+    "arguments": {
+      "type": "/rea_caller_defined/rea_session"
+    },
+    "reply": "ephemeral-type-absent.reply.json",
+    "thrown_file": null,
+    "input_schema_valid": true,
+    "input_schema_errors": null,
+    "elapsed_ms": 65,
+    "is_error": false,
+    "thrown": null,
+    "evidence_id": "ev_43ff4a1d8bb6c8b9335a147fff905a8c1bf0f67c54af1d86ca5a0f1c81f53862"
+  },
+  {
+    "name": "get_evidence_bundle",
+    "arguments": {
+      "detail": "complete"
+    },
+    "reply": "get.reply.json",
+    "thrown_file": null,
+    "input_schema_valid": true,
+    "input_schema_errors": null,
+    "elapsed_ms": 7,
+    "is_error": false,
+    "thrown": null
+  },
+  {
+    "name": "export_evidence_bundle",
+    "arguments": {
+      "path": "/Users/sigur/Desktop/projekte/reverse engineering/workspace-01a14115-4dfe-72d4-b07e-0d1507a1ebf3/field-tests/upstream-function-signatures-2026-12-10/arm64-main03-bundle.json"
+    },
+    "reply": "export.reply.json",
+    "thrown_file": null,
+    "input_schema_valid": true,
+    "input_schema_errors": null,
+    "elapsed_ms": 9,
+    "is_error": false,
+    "thrown": null
+  },
+  {
+    "name": "close_binary",
+    "arguments": {},
+    "reply": "close.reply.json",
+    "thrown_file": null,
+    "input_schema_valid": true,
+    "input_schema_errors": null,
+    "elapsed_ms": 413,
+    "is_error": false,
+    "thrown": null
+  }
+]

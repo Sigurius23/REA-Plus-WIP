@@ -950,7 +950,11 @@ export const createGhidraProviderClient = (input: {
       let normalized: JsonValue;
       let observationLimitations: readonly string[] = [];
       if (isGhidraFunctionOperation(operation)) {
-        const result = parseGhidraFunctionResult(operation, called.value);
+        const result = parseGhidraFunctionResult(
+          operation,
+          called.value,
+          checkpoint.data !== undefined,
+        );
         if (!result.ok) return result;
         normalized = result.value.value;
         observationLimitations = result.value.limitations;
@@ -1043,6 +1047,7 @@ export const createGhidraProviderClient = (input: {
         createAnalysisExecution(normalized, committedProfile.provider, {
           rawResult: called.value,
           ...(operation === "define_native_data_types" ||
+          operation === "annotate_native_function" ||
           (operation === "inspect_native_data_type" &&
             normalized !== null &&
             typeof normalized === "object" &&
@@ -1290,10 +1295,15 @@ const projectPrimarySessionError = (
     );
   if (
     failure.kind === "remote" &&
-    operation === "define_native_data_types" &&
-    ["declarations_length_limit", "type_depth_limit"].includes(
-      failure.remoteCode ?? "",
-    )
+    ["define_native_data_types", "annotate_native_function"].includes(
+      operation,
+    ) &&
+    [
+      "declarations_length_limit",
+      "signature_length_limit",
+      "parenthesis_depth_limit",
+      "type_depth_limit",
+    ].includes(failure.remoteCode ?? "")
   )
     return new AnalysisResourceConstraintError(
       operation,
@@ -1303,7 +1313,9 @@ const projectPrimarySessionError = (
       {
         cause: failure,
         remediationAction:
-          "Split independent definitions into separate calls or shorten declarator/dependency chains. For declarations_length_limit, explicitly raise declarations_max_utf16 within 1..8192 if appropriate (default 4096). Type storage has a fixed 256-level chain guard. No definitions were committed; unchanged text and limits reproduce the refusal.",
+          operation === "annotate_native_function"
+            ? "Shorten the prototype or its resolved type chains. For signature_length_limit, explicitly raise signature_max_utf16 within 1..4096 (default 2048). For parenthesis_depth_limit, explicitly raise parenthesis_max_depth within 1..12 (default 8). Resolved types have a fixed 256-level chain guard. No annotation changes were committed; unchanged text and limits reproduce the refusal."
+            : "Split independent definitions into separate calls or shorten declarator/dependency chains. For declarations_length_limit, explicitly raise declarations_max_utf16 within 1..8192 if appropriate (default 4096). Type storage has a fixed 256-level chain guard. No definitions were committed; unchanged text and limits reproduce the refusal.",
       },
     );
   if (
@@ -1313,6 +1325,8 @@ const projectPrimarySessionError = (
       "not_found",
       "ambiguous",
       "invalid_type_declarations",
+      "invalid_function_signature",
+      "unknown_data_type",
       "data_type_conflict",
       "conflicting_type_definitions",
       "ambiguous_data_type",

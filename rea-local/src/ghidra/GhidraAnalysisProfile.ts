@@ -195,7 +195,7 @@ export const resolveGhidraAnalysisProfile = async (
           ...(target.availableArchitectures ?? []),
         ].sort(),
         import_mode: "ephemeral-source-immutable",
-        annotation_policy: "atomic-function-entry-metadata-v1",
+        annotation_policy: "atomic-function-entry-metadata-signatures-v2",
         load_image_observations:
           target.architecture === "arm"
             ? "source-mappings-entry-context-tmode-permissions-v4"

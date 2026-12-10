@@ -4,6 +4,18 @@ Open work on `main` following PR #1 and the field tests.
 
 ## Status
 
+- **Function-signature annotations integrated (2026-12-10, item 62 partial / #92):**
+  `annotate_native_function` / CLI now atomically applies caller-authored C
+  prototypes with formal/source/convention readback and explicit dropped qualifiers.
+  Fixed a real Ghidra scalar-to-function-pointer reinterpretation and unconfirmed
+  ephemeral persistence claims; annotation Evidence retains analyst authority.
+  Final qualification passes 209 MCP calls, 11 CLI checks and eight compiler
+  prototype comparisons. The existing 144-call native-type regression also passes
+  on its separately pinned preceding runtime. All 102 focused tests and package
+  checks pass (222 tools/six prompts). Cold/warm Arc retains the complete prior
+  reducer results under the new bridge/profile. Broader integration stays open.
+  See [qualification](field-tests/upstream-function-signatures-2026-12-10.md).
+
 - **PE unwind ranges integrated (2026-12-10, item 62 partial / #91):**
   New `inspect_pe_unwind_ranges` / CLI `inspect-pe-unwind-ranges` preserves x64
   exception declarations, exact parent descriptors and source coordinates.
@@ -2450,6 +2462,17 @@ numbered defect was reproduced, and full Arc feature recovery remains open.
           [qualification](field-tests/upstream-pe-unwind-ranges-2026-12-10.md)
           and item 91. Runtime unwinding and full function discovery are unqualified.
 
+    - [x] Caller-authored function prototypes (2026-12-10): existing annotation
+          operation gains signature parsing, atomic application/readback, explicit
+          resource controls and portable CLI bundles. Fixed observed parser
+          reinterpretation, caller-authority and persistence-boundary gaps.
+          Final 209 MCP/11 CLI checks and 102 focused tests pass; eight prototypes
+          match compiler DWARF. Existing native-type regression remains separately
+          pinned. Whole Arc raw/normalized reducer results are preserved under the
+          new bridge/profile. See
+          [qualification](field-tests/upstream-function-signatures-2026-12-10.md)
+          and item 92. No target was executed.
+
     - [ ] Reconcile the December9 upstream refresh before claiming current-main
           parity. Baseline `f7849cad` is from November18, despite the November24
           checkout folder. Current reviewed main `9d27f774` (package7.0.0) adds25
@@ -2458,7 +2481,8 @@ numbered defect was reproduced, and full Arc feature recovery remains open.
           contracts and remaining native byte-source consumers. Kernel build-config
           instruction search, Mach-O linker starts and native type definitions are
           integrated from refreshed source, together with the PE overlay core and
-          x64 unwind declarations. Continue remaining native and delivery/error
+          x64 unwind declarations and function-signature annotations. Continue
+          remaining native and delivery/error
           contracts against local overlap. Preserve older sealed qualifications
           and their original source pins.
           See [source review](field-tests/upstream-rea-refresh-2026-12-09.md).
@@ -3396,3 +3420,29 @@ production defect or helper-global typed domain is claimed.
     improvements, not claimed prior shipped-local or upstream runtime failures.
     Initial transplant/test/verifier failures are retained separately. See
     [field report](field-tests/upstream-pe-unwind-ranges-2026-12-10.md).
+
+92. **Preserve caller prototype meaning, authority and acknowledged persistence.**
+    Done in the function-signature integration (2026-12-10). Real Ghidra 12.1.4
+    parsed a parenthesized integer parameter as an invented function pointer.
+    Matching application against that parsed object was insufficient. The owning
+    parser now refuses direct function-pointer parameter results, requiring an
+    existing typedef; both architectures verify refusal and complete rollback.
+    Source/parameter qualifiers and their original locations remain explicit.
+
+    Annotation Evidence has analyst-inference authority. The provider decoder
+    binds persistence claims to its owned checkpoint configuration; the client
+    acknowledges them only after publication. An earlier persistence-capable
+    schema admitted a forged ephemeral true flag, caught by the existing malformed
+    output regression. Real fresh cold/warm checkpoints and ephemeral discard pass.
+    Signature text/depth guards return truthful non-retryable resource errors;
+    CLI numeric controls feed the shared contract. The annotation CLI additionally
+    supports whole portable bundles and existing-output preflight.
+
+    Final qualification: 209 MCP calls, 11 CLI checks, eight independent compiler
+    prototype comparisons and 102 focused tests. The 144-call native-type regression
+    is separately pinned before the final signature-only guard; all runtime bytes
+    except that bridge file match. Complete Arc raw/normalized reducer results stay
+    unchanged. Source/docs/package gates pass; optional full check:pr/model/platform
+    lanes remain unrun. Verifier ownership corrections and the resolved Arc disk
+    failure remain distinct from product fixes. See
+    [field report](field-tests/upstream-function-signatures-2026-12-10.md).

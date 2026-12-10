@@ -9,6 +9,7 @@ import { jsonObjectSchema } from "../domain/jsonValue.js";
 import { projectAnalysisError } from "../domain/analysisErrorProjection.js";
 import { analysisInputErrorFromIssues } from "../domain/inputIssueProjection.js";
 import { withCommandCancellation } from "./commandCancellation.js";
+import { runCliRetainedAnalysis } from "./retainedAnalysis.js";
 import { z } from "incur";
 
 import type { DirectAnalysis } from "../composition/directAnalysis.js";
@@ -566,6 +567,23 @@ const registerAnnotationCommand = (
         .string()
         .optional()
         .describe("Inline entry comment; empty text clears it"),
+      signature: toolContract("annotate_native_function").inputSchema.shape
+        .signature,
+      "signature-max-utf16": z.coerce
+        .number()
+        .pipe(
+          toolContract("annotate_native_function").inputSchema.shape
+            .signature_max_utf16,
+        )
+        .optional(),
+      "parenthesis-max-depth": z.coerce
+        .number()
+        .pipe(
+          toolContract("annotate_native_function").inputSchema.shape
+            .parenthesis_max_depth,
+        )
+        .optional(),
+      "evidence-output": z.string().min(1).optional(),
       "target-format": formatSelectionOption,
       ...binaryLoadCliOptions,
       "staging-dir": stagingDirSelectionOption,
@@ -573,25 +591,49 @@ const registerAnnotationCommand = (
     }),
     run: ({ args, options }) =>
       logCliCommand(logger, CLI_COMMANDS.annotateNativeFunction, () =>
-        runDirectAnalysis(
-          args.path,
-          "annotate_native_function",
+        runCliRetainedAnalysis(
+          (signal) =>
+            runDirectAnalysis(
+              args.path,
+              "annotate_native_function",
+              {
+                procedure: args.procedure,
+                ...(options.name === undefined ? {} : { name: options.name }),
+                ...(options.comment === undefined
+                  ? {}
+                  : { comment: options.comment }),
+                ...(options["inline-comment"] === undefined
+                  ? {}
+                  : { inline_comment: options["inline-comment"] }),
+                ...(options.signature === undefined
+                  ? {}
+                  : { signature: options.signature }),
+                ...(options["signature-max-utf16"] === undefined
+                  ? {}
+                  : {
+                      signature_max_utf16: options["signature-max-utf16"],
+                    }),
+                ...(options["parenthesis-max-depth"] === undefined
+                  ? {}
+                  : {
+                      parenthesis_max_depth: options["parenthesis-max-depth"],
+                    }),
+              },
+              {
+                ...directAnalysisOptions(logger, {
+                  providerId: options.provider,
+                  formatHint: options["target-format"],
+                  loadSelection: cliBinaryLoadSelection(options),
+                  stagingDir: options["staging-dir"],
+                }),
+                signal,
+              },
+            ),
           {
-            procedure: args.procedure,
-            ...(options.name === undefined ? {} : { name: options.name }),
-            ...(options.comment === undefined
-              ? {}
-              : { comment: options.comment }),
-            ...(options["inline-comment"] === undefined
-              ? {}
-              : { inline_comment: options["inline-comment"] }),
+            operation: "annotate_native_function",
+            detail: "complete",
+            evidenceOutput: options["evidence-output"],
           },
-          directAnalysisOptions(logger, {
-            providerId: options.provider,
-            formatHint: options["target-format"],
-            loadSelection: cliBinaryLoadSelection(options),
-            stagingDir: options["staging-dir"],
-          }),
         ),
       ),
   });

@@ -104,6 +104,9 @@ const fixture = (version = "12.1.4") => {
               name,
               comment: null,
               inline_comment: null,
+              signature: "void supplied(void)",
+              signature_source: "default",
+              calling_convention: "unknown",
             },
             dossier,
             effects: {
